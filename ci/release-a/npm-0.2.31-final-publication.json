@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "status": "PASS_RELEASE_A_PUBLICATION_AND_REGISTRY_INSTALL",
+  "source": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+  "tag": "npm-v0.2.31",
+  "tagObject": "4b5c0a3c60d8b2766b8428cacc36925f01bc2899",
+  "immutableRelease": "https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.31",
+  "publishedAt": "2026-11-28T21:25:54Z",
+  "assets": [
+    {
+      "name": "deploom-darwin-arm64-0.2.31.tgz",
+      "sha256": "sha256:6d19a9775dd23ab4b46100ef3f1819023cf8693436aed72fea87ca917ef42b2f",
+      "size": 64463139,
+      "url": "https://github.com/levencode-labs/deploom-npm/releases/download/npm-v0.2.31/deploom-darwin-arm64-0.2.31.tgz"
+    },
+    {
+      "name": "deploom-linux-arm64-0.2.31.tgz",
+      "sha256": "sha256:db80ff7105a0218386f1d3daee69ee62e15ad307447b791cf65ffc9e541ffc67",
+      "size": 98505988,
+      "url": "https://github.com/levencode-labs/deploom-npm/releases/download/npm-v0.2.31/deploom-linux-arm64-0.2.31.tgz"
+    },
+    {
+      "name": "deploom-linux-x64-0.2.31.tgz",
+      "sha256": "sha256:27baf7093e5fa3ec1683a1bdb8a96153c96f6db8480f32fa45ad7e5ba3c9465e",
+      "size": 106257242,
+      "url": "https://github.com/levencode-labs/deploom-npm/releases/download/npm-v0.2.31/deploom-linux-x64-0.2.31.tgz"
+    },
+    {
+      "name": "levencode-deploom-0.2.31.tgz",
+      "sha256": "sha256:5b5077e02641545de046eacce0a9ef59dfc724a6efc9a6f2d53f72a46ee5cea6",
+      "size": 50725106,
+      "url": "https://github.com/levencode-labs/deploom-npm/releases/download/npm-v0.2.31/levencode-deploom-0.2.31.tgz"
+    },
+    {
+      "name": "upstream.json",
+      "sha256": "sha256:26fff7798f7a22f20fd0c34695e5803a3e489c947face8a4b940a84e147b63fb",
+      "size": 2577,
+      "url": "https://github.com/levencode-labs/deploom-npm/releases/download/npm-v0.2.31/upstream.json"
+    }
+  ],
+  "publishRun": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301",
+  "releaseJobs": [
+    {
+      "id": 141116580676,
+      "name": "source-security / semgrep",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141116580892,
+      "name": "posix / package (macos-15)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141116580918,
+      "name": "posix / package (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141116580931,
+      "name": "posix / package (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141117027544,
+      "name": "build / solver",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141117277227,
+      "name": "build / candidate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141119865582,
+      "name": "package-security",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141120123021,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141120222165,
+      "name": "registry-install",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141122800707,
+      "name": "registry-native (macos-15)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141122800733,
+      "name": "registry-native (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141122800793,
+      "name": "registry-native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141122800838,
+      "name": "registry-rollback / consumer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141123151271,
+      "name": "downstream",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141123152036,
+      "name": "registry-rollback / offline-evidence",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "upstream": {
+    "blueprintSchema": 2,
+    "bytes": 50725106,
+    "commit": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+    "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+    "coreVersion": "0.1.22",
+    "dataSchemas": {
+      "history": 1,
+      "knowledge": 2,
+      "osv": 1
+    },
+    "integrity": "sha512-nNLqnwq0TxbQAgp5283pxBJIFpgTsrrQOl7VDEVw4bZwn7w2oR4sGaIrdYTUEvg8NG0gy/P35cbBOUJt4jQNXA==",
+    "mcp": {
+      "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+      "repository": "levencode-labs/deploom-mcp",
+      "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+      "tag": "v0.2.34",
+      "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl",
+      "version": "0.2.34"
+    },
+    "name": "@levencode/deploom",
+    "platform": "win32-x64",
+    "platformArchives": [
+      {
+        "bytes": 106257242,
+        "integrity": "sha512-/fVAwlh+QIIFQ+lgd0nCjJr+OKOIv7NRqhr0fDylg3AtInS7Gu+G2Mv30hIEnDCCAoKykpCae/wqbiM3VWu5HQ==",
+        "platform": "linux-x64",
+        "tarball": "deploom-linux-x64-0.2.31.tgz"
+      },
+      {
+        "bytes": 98505988,
+        "integrity": "sha512-gYdo9GgIf4xTz2QlPQhT+joPKzZGSeS5Wt7cbbsnHOaI5SB44KEpk36GLep9jXyCC25a/jsC4vaCcC2kgDgC+A==",
+        "platform": "linux-arm64",
+        "tarball": "deploom-linux-arm64-0.2.31.tgz"
+      },
+      {
+        "bytes": 64463139,
+        "integrity": "sha512-G8NXRFuqNEvTNyHc5mzxu5iVp4bdDauzh9VJCxJ3RqcpX73A4i7ZXxTQPUCpEom59CDzkCIIFv9GEb5QvbJ+sA==",
+        "platform": "darwin-arm64",
+        "tarball": "deploom-darwin-arm64-0.2.31.tgz"
+      }
+    ],
+    "python": {
+      "notices": "cpython-3.13.17-notices.zip",
+      "noticesSha256": "f46679ee6b8b4998acdeb6f4c3f9e1f808bfa156f1f9a1578bcb16f056debbee",
+      "sbomSha256": "506dffeea8f9f785e58627051c4898e2c30ac3b3c4c3cc59ce8f96e3a6e46247",
+      "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38",
+      "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+      "version": "3.13.17"
+    },
+    "repository": "levencode-labs/deploom-npm",
+    "schema": 1,
+    "skill": {
+      "bundleSha256": "2697a2674e28aaf85c9bac9e1dc67a6e6a2d6a62375080f5ff1155e15df28294",
+      "contractVersion": "2.0.33"
+    },
+    "solverSha256": {
+      "libz3.dll": "189281e78152c51273d8eb9fcb163fbcbae02638b47a7f3de9d7f7e2130d4296",
+      "z3.exe": "504b1ea469600a53c68398273fa3efc382227cd2c149306bf8b8f72258fece6e"
+    },
+    "tarball": "levencode-deploom-0.2.31.tgz",
+    "version": "0.2.31"
+  },
+  "registryRollback": "0.2.30 -> 0.2.31 -> 0.2.30",
+  "exactVersionProvenance": {
+    "status": "PASS",
+    "run": "https://github.com/levencode-labs/deploom-npm/actions/runs/46192000125",
+    "harnessHead": "1433c605506a6c6f1522aada1bf4b6265c301538"
+  },
+  "historicalDataCi": {
+    "originalRun": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422450",
+    "originalConclusion": "failure",
+    "reason": "Later main is not an ancestor of older immutable tag",
+    "correctedHarnessReplay": "PASS",
+    "legacy": {
+      "crossDomainRejected": true,
+      "equalRevisionRejected": true,
+      "exactRecordParity": true,
+      "installedLegacyWheel": false,
+      "legacyConsumer": "0.2.33",
+      "lookupSemantics": true,
+      "records": 1530,
+      "schema": 2,
+      "stageBLookups": {
+        "exactQueries": 9,
+        "records": 5,
+        "schema": 2,
+        "unsupportedManagerQueries": 6
+      }
+    },
+    "parity": {
+      "equalRevisionReplacement": "REJECTED",
+      "evidenceLevels": {
+        "fixture-behavior": 206,
+        "module-load": 124,
+        "source-inspection": 70,
+        "source-pinned-metadata": 1103,
+        "typecheck": 27
+      },
+      "installedRuntime": null,
+      "legacyV2": "PASS",
+      "records": 1530,
+      "registryRequests": 0,
+      "scopedV3": "PASS",
+      "signedMissingScope": "REJECTED",
+      "sourceSha256": "1ce0090f5c0479389be7cc9efb4eaa59a0e5ea3cfe3001fcb9b7a40d479c8992",
+      "stageBLookups": {
+        "currentV2": {
+          "exactQueries": 9,
+          "records": 5,
+          "schema": 2,
+          "unsupportedManagerQueries": 6
+        },
+        "currentV3": {
+          "exactQueries": 9,
+          "records": 5,
+          "schema": 3,
+          "unsupportedManagerQueries": 6
+        },
+        "legacyV2": "PASS"
+      },
+      "v2LookupSemantics": "PASS"
+    },
+    "sourceMode": true,
+    "installedRuntimeAcceptance": "Separately accepted in premerge and production signed-data workflows; source replay is not installed-wheel acceptance."
+  },
+  "productionDataReceipt": "https://github.com/levencode-labs/deploom-npm/blob/acfc1f26192487c83d291241f9949f2c03898818/ci/release-a/production-revision-63.json",
+  "artifacts": [
+    {
+      "run": 46189422301,
+      "id": 15281500911,
+      "name": "verified-npm",
+      "digest": "sha256:3fea70a5969385a46aa951d35704f1597042a35e4fa81add81048246a2e429c0",
+      "bytes": 50680309,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/artifacts/15281500911"
+    },
+    {
+      "run": 46189422301,
+      "id": 15281107856,
+      "name": "posix-macos-15",
+      "digest": "sha256:622d9b689d56202f69e55246712147bed044a2a643840d3335ecd7f51d7ab44d",
+      "bytes": 64482306,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/artifacts/15281107856"
+    },
+    {
+      "run": 46189422301,
+      "id": 15280782560,
+      "name": "portable-z3",
+      "digest": "sha256:83e6a2bf8ec4b74bbb1bf39f8ab1ec931e69829a69a0e95040888bd0a7074c93",
+      "bytes": 21394587,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/artifacts/15280782560"
+    },
+    {
+      "run": 46189422301,
+      "id": 15280592911,
+      "name": "posix-ubuntu-24.04",
+      "digest": "sha256:2ecea96cf3b64f95f92d3fa107c3f46694fe665266f764d016abecbf9a8f4fca",
+      "bytes": 106289350,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/artifacts/15280592911"
+    },
+    {
+      "run": 46189422301,
+      "id": 15280539644,
+      "name": "posix-ubuntu-24.04-arm",
+      "digest": "sha256:d5230c116153b053a7efe25a3c38f0733bb6da9497efdfd6cba03f0d904cc7fd",
+      "bytes": 98535559,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/artifacts/15280539644"
+    },
+    {
+      "run": 46192000125,
+      "id": 15282252065,
+      "name": "exact-stage-a-upstream-evidence",
+      "digest": "sha256:ce9eeaf1c82f622c19a80e872a272b25b9149f205f90c7c0b462a441e70590d9",
+      "bytes": 61636,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46192000125/artifacts/15282252065"
+    },
+    {
+      "run": 46192000125,
+      "id": 15281548748,
+      "name": "historical-release-parity",
+      "digest": "sha256:8e38fc43b9dab706c98ead9da27f07930af201140b509e8e6820b1ac4deaa81b",
+      "bytes": 603,
+      "expired": false,
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46192000125/artifacts/15281548748"
+    }
+  ],
+  "receiptOrigin": "CI stdout values and GitHub API asset/ZIP metadata; hosted provenance verifier independently downloaded and verified the four release archives and npm provenance. Current chat did not independently download the artifact ZIP bytes.",
+  "stageCPackagePublished": false
+}
