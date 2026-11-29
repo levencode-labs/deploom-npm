@@ -42,7 +42,7 @@ if (family === 'react-dom' || family === 'react-dropzone') {
   runNode(bin, [...args, 'valid.css'], 0);
   assert.match(runNode(bin, [...args, 'invalid.css'], 2), /color-no-invalid-hex/);
 } else if (family === '@vitest/coverage-v8') {
-  runNode(path.join(project, 'node_modules/vitest/vitest.mjs'), ['run', '--coverage', '--coverage.reporter=json-summary'], 0);
+  runNode(path.join(project, 'node_modules/vitest/vitest.mjs'), ['run'], 0);
   const coverage = JSON.parse(fs.readFileSync('coverage/coverage-summary.json', 'utf8'));
   const covered = Object.entries(coverage).find(([file]) => file.replaceAll('\\', '/').endsWith('/add.mjs'));
   assert.ok(covered, 'Coverage result must include the application module');

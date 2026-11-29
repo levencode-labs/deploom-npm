@@ -22,6 +22,14 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/peer-tools" --no-save --ignore-scripts --no-audit --no-fund npm@11.16.0 && echo "$RUNNER_TEMP/peer-tools/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Prepare exact locks and run the unchanged app profiles
         run: python -B fixtures/peer-migration-receipts/replay.py --prepare-locks --result "$RUNNER_TEMP/peer-receipts.json"
+      - name: Transfer bootstrapped public lockfiles
+        if: always()
+        run: |
+          cd fixtures/peer-migration-receipts
+          find locks -name 'package-lock.json' -type f | sort | while IFS= read -r file; do
+            printf 'LOCK_SHA256 %s\n' "$(sha256sum "$file")"
+            printf 'LOCK_BASE64 %s %s\n' "$file" "$(gzip -n -c "$file" | base64 -w0)"
+          done
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
