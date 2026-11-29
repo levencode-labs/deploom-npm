@@ -5,33 +5,16 @@ on:
       - 'fixtures/vitest-browser-mocks/**'
       - 'fixtures/vitest5-hoisted-mocks/**'
       - '.github/workflows/vitest-browser-migration.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/vitest-browser-mocks/**'
+      - 'fixtures/vitest5-hoisted-mocks/**'
+      - '.github/workflows/vitest-browser-migration.yml'
 permissions:
   contents: read
 jobs:
-  lock:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '24.18.0'
-          package-manager-cache: false
-      - run: |
-          set -euo pipefail
-          test "$(npm --version)" = 11.16.0
-          for version in v4 v5; do
-            npm install --prefix "fixtures/vitest-browser-mocks/$version" --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps --engine-strict
-          done
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: vitest-browser-bootstrap-locks
-          path: fixtures/vitest-browser-mocks/*/package-lock.json
-          if-no-files-found: error
   inspect:
-    needs: lock
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -46,10 +29,6 @@ jobs:
         with:
           node-version: '24.18.0'
           package-manager-cache: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        with:
-          name: vitest-browser-bootstrap-locks
-          path: fixtures/vitest-browser-mocks
       - name: Run the unmodified Node donor suite and both worker pools
         shell: pwsh
         working-directory: fixtures/vitest5-hoisted-mocks

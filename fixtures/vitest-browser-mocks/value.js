@@ -1,1 +1,1 @@
-export function load() { return 'UNCOMPILED'; }
+export function load() { return 'service-value'; }

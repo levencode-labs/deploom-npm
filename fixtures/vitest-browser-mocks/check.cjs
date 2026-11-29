@@ -23,12 +23,23 @@ async function main() {
       assert.equal(url.origin, 'https://registry.npmjs.org');
       const http = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(45000) });
       assert.equal(http.status, 200);
-      const raw = Buffer.from(await http.arrayBuffer());
-      assert(raw.length > 0 && raw.length < 16 * 1024 * 1024);
-      assert.equal('sha512-' + createHash('sha512').update(raw).digest('base64'), row.integrity);
-      report[version].archives[name] = { version: row.version, sha256: digest(raw), bytes: raw.length, integrity: row.integrity };
+      let bytes = 0;
+      const sha256 = createHash('sha256');
+      const sha512 = createHash('sha512');
+      for await (const chunk of http.body) {
+        bytes += chunk.length;
+        assert(bytes <= 16 * 1024 * 1024);
+        sha256.update(chunk);
+        sha512.update(chunk);
+      }
+      assert(bytes > 0);
+      assert.equal('sha512-' + sha512.digest('base64'), row.integrity);
+      report[version].archives[name] = { version: row.version, sha256: sha256.digest('hex'), bytes, integrity: row.integrity };
     }
-    for (const name of ['value.js', 'vitest.config.mjs']) {
+    const { chromium } = require(path.join(cwd, 'node_modules/playwright'));
+    const browser = await chromium.launch({headless: true, timeout: 30000});
+    try { report[version].chromium = browser.version(); } finally { await browser.close(); }
+    for (const name of ['value.js', 'label.js', 'vitest.config.mjs']) {
       fs.copyFileSync(path.join(fixture, name), path.join(cwd, name), fs.constants.COPYFILE_EXCL);
     }
     const spec = path.join(cwd, 'form.spec.js');

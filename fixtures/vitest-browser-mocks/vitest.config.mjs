@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [{
     name: 'fixture-value-transform',
     transform(source, id) {
-      if (id.endsWith('/value.js')) return source.replace('UNCOMPILED', 'from-vite-plugin');
+      if (id.split(/[?#]/, 1)[0].endsWith('/label.js')) return source.replace('UNCOMPILED', 'from-vite-plugin');
     },
   }],
   test: {
