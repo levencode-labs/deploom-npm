@@ -1,0 +1,101 @@
+name: Tailwind and Zod framework recipients
+on:
+  pull_request:
+    paths:
+      - 'fixtures/zod4-error-issues/**'
+      - 'fixtures/express5-root-wildcard/after/**'
+      - '.github/workflows/framework-recipients.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/zod4-error-issues/**'
+      - 'fixtures/express5-root-wildcard/after/**'
+      - '.github/workflows/framework-recipients.yml'
+permissions:
+  contents: read
+jobs:
+  zod:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((npm --version) -ne '11.16.0') { throw 'Unexpected npm version' }
+          npm ci --prefix fixtures/express5-root-wildcard/after --ignore-scripts --no-audit --no-fund --strict-peer-deps
+          npm ci --prefix fixtures/zod4-error-issues --ignore-scripts --no-audit --no-fund --strict-peer-deps
+          node fixtures/zod4-error-issues/check.cjs
+          node fixtures/zod4-error-issues/express-recipient.cjs | Tee-Object -FilePath zod-http.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: zod-http-${{ matrix.os }}
+          path: zod-http.json
+          if-no-files-found: error
+  tailwind:
+    # The upstream donor check uses POSIX npm exec and URL.pathname for its output directory.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: ageorgeh/tailwind-concrete-source-regression
+          ref: 687f543c9e5deaef7514c617a355c7d5f1343275
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: ageorgeh/tailwind-concrete-source-regression
+          ref: 267941a30440d473045396c2a7d4b5dfe4e5e14e
+          path: recipient
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Compare the locked original app, held change and CSS-only repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(npm --version)" = 11.16.0
+          test "$(git -C baseline rev-parse HEAD)" = 687f543c9e5deaef7514c617a355c7d5f1343275
+          test "$(git -C recipient rev-parse HEAD)" = 267941a30440d473045396c2a7d4b5dfe4e5e14e
+          cmp baseline/scripts/verify.mjs recipient/scripts/verify.mjs
+          cmp baseline/component-sources.css recipient/component-sources.css
+          for dir in baseline recipient; do
+            (cd "$dir" && npm ci --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps)
+          done
+          mkdir receipts
+          (cd baseline && npm run verify) | tee receipts/baseline.txt
+          if (cd recipient && npm run verify) > receipts/held.txt 2>&1; then
+            echo 'Expected the nested source regression'; exit 1
+          fi
+          grep -Fx 'bg-red-500: present' receipts/held.txt
+          grep -Fx 'text-green-500: missing' receipts/held.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          css = Path("recipient/component-sources.css")
+          nested = b'@source "./nested/component.html";\n'
+          root = b'@source "./component-sources.classes.txt";\n'
+          assert css.read_bytes() == nested + root
+          css.write_bytes(root + nested)
+          PY
+          (cd recipient && npm run verify) | tee receipts/repair.txt
+          git -C recipient diff --exit-code -- scripts package.json package-lock.json
+          sha256sum baseline/package-lock.json recipient/package-lock.json baseline/scripts/verify.mjs recipient/component-sources.css > receipts/identities.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: tailwind-template-sources-linux
+          path: receipts/
+          if-no-files-found: warn

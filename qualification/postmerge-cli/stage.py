@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -39,8 +40,12 @@ def encode(path, value):
 
 
 def public_document(url):
-    with urlopen(Request(url, headers={"Accept": "application/json", "User-Agent": "DepLoom-qualification",
-                                       "Cache-Control": "no-cache"}), timeout=30) as response:
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "DepLoom-qualification",
+                                    "Cache-Control": "no-cache"})
+    if url in (f"{MCP_API}/actions/runs/{MCP_RUN}", f"{MCP_API}/actions/artifacts/{MCP_ARTIFACT}"):
+        if token := os.environ.get("GH_TOKEN"):
+            request.add_unredirected_header("Authorization", "Bearer " + token)
+    with urlopen(request, timeout=30) as response:
         if response.geturl() != url:
             raise ValueError("unexpected registry or artifact metadata redirect")
         return json.load(response)
