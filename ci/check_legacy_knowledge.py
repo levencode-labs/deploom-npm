@@ -66,7 +66,10 @@ def check_v2_queries(site, cache, *, intermediate=False, replacement_control=Tru
         for desc in descriptors:
             resources[shared_records_v2.BASE + desc["path"]] = (site / desc["path"]).read_bytes()
     requests = []
+    absent_legacy_sidecars = {shared_records_v2.BASE + name for name in ("freshness.json", "freshness.sig")}
     def fetch(url, limit, etag=None):
+        if url in absent_legacy_sidecars:
+            raise FileNotFoundError(url)
         assert url in resources, "Unexpected outbound URL: " + url
         requests.append(url)
         raw = resources[url]
