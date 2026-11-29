@@ -1,0 +1,51 @@
+name: React 19 coupled runtime and type recipient
+on:
+  pull_request:
+    paths: ['fixtures/react19-coupled-types/**', '.github/workflows/react-coupled-types.yml']
+  push:
+    branches: [main]
+    paths: ['fixtures/react19-coupled-types/**', '.github/workflows/react-coupled-types.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    name: Coupled React 19 runtime and types (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: fixtures/react19-coupled-types
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Frozen install and held runtime peer
+        run: |
+          if ((npm --version) -ne '11.16.0') { throw 'Wrong npm version' }
+          foreach ($profile in 'before', 'after') {
+            npm ci --prefix $profile --ignore-scripts --engine-strict --strict-peer-deps --no-fund --no-audit --registry=https://registry.npmjs.org
+            if ($LASTEXITCODE -ne 0) { throw "Frozen install failed for $profile" }
+          }
+          $PSNativeCommandUseErrorActionPreference = $false
+          $held = npm install --prefix held --package-lock-only --ignore-scripts --engine-strict --strict-peer-deps --no-fund --no-audit --registry=https://registry.npmjs.org 2>&1 | Out-String
+          if ($LASTEXITCODE -eq 0 -or $held -notmatch 'ERESOLVE' -or $held -notmatch 'react-dom@19\.0\.0' -or $held -notmatch 'react@18\.3\.1' -or (Test-Path -LiteralPath held/package-lock.json)) {
+            throw "Expected held React 18 to fail against React DOM 19: $held"
+          }
+      - name: Reproduce scoped JSX migration and verify archive bytes
+        run: |
+          node check.cjs --archives | Tee-Object -FilePath receipt.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: react19-coupled-types-${{ matrix.os }}
+          path: fixtures/react19-coupled-types/receipt.json
+          if-no-files-found: error
