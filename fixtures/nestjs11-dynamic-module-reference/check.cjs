@@ -117,7 +117,11 @@ async function probe(root, mode) {
   function declareFeature(type, importedConnection, token) {
     Module({
       imports: [importedConnection],
-      providers: [{ provide: token, inject: [connectionToken], useFactory: connection => connection }],
+      providers: [{
+        provide: token,
+        inject: [connectionToken],
+        useFactory: connection => ({ connection, request: input => connection.request(input) }),
+      }],
       exports: [token],
     })(type);
   }
@@ -138,8 +142,8 @@ async function probe(root, mode) {
   }
   assert.throws(() => invoices.request('closed'), { message: 'Synthetic connection closed' });
   assert.throws(() => reports.request('closed'), { message: 'Synthetic connection closed' });
-  assert.deepEqual([...closed].sort(), [...new Set([invoices.id, reports.id])].sort());
-  return { constructors: opened.length, sameProvider: invoices === reports, replies,
+  assert.deepEqual([...closed].sort(), [...new Set([invoices.connection.id, reports.connection.id])].sort());
+  return { constructors: opened.length, sameProvider: invoices.connection === reports.connection, replies,
     closedProviders: closed.length, rejectRequestsAfterClose: true };
 }
 

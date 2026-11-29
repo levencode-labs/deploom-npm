@@ -18,6 +18,11 @@ share a connection. Keep separate objects for configurations meant to
 produce distinct resources. This app uses default Nest options and an
 in-memory provider.
 
+The Linux and Windows workflow installs the two frozen locks with Node
+24.18.0 and npm 11.16.0. The receipt records SHA-256 and SRI for both Nest
+packages in each version. It also compares the installed entrypoints and
+Core module compiler and container files with their archived bytes.
+
 The version pair is the fixture's selection. The Nx discussion reports
 a 10-to-11 upgrade and separate connection instances. The Nest feature
 request #14773 concerns ordering asynchronous provider hooks inside a

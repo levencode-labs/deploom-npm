@@ -36,20 +36,13 @@ jobs:
           $r17Registry = 'https://registry.npmjs.org'
           $null = New-Item -ItemType Directory -Path $r17Root
           npm --version | Out-File -FilePath (Join-Path $r17Root 'npm-version.txt') -Encoding utf8
-          $r17Mode = 'REPOSITORY_FROZEN_LOCKS'
           foreach ($role in @('before','after')) {
             $r17Case = Join-Path $r17Root $role
             $null = New-Item -ItemType Directory -Path $r17Case
             $r17Tarballs = Join-Path $r17Case 'archives'
             $null = New-Item -ItemType Directory -Path $r17Tarballs
             Copy-Item -LiteralPath "$role/package.json" -Destination $r17Case
-            $r17Lock = Join-Path $role 'package-lock.json'
-            if (Test-Path -LiteralPath $r17Lock) {
-              Copy-Item -LiteralPath $r17Lock -Destination $r17Case
-            } else {
-              $r17Mode = 'CI_GENERATED_LOCKS'
-              npm install --prefix $r17Case --package-lock-only --lockfile-version=3 --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps --registry $r17Registry --cache $r17Cache
-            }
+            Copy-Item -LiteralPath "$role/package-lock.json" -Destination $r17Case
             npm ci --prefix $r17Case --omit=optional --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps --registry $r17Registry --cache $r17Cache
             $manifest = Get-Content -LiteralPath (Join-Path $r17Case 'package.json') -Raw | ConvertFrom-Json -AsHashtable
             $r17Packages = @(
@@ -61,7 +54,7 @@ jobs:
                 Out-File -FilePath (Join-Path $r17Case "pack-$index.json") -Encoding utf8
             }
           }
-          $r17Mode | Out-File -FilePath (Join-Path $r17Root 'lock-provenance.txt') -Encoding utf8
+          'REPOSITORY_FROZEN_LOCKS' | Out-File -FilePath (Join-Path $r17Root 'lock-provenance.txt') -Encoding utf8
           node check.cjs $r17Root
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
