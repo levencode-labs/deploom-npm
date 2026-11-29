@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Install cross compiler
@@ -34,7 +34,7 @@ jobs:
         run: |
           digest=$(dpkg-query -W 'gcc-mingw*' 'g++-mingw*' 'mingw-w64*' 'binutils-mingw*' ccache | sha256sum | cut -d' ' -f1)
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: compiler-cache
         with:
           path: ~/.cache/ccache
@@ -42,12 +42,12 @@ jobs:
       - name: Build the original solver without MSVC runtime dependencies
         run: bash ci/build-z3-mingw.sh
       - run: ccache --show-stats
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.compiler-cache.outputs.cache-hit != 'true'
         with:
           path: ~/.cache/ccache
           key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: portable-z3
           path: build/solver/output/*
@@ -58,11 +58,11 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         if: ${{ !inputs.release && github.event.pull_request.number != 151 }}
         with:
           repository: levencode-labs/deploom-mcp
@@ -70,11 +70,12 @@ jobs:
           submodules: true
           path: build/upstream
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.14'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '22'
       - name: Build the development MCP wheel
         if: ${{ !inputs.release && github.event.pull_request.number != 151 }}
@@ -101,7 +102,7 @@ jobs:
           $dest = Join-Path build/wheels $name
           Invoke-WebRequest $url -OutFile $dest
           if ((Get-FileHash $dest).Hash -ne $lock.sha256) { throw 'MCP release wheel digest mismatch' }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: portable-z3
           path: build/solver
@@ -139,7 +140,7 @@ jobs:
       - name: Verify anonymous public cache from two installed profiles
         run: |
           & ./build/smoke/install/node_modules/@levencode/deploom/runtime/python.exe -I -B ci/probe_public_cache.py build/live-cache
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         if: inputs.release
         with:
           pattern: posix-*
@@ -150,7 +151,7 @@ jobs:
         run: |
           $tarball = (Get-ChildItem build/*.tgz).FullName
           python ci/describe_release.py $tarball ci/mcp-release.json build/upstream.json build/native
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: inputs.release
         with:
           name: verified-npm

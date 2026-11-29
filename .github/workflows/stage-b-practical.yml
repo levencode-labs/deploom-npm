@@ -20,14 +20,15 @@ jobs:
         os: [ubuntu-22.04, windows-latest]
         manager: [npm, yarn, pnpm]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ env.STAGE_B_SOURCE }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '24.18.0'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.9'
       - name: Install the hash-locked manager tools
@@ -38,7 +39,7 @@ jobs:
         run: node fixtures/stageb-package-managers/check.cjs --manager ${{ matrix.manager }} --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
         run: python ci/stage_b_receipts.py capture --suite package-managers --runner ${{ matrix.os }} --manager ${{ matrix.manager }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: stageb-managers-${{ matrix.os }}-${{ matrix.manager }}
@@ -54,14 +55,15 @@ jobs:
       matrix:
         os: [ubuntu-22.04, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ env.STAGE_B_SOURCE }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '24.18.0'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.9'
       - name: Install exact compiler toolchains
@@ -70,7 +72,7 @@ jobs:
         run: node fixtures/stageb-typescript-workspaces/check.cjs --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
         run: python ci/stage_b_receipts.py capture --suite typescript-workspaces --runner ${{ matrix.os }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: stageb-workspaces-${{ matrix.os }}
@@ -88,14 +90,15 @@ jobs:
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/fixtures/stageb-react-ui/.browser-cache
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ env.STAGE_B_SOURCE }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '24.18.0'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.9'
       - name: Install exact browser tools
@@ -114,7 +117,7 @@ jobs:
         run: node fixtures/stageb-react-ui/check.cjs --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
         run: python ci/stage_b_receipts.py capture --suite react-ui --runner ${{ matrix.os }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: stageb-ui-${{ matrix.os }}
@@ -137,22 +140,22 @@ jobs:
           test "$MANAGERS_RESULT" = success
           test "$WORKSPACES_RESULT" = success
           test "$UI_RESULT" = success
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ env.STAGE_B_SOURCE }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.9'
       - name: Verify the tamper and incomplete-matrix controls
         run: python -m unittest discover -s ci -p test_stage_b_receipts.py -v
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: stageb-*
           path: build/stage-b-artifacts
       - name: Verify every original report and retained input
         run: python ci/stage_b_receipts.py verify build/stage-b-artifacts --commit "$STAGE_B_SOURCE" --run-id "$GITHUB_RUN_ID" --output build/stage-b-acceptance.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: stageb-acceptance
           path: build/stage-b-acceptance.json
