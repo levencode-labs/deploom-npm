@@ -1,0 +1,67 @@
+name: Next server and hydrated client qualification
+on:
+  pull_request:
+    paths:
+      - 'fixtures/next-browser-qualification/**'
+      - 'fixtures/next16-async-route-params/**'
+      - '.github/workflows/next-browser-qualification.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/next-browser-qualification/**'
+      - 'fixtures/next16-async-route-params/**'
+      - '.github/workflows/next-browser-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Verify pinned tools and run the complete original donor check
+        shell: pwsh
+        working-directory: fixtures/next16-async-route-params
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((npm --version) -ne '11.16.0') { throw 'Unexpected npm' }
+          npm ci --prefix before --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
+          npm ci --prefix after --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
+          node check.cjs
+      - name: Install the browser from the existing pinned driver lock
+        working-directory: fixtures/playwright-api-transitions/test
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm ci --ignore-scripts --no-audit --no-fund --strict-peer-deps
+          node node_modules/pw-157/cli.js install chromium
+      - name: Check baseline, incompatible and repaired server and client behavior
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $npmRoot = (npm root -g).Trim()
+          $cli = Join-Path $npmRoot 'npm/bin/npm-cli.js'
+          if (-not (Test-Path -LiteralPath $cli)) {
+            $cli = Join-Path (Split-Path (Get-Command node).Source) 'node_modules/npm/bin/npm-cli.js'
+          }
+          $env:npm_execpath = (Resolve-Path -LiteralPath $cli).Path
+          node fixtures/next-browser-qualification/check.cjs "$env:RUNNER_TEMP/next-browser-receipts"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: next-browser-${{ matrix.os }}
+          path: ${{ runner.temp }}/next-browser-receipts/*.json
+          if-no-files-found: warn
