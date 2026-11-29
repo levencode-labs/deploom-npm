@@ -82,11 +82,13 @@ async def client(node, launcher, query_file, positive):
 
     async def call(session, name, arguments):
         response = await session.call_tool(name, arguments)
-        if response.is_error:
-            raise ValueError(f"Installed MCP returned a tool error for {name}")
         parsed = json.loads(response.content[0].text)
         if response.structured_content is not None and response.structured_content != parsed:
             raise ValueError("text and structured tool results differ")
+        diagnostic_unknown = (name == "get_installed_state" and parsed.get("kind") == "installed-state"
+                              and parsed.get("status") == "UNKNOWN" and parsed.get("ok") is False)
+        if bool(response.is_error) != diagnostic_unknown:
+            raise ValueError(f"{name} unexpected MCP status: {parsed.get('status')}")
         return parsed, len(response.model_dump_json(by_alias=True, exclude_none=True).encode("utf-8"))
 
     server = StdioServerParameters(command=node, args=[launcher], env=dict(os.environ))
@@ -113,7 +115,12 @@ async def client(node, launcher, query_file, positive):
                 "sameSourceCommit": detail["knowledge"][0]["sourceCommit"] == record["sourceCommit"],
             }
             state, _ = await call(session, "get_installed_state", {})
-            summary["runtime"] = {k: state["runtime"][k] for k in ("mcpVersion", "coreRevision", "installedWheel")}
+            summary["runtime"] = {k: state["runtime"][k]
+                                  for k in ("status", "mcpVersion", "coreRevision", "installedWheel")}
+            summary["diagnosticCoverage"] = {
+                "status": state["status"], "osv": state["sources"]["osv"]["status"],
+                "fullKnowledgeEdition": state["sources"]["knowledgeV3"]["status"],
+            }
             summary["knowledgePolicy"] = {k: state["knowledgePolicy"][k]
                                           for k in ("cachedKnowledgeEnabled", "mirrorOnly")}
         return summary
@@ -181,8 +188,11 @@ def qualification(args, report, work):
                          ("verified-pages", 3, 67, INDEX_SHA256, 32, 55), f"{mode} signed lookup")
                     same(receipt["reopenedDetail"], {"status": "found", "snapshotSha256": INDEX_SHA256,
                          "sameRecord": True, "sameSourceCommit": True}, f"{mode} pinned detail")
-                    same(receipt["runtime"], {"mcpVersion": CANDIDATE_MCP, "coreRevision": EXPECTED_CORE,
+                    same(receipt["runtime"], {"status": "READY", "mcpVersion": CANDIDATE_MCP, "coreRevision": EXPECTED_CORE,
                          "installedWheel": True}, f"{mode} runtime")
+                    # Whole-edition readiness requires all shards and OSV; the batch requires these 30 shards.
+                    same(receipt["diagnosticCoverage"], {"status": "UNKNOWN", "osv": "UNKNOWN",
+                         "fullKnowledgeEdition": "UNKNOWN"}, f"{mode} local-only diagnostic coverage")
                     same(receipt["knowledgePolicy"], {"cachedKnowledgeEnabled": True,
                          "mirrorOnly": mode == "mirror-only"}, f"{mode} effective launcher policy")
                 else:
