@@ -10,6 +10,9 @@ def dependencies(case, version, peer):
     packages = {case["package"]: version, case["peer"]: peer}
     if case["package"] == "react-dropzone":
         packages["react-dom"] = peer
+    if case["package"] == "@vitest/coverage-v8" and version == "4.0.0":
+        # Vitest 4.0.0 predates Vite 7's getBuiltins runner transport.
+        packages["vite"] = "6.4.6"
     return packages
 
 
