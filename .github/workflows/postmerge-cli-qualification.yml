@@ -1,0 +1,267 @@
+name: Postmerge CLI offline qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/postmerge-cli-qualification.yml'
+      - 'qualification/postmerge-cli/**'
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Establish npm vacancy independently of the MCP artifact
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s qualification/postmerge-cli -p test_stage.py
+          python3 qualification/postmerge-cli/stage.py registry "$RUNNER_TEMP/npm-registry.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qualification-npm-registry
+          path: ${{ runner.temp }}/npm-registry.json
+          if-no-files-found: error
+          retention-days: 7
+
+  candidate-input:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify and retrieve the exact completed postmerge MCP artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 qualification/postmerge-cli/stage.py artifact-metadata
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
+            --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15322542182/zip \
+            --output "$RUNNER_TEMP/mcp.zip"
+          python3 qualification/postmerge-cli/stage.py extract "$RUNNER_TEMP/mcp.zip" "$RUNNER_TEMP/mcp"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qualification-pinned-mcp
+          path: ${{ runner.temp }}/mcp/
+          if-no-files-found: error
+          retention-days: 7
+
+  previous:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the four real published 0.2.31 archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/verify-published-release.py 0.2.31 "$RUNNER_TEMP/previous"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qualification-real-previous
+          path: |
+            ${{ runner.temp }}/previous/*.tgz
+            ${{ runner.temp }}/previous/upstream.json
+          if-no-files-found: error
+          retention-days: 7
+
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install the same MinGW/ccache toolchain as Windows archive CI
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ccache g++-mingw-w64-x86-64-posix
+      - name: Identify the existing compiler cache key
+        id: toolchain
+        run: |
+          digest=$(dpkg-query -W 'gcc-mingw*' 'g++-mingw*' 'mingw-w64*' 'binutils-mingw*' ccache | sha256sum | cut -d' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ccache
+          key: z3-mingw-v1-${{ runner.arch }}-${{ steps.toolchain.outputs.digest }}-${{ hashFiles('ci/build-z3-mingw.sh') }}
+      - name: Build the portable Windows solver
+        run: bash ci/build-z3-mingw.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qualification-portable-z3
+          path: build/solver/output/*
+          if-no-files-found: error
+          retention-days: 7
+
+  posix:
+    needs: [registry, candidate-input, previous]
+    if: ${{ !cancelled() && needs.registry.result == 'success' && needs.candidate-input.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: linux-x64
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+          - runner: macos-15
+            target: darwin-arm64
+    name: Native ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      TARGET: ${{ matrix.target }}
+      DEPLOOM_MCP_LOCAL_CACHE_ONLY: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          package-manager-cache: false
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: qualification-*
+          path: ${{ runner.temp }}/inputs
+      - name: Pack the native offline archive from the staged exact wheel
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/result"
+          python3 qualification/postmerge-cli/stage.py stage \
+            "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" \
+            "$RUNNER_TEMP/inputs/qualification-npm-registry/npm-registry.json" "$RUNNER_TEMP/stage"
+          cp "$RUNNER_TEMP/stage/stage-identity.json" "$RUNNER_TEMP/result/"
+          node "$RUNNER_TEMP/stage/ci/pack-posix.cjs" "$RUNNER_TEMP/archives"
+          test -f "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz"
+          shasum -a 256 "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" > "$RUNNER_TEMP/result/archive.sha256"
+      - name: Install the normal smoke-test clients
+        id: clients
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/deploom-clients" @openai/codex@0.165.0 @anthropic-ai/claude-code@2.1.241
+          python3 ci/posix-opencode.py "$RUNNER_TEMP/deploom-clients/node_modules/.bin"
+          echo "$RUNNER_TEMP/deploom-clients/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Cold offline setup and every normal native client/Skill check
+        run: |
+          set -eo pipefail
+          python3 ci/test-posix.py "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" 2>&1 | tee "$RUNNER_TEMP/result/installed.log"
+      - name: Real old to candidate to old with launcher/mirror checks and only loopback
+        if: ${{ !cancelled() && steps.clients.outcome == 'success' && needs.previous.result == 'success' }}
+        run: |
+          set -eo pipefail
+          q="$PWD/qualification/postmerge-cli/installed.py"
+          old="$RUNNER_TEMP/inputs/qualification-real-previous/deploom-$TARGET-0.2.31.tgz"
+          candidate="$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz"
+          test -f "$candidate"
+          test -f "$old"
+          if [[ "$TARGET" == linux-* ]]; then
+            sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env "PATH=$2" "${@:3}"'               sh "$(id -un)" "$PATH" "$(command -v python3)" "$q" \
+              --egress linux-loopback-only --previous "$old" --candidate "$candidate" --out "$RUNNER_TEMP/result/lifecycle"
+          else
+            cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
+          (version 1)
+          (allow default)
+          (deny network*)
+          (allow network-bind (local ip "localhost:*"))
+          (allow network-inbound (local ip "localhost:*"))
+          (allow network-outbound (remote ip "localhost:*"))
+          EOF
+            sandbox-exec -f "$RUNNER_TEMP/qualification.sb" "$(command -v python3)" "$q" \
+              --egress macos-loopback-only --previous "$old" --candidate "$candidate" --out "$RUNNER_TEMP/result/lifecycle"
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: cli-postmerge-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/archives/*.tgz
+            ${{ runner.temp }}/result/
+          if-no-files-found: warn
+          retention-days: 7
+
+  windows:
+    needs: [registry, candidate-input, previous, solver]
+    if: ${{ !cancelled() && needs.registry.result == 'success' && needs.candidate-input.result == 'success' && needs.solver.result == 'success' }}
+    name: Native win32-x64
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      DEPLOOM_MCP_LOCAL_CACHE_ONLY: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          package-manager-cache: false
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: qualification-*
+          path: ${{ runner.temp }}/inputs
+      - name: Assemble and inspect the Windows archive from the staged exact wheel
+        id: pack
+        run: |
+          $inputRoot = Join-Path $env:RUNNER_TEMP 'inputs'
+          $output = Join-Path $env:RUNNER_TEMP 'result'
+          New-Item -ItemType Directory -Path $output | Out-Null
+          $stage = Join-Path $env:RUNNER_TEMP 'stage'
+          $wheel = Join-Path $inputRoot 'qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl'
+          $wheelHash = 'bbb4cb18249ce4c27aa230be9d27eef7a1751e16cffd3458c854703e109359af'
+          python -B qualification/postmerge-cli/stage.py stage $wheel (Join-Path $inputRoot 'qualification-npm-registry/npm-registry.json') $stage
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath (Join-Path $stage 'stage-identity.json') -Destination $output
+          $house = Join-Path $env:RUNNER_TEMP 'wheelhouse'
+          python -B ci/fetch_inputs.py $house
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $package = Join-Path $env:RUNNER_TEMP 'package'
+          python -B (Join-Path $stage 'ci/assemble.py') --python-archive (Join-Path $house 'python-embed.zip') --solver (Join-Path $inputRoot 'qualification-portable-z3') --wheelhouse $house --mcp-wheel $wheel --mcp-sha256 $wheelHash --output $package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Push-Location -LiteralPath $package
+          try {
+            npm.cmd pack --offline --pack-destination $output --quiet
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+          $archive = Join-Path $output 'levencode-deploom-0.2.32.tgz'
+          python -B ci/check_archive.py $package $archive
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant() | Set-Content -Encoding ascii (Join-Path $output 'archive.sha256')
+      - name: Clean Server Core with no network and no system Visual C++ runtime
+        run: ./ci/test-clean-windows.ps1 -Tarball (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz')
+      - name: Install the normal smoke-test clients
+        id: clients
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: ./ci/install-test-clients.ps1
+      - name: Cold offline setup and every normal native client/Skill check
+        if: ${{ !cancelled() && steps.clients.outcome == 'success' }}
+        run: ./ci/test-install.ps1 -Tarball (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') -Work (Join-Path $env:RUNNER_TEMP 'normal-smoke')
+      - name: Native real old to candidate to old and mirror/launcher controls
+        if: ${{ !cancelled() && steps.clients.outcome == 'success' && needs.previous.result == 'success' }}
+        run: |
+          python -B qualification/postmerge-cli/installed.py --previous (Join-Path $env:RUNNER_TEMP 'inputs/qualification-real-previous/levencode-deploom-0.2.31.tgz') --candidate (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') --out (Join-Path $env:RUNNER_TEMP 'result/lifecycle') --egress proxy-observed
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: cli-postmerge-win32-x64
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: warn
+          retention-days: 7
