@@ -1,0 +1,97 @@
+name: Installed signed knowledge freshness candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/knowledge-freshness-candidate.yml'
+      - 'cache/knowledge-freshness.cjs'
+      - 'ci/test_knowledge_editions.py'
+      - 'knowledge/v2/**'
+      - 'knowledge/v3/**'
+permissions:
+  contents: read
+jobs:
+  signed-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_MCP: 5a75b4c163c509693d78fba98c916a7fd34f508e
+      CANDIDATE_CORE: 012ebb579eeaa7d40de340f8ec3d99f4310b0a21
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: ${{ env.CANDIDATE_MCP }}
+          path: build/freshness-reader
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Build the consumer from the approved exact source and Core gitlink
+        working-directory: build/freshness-reader
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_MCP"
+          test "$(git -C upstream/deploom rev-parse HEAD)" = "$CANDIDATE_CORE"
+          python -m pip install build setuptools wheel
+          python typescript_bundle.py
+          python -m build --wheel --no-isolation
+      - name: Install the candidate and the published legacy reader under exact hashes
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/freshness-reader"
+          python -m venv "$RUNNER_TEMP/legacy-reader"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          wheel, = Path('build/freshness-reader/dist').glob('*.whl')
+          digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+          lock = Path('bin/posix-requirements.txt').read_text().splitlines()
+          package, = [line for line in lock if line.startswith('deploom-mcp @ ')]
+          lock.remove(package)
+          default = '\n'.join(lock) + '\n'
+          tmp = Path(os.environ['RUNNER_TEMP'])
+          (tmp / 'freshness.txt').write_text(default + f'deploom-mcp @ {wheel.resolve().as_uri()} --hash=sha256:{digest}\n')
+          (tmp / 'legacy.txt').write_text(default + 'deploom-mcp @ https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.33/deploom_mcp-0.2.33-py3-none-any.whl --hash=sha256:6b500635388342d959b4013947dec99a4fbfaaea53e75aa27f9bbf6ef1404167\n')
+          (tmp / 'reader-identity.json').write_text(json.dumps({
+              'mcp': os.environ['CANDIDATE_MCP'], 'core': os.environ['CANDIDATE_CORE'],
+              'wheel': wheel.name, 'bytes': wheel.stat().st_size, 'sha256': digest,
+          }) + '\n')
+          PY
+          "$RUNNER_TEMP/freshness-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/freshness.txt"
+          "$RUNNER_TEMP/legacy-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/legacy.txt"
+      - name: Verify the installed reader and both local signed editions
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          "$RUNNER_TEMP/freshness-reader/bin/python" -I - <<'PY'
+          import importlib.metadata, json, os
+          from pathlib import Path
+          import deploom_mcp
+          from deploom_mcp.distribution import release_manifest_path
+          dist = importlib.metadata.distribution('deploom-mcp')
+          installed = Path(deploom_mcp.__file__).resolve().parent
+          assert installed.parent.name == 'site-packages' and dist.version == '0.2.35'
+          receipt = json.loads((Path(os.environ['RUNNER_TEMP']) / 'reader-identity.json').read_text())
+          direct = json.loads(dist.read_text('direct_url.json'))
+          assert direct['archive_info']['hashes']['sha256'] == receipt['sha256']
+          manifest = json.loads(release_manifest_path().read_bytes())
+          assert manifest['core']['revision'] == receipt['core']
+          PY
+          "$RUNNER_TEMP/freshness-reader/bin/python" ci/test_knowledge_editions.py \
+            --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --signed-freshness > "$RUNNER_TEMP/freshness-parity.jsonl"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: installed-knowledge-freshness-candidate
+          path: |
+            ${{ runner.temp }}/reader-identity.json
+            ${{ runner.temp }}/freshness-parity.jsonl
+          if-no-files-found: error
