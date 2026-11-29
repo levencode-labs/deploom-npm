@@ -37,9 +37,12 @@ jobs:
           }
           $PSNativeCommandUseErrorActionPreference = $false
           $held = npm install --prefix held --package-lock-only --ignore-scripts --engine-strict --strict-peer-deps --no-fund --no-audit --registry=https://registry.npmjs.org 2>&1 | Out-String
-          if ($LASTEXITCODE -eq 0 -or $held -notmatch 'ERESOLVE' -or $held -notmatch 'react-dom@19\.0\.0' -or $held -notmatch 'react@18\.3\.1' -or (Test-Path -LiteralPath held/package-lock.json)) {
+          $heldExit = $LASTEXITCODE
+          if ($heldExit -ne 1 -or $held -notmatch 'ERESOLVE' -or $held -notmatch 'react-dom@19\.0\.0' -or $held -notmatch 'react@18\.3\.1' -or (Test-Path -LiteralPath held/package-lock.json)) {
             throw "Expected held React 18 to fail against React DOM 19: $held"
           }
+          Write-Output 'Held React 18.3.1 against React DOM 19.0.0 produced ERESOLVE with exit 1 and no lockfile'
+          exit 0
       - name: Reproduce scoped JSX migration and verify archive bytes
         run: |
           node check.cjs --archives | Tee-Object -FilePath receipt.json
