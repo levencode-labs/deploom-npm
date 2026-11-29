@@ -26,18 +26,18 @@ jobs:
       contents: read
       attestations: read
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-mcp
           ref: f57246f111104934853c56f2e8fb7efa192a7d33
           path: build/contracts
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - run: |
@@ -65,7 +65,7 @@ jobs:
           echo "sha=$(sha256sum build/site/v1/cache.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "v2_sha=$(sha256sum build/site/v2/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "v3_sha=$(sha256sum build/site/v3/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: validated-site
           path: build/site
@@ -78,11 +78,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: validated-site
           path: build/site
@@ -105,10 +105,10 @@ jobs:
           node cache/sign-records.cjs build/site/v1/cache.json build/site/v1/cache.sig cache/records-public.hex
           node cache/sign-shards-v2.cjs build/site/v2/index.json build/site/v2/index.sig cache/records-public.hex
           node cache/sign-shards-v3.cjs build/site/v3/index.json build/site/v3/index.sig cache/records-public.hex
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build/site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: signed-candidate
           path: build/site
@@ -118,30 +118,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-core
           ref: 8c65fc7311062169d1b1e058c5463a39efaed3d9
           path: build/acceptance-core
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-mcp
           ref: 0c990137e3b713f944cd7a053f04d0e8470af337
           path: build/acceptance-mcp
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '24.18.0'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: signed-candidate
           path: build/signed-candidate
@@ -164,7 +165,7 @@ jobs:
         run: python ci/test_knowledge_editions.py --installed-lock ci/mcp-release.json --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" > installed-parity.jsonl
       - name: Read the actual signed candidate before public deployment
         run: python ci/verify_signed_candidate.py --site build/signed-candidate --revision "$(git rev-list --first-parent --count HEAD)" --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --output installed-candidate.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-candidate-acceptance
           path: |
@@ -183,18 +184,18 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
   verify-installed:
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
       - name: Install the released DepLoom runtime from its hash lock
@@ -202,7 +203,7 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
       - name: Read both signed editions with the installed client and check OSV expiry
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --revision "$(git rev-list --first-parent --count HEAD)" --output public-data-verification.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-public-data-verification
           path: public-data-verification.json

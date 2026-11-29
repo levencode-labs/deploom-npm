@@ -7,14 +7,15 @@ jobs:
     name: records-admission
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '22'
       - run: npm test
       - name: Reject source imports, stale release locks and invalid installed-wheel origins
@@ -33,13 +34,13 @@ jobs:
           node check.cjs
       - uses: ./.github/actions/setup-cache-consumer
       - name: Keep the released strict v2 reader in the compatibility matrix
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-mcp
           ref: 73e4bcc04ec2a2c3aa85008a94b3a6958a03012d
           path: build/consumer-legacy
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-mcp
           ref: f57246f111104934853c56f2e8fb7efa192a7d33
@@ -68,10 +69,11 @@ jobs:
   renderer-fixture-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '22'
       - run: node fixtures/react19-renderer-commit/check.cjs

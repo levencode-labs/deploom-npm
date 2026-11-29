@@ -3,7 +3,7 @@ description: Use one source-exact consumer and hash-locked dependencies for cach
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       with:
         repository: levencode-labs/deploom-mcp
         ref: 2306152056667c4a60f2b66aa8d1dfda1ff7b365

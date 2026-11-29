@@ -17,13 +17,14 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
       - name: Build a self-contained archive from pinned public inputs
@@ -46,7 +47,7 @@ jobs:
           for tool in node tar gzip sh dirname; do ln -s "$(command -v "$tool")" "$test_profile/bin/$tool"; done
           HOME="$test_profile" PATH="$test_profile/bin" node bin/deploom.cjs setup claude
           HOME="$test_profile" "$XDG_DATA_HOME"/DepLoom/public/versions/*/bin/python3.13 -I -B ci/smoke_clients.py "$test_profile" --client claude --verify-react
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: posix-${{ matrix.runner }}
           path: native-build/*.tgz

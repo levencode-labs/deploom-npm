@@ -15,24 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: a000d33d72aa47fd734cc627a30bbf5c76d7a37d
           path: build/historical-release
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
+          package-manager-cache: false
           node-version: '22'
       - uses: ./.github/actions/setup-cache-consumer
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: levencode-labs/deploom-mcp
           ref: 73e4bcc04ec2a2c3aa85008a94b3a6958a03012d
@@ -50,7 +51,7 @@ jobs:
           cd "$old"
           env GITHUB_REF_TYPE=tag GITHUB_REF=refs/tags/npm-v0.2.31 PYTHONPATH="$GITHUB_WORKSPACE/build/consumer-v2/src:$old/cache" python ci/test_knowledge_editions.py --legacy-consumer "$GITHUB_WORKSPACE/build/consumer-legacy" | tee "$RUNNER_TEMP/historical-parity.jsonl"
           git diff --exit-code -- knowledge cache
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: historical-release-parity
           path: ${{ runner.temp }}/historical-parity.jsonl
@@ -62,10 +63,10 @@ jobs:
       contents: read
       attestations: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
       - name: Verify all four immutable archives and npm provenance for 0.2.31
@@ -86,7 +87,7 @@ jobs:
           assert data["mcp"]["sha256"] == "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad"
           assert {a["platform"] for a in data["platformArchives"]} == {"linux-x64", "linux-arm64", "darwin-arm64"}
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: exact-stage-a-upstream-evidence
           path: |

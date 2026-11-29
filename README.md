@@ -84,8 +84,8 @@ DepLoom 0.2.22 can also use the public npm metadata it already fetched for plann
 On Windows, run these commands from the directory containing the official release archive, then restart Codex. The second command downloads the shared snapshot and requires internet access.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.28.tgz -- deploom setup codex
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.28.tgz -- deploom cache refresh
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.31.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.31.tgz -- deploom cache refresh
 ```
 
 Hosts can still set `DEPLOOM_MCP_PUBLIC_NAMES` to comma-separated exact npm names whose public identity they have independently verified. For mixed projects, declare private scopes such as `@internal` in `DEPLOOM_MCP_PRIVATE_SCOPES`. These scopes take precedence over public identity evidence and are excluded from public metadata and OSV requests.
@@ -126,17 +126,25 @@ record counts do not measure compatibility of arbitrary projects. CI rejects a s
 
 ## Public data
 
-Run `python cache/build_osv.py build/osv` with Python 3.12 or newer to create an index from the public npm ecosystem export. The output includes the compressed SQLite database and its versioned manifest. Run `python -m unittest discover -s cache` for the synthetic export test.
+Run `python cache/build_osv.py build/osv` with Python 3.12 or newer to create an index from the public npm ecosystem export. The output includes the compressed SQLite database and its versioned manifest. The publisher refreshes this public export daily; it does not read a user's project, lockfile, or private package names. Knowledge admission remains a separate reviewed, signed publication process.
+
+CI runs the cache tests with the exact consumer and hash-locked dependencies from `.github/actions/setup-cache-consumer`. This includes the synthetic OSV export, deterministic shard digests and counts, duplicate-ID rejection, invalid-proof negatives, and signed-edition compatibility. Use that environment for `python -m unittest discover -s cache -v` and `python cache/coverage_map.py --check`.
 
 ### Disable shared cache updates
 
-Set `DEPLOOM_MCP_LOCAL_CACHE_ONLY=1` in the MCP server's environment and restart the client. DepLoom reads its verified local records or the bundled examples and skips GitHub cache updates, including manual refresh in a CLI with the same environment. Offline OSV coverage depends on the local edition and its expiry. Package installation and registry operations requested by a planning tool have separate network requirements.
+Set `DEPLOOM_MCP_LOCAL_CACHE_ONLY=1` in the MCP server's environment and restart the client. DepLoom retains verified local knowledge and blocks external evidence and cache refresh, including manual refresh in a CLI with the same environment. Offline OSV coverage depends on the local edition and its expiry.
 
-If the OSV snapshot has a coverage gap, the planner can send a package name and exact version to npm's Bulk Advisory endpoint only after verifying the version against anonymous public npm metadata. A completed zero-finding assessment needs no second query. Set `DEPLOOM_MCP_PUBLIC_ADVISORY_FALLBACK=0` to disable those public advisory requests.
+When the host permits external evidence and the OSV snapshot has a coverage gap, the planner can send a package name and exact version to npm's Bulk Advisory endpoint only after verifying the version against anonymous public npm metadata. A completed zero-finding assessment needs no second query. Set `DEPLOOM_MCP_PUBLIC_ADVISORY_FALLBACK=0` to disable those public advisory requests.
+
+`DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE=1` also restricts evidence sources, but disables shared-knowledge reads unless `DEPLOOM_MCP_RECORDS_MIRROR_ONLY=1` selects an approved mirror. Declare private scopes with `DEPLOOM_MCP_PRIVATE_SCOPES`; those scopes override public-name evidence. These settings govern DepLoom evidence access, not all traffic from npm, installation scripts, or project commands. Configure the variables in the client-launched MCP process as well as any shell used for CLI commands.
 
 ## Release checks
 
 The Windows CI workflow builds a development wheel from the pinned public sources, verifies the CPython archive and every wheel against the lock file, and checks the actual npm tarball. The release workflow pins the official MCP wheel in `ci/mcp-release.json`, tests the packed bytes on Windows, and publishes the same archive to npm using the `latest` tag for stable versions and `next` for prereleases with GitHub OIDC. A second Windows runner checks the npm download and the exact-version install before the GitHub release publishes `upstream.json` and the tarball for downstream import. To run the installation test on Windows with the three clients on PATH, use `ci/test-install.ps1 -Tarball <archive> -Work <new-directory>`.
+
+Installation coverage exercises Codex, Claude Code, and OpenCode; POSIX package checks retain their platform matrix. The published-version regression runs `ci/test-registry-rollback.ps1 -Previous <exact-version> -Current <exact-version> -Work <new-directory>` on Windows and verifies the registered Codex MCP after initial setup, update, and rollback. This registry rollback test covers Codex; it does not claim rollback coverage for all three clients. Release acceptance requires both package checks and the published-byte/provenance verification.
+
+Workflow actions are pinned to reviewed full commit SHAs with Node.js 24 action runtimes, including the action nested in the Pages upload composite. The Node.js and Python versions used to test packages and historical migration fixtures remain independently pinned; updating the action runtime does not narrow that compatibility matrix.
 
 Semgrep scans the installer and exact Core and MCP revisions. Trivy scans the four unpacked runtimes and checks that it recognized the installed Python and npm package versions. High or critical findings and unreviewed security rules block publication. The source report also lists variable subprocess calls for audit.
 
