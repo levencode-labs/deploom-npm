@@ -126,6 +126,9 @@ class CoverageGenerationTests(unittest.TestCase):
         self.assertNotIn("Firefox", prepared["browsers"])
         evidence = self.first["qualificationEvidence"][0]
         self.assertEqual(10, evidence["verifiedLegs"])
+        for observation in evidence["observations"]:
+            self.assertNotIn("\\", observation["report"])
+            self.assertTrue((ROOT / observation["report"]).is_file())
         self.assertTrue(all(not item["browser"]["physicalDevice"] for item in evidence["observations"] if "browser" in item))
 
     def test_changed_input_and_missing_output_detect_staleness(self):
