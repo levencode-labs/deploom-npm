@@ -102,12 +102,12 @@ class CoverageGenerationTests(unittest.TestCase):
 
     def test_retains_all_corpus_and_explicit_review_counts(self):
         prepared = self.first["states"]["prepared"]
-        self.assertEqual(1530, prepared["metrics"]["records"])
-        self.assertEqual(695, prepared["metrics"]["packages"])
-        self.assertEqual(1519, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(226, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(105, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1091, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual(1532, prepared["metrics"]["records"])
+        self.assertEqual(697, prepared["metrics"]["packages"])
+        self.assertEqual(1521, prepared["metrics"]["exactTransitions"])
+        self.assertEqual(228, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(107, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1109, self.first["provenance"]["retainedInputEntries"])
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
         for state in ("published", "local"):

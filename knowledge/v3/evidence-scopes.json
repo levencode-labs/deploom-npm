@@ -20383,6 +20383,136 @@
           }
         }
       ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/a0ceb3cd31a89db64a33d033936e19f020f241e4/fixtures/tanstack-router-relative-navigation/check.cjs",
+      "fixtureSha256": "0d9bc7e25e5768e88ca9d4d1f9d03cf4af7ac7baab0b1f66a1432b3206e523a9",
+      "inputRoots": [
+        "fixtures/tanstack-router-relative-navigation"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/.gitattributes",
+          "bytes": 19,
+          "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/README.md",
+          "bytes": 1500,
+          "sha256": "0ad54a9dbd7686737cea27ccc95e90e465922bca458aa759620006cec9fcdbb6"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/before/package-lock.json",
+          "bytes": 24471,
+          "sha256": "1d343bd63d3fadc8639db77dafa3ad50417a0aff65ec3865ec2f5ad6bfbaa480"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/before/package.json",
+          "bytes": 303,
+          "sha256": "0c5667801cb516ca6705e0af8e6a39e432226acf9c2f7eb13e90efbde6fc2c54"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/broken/package-lock.json",
+          "bytes": 24475,
+          "sha256": "7d1917d74872f38b1999514c71ba70c5e7c6d90fb223eae2da6c31328974f59e"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/broken/package.json",
+          "bytes": 303,
+          "sha256": "ace3bb69cbaac9f066dc0c77c57c7654aa5125b5ab7cfc9090f327e551b0b184"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/check.cjs",
+          "bytes": 9168,
+          "sha256": "0d9bc7e25e5768e88ca9d4d1f9d03cf4af7ac7baab0b1f66a1432b3206e523a9"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/evidence.json",
+          "bytes": 263,
+          "sha256": "a220b9e6753e1166af3d4d5a1494496ca212e215e0b79b2fde03870ef3bdebad"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/fixed/package-lock.json",
+          "bytes": 25204,
+          "sha256": "488ae18bfc3789c3dbffd53fc420028c9bce1c7bc147131ab1db50392fc957ce"
+        },
+        {
+          "path": "fixtures/tanstack-router-relative-navigation/fixed/package.json",
+          "bytes": 301,
+          "sha256": "41bf62da5aecdb5cf61552bda91d813fd5417041dde3f0a3dd37a15a8b0b5a32"
+        }
+      ],
+      "records": [
+        {
+          "id": "tanstack-router-relative-search-layout",
+          "recordSha256": "47e0ff23444bb38ea2341299977dd5c1d70174f94bc0b84c9dc1e55b84c864d7",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/tanstack-router-relative-navigation/check.cjs",
+            "contains": "assert.deepEqual(results.broken, regression, 'only the explicit pathname regression counts');"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/a0ceb3cd31a89db64a33d033936e19f020f241e4/fixtures/nestjs11-dynamic-module-reference/check.cjs",
+      "fixtureSha256": "73bdf27cbcb762924c27cf896acdb127dad73bcb90c664adbd1c8ee7b7017b2c",
+      "inputRoots": [
+        "fixtures/nestjs11-dynamic-module-reference"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/.gitattributes",
+          "bytes": 19,
+          "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/README.md",
+          "bytes": 2055,
+          "sha256": "92a88b1227b6aea3db6f6c852ed76480ab144eac79614a0830c5d3dc72b9a8f3"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/after/package-lock.json",
+          "bytes": 6131,
+          "sha256": "614de17cf6c25d2dfed5235c3a4f3e88b5af4772d8cfe2b38273d3c8857a8c5f"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/after/package.json",
+          "bytes": 293,
+          "sha256": "e117cd7768d86214a7c3dd4950cb3547331e4031620a55c4bbc6fbe6e59da8b1"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/before/package-lock.json",
+          "bytes": 15174,
+          "sha256": "d36eb0d098466f94d4d617dd7ec5d83e612060c9968772c581a2036662cf0615"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/before/package.json",
+          "bytes": 296,
+          "sha256": "0a395c4e4592356d53aa40b067d81f2c1f6e500c8731d3ff991487d290a36f1f"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/check.cjs",
+          "bytes": 8616,
+          "sha256": "73bdf27cbcb762924c27cf896acdb127dad73bcb90c664adbd1c8ee7b7017b2c"
+        },
+        {
+          "path": "fixtures/nestjs11-dynamic-module-reference/evidence.json",
+          "bytes": 250,
+          "sha256": "d65ee08d13123edf57c0a60c150ced3a32cd3da24b3589e8ddcd23f9500c55d3"
+        }
+      ],
+      "records": [
+        {
+          "id": "nestjs11-reuse-dynamic-module-reference",
+          "recordSha256": "bebc62d725d9bc63f30fb3ca96110447df3e3ce2c81204e8acfe8d43c0a996e7",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/nestjs11-dynamic-module-reference/check.cjs",
+            "contains": "heldV11: duplicate"
+          }
+        }
+      ]
     }
   ]
 }
