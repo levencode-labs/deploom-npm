@@ -29,6 +29,11 @@ function prepareRuntime(version) {
       if (read(stamp, null) !== receipt(dest) || !fs.existsSync(pythonBin(dest))) throw Error('Installed runtime is incomplete');
       return;
     }
+    if (!fs.existsSync(path.join(pkg, 'posix-offline.json')) &&
+        ['DEPLOOM_MCP_LOCAL_CACHE_ONLY', 'DEPLOOM_MCP_MIGRATION_OFFLINE', 'DEPLOOM_MCP_RECORDS_MIRROR_ONLY']
+          .some(flag => process.env[flag] === '1')) {
+      throw Error('Offline setup requires the prepared DepLoom platform archive');
+    }
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     const work = fs.mkdtempSync(dest + '-stage-');
     try {
