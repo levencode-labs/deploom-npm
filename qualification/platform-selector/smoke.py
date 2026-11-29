@@ -6,11 +6,13 @@ import json
 import os
 from pathlib import Path
 import platform
+from shutil import copyfileobj
 import statistics
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
+from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "postmerge-cli"))
 import installed
@@ -37,6 +39,78 @@ def observe_egress():
         finally:
             server.shutdown()
             thread.join(5)
+
+def registry_install(data, target, selector, platform_archive, home, env):
+    name = "@levencode/deploom"
+    version = data["version"]
+    native = data["platforms"][target]["package"]
+    requests = []
+    packuments = {}
+    tarballs = {
+        "/" + data["selector"]["file"]: selector,
+        "/" + data["platforms"][target]["artifact"]["file"]: platform_archive,
+    }
+
+    class Registry(BaseHTTPRequestHandler):
+        def do_GET(self):
+            path = unquote(urlsplit(self.path).path)
+            requests.append(path)
+            if path in tarballs:
+                with tarballs[path].open("rb") as stream:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(tarballs[path].stat().st_size))
+                    self.end_headers()
+                    copyfileobj(stream, self.wfile)
+            elif path in packuments:
+                body = json.dumps(packuments[path]).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                self.send_error(404)
+
+        def log_message(self, *_args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Registry) as server:
+        registry = f"http://127.0.0.1:{server.server_port}"
+        selector_manifest = {
+            "bin": {"deploom": "bin/select-platform.cjs"},
+            "optionalDependencies": {row["package"]: version for row in data["platforms"].values()},
+        }
+        packages = [(name, data["selector"], selector_manifest)]
+        for profile, row in data["platforms"].items():
+            system, arch = profile.split("-")
+            packages.append((row["package"], row["artifact"], {"os": [system], "cpu": [arch]}))
+        for package, artifact, fields in packages:
+            fields.update(name=package, version=version, dist={
+                "integrity": artifact["integrity"], "tarball": f"{registry}/{artifact['file']}",
+            })
+            packuments["/" + package] = {"name": package, "dist-tags": {"latest": version},
+                                         "versions": {version: fields}}
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            installed.run([installed.NODE, installed.NPM, "exec", "--offline=false", "--ignore-scripts",
+                           "--no-audit", "--no-fund", "--fetch-retries=0", "--fetch-timeout=60000",
+                           "--registry", registry, "--yes", "--package", f"{name}@{version}", "--",
+                           "deploom", "setup", "codex"], env, home)
+        finally:
+            server.shutdown()
+            thread.join(5)
+    assert set(requests).issubset(packuments.keys() | tarballs.keys()), requests
+    fetched = [request for request in requests if request.endswith(".tgz")]
+    assert sorted(fetched) == sorted(tarballs), requests
+    installations = list((home / "npm-cache/_npx").glob("*/node_modules/@levencode"))
+    assert len(installations) == 1, installations
+    names = sorted(p.name for p in installations[0].iterdir())
+    assert names == sorted([name.split("/")[1], native.split("/")[1]]), names
+    python = installed.inspect_active(home, version)
+    return {"registryRequests": requests, "installedPackages": names,
+            "mcpAndCore": installed.binding(python, home, env, installed.CANDIDATE_MCP)}
 
 
 def setup(work, archives, env, version):
@@ -96,12 +170,17 @@ def main(target, root, original, report):
             corrupt = installed.run([installed.NODE, cli, "setup", "codex"], env, home, expected=(1,))
             assert "file digest mismatch" in corrupt.stderr
             assert not installed.base(home).exists()
+        with TemporaryDirectory(prefix="deploom-selector-registry-") as path:
+            home = Path(path).resolve()
+            env = installed.profile_env(home, proxy)
+            env["CI"] = "true"
+            registry = registry_install(data, target, selector, platform_archive, home, env)
         assert not attempts, attempts
     elapsed = {kind: {key: statistics.median(row[key] for row in rows)
                       for key in ("installMs", "coldSetupMs", "warmSetupMs")}
                for kind, rows in observations.items()}
     value = {"status": "PASS", "profile": target, "host": platform.platform(), "runs": observations,
-             "medianMs": elapsed, "proxyAttempts": [], "missingPackage": "REFUSED", "wrongBytes": "REFUSED",
+             "medianMs": elapsed, "loopbackRegistryInstall": registry, "proxyAttempts": [], "missingPackage": "REFUSED", "wrongBytes": "REFUSED",
              "sizesBytes": {"standalone": pin["source"]["bytes"], "selector": data["selector"]["bytes"],
                             "platform": pin["artifact"]["bytes"]}}
     report.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
