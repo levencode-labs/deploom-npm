@@ -1,0 +1,142 @@
+name: Installed signed knowledge qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/installed-signed-knowledge.yml'
+      - 'qualification/installed-signed-knowledge/**'
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  QUALIFIED_RUN: '46295990128'
+  QUALIFIED_HEAD: 'fc9c885eb3c84c0878ee076ea991f4d8faf36820'
+
+jobs:
+  input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify the exact successful four-archive qualification run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          upstream=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN" --jq '[.head_sha,.status,.conclusion] | join(" ")')
+          test "$upstream" = "$QUALIFIED_HEAD completed success"
+          platforms=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN/jobs" --jq \
+            '[.jobs[] | select(.name | startswith("Native ")) | select(.conclusion == "success") | .name] | sort | join(",")')
+          test "$platforms" = 'Native darwin-arm64,Native linux-arm64,Native linux-x64,Native win32-x64'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-npm
+          ref: c54e025418e44c9f8f858628cd6fc1b170e6fb5e
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reconstruct the historical public publisher bytes
+        run: |
+          set -euo pipefail
+          pin=c54e025418e44c9f8f858628cd6fc1b170e6fb5e
+          test "$(git rev-parse HEAD)" = "$pin"
+          python3 cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json \
+            "$RUNNER_TEMP/site" --revision 67 --trusted-commit "$pin"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: historical-rev67-v3
+          path: ${{ runner.temp }}/site/v3
+          if-no-files-found: error
+          retention-days: 7
+
+  native:
+    name: Signed knowledge ${{ matrix.target }}
+    needs: input
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x64
+            runner: ubuntu-24.04
+            sha256: 06996a2f7af1f79de46279eae2a7655cf1424383ade296d9f44eae30db6b696a
+          - target: linux-arm64
+            runner: ubuntu-24.04-arm
+            sha256: 6e2e8f2fd4e97b31c3533ab7140e7b78eac4ac17491d3a3ead7c9260e2864606
+          - target: darwin-arm64
+            runner: macos-15
+            sha256: bfb47f3285428df445a415bb45d39f000a0c5d6ab6bfd3cd1505340334a1bbe0
+          - target: win32-x64
+            runner: windows-2025
+            sha256: 62d860c75763942387849637311eae0a4fd20f331a7bf2c73177f3eea413da43
+    runs-on: ${{ matrix.runner }}
+    env:
+      TARGET: ${{ matrix.target }}
+      ARCHIVE_SHA256: ${{ matrix.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: f0ae15c4c178495b28f194695a558444de8fbf72
+          path: historical-audit-fixture
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          package-manager-cache: false
+          node-version: '22'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: historical-rev67-v3
+          path: ${{ runner.temp }}/historical-rev67-v3
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: cli-postmerge-${{ matrix.target }}
+          run-id: ${{ env.QUALIFIED_RUN }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qualified-cli
+      - name: Read real signed SQLite through the installed POSIX launcher
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/qualified-cli/archives/deploom-$TARGET-0.2.32.tgz"
+          test -f "$archive"
+          check=( "$(command -v python3)" -B "$PWD/qualification/installed-signed-knowledge/signed_modes.py"
+            --archive "$archive" --archive-sha256 "$ARCHIVE_SHA256"
+            --fixture-repo "$PWD/historical-audit-fixture" --site "$RUNNER_TEMP/historical-rev67-v3"
+            --out "$RUNNER_TEMP/signed-knowledge-receipt.json" )
+          if [[ "$TARGET" == linux-* ]]; then
+            sudo unshare --net -- bash -c \
+              'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"' \
+              sh "$(id -un)" "$PATH" "${check[@]}" --egress linux-loopback-only
+          else
+            cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
+          (version 1)
+          (allow default)
+          (deny network*)
+          (allow network-bind (local ip "localhost:*"))
+          (allow network-inbound (local ip "localhost:*"))
+          (allow network-outbound (remote ip "localhost:*"))
+          EOF
+            sandbox-exec -f "$RUNNER_TEMP/qualification.sb" "${check[@]}" --egress macos-loopback-only
+          fi
+      - name: Read real signed SQLite through the installed Windows launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'qualified-cli/levencode-deploom-0.2.32.tgz'
+          if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Missing qualified Windows archive" }
+          python -B qualification/installed-signed-knowledge/signed_modes.py --archive $archive --archive-sha256 $env:ARCHIVE_SHA256 --fixture-repo historical-audit-fixture --site (Join-Path $env:RUNNER_TEMP 'historical-rev67-v3') --out (Join-Path $env:RUNNER_TEMP 'signed-knowledge-receipt.json') --egress proxy-observed
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: installed-signed-knowledge-${{ matrix.target }}
+          path: ${{ runner.temp }}/signed-knowledge-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
