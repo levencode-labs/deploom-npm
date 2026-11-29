@@ -20,13 +20,15 @@ from deploom_mcp.distribution import resolve_core_dir, release_manifest_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cache"))
 from evidence_scopes import annotate_corpus
+from freshness_readback import approved_editions, publication_identity, require_publication_identity
 
 
-def verify(source, scopes, revision, lock):
+def verify(source, scopes, revision, lock, *, signed_candidate=None):
     identity = check_installed(lock)
     raw_source = source.read_bytes()
     expected_v2 = hashlib.sha256(raw_source).hexdigest()
     trusted = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, timeout=30).strip()
+    approved = approved_editions(signed_candidate, trusted, revision)
     scoped = annotate_corpus(raw_source, scopes.read_bytes(), trusted_commit=trusted)
     expected_v3 = hashlib.sha256(scoped).hexdigest()
     expected_rows = {row["id"]: row for row in json.loads(scoped)["records"]}
@@ -54,6 +56,7 @@ def verify(source, scopes, revision, lock):
         editions = {"v1": {"revision": deployed_revision, "signatureVerified": True}}
         actual_editions = {2: {}, 3: {}}
         for reader, expected in ((shared_records_v2, expected_v2), (shared_records_v3, expected_v3)):
+            edition_name = f"v{reader.SCHEMA}"
             with closing(sqlite3.connect(root / "records" / reader.DB)) as db:
                 raw, signature = db.execute("SELECT raw,sig FROM edition WHERE id=1").fetchone()
                 edition = reader.verified_index(raw, signature)
@@ -64,6 +67,12 @@ def verify(source, scopes, revision, lock):
                 if ((revision is not None or deployed_revision >= knowledge_freshness.MIN_REVISION)
                         and lifetime["freshness"] != "FRESH"):
                     raise ValueError(f"Installed v{reader.SCHEMA} does not prove current signed freshness")
+                publication = None
+                if lifetime["freshness"] == "FRESH":
+                    statement, signed = knowledge_freshness.stored_pair(db)
+                    publication = publication_identity(raw, statement, signed, lifetime)
+                if approved is not None:
+                    require_publication_identity(edition_name, approved[edition_name], publication)
                 for bucket, descriptors in edition["buckets"].items():
                     for desc in descriptors:
                         payload = db.execute("SELECT data FROM shard WHERE path=?", (desc["path"],)).fetchone()[0]
@@ -74,9 +83,9 @@ def verify(source, scopes, revision, lock):
             hit = reader.lookup(root / "records", "react-dom", "18.2.0", "18.3.1")
             if not hit or hit["status"] != "found" or hit["snapshotSchema"] != reader.SCHEMA:
                 raise ValueError(f"Installed DepLoom cannot read signed knowledge v{reader.SCHEMA}")
-            editions[f"v{reader.SCHEMA}"] = {
+            editions[edition_name] = {
                 "revision": edition["revision"], "sourceSha256": expected,
-                "records": edition["recordCount"], "signatureVerified": True, **lifetime,
+                "records": edition["recordCount"], "signatureVerified": True, **lifetime, **(publication or {}),
             }
         if any(editions["v2"].get(key) != editions["v3"].get(key)
                for key in ("freshness", "issuedAt", "expiresAt")):
@@ -112,9 +121,13 @@ if __name__ == "__main__":
     parser.add_argument("--scopes", type=Path, required=True)
     parser.add_argument("--revision", type=int,
                         help="Require this deployment revision; omit for scheduled corpus-parity checks")
+    parser.add_argument("--signed-candidate", type=Path,
+                        help="Installed-reader acceptance report for the exact deployment in this workflow")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--lock", type=Path, default=Path("ci/mcp-release.json"))
     args = parser.parse_args()
-    report = json.dumps(verify(args.source, args.scopes, args.revision, args.lock), sort_keys=True, indent=2) + "\n"
+    candidate = json.loads(args.signed_candidate.read_bytes()) if args.signed_candidate is not None else None
+    report = json.dumps(verify(args.source, args.scopes, args.revision, args.lock, signed_candidate=candidate),
+                        sort_keys=True, indent=2) + "\n"
     args.output.write_text(report, encoding="utf-8")
     print(report, end="")

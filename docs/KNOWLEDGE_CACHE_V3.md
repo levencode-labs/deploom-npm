@@ -75,7 +75,10 @@ client rejects an older issue time or different index bytes at the same
 revision.
 
 The signer and the pre-deployment candidate gate verify the statement against
-both exact indices. Deploy the matching reader and update its installed release
+both exact indices. Deployment readback checks the installed reader's exact
+index, statement, signature and timestamps against the accepted candidate for
+the same commit. This also checks renewals on an unchanged revision.
+Deploy the matching reader and update its installed release
 hash locks before enabling the publisher. Keep the mandatory revision floor
 above every previously public time-unbounded revision. Verify this sequence
 against the live signed snapshots before enabling deployment.

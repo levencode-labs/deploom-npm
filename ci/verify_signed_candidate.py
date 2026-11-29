@@ -17,6 +17,7 @@ from check_legacy_knowledge import check_stage_b_queries
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cache"))
 from evidence_scopes import annotate_corpus
+from freshness_readback import publication_identity
 
 
 def verify(site, revision, legacy_python, lock):
@@ -47,8 +48,9 @@ def verify(site, revision, legacy_python, lock):
             index = reader.verified_index(index_raw, sig)
             if index["revision"] != revision or index["sourceSha256"] != hashlib.sha256(corpus).hexdigest():
                 raise ValueError("SIGNED_CANDIDATE_SOURCE_MISMATCH")
-            statement = reader.verified_freshness(
-                read("freshness.json", 1024), read("freshness.sig", 64), index_raw, index)
+            statement_raw, statement_sig = read("freshness.json", 1024), read("freshness.sig", 64)
+            statement = reader.verified_freshness(statement_raw, statement_sig, index_raw, index)
+            publication = publication_identity(index_raw, statement_raw, statement_sig, statement)
             rows = []
             for bucket, descriptors in index["buckets"].items():
                 for descriptor in descriptors:
@@ -86,9 +88,8 @@ def verify(site, revision, legacy_python, lock):
                 raise ValueError("SIGNED_CANDIDATE_WRONG_SIGNATURE_DOMAIN_ACCEPTED")
             editions[f"v{reader.SCHEMA}"] = {
                 "revision": revision, "records": len(rows), "sourceSha256": index["sourceSha256"],
-                "indexSha256": hashlib.sha256(index_raw).hexdigest(), "signatureVerified": True,
-                "stageBLookups": cases, "tamperRejected": True, "wrongDomainRejected": True,
-                "freshnessBoundariesVerified": True, **time_fields,
+                "signatureVerified": True, "stageBLookups": cases, "tamperRejected": True,
+                "wrongDomainRejected": True, "freshnessBoundariesVerified": True, **publication,
             }
         if any(editions["v2"][key] != editions["v3"][key] for key in ("issuedAt", "expiresAt")):
             raise ValueError("SIGNED_CANDIDATE_FRESHNESS_WINDOWS_DIFFER")
@@ -99,7 +100,7 @@ def verify(site, revision, legacy_python, lock):
                              "--signed-candidate", "--installed"], env=environment, check=True,
                             capture_output=True, text=True, timeout=60)
     legacy_report = json.loads(result.stdout)
-    return {"schema": 1, "runtime": identity, "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED",
+    return {"schema": 1, "runtime": identity, "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED", "sourceCommit": trusted,
             "v1": {"revision": revision, "signatureVerified": True}, "knowledge": editions,
             "legacyV2": legacy_report, "publicNetworkRequests": 0,
             "evidenceLevels": dict(sorted(Counter(row["evidenceScope"]["level"] for row in json.loads(annotated)["records"]).items()))}

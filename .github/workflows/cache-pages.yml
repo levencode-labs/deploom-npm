@@ -221,8 +221,15 @@ jobs:
       - name: Install the released DepLoom runtime from its hash lock
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
-      - name: Read both signed editions with the installed client and check OSV expiry
-        run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --revision "$(git rev-list --first-parent --count HEAD)" --output public-data-verification.json
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: installed-candidate-acceptance
+          path: build/approved-candidate
+      - name: Read the approved signed editions with the installed client and check OSV expiry
+        run: |
+          python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
+            --revision "$(git rev-list --first-parent --count HEAD)" \
+            --signed-candidate build/approved-candidate/installed-candidate.json --output public-data-verification.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-public-data-verification
