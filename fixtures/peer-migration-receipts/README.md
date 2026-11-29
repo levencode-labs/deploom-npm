@@ -29,7 +29,8 @@ node --test fixtures/peer-migration-receipts/check.test.cjs
 python -B fixtures/peer-migration-receipts/replay.py --result peer-receipts.json
 ```
 
-The report binds the checkout, runner inputs, manifests, lockfiles and command
-output digests. Its conclusions apply to the tested fixture conditions.
+The [retained report](execution.json) binds the checkout, runner inputs,
+manifests, lockfiles and command output digests. The [qualification receipt](qualification.json)
+identifies the [frozen GitHub Actions run](https://github.com/levencode-labs/deploom-npm/actions/runs/46288483870). Its conclusions apply to the tested fixture conditions.
 Dependency archive attestation and recipient project applicability remain
 unknown.

@@ -1,0 +1,1024 @@
+{
+  "source": "ef9decebad388397a72c5c350046c7f96f9602cd",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "checkInputs": {
+    "check.cjs": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
+    "check.test.cjs": "118bb0153b2810f6b008f3bd0b4c15f878e0796cf46756a8feb29e0479532106",
+    "cases.json": "e7f7f3692ab3276b61f02f3a28b8e897392ce17acf791ec69549a815820eca4a",
+    "profiles.py": "25f1223cd67d4c6afa9d88e9d0151f0370681454684f6e3d9adf6ad86c9cff76",
+    "replay.py": "8b0a6b5826c26e077340300ecad834a0f77e2b5d293b1a14e08e16c37e57ef61",
+    "app/.stylelintrc.json": "568d9b748c287dd0f3c91f1938190bbc169c5a29fb3e6e3f4ddf462bc78b6392",
+    "app/add.mjs": "fb6e8256e50afcdab2bc23a3aadafeebc74c4bdd7d6d589da64017cc6a6af77e",
+    "app/app-case.mjs": "fea4506e8e4d54a2fae152572e5d19e174f2a30bed90a493a53b8e31fd1569f9",
+    "app/invalid.css": "e9c659ecbb5ff8a8793626230084175319ae7e0b03ca62573a2d4cfb91d9b7ad",
+    "app/valid.css": "5c900a224999f84236b5805e12b3d9b0c4aaacf1b753294b06ed7f6099ed1450",
+    "app/vitest.config.mjs": "b4e6d60402fe02754af3d96009ffe703349d92dda8995fb74d2787992f986c94"
+  },
+  "profiles": {
+    "locks/vitest-coverage-v8/1.0.0-peer-1.0.0": {
+      "lockSha256": "2f0685f28f61c3270247087f031ba8c61962aff8654098be69fa049d20525659",
+      "manifestSha256": "526333cd017e84eaca8b57ca6c0ef6dee217d0ccc5d54f872e36786e7fbcb61f",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "3b79888e3287fcced859d6c8dd0dfdc70a88425c39b5a44d21f496bb12c70ec5"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "@vitest/coverage-v8"
+        ],
+        "exitCode": 0,
+        "outputSha256": "fff76d810cf228569dead65433ebe529baee37d10635223a2546548cfb6a96f7"
+      }
+    },
+    "locks/vitest-coverage-v8/2.0.0-peer-2.0.0": {
+      "lockSha256": "d6124d20c5f80f20d577708dbe1d596f45dd9a680f5896362b047f33088372b6",
+      "manifestSha256": "50e9a6a2399414ad073334f2e5ce06e9da9d804df70a21ac00077bab2a9117cd",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e06b0d7768224092057676e7f1ddec05daf0442801e83582147d6b833e46d861"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "@vitest/coverage-v8"
+        ],
+        "exitCode": 0,
+        "outputSha256": "fff76d810cf228569dead65433ebe529baee37d10635223a2546548cfb6a96f7"
+      }
+    },
+    "locks/vitest-coverage-v8/3.0.0-peer-3.0.0": {
+      "lockSha256": "9fac6a2d1231031757b9c88a1f715181971363a569968f46e082086701833608",
+      "manifestSha256": "53b140994d61a4579f3b2465928dd306632dee1760da8a162c59c99320032a3b",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "5acb7f323e08fe1221c0a3f6dacf224d4e45bd263d0d40cdbe3ab36ef8c17d02"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "@vitest/coverage-v8"
+        ],
+        "exitCode": 0,
+        "outputSha256": "fff76d810cf228569dead65433ebe529baee37d10635223a2546548cfb6a96f7"
+      }
+    },
+    "locks/vitest-coverage-v8/4.0.0-peer-4.0.0": {
+      "lockSha256": "9efb506d82be754f35091e9596599c22cba116d670ce7aac7ff3a44def23eee2",
+      "manifestSha256": "667a853be81bffa03530cf1efba5028cdf97738edb8c9aeedd1d23c7c98c4bb2",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "93ae9e0d6a2306a86bc0e4a226ad6dbcf70823eb2cdd0daf7f9cecfdcdce1dfb"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "@vitest/coverage-v8"
+        ],
+        "exitCode": 0,
+        "outputSha256": "fff76d810cf228569dead65433ebe529baee37d10635223a2546548cfb6a96f7"
+      }
+    },
+    "locks/react-dropzone/15.0.0-peer-17.0.2": {
+      "lockSha256": "81f60879ff5f0e22f3708a3ad0f7781ed65d848b1a47203edc2ae43171371090",
+      "manifestSha256": "e3807291cd12d9af156b705c6e255b6447e8539f331fa162108b128a13dd2107",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "3ddef3aa7bac21deab3154e1050e0faccf4163dfab9780c5c9a0b8524e910d22"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dropzone"
+        ],
+        "exitCode": 0,
+        "outputSha256": "c5c2df4252858299a7bd90c20854d041545d52286893b12801ec0fcd1e70248f"
+      }
+    },
+    "locks/react-dropzone/17.0.0-peer-18.0.0": {
+      "lockSha256": "ad3d90fd8d291f0159e0d847cd24f5cf0660a75b81189e4e3ec5ed3124d0c820",
+      "manifestSha256": "636533615a902cf7f54af04aebfb54bd0df86adfc4a91ea936c9adda91a959e6",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "1e1878c8efbb28e73b5da78f3aa96eba3bca6be70e4a3ba6a2b3f938a0d5214a"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dropzone"
+        ],
+        "exitCode": 0,
+        "outputSha256": "c5c2df4252858299a7bd90c20854d041545d52286893b12801ec0fcd1e70248f"
+      }
+    },
+    "locks/react-dropzone/18.0.0-peer-18.0.0": {
+      "lockSha256": "a134f1be6febf6466ae1ee87cd5d57bbfc6c645ce09614672636f71cb2596b35",
+      "manifestSha256": "c1c8998bff9d6a891c1d78cad254e3436b83b2514a9d6cbfc19a3961ca283f85",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "4d06e93156ad1f70b8fcb4b7f4d30859318daeab59a07f6b26e1c12085836f33"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dropzone"
+        ],
+        "exitCode": 0,
+        "outputSha256": "c5c2df4252858299a7bd90c20854d041545d52286893b12801ec0fcd1e70248f"
+      }
+    },
+    "locks/react-dropzone/19.0.0-peer-18.0.0": {
+      "lockSha256": "1320fa9d18a2de77b1734ee1ea9f90ef28e3f703e5fbfeb4f2f49620ecc1e3d1",
+      "manifestSha256": "727ab48cd6c4e0366c14dc6a82d231adfebfb747ca609c49ee4f3902bb6289f7",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "d806c9a301e3fabe65d2adad92a1602c5dfbf9cb79fe010f010b7e68019b07dc"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dropzone"
+        ],
+        "exitCode": 0,
+        "outputSha256": "c5c2df4252858299a7bd90c20854d041545d52286893b12801ec0fcd1e70248f"
+      }
+    },
+    "locks/react-dropzone/20.0.0-peer-18.0.0": {
+      "lockSha256": "dcafa901c060617cdb3b3cc949b1ec94290caf64834d521c27dfd44d1915c825",
+      "manifestSha256": "c71bbb67d28e3f26d13b788c5cea19bfbcebc1cbb0fb2bd8ac69a11ff17c7944",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "6944a69b638e06d83ca82f9a5b89aa170ca8f744b22f89712994ce681a039480"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dropzone"
+        ],
+        "exitCode": 0,
+        "outputSha256": "c5c2df4252858299a7bd90c20854d041545d52286893b12801ec0fcd1e70248f"
+      }
+    },
+    "locks/stylelint-config-recommended/14.0.0-peer-16.0.0": {
+      "lockSha256": "9a1a0e00d581e2bdf790238c9f122d9c3994fa86dcd4e2962c08ffb9ca8dcffb",
+      "manifestSha256": "815fe0825c07b0d45b51e34950b7eec189ce760fbffa94ce05265f6d2eb3d666",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "2dc3990fe8567c44b3c10c6dbbe8f7a37c0a7d6382bf067dec894fc28301ed00"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "stylelint-config-recommended"
+        ],
+        "exitCode": 0,
+        "outputSha256": "7702099124a64c1b11c1141a041165eb42a373d8c9b4f160ccb92b955477a912"
+      }
+    },
+    "locks/stylelint-config-recommended/15.0.0-peer-16.13.0": {
+      "lockSha256": "a8becf3524aaa72266732895d19937a2c5bae65d1c8cc13f446f2dcdcb1ae0c0",
+      "manifestSha256": "e5afc2e69a8a7388edaac1c16cf337a4cfa76e94ca6af45c997db7d2517aabf1",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "d10275741ededc3115f459c96db72da571e9d8dc9211740789b5a9d05f5b603e"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "stylelint-config-recommended"
+        ],
+        "exitCode": 0,
+        "outputSha256": "7702099124a64c1b11c1141a041165eb42a373d8c9b4f160ccb92b955477a912"
+      }
+    },
+    "locks/stylelint-config-recommended/16.0.0-peer-16.16.0": {
+      "lockSha256": "ca8dbf1bbd39124b79cdab921e6c6f6b8b156e844dc8eb2d228675af32408f02",
+      "manifestSha256": "c3371dbc4a23bf7eb05b833e1fe016fd44332963b1245c9e51d1e9bf7e862215",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "d10275741ededc3115f459c96db72da571e9d8dc9211740789b5a9d05f5b603e"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "stylelint-config-recommended"
+        ],
+        "exitCode": 0,
+        "outputSha256": "7702099124a64c1b11c1141a041165eb42a373d8c9b4f160ccb92b955477a912"
+      }
+    },
+    "locks/stylelint-config-recommended/17.0.0-peer-16.23.1": {
+      "lockSha256": "58c408db60224d5f784b4ca7d9af2dea7a9de12f7948061d2f0088f1c7da52e6",
+      "manifestSha256": "f87d74d5dd48b4d41e9ce30ca9a5434482c79fa79dc74b7e122cc73c26604907",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "d10275741ededc3115f459c96db72da571e9d8dc9211740789b5a9d05f5b603e"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "stylelint-config-recommended"
+        ],
+        "exitCode": 0,
+        "outputSha256": "7702099124a64c1b11c1141a041165eb42a373d8c9b4f160ccb92b955477a912"
+      }
+    },
+    "locks/react-dom/15.0.0-peer-15.0.0": {
+      "lockSha256": "1c2102938dc9d163b43883433232820c410fa205ab1f50d41ccaae4773c14f77",
+      "manifestSha256": "3a65b2790c2f218122cefebdeeaeedaec1a374932698d1ce79aa207bba9e9883",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "006ca683c704d08f42f694d81784cebb70951ddd0cb0ab6eb2d08adc8db9adf7"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dom"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e3060d84c477055e7407267b596104e894eaa77108674205e60b67cf16dec332"
+      }
+    },
+    "locks/react-dom/16.0.0-peer-16.14.0": {
+      "lockSha256": "f923634da2a6f42168458c3fd320f76bd11922e0d669ec0696dcc7807b2e3d8d",
+      "manifestSha256": "112060d5baaef3c21f2807ad10a0d60c63b7a59d4cb51cdf13e60404242645eb",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "94615da15dbaefb5e3b6e12a9fbaf24fcf01293c25a73563ab9c85aa1c766c66"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dom"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e3060d84c477055e7407267b596104e894eaa77108674205e60b67cf16dec332"
+      }
+    },
+    "locks/react-dom/17.0.0-peer-17.0.0": {
+      "lockSha256": "5e5503b1abb82dfed90e66736a9c70e7e100d3ec65ea28ee6064f636f13dea89",
+      "manifestSha256": "789284efc918e4393b0040a0979e3d02777c9c1f994630c0062a5769ac85bce3",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "1ab3c52b690c076708b0ff1b2aedea33c78245605f1e93d3fb9095e90c3e6bca"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dom"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e3060d84c477055e7407267b596104e894eaa77108674205e60b67cf16dec332"
+      }
+    },
+    "locks/react-dom/18.0.0-peer-18.2.0": {
+      "lockSha256": "318738c58fa2697037929c96c1fa99d9662a917e6a096168090920bc14619fca",
+      "manifestSha256": "d3fbfbd3d2d6b1e33a2a1ecc0c0e1e3984fee85c4849d4d8da61ca5080a5a3f8",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "a8d78cda4e01dde60da2f274b47df6a707bfd5112be3b0e6d9f420bbaa144e76"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dom"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e3060d84c477055e7407267b596104e894eaa77108674205e60b67cf16dec332"
+      }
+    },
+    "locks/react-dom/19.0.0-peer-19.0.0": {
+      "lockSha256": "bf13a127f7aef9453cba93d63c48a030cadfae3ccbbf404d141d3fbc132ba303",
+      "manifestSha256": "6748603531c5e409bb2e16924b63d1566c87b8c7160732571dc478a8fd6e469c",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "d871fdbc0678013c708620d71a24fbdc0bc54a14987f370b9a795b70abbcaa17"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "react-dom"
+        ],
+        "exitCode": 0,
+        "outputSha256": "e3060d84c477055e7407267b596104e894eaa77108674205e60b67cf16dec332"
+      }
+    }
+  },
+  "cases": {
+    "batch002-vitest-coverage-v8-1.0.0-2.0.0": {
+      "baseline": "locks/vitest-coverage-v8/1.0.0-peer-1.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "387c8f6c57f6334c3714bd1df4b04ff006889cc2e26b3df60cf788f95a629c24",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@1.0.0",
+          "peer vitest@\"2.0.0\" from @vitest/coverage-v8@2.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/2.0.0-peer-2.0.0"
+    },
+    "batch002-vitest-coverage-v8-1.0.0-3.0.0": {
+      "baseline": "locks/vitest-coverage-v8/1.0.0-peer-1.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "1adb3f99b99094be8d8a6bf7df830ca8d6ffcb31e8e8a5b2da74514219247e4b",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@1.0.0",
+          "peer vitest@\"3.0.0\" from @vitest/coverage-v8@3.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/3.0.0-peer-3.0.0"
+    },
+    "batch002-vitest-coverage-v8-1.0.0-4.0.0": {
+      "baseline": "locks/vitest-coverage-v8/1.0.0-peer-1.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "ec842e04d81ead2ebcc46dc365072508136248bcfc27ffce04d399eba0bba6ba",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@1.0.0",
+          "peer vitest@\"4.0.0\" from @vitest/coverage-v8@4.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/4.0.0-peer-4.0.0"
+    },
+    "batch002-vitest-coverage-v8-2.0.0-3.0.0": {
+      "baseline": "locks/vitest-coverage-v8/2.0.0-peer-2.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "546e8b425ebf01d3bd4de037bfb51b7b147a8d9da7b44caea295676247f135c5",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@2.0.0",
+          "peer vitest@\"3.0.0\" from @vitest/coverage-v8@3.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/3.0.0-peer-3.0.0"
+    },
+    "batch002-vitest-coverage-v8-2.0.0-4.0.0": {
+      "baseline": "locks/vitest-coverage-v8/2.0.0-peer-2.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "32115f11b49a191ba2ef2445d3894c76851213495be209807bf06f961ecc638d",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@2.0.0",
+          "peer vitest@\"4.0.0\" from @vitest/coverage-v8@4.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/4.0.0-peer-4.0.0"
+    },
+    "batch002-vitest-coverage-v8-3.0.0-4.0.0": {
+      "baseline": "locks/vitest-coverage-v8/3.0.0-peer-3.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "4b64d48a42f5323775581c73af165d0ad412bb14a9882690a7ad490d7adaf5ef",
+        "observed": [
+          "code ERESOLVE",
+          "Found: vitest@3.0.0",
+          "peer vitest@\"4.0.0\" from @vitest/coverage-v8@4.0.0"
+        ]
+      },
+      "repair": "locks/vitest-coverage-v8/4.0.0-peer-4.0.0"
+    },
+    "batch003-react-dropzone-15.0.0-17.0.0": {
+      "baseline": "locks/react-dropzone/15.0.0-peer-17.0.2",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "58578616b59b2ee93766311f9b88ec6ae85d413c5afb5ad3188b5fc1133a395e",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@17.0.2",
+          "peer react@\">= 18\" from react-dropzone@17.0.0"
+        ]
+      },
+      "repair": "locks/react-dropzone/17.0.0-peer-18.0.0"
+    },
+    "batch003-react-dropzone-15.0.0-18.0.0": {
+      "baseline": "locks/react-dropzone/15.0.0-peer-17.0.2",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "b147dac2face4213083a0258d35ebae39a3413c9ae746e9bfc11e71f0a9630f1",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@17.0.2",
+          "peer react@\">= 18\" from react-dropzone@18.0.0"
+        ]
+      },
+      "repair": "locks/react-dropzone/18.0.0-peer-18.0.0"
+    },
+    "batch003-react-dropzone-15.0.0-19.0.0": {
+      "baseline": "locks/react-dropzone/15.0.0-peer-17.0.2",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "f2bd3970dc97e03767e9d3c5e2d92ef97da202f31063a73dec86e394956abbf9",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@17.0.2",
+          "peer react@\">= 18\" from react-dropzone@19.0.0"
+        ]
+      },
+      "repair": "locks/react-dropzone/19.0.0-peer-18.0.0"
+    },
+    "batch003-react-dropzone-15.0.0-20.0.0": {
+      "baseline": "locks/react-dropzone/15.0.0-peer-17.0.2",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "b2a95c1a0bbc6a1d2f3aa3bac40d24ee53754ee69604e5f06a91a39dd5cb931f",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@17.0.2",
+          "peer react@\">= 18\" from react-dropzone@20.0.0"
+        ]
+      },
+      "repair": "locks/react-dropzone/20.0.0-peer-18.0.0"
+    },
+    "batch005-stylelint-config-recommended-14.0.0-15.0.0": {
+      "baseline": "locks/stylelint-config-recommended/14.0.0-peer-16.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "a1d358d463c8f7eeee96d904cd0a883a6b5bee27a0b8cdcd647d9a9579a9e886",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.0.0",
+          "peer stylelint@\"^16.13.0\" from stylelint-config-recommended@15.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/15.0.0-peer-16.13.0"
+    },
+    "batch005-stylelint-config-recommended-14.0.0-16.0.0": {
+      "baseline": "locks/stylelint-config-recommended/14.0.0-peer-16.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "9424c7af922ad2ea94ea160249ec24a8ede61ee42605c1720fc9c126054c7a09",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.0.0",
+          "peer stylelint@\"^16.16.0\" from stylelint-config-recommended@16.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/16.0.0-peer-16.16.0"
+    },
+    "batch005-stylelint-config-recommended-14.0.0-17.0.0": {
+      "baseline": "locks/stylelint-config-recommended/14.0.0-peer-16.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "990163eb84acff150ab8f343a255b6304ae14701ea93d5ddbf4b2289e7972516",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.0.0",
+          "peer stylelint@\"^16.23.0\" from stylelint-config-recommended@17.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/17.0.0-peer-16.23.1"
+    },
+    "batch005-stylelint-config-recommended-15.0.0-16.0.0": {
+      "baseline": "locks/stylelint-config-recommended/15.0.0-peer-16.13.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "40d7a09bb3dd8760e6b92fdfdf984515133e640ea2c8956fa1813ed957d83575",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.13.0",
+          "peer stylelint@\"^16.16.0\" from stylelint-config-recommended@16.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/16.0.0-peer-16.16.0"
+    },
+    "batch005-stylelint-config-recommended-15.0.0-17.0.0": {
+      "baseline": "locks/stylelint-config-recommended/15.0.0-peer-16.13.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "01fe8090ee6a2357c19734e5ff017310170e8c92156da6c58291e0b8ee33af3c",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.13.0",
+          "peer stylelint@\"^16.23.0\" from stylelint-config-recommended@17.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/17.0.0-peer-16.23.1"
+    },
+    "batch005-stylelint-config-recommended-16.0.0-17.0.0": {
+      "baseline": "locks/stylelint-config-recommended/16.0.0-peer-16.16.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "da2b8c146f9816559e6f69ff8c1c975a49459831105988fb5f1dcac73394876e",
+        "observed": [
+          "code ERESOLVE",
+          "Found: stylelint@16.16.0",
+          "peer stylelint@\"^16.23.0\" from stylelint-config-recommended@17.0.0"
+        ]
+      },
+      "repair": "locks/stylelint-config-recommended/17.0.0-peer-16.23.1"
+    },
+    "github-b001-react-dom-15.0.0-16.0.0": {
+      "baseline": "locks/react-dom/15.0.0-peer-15.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "5c80725241ca92bc69f294701a41c73cffe22e873f8620251d6007a0268ef875",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@15.0.0",
+          "peer react@\"^16.0.0-beta.5\" from react-dom@16.0.0"
+        ]
+      },
+      "repair": "locks/react-dom/16.0.0-peer-16.14.0"
+    },
+    "github-b001-react-dom-16.0.0-17.0.0": {
+      "baseline": "locks/react-dom/16.0.0-peer-16.14.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "97af16e97c491989c3012ead55fe391c2e812018c5f37026c148fc6c333d5a33",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@16.14.0",
+          "peer react@\"17.0.0\" from react-dom@17.0.0"
+        ]
+      },
+      "repair": "locks/react-dom/17.0.0-peer-17.0.0"
+    },
+    "github-b001-react-dom-17.0.0-18.0.0": {
+      "baseline": "locks/react-dom/17.0.0-peer-17.0.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "3feabea616188b1814dd836b50f11d028c525312e76603a8e2e7fab9306609aa",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@17.0.0",
+          "peer react@\"^18.0.0\" from react-dom@18.0.0"
+        ]
+      },
+      "repair": "locks/react-dom/18.0.0-peer-18.2.0"
+    },
+    "github-b001-react-dom-18.0.0-19.0.0": {
+      "baseline": "locks/react-dom/18.0.0-peer-18.2.0",
+      "held": {
+        "command": [
+          "npm",
+          "install",
+          "--package-lock-only",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 1,
+        "outputSha256": "eeb52ce0decacdf4aef20f62ef253b879f0cbe362d5a0d67945310c1993ca2ef",
+        "observed": [
+          "code ERESOLVE",
+          "Found: react@18.2.0",
+          "peer react@\"^19.0.0\" from react-dom@19.0.0"
+        ]
+      },
+      "repair": "locks/react-dom/19.0.0-peer-19.0.0"
+    }
+  },
+  "failures": {},
+  "controls": {
+    "vitest4-vite7": {
+      "lockSha256": "2e99772d68ba7f2552bca64696351d1f694cfbfe5df749da1c3326d40d693f8f",
+      "manifestSha256": "73ad17b975dda3845510e9d1829dbca7dd2c35e1d6a106e54c254270174394f5",
+      "install": {
+        "command": [
+          "npm",
+          "ci",
+          "--strict-peer-deps",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--color=false",
+          "--registry=https://registry.npmjs.org/"
+        ],
+        "exitCode": 0,
+        "outputSha256": "160a3679568855f8687f4f42ed1bde0122af0ced4c45c8947454b0c515918edc"
+      },
+      "appCheck": {
+        "command": [
+          "node",
+          "check.cjs",
+          "@vitest/coverage-v8"
+        ],
+        "exitCode": 1,
+        "outputSha256": "fb12d05183f8160c919333a51fb9c2b45e3f553a4b6c32588be94b55e1c26602",
+        "observed": [
+          "Cannot read properties of undefined (reading 'startsWith')",
+          "resolveCoverageProviderModule"
+        ]
+      }
+    }
+  }
+}
