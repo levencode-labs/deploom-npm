@@ -11,6 +11,27 @@ import stage
 
 
 class StagingTests(unittest.TestCase):
+    def test_workflow_token_applies_only_to_the_two_metadata_requests_and_never_to_redirects(self):
+        from urllib.request import HTTPRedirectHandler
+
+        observed = []
+        def receive(request, **kwargs):
+            observed.append(request)
+            reply = io.BytesIO(b"{}")
+            reply.geturl = lambda: request.full_url
+            return reply
+
+        with patch.dict("os.environ", {"GH_TOKEN": "test-only"}), patch.object(stage, "urlopen", side_effect=receive):
+            for url in (f"{stage.MCP_API}/actions/runs/{stage.MCP_RUN}",
+                        f"{stage.MCP_API}/actions/artifacts/{stage.MCP_ARTIFACT}",
+                        stage.NPM_URL, stage.MCP_API + "/unrelated"):
+                stage.public_document(url)
+        self.assertEqual([r.get_header("Authorization") for r in observed],
+                         ["Bearer test-only", "Bearer test-only", None, None])
+        redirected = HTTPRedirectHandler().redirect_request(
+            observed[0], None, 302, "Found", {}, "https://example.invalid/redirect")
+        self.assertIsNone(redirected.get_header("Authorization"))
+
     def test_registry_requires_exact_404_and_existing_previous_dist(self):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "registry.json"
