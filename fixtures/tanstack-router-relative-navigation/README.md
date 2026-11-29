@@ -9,7 +9,7 @@ runs the same component against the three exact React Router versions.
 | --- | --- | --- |
 | Reporter's baseline | 1.120.13 | Updating search with `to: "."` keeps the nested post visible |
 | Reported regression | 1.121.34 | The same action returns to the parent path while preserving search |
-| First published fix | 1.124.2 | The original action keeps the nested post visible again |
+| Published fix | 1.124.2 | The original action keeps the nested post visible again |
 
 The receiving assertion checks the Router path, history, search object and
 rendered post after the same two clicks. The explicit `/post` action on
@@ -19,8 +19,8 @@ route params or unrelated navigation.
 The workflow installs with Node 24.18.0 and npm 11.16.0 on Linux and Windows.
 It checks the React Router and loaded router-core archives against the lock
 integrities, then compares their installed manifests and entrypoints with
-the archive bytes. Receipts distinguish CI-built trial locks from the
-repository locks used for final qualification.
+the archive bytes. The three committed locks capture the verified public
+registry versions and integrities used by the workflow.
 
 - [Pinned fix and upstream tests](https://github.com/TanStack/router/commit/09e152a897a558e10e81fe86505a8c56778677a6)
 - [Release v1.124.2](https://github.com/TanStack/router/releases/tag/v1.124.2)
