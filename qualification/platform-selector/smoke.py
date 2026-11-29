@@ -72,7 +72,7 @@ def main(target, root, original, report):
         for trial in range(3):
             for mode in (("selector", "full") if trial % 2 else ("full", "selector")):
                 with TemporaryDirectory(prefix="deploom-selector-") as path:
-                    home = Path(path)
+                    home = Path(path).resolve()
                     env = installed.profile_env(home, proxy)
                     env["CI"] = "true"
                     inputs = [original] if mode == "full" else [selector, platform_archive]
@@ -81,7 +81,7 @@ def main(target, root, original, report):
                     assert observed["installedPackages"] == names
                     observations[mode].append(observed)
         with TemporaryDirectory(prefix="deploom-selector-negative-") as path:
-            home = Path(path)
+            home = Path(path).resolve()
             env = installed.profile_env(home, proxy)
             env["CI"] = "true"
             args = [installed.NODE, installed.NPM]

@@ -45,7 +45,11 @@ jobs:
           unset DEPLOOM_WORKSPACE_NPM_REGISTRY
           mkdir "$test_profile/bin"
           for tool in node tar gzip sh dirname; do ln -s "$(command -v "$tool")" "$test_profile/bin/$tool"; done
-          HOME="$test_profile" PATH="$test_profile/bin" node bin/deploom.cjs setup claude
+          if HOME="$test_profile" PATH="$test_profile/bin" node bin/deploom.cjs setup claude > "$test_profile/offline.log" 2>&1; then
+            echo 'Unprepared cache-only bootstrap unexpectedly succeeded'; exit 1
+          fi
+          grep -Fx 'Offline setup requires the prepared DepLoom platform archive' "$test_profile/offline.log"
+          DEPLOOM_MCP_LOCAL_CACHE_ONLY=0 HOME="$test_profile" PATH="$test_profile/bin" node bin/deploom.cjs setup claude
           HOME="$test_profile" "$XDG_DATA_HOME"/DepLoom/public/versions/*/bin/python3.13 -I -B ci/smoke_clients.py "$test_profile" --client claude --verify-react
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
