@@ -16,10 +16,10 @@ The prepared corpus does not establish publication or installation in a local cl
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| fixture-behavior | 206 | 206 |
+| fixture-behavior | 226 | 226 |
 | module-load | 124 | 124 |
 | source-inspection | 70 | 70 |
-| source-pinned-metadata | 1103 | 1103 |
+| source-pinned-metadata | 1083 | 1083 |
 | typecheck | 27 | 27 |
 
 ## Package managers
@@ -57,11 +57,11 @@ v2 and v3 represent one corpus and are never added together. Supplied signed exp
 Recommendations merge only when package, kind, exact transitions, manager support, verbatim conditions, ordered actions and verification match. Conditions preserve the joint-migration cohort. Titles, summaries and sources do not replace these fields. nodeRef and relative navigation remain distinct recommendations. Exact transition match, evidence level and applicability to your project are separate dimensions.
 
 - Identity: `recommendation-identity.v1`.
-- Trusted ancestor: `66bc76d933cc40459a6b152d179ac2a70ee32c32`.
-- Input set SHA-256: `c332678c0343c0667b5c046c5a3c15dfb476bfb4f4427d5d1b1ccb9f0cd68413`.
-- v2 corpus SHA-256: `bc89d4601eea4d2a57ba87124d147c6c11ab64ed5b89bff996b438a218d520b8`.
-- v3 corpus SHA-256: `1ce0090f5c0479389be7cc9efb4eaa59a0e5ea3cfe3001fcb9b7a40d479c8992`.
-- Reviewed sources: 104; retained input entries: 1038.
+- Trusted ancestor: `720b0cd1d811b86fc57bb5ce30062844f02b8558`.
+- Input set SHA-256: `f84aef5d5a37bce0e71d136dead54eb60b359a3ae726d64453f41b6793532125`.
+- v2 corpus SHA-256: `f03e011e9d6ba4bd2c0bc67edd4bb4e18a630892c9cc314a0e9a77f64ccf525a`.
+- v3 corpus SHA-256: `64e8f4a76a95e9335f291b98a78abe6bb38244c6614556fecb395dd45769f202`.
+- Reviewed sources: 105; retained input entries: 1091.
 
 - [Qualification run 46162323251](https://github.com/levencode-labs/deploom-npm/actions/runs/46162323251): 10 verified legs; `13ae70989bccd4db68ed1cad5df18846b903f77e5234c4f1f9ad6c72e4877fa9`.
 

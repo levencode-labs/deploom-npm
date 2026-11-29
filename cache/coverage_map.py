@@ -130,7 +130,7 @@ def qualification_coverage(root, bundle, rows):
         platforms[platform].update(bound)
         observation = {"suite": suite, "platform": platform, "manager": receipt["manager"],
                        "recordIds": sorted(bound), "reportSha256": receipt["execution"]["sha256"],
-                       "report": str(receipt_path.parent.relative_to(root)) + "/" + receipt["execution"]["path"]}
+                       "report": receipt_path.parent.relative_to(root).as_posix() + "/" + receipt["execution"]["path"]}
         if suite == "react-ui":
             tools = report["tools"]
             require(tools["browserDistribution"] == "chromium-headless-shell", "Unreviewed browser distribution")
