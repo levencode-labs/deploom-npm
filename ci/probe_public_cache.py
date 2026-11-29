@@ -1,19 +1,55 @@
 """Read deployed public data twice on independent packaged clients and count bytes."""
 import argparse
 import asyncio
+import hashlib
 import json
+import sys
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from deploom_mcp.public_cache import POINTER, get, refresh
+from deploom_mcp.public_cache import POINTER, RELEASES, get, refresh
 from deploom_mcp import shared_records
+
+
+def etag_digest(value):
+    if not isinstance(value, str) or not value:
+        return None
+    return hashlib.sha256(value.encode("utf-8", errors="replace")).hexdigest()[:16]
 
 
 def probe(directory):
     requests = []
+    diagnostics = []
+    routes = {
+        POINTER: "osv-pointer",
+        shared_records.BASE + "cache.json": "records-index",
+        shared_records.BASE + "cache.sig": "records-signature",
+    }
 
     def fetch(url, limit, etag=None):
-        data, tag = get(url, limit, etag)
+        record = None
+        if len(diagnostics) < 12:
+            record = {
+                "route": routes.get(url, "osv-release" if url.startswith(RELEASES) else "other"),
+                "requestEtagSha256Prefix": etag_digest(etag),
+            }
+            diagnostics.append(record)
+        try:
+            data, tag = get(url, limit, etag)
+        except Exception as error:
+            if record is not None:
+                http = error if isinstance(error, HTTPError) else None
+                record.update(outcome="ERROR", httpCode=http.code if http else None, errorType=type(error).__name__,
+                              returnedEtagSha256Prefix=etag_digest(http.headers.get("ETag")) if http and http.headers else None)
+            raise
+        if record is not None:
+            # A body response does not carry an HTTP status in the installed get() API.
+            record.update(outcome="NOT_MODIFIED" if data is None else "BODY",
+                          httpCode=304 if data is None else None,
+                          returnedEtagSha256Prefix=etag_digest(tag),
+                          bytes=len(data) if data is not None else 0,
+                          bodySha256=hashlib.sha256(data).hexdigest() if data is not None else None)
         requests.append((url, bool(etag), len(data) if data is not None else 0))
         return data, tag
 
@@ -23,11 +59,21 @@ def probe(directory):
     if evidence["status"] != "found" or evidence["authority"] != "ADVISORY_ONLY" or evidence["snapshotSource"] != "verified-pages":
         raise ValueError("Public example record unavailable")
     first = requests[:]
+    cold_diagnostics = diagnostics[:]
     requests.clear()
+    diagnostics.clear()
     second = refresh(directory / "osv", fetch)
-    shared_records.refresh(directory / "records", fetch)
+    records_ready = shared_records.refresh(directory / "records", fetch)
     urls = [POINTER, shared_records.BASE + "cache.json"]
     if tag != second or requests != [(url, True, 0) for url in urls]:
+        print(json.dumps({
+            "profile": directory.name if directory.name in {"one", "two"} else "other",
+            "stage": "warm",
+            "osvEditionChanged": tag != second,
+            "recordsReady": records_ready,
+            "cold": cold_diagnostics,
+            "warm": diagnostics,
+        }, separators=(",", ":")), file=sys.stderr, flush=True)
         raise ValueError("The warm client fetched changed data. Rerun if the release advanced.")
     return tag, first, requests
 
