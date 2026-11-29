@@ -28,6 +28,15 @@ jobs:
           platforms=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFIED_RUN/jobs" --jq \
             '[.jobs[] | select(.name | startswith("Native ")) | select(.conclusion == "success") | .name] | sort | join(",")')
           test "$platforms" = 'Native darwin-arm64,Native linux-arm64,Native linux-x64,Native win32-x64'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: qualification-pinned-mcp
+          run-id: ${{ env.QUALIFIED_RUN }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/publisher-mcp
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: levencode-labs/deploom-npm
@@ -39,7 +48,11 @@ jobs:
           set -euo pipefail
           pin=c54e025418e44c9f8f858628cd6fc1b170e6fb5e
           test "$(git rev-parse HEAD)" = "$pin"
-          python3 cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json \
+          wheel="$RUNNER_TEMP/publisher-mcp/deploom_mcp-0.2.35-py3-none-any.whl"
+          printf '%s  %s\n' bbb4cb18249ce4c27aa230be9d27eef7a1751e16cffd3458c854703e109359af "$wheel" | sha256sum --check
+          python3 -m venv "$RUNNER_TEMP/publisher-venv"
+          "$RUNNER_TEMP/publisher-venv/bin/python" -m pip install --no-index --no-deps "$wheel"
+          "$RUNNER_TEMP/publisher-venv/bin/python" cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json \
             "$RUNNER_TEMP/site" --revision 67 --trusted-commit "$pin"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
