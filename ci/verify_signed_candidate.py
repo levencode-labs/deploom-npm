@@ -47,6 +47,8 @@ def verify(site, revision, legacy_python, lock):
             index = reader.verified_index(index_raw, sig)
             if index["revision"] != revision or index["sourceSha256"] != hashlib.sha256(corpus).hexdigest():
                 raise ValueError("SIGNED_CANDIDATE_SOURCE_MISMATCH")
+            statement = reader.verified_freshness(
+                read("freshness.json", 1024), read("freshness.sig", 64), index_raw, index)
             rows = []
             for bucket, descriptors in index["buckets"].items():
                 for descriptor in descriptors:
@@ -57,6 +59,17 @@ def verify(site, revision, legacy_python, lock):
             if not reader.refresh_from_mirror(cache, read):
                 raise ValueError("INSTALLED_READER_REJECTED_SIGNED_CANDIDATE")
             cases = check_stage_b_queries(partial(reader.lookup, cache), reader.SCHEMA)
+            time_fields = {key: statement[key] for key in ("issuedAt", "expiresAt")}
+            for instant, expected_status in ((statement["issuedAt"] - 1, "NOT_YET_VALID"),
+                                             (statement["issuedAt"], "FRESH"),
+                                             (statement["expiresAt"] - 1, "FRESH"),
+                                             (statement["expiresAt"], "EXPIRED")):
+                with patch("time.time", return_value=instant):
+                    hit = reader.lookup(cache, "react-dom", "18.2.0", "18.3.1")
+                if (not hit or hit.get("freshness") != expected_status
+                        or any(hit.get(key) != value for key, value in time_fields.items())
+                        or (hit["status"] == "found") != (expected_status == "FRESH")):
+                    raise ValueError("SIGNED_CANDIDATE_FRESHNESS_BOUNDARY_FAILED")
             for damaged_raw, damaged_sig in ((index_raw + b" ", sig), (index_raw, bytes(64))):
                 try:
                     reader.verified_index(damaged_raw, damaged_sig)
@@ -75,7 +88,10 @@ def verify(site, revision, legacy_python, lock):
                 "revision": revision, "records": len(rows), "sourceSha256": index["sourceSha256"],
                 "indexSha256": hashlib.sha256(index_raw).hexdigest(), "signatureVerified": True,
                 "stageBLookups": cases, "tamperRejected": True, "wrongDomainRejected": True,
+                "freshnessBoundariesVerified": True, **time_fields,
             }
+        if any(editions["v2"][key] != editions["v3"][key] for key in ("issuedAt", "expiresAt")):
+            raise ValueError("SIGNED_CANDIDATE_FRESHNESS_WINDOWS_DIFFER")
     environment = dict(os.environ)
     environment.pop("PYTHONPATH", None)
     result = subprocess.run([str(legacy_python.absolute()), str(ROOT / "ci/check_legacy_knowledge.py"),

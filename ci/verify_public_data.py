@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from installed_release_guard import check_installed
 
-from deploom_mcp import public_cache, shared_records, shared_records_v2, shared_records_v3
+from deploom_mcp import knowledge_freshness, public_cache, shared_records, shared_records_v2, shared_records_v3
 from deploom_mcp.distribution import resolve_core_dir, release_manifest_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cache"))
@@ -60,6 +60,10 @@ def verify(source, scopes, revision, lock):
                 if (edition["revision"] != deployed_revision or edition["sourceSha256"] != expected
                         or edition["recordCount"] != len(expected_rows)):
                     raise ValueError(f"Knowledge v{reader.SCHEMA} differs from deployed source/revision")
+                lifetime = reader.read_freshness(db, edition, raw)
+                if ((revision is not None or deployed_revision >= knowledge_freshness.MIN_REVISION)
+                        and lifetime["freshness"] != "FRESH"):
+                    raise ValueError(f"Installed v{reader.SCHEMA} does not prove current signed freshness")
                 for bucket, descriptors in edition["buckets"].items():
                     for desc in descriptors:
                         payload = db.execute("SELECT data FROM shard WHERE path=?", (desc["path"],)).fetchone()[0]
@@ -72,8 +76,11 @@ def verify(source, scopes, revision, lock):
                 raise ValueError(f"Installed DepLoom cannot read signed knowledge v{reader.SCHEMA}")
             editions[f"v{reader.SCHEMA}"] = {
                 "revision": edition["revision"], "sourceSha256": expected,
-                "records": edition["recordCount"], "signatureVerified": True,
+                "records": edition["recordCount"], "signatureVerified": True, **lifetime,
             }
+        if any(editions["v2"].get(key) != editions["v3"].get(key)
+               for key in ("freshness", "issuedAt", "expiresAt")):
+            raise ValueError("Published knowledge editions have different signed freshness")
         if actual_editions[2] != expected_legacy_rows or actual_editions[3] != expected_rows:
             raise ValueError("Published v2/v3 rows differ from the reproduced reviewed corpus")
         levels = Counter(row["evidenceScope"]["level"] for row in actual_editions[3].values())

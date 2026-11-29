@@ -55,6 +55,31 @@ The review classifies what the retained assertions and existing receipts
 support. It is not a claim that all historical fixtures were executed again
 during classification.
 
+## Signed publication lifetime
+
+The publisher writes a separate `freshness.json` and `freshness.sig` for
+each of v2 and v3. The index and shard formats stay compatible with installed
+readers. The statement binds the exact index SHA-256, edition schema and
+revision. It contains `issuedAt` and `expiresAt` as integer UTC epoch seconds
+exactly seven days apart. The signing domain is
+`DepLoom public migration freshness v1` followed by a NUL byte and the
+SHA-256 of the exact statement bytes.
+
+Revision 71 is the first revision for which readers always require a
+statement. Earlier revisions are time-unbounded only when both files are
+confirmed absent and no signed statement was previously accepted for that
+edition. On or after `expiresAt`, and before `issuedAt`, the signed records are
+unavailable as current guidance. Refused refreshes preserve the last installed
+bytes. Each release can renew the signed lifetime of an unchanged index. The
+client rejects an older issue time or different index bytes at the same
+revision.
+
+The signer and the pre-deployment candidate gate verify the statement against
+both exact indices. Deploy the matching reader and update its installed release
+hash locks before enabling the publisher. Keep the mandatory revision floor
+above every previously public time-unbounded revision. Verify this sequence
+against the live signed snapshots before enabling deployment.
+
 ## Review ledger and retained input binding
 
 Each ledger source names the exact existing `evidence.source` URL, its fixture
