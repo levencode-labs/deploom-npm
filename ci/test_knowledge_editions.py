@@ -92,6 +92,14 @@ def check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, 
     return result
 
 
+def verify_legacy_reader(interpreter, site, pin, corpus, environment, *, installed, signed=False):
+    if not interpreter.is_absolute() or not interpreter.is_file():
+        raise ValueError("Expected the operator-selected legacy interpreter")
+    options = (["--signed-candidate"] if signed else []) + (["--installed"] if installed else [])
+    subprocess.run([str(interpreter), str(ROOT / "ci/check_legacy_knowledge.py"), str(site),
+                    str(pin), str(corpus), *options], env=environment, shell=False, check=True, timeout=60)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     legacy = parser.add_mutually_exclusive_group(required=True)
@@ -173,10 +181,8 @@ def main():
         else:
             old_env.pop("PYTHONPATH", None)
         # Resolving a venv interpreter symlink would select the base interpreter.
-        old_python = str(args.legacy_python.absolute()) if args.legacy_python else sys.executable
-        subprocess.run([old_python, str(ROOT / "ci/check_legacy_knowledge.py"), str(site),
-                        str(pin), str(corpus_file), *(["--installed"] if args.legacy_python else [])],
-                       env=old_env, check=True, timeout=60)
+        old_python = args.legacy_python.absolute() if args.legacy_python else Path(sys.executable)
+        verify_legacy_reader(old_python, site, pin, corpus_file, old_env, installed=bool(args.legacy_python))
 
         original_pin = shared_records_v2.public_key_file
         shared_records_v2.public_key_file = pin
@@ -239,9 +245,8 @@ def main():
                 legacy_hit = shared_records_v3.lookup(cache, "react-dom", "18.2.0", "18.3.1")
             assert legacy_hit["freshness"] == "NOT_TIME_BOUNDED", legacy_hit
             freshness_receipt = check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, pin, env)
-            subprocess.run([old_python, str(ROOT / "ci/check_legacy_knowledge.py"), str(scratch / "time-bounded"),
-                            str(pin), str(corpus_file), "--signed-candidate",
-                            *(["--installed"] if args.legacy_python else [])], env=old_env, check=True, timeout=60)
+            verify_legacy_reader(old_python, scratch / "time-bounded", pin, corpus_file, old_env,
+                                 installed=bool(args.legacy_python), signed=True)
     print(json.dumps({"records": len(rows), "evidenceLevels": dict(Counter(
         row["evidenceScope"]["level"] for row in enriched)), "sourceSha256": result["v3"]["sourceSha256"],
         "legacyV2": "PASS", "scopedV3": "PASS", "signedMissingScope": "REJECTED",
