@@ -112,6 +112,21 @@ jobs:
           run-id: ${{ env.QUALIFIED_RUN }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/qualified-cli
+      - name: Install the pinned client used to register the POSIX launcher
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/signed-client" @openai/codex@0.165.0
+          echo "$RUNNER_TEMP/signed-client/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install the pinned client used to register the Windows launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $prefix = Join-Path $env:RUNNER_TEMP 'signed-client'
+          npm.cmd install --prefix $prefix '@openai/codex@0.165.0'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          (Join-Path $prefix 'node_modules/.bin') >> $env:GITHUB_PATH
       - name: Read real signed SQLite through the installed POSIX launcher
         if: runner.os != 'Windows'
         shell: bash
