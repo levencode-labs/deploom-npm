@@ -1,0 +1,41 @@
+name: TypeScript project reference and declaration qualification
+on:
+  pull_request:
+    paths:
+      - 'fixtures/ts6-project-references/**'
+      - 'fixtures/ts6-tsup-dts/**'
+      - '.github/workflows/ts6-project-references.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/ts6-project-references/**'
+      - 'fixtures/ts6-tsup-dts/**'
+      - '.github/workflows/ts6-project-references.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.17.1'
+          package-manager-cache: false
+      - run: npm install --prefix .fixture-tools pnpm@10.12.1 --ignore-scripts --no-audit --no-fund
+      - name: Original tsup JS and declaration suite
+        run: node fixtures/ts6-tsup-dts/check.cjs .fixture-tools/node_modules/pnpm/bin/pnpm.cjs
+      - name: Build both referenced projects under each frozen toolchain
+        run: node fixtures/ts6-project-references/check.cjs .fixture-tools/node_modules/pnpm/bin/pnpm.cjs "${{ runner.temp }}/ts6-project-references"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: ts6-project-references-${{ matrix.os }}
+          path: ${{ runner.temp }}/ts6-project-references/*.json

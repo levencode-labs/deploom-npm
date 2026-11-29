@@ -1,0 +1,55 @@
+name: Express and Prisma recipient qualification
+on:
+  pull_request:
+    paths:
+      - 'fixtures/express5-root-wildcard/**'
+      - 'fixtures/prisma7-datasource-config/**'
+      - '.github/workflows/server-recipients.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/express5-root-wildcard/**'
+      - 'fixtures/prisma7-datasource-config/**'
+      - '.github/workflows/server-recipients.yml'
+permissions:
+  contents: read
+jobs:
+  recipient:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Run frozen donor and receiving checks
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((npm --version) -ne '11.16.0') { throw 'Unexpected npm version' }
+          $reports = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'server-receipts')
+          foreach ($pair in @(
+            @{ fixture = 'express5-root-wildcard'; check = 'mounted-recipient.cjs' },
+            @{ fixture = 'prisma7-datasource-config'; check = 'migrate-recipient.cjs' }
+          )) {
+            Push-Location (Join-Path fixtures $pair.fixture)
+            try {
+              npm ci --prefix before --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
+              npm ci --prefix after --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
+              node check.cjs
+              node $pair.check | Tee-Object -FilePath (Join-Path $reports.FullName ($pair.fixture + '.json'))
+            } finally { Pop-Location }
+          }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: server-recipient-${{ matrix.os }}
+          path: ${{ runner.temp }}/server-receipts/*.json
+          if-no-files-found: warn

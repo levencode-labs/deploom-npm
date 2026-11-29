@@ -42,6 +42,15 @@ for (const version of versions) {
   const emitted = readFileSync(path.join(sourceDir, 'generated/enums.ts'), 'utf8');
   const members = emitted.match(new RegExp(`${schemaId}\\s*=\\s*\\{\\s*ADMIN:\\s*['"]([a-z]+)['"],?\\s*USER:\\s*['"]([a-z]+)['"],?\\s*\\}`, 'i'));
   assert.ok(members, `Missing generated ${schemaId} on ${version}`);
+  // Execute the exported enum through the same serialization boundary used by the receiving app.
+  const consumer = path.join(sourceDir, 'write-role.mjs');
+  writeFileSync(consumer, "import { UserPermissionRole } from './generated/enums.ts';\n" +
+    "console.log(JSON.stringify({ role: UserPermissionRole.ADMIN }));\n", { flag: 'wx' });
+  const response = spawnSync(process.execPath, ['--experimental-strip-types', consumer], { cwd, env, encoding: 'utf8', timeout: 30000 });
+  if (response.error) throw response.error;
+  assert.equal(response.status, 0, response.stderr);
+  const serialized = JSON.parse(response.stdout);
+  assert.deepEqual(serialized, { role: version === '7.0.0' ? 'admin' : 'ADMIN' });
   results.set(version, { ADMIN: members[1], USER: members[2] });
 }
 
