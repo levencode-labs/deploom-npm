@@ -58,9 +58,9 @@ Recommendations merge only when package, kind, exact transitions, manager suppor
 
 - Identity: `recommendation-identity.v1`.
 - Trusted ancestor: `720b0cd1d811b86fc57bb5ce30062844f02b8558`.
-- Input set SHA-256: `2ce33692df52ff655e2a322bb0484311e40b57459b3a36066959850740de8ed2`.
-- v2 corpus SHA-256: `432bcf3d37a61367f77528e67e81b540734e38301568a2639a74d3b16066398c`.
-- v3 corpus SHA-256: `b71fcaccb72620227fe7a33ca4c59455b72a186ef4e1b559c2e3d6dddf64f016`.
+- Input set SHA-256: `f84aef5d5a37bce0e71d136dead54eb60b359a3ae726d64453f41b6793532125`.
+- v2 corpus SHA-256: `f03e011e9d6ba4bd2c0bc67edd4bb4e18a630892c9cc314a0e9a77f64ccf525a`.
+- v3 corpus SHA-256: `64e8f4a76a95e9335f291b98a78abe6bb38244c6614556fecb395dd45769f202`.
 - Reviewed sources: 105; retained input entries: 1091.
 
 - [Qualification run 46162323251](https://github.com/levencode-labs/deploom-npm/actions/runs/46162323251): 10 verified legs; `13ae70989bccd4db68ed1cad5df18846b903f77e5234c4f1f9ad6c72e4877fa9`.

@@ -140,7 +140,8 @@
       ],
       "verification": [
         "Check generated values using the recipient schema and exact CLI/client versions.",
-        "Test database round trips and the external representation of enum values in the receiving application when it exposes them."
+        "Test database round trips and the external representation of enum values in the receiving application when it exposes them.",
+        "A receiving module imported the generated TypeScript enum and serialized ADMIN on Windows and Linux. The consumer received ADMIN on 6.19.0, admin on 7.0.0, and ADMIN again on 7.3.0. Check the exact value your downstream API or storage layer expects. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817088"
       ],
       "negativeControls": [
         {
@@ -385,7 +386,8 @@
       "verification": [
         "Frozen install the exact graph. Run tsup through declaration emission; a JavaScript-only success or passing Vitest run leaves DTS unverified.",
         "Exercise ESM and CJS entry points and declaration consumers with the receiving project’s export map, recording baseline failures.",
-        "Compare generated JavaScript and declarations against a clean baseline and verify downstream typecheck."
+        "Compare generated JavaScript and declarations against a clean baseline and verify downstream typecheck.",
+        "A downstream project-reference build on Windows and Linux preserved declaration bytes after repair. Rebuild both projects, import the emitted types in the consumer, and compare .d.ts bytes with the 5.9.2 baseline. The held 6.0.3 build reported TS5101 and TS5107. https://github.com/levencode-labs/deploom-npm/actions/runs/46299753206"
       ],
       "verifiedTransitions": [
         {
@@ -68052,7 +68054,8 @@
         "Keep config loading possible before credentials exist if generation precedes configuration. Verify the runtime adapter separately."
       ],
       "verification": [
-        "Validate the schema, generate the client and test the configured adapter against a controlled database before applying migrations."
+        "Validate the schema, generate the client and test the configured adapter against a controlled database before applying migrations.",
+        "With a retained SQLite row, migrate deploy rejected the held schema before changing migration history. The repaired config applied the next migration once, preserved the row and set its new default. A second deploy kept both history and data unchanged on Windows and Linux. Repeat against a disposable copy of the receiving database. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106"
       ],
       "negativeControls": [
         {
@@ -68099,7 +68102,8 @@
         "Keep custom messages and stable path fields that callers depend on."
       ],
       "verification": [
-        "Exercise valid and invalid requests. Verify the status, custom error message and field path."
+        "Exercise valid and invalid requests. Verify the status, custom error message and field path.",
+        "In the Express recipient, an invalid request changed from 422 to 500 with the held errors accessor, then returned 422 after reading issues. The v3 compatibility entrypoint of the same 4.6.7 package retained its original behavior. Malformed JSON and unrelated domain errors took separate paths. https://github.com/levencode-labs/deploom-npm/actions/runs/46301183830"
       ],
       "negativeControls": [
         {
@@ -68287,7 +68291,8 @@
         "Check metadata, layouts and route handlers for equivalent synchronous access."
       ],
       "verification": [
-        "Request a valid deep link with and without a query parameter. Confirm that an invalid ID still produces 404."
+        "Request a valid deep link with and without a query parameter. Confirm that an invalid ID still produces 404.",
+        "The Chromium 143 recipient checked server HTML, two hydrated counter clicks and a missing ID on Windows and Linux. Held synchronous access returned 404 on valid links; the repaired handler restored 200. Retained receipts include individual Next, React and React DOM tarball sizes and hashes for both versions. https://github.com/levencode-labs/deploom-npm/actions/runs/46298183774"
       ],
       "negativeControls": [
         {
@@ -68428,7 +68433,8 @@
         "If handlers read wildcard captures, check the new capture key and array representation."
       ],
       "verification": [
-        "Request the root, a nested miss and a known route. Compare the actual fallback response body as well as its status."
+        "Request the root, a nested miss and a known route. Compare the actual fallback response body as well as its status.",
+        "A router mounted at /api on Express 5.2.1 required /{*splat} to preserve the response body at the bare mount. Check the bare route, nested route, successful POST, malformed JSON and application error independently. The narrower /*splat silently selected the host fallback. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106"
       ],
       "negativeControls": [
         {

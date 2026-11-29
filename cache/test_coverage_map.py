@@ -233,7 +233,7 @@ class SignedStateTests(unittest.TestCase):
                                  "CREATE TABLE shard(path TEXT PRIMARY KEY,data BLOB);")
                 db.execute("INSERT INTO edition VALUES(1,?,?,0)", ((source / "index.json").read_bytes(), (source / "index.sig").read_bytes()))
                 for item in (source / "shards").rglob("*.json"):
-                    db.execute("INSERT INTO shard VALUES(?,?)", (str(item.relative_to(source)), item.read_bytes()))
+                    db.execute("INSERT INTO shard VALUES(?,?)", (item.relative_to(source).as_posix(), item.read_bytes()))
         before = {str(path): path.read_bytes() for path in cache.iterdir()}
         with patch.object(socket, "create_connection", side_effect=AssertionError("Network is forbidden")):
             actual = coverage_map.local_snapshot(cache, self.rows)
