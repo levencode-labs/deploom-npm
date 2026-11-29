@@ -34,7 +34,7 @@ def checked(argv, work):
 def install_profile(folder, work, npm, flags, exact_versions):
     lock = (folder / "package-lock.json").read_bytes()
     manifest = (folder / "package.json").read_bytes()
-    if not exact_versions.items() >= json.loads(manifest)["dependencies"].items():
+    if json.loads(manifest)["dependencies"] != exact_versions:
         raise ValueError(f"{folder.name}: unexpected fixture dependencies")
     for filename in ("package.json", "package-lock.json"):
         shutil.copyfile(folder / filename, work / filename)
@@ -54,10 +54,13 @@ def install_profile(folder, work, npm, flags, exact_versions):
 def vite_runner_control(node, npm, flags):
     # Isolate the additional Vite incompatibility with the peer already aligned.
     folder = ROOT / "controls" / "vitest4-vite7"
-    pins = {"@vitest/coverage-v8": "4.0.0", "vitest": "4.0.0", "vite": "7.3.8"}
+    pins = {"@vitest/coverage-v8": "4.0.0", "vitest": "4.0.0"}
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         receipt = install_profile(folder, work, npm, flags, pins)
+        vite = json.loads((work / "node_modules/vite/package.json").read_bytes())["version"]
+        if vite != "7.3.8":
+            raise ValueError("Vite 7 control version changed")
         code, output, check = execute([node, "check.cjs", "@vitest/coverage-v8"], work)
         observed = ["Cannot read properties of undefined (reading 'startsWith')", "resolveCoverageProviderModule"]
         if code != 1 or not all(value.encode() in output for value in observed):

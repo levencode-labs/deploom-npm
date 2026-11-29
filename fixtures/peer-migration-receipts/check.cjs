@@ -55,7 +55,9 @@ function checkApp(family) {
     const bin = path.join(project, 'node_modules/stylelint', typeof pkg.bin === 'string' ? pkg.bin : pkg.bin.stylelint);
     const args = ['--config', '.stylelintrc.json'];
     runNode(project, bin, [...args, 'valid.css'], 0);
-    assert.match(runNode(project, bin, [...args, 'invalid.css'], 2), /color-no-invalid-hex/);
+    const config = installed('./node_modules/stylelint-config-recommended/package.json');
+    const rule = config.version === '14.0.0' ? 'color-no-invalid-hex' : 'declaration-property-value-no-unknown';
+    assert.match(runNode(project, bin, [...args, 'invalid.css'], 2), new RegExp(rule));
   } else if (family === '@vitest/coverage-v8') {
     runNode(project, path.join(project, 'node_modules/vitest/vitest.mjs'), ['run'], 0);
     const coverage = JSON.parse(fs.readFileSync('coverage/coverage-summary.json', 'utf8'));

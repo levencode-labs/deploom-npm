@@ -20,9 +20,6 @@ jobs:
           node-version: '24.18.0'
           package-manager-cache: false
       - run: npm install --prefix "$RUNNER_TEMP/peer-tools" --no-save --ignore-scripts --no-audit --no-fund npm@11.16.0 && echo "$RUNNER_TEMP/peer-tools/node_modules/.bin" >> "$GITHUB_PATH"
-      - name: Rebuild the Vitest 4 lock with its exact Vite 6 fixture pin
-        working-directory: fixtures/peer-migration-receipts/locks/vitest-coverage-v8/4.0.0-peer-4.0.0
-        run: npm install --package-lock-only --strict-peer-deps --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
       - name: Reject incorrect held-arm failures
         run: node --test fixtures/peer-migration-receipts/check.test.cjs
       - name: Replay exact locks and the unchanged app checks
@@ -31,7 +28,5 @@ jobs:
         if: always()
         with:
           name: peer-migration-receipts
-          path: |
-            fixtures/peer-migration-receipts/locks/vitest-coverage-v8/4.0.0-peer-4.0.0/package-lock.json
-            ${{ runner.temp }}/peer-receipts.json
+          path: ${{ runner.temp }}/peer-receipts.json
           if-no-files-found: error
