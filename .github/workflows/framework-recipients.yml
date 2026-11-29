@@ -93,6 +93,42 @@ jobs:
           (cd recipient && npm run verify) | tee receipts/repair.txt
           git -C recipient diff --exit-code -- scripts package.json package-lock.json
           sha256sum baseline/package-lock.json recipient/package-lock.json baseline/scripts/verify.mjs recipient/component-sources.css > receipts/identities.txt
+          node --input-type=commonjs <<'JS'
+          const assert = require('node:assert/strict');
+          const {spawnSync} = require('node:child_process');
+          const {createHash} = require('node:crypto');
+          const {mkdtempSync, readFileSync, writeFileSync} = require('node:fs');
+          const {tmpdir} = require('node:os');
+          const {join} = require('node:path');
+
+          const stage = mkdtempSync(join(tmpdir(), 'deploom-tailwind-archives-'));
+          const names = ['@tailwindcss/vite', 'tailwindcss', 'vite'];
+          const results = {};
+          for (const profile of ['baseline', 'recipient']) {
+            const lock = JSON.parse(readFileSync(join(profile, 'package-lock.json'), 'utf8'));
+            results[profile] = names.map(name => {
+              const expected = lock.packages['node_modules/' + name];
+              const installed = JSON.parse(readFileSync(join(profile, 'node_modules', name, 'package.json'), 'utf8'));
+              assert.equal(installed.name, name);
+              assert.equal(installed.version, expected.version);
+              assert.match(expected.integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
+              const packed = spawnSync('npm', ['pack', name + '@' + expected.version, '--json',
+                '--ignore-scripts', '--registry=https://registry.npmjs.org/', '--pack-destination', stage],
+                {encoding: 'utf8', timeout: 30000, maxBuffer: 512 * 1024});
+              assert.ifError(packed.error);
+              assert.equal(packed.status, 0, packed.stderr);
+              const [artifact] = JSON.parse(packed.stdout);
+              assert.equal(artifact.name, name);
+              assert.equal(artifact.version, installed.version);
+              assert.match(artifact.filename, /^[a-z0-9.-]+[.]tgz$/);
+              const file = readFileSync(join(stage, artifact.filename));
+              assert.equal('sha512-' + createHash('sha512').update(file).digest('base64'), expected.integrity);
+              return {name, version: installed.version, bytes: file.length,
+                sha256: createHash('sha256').update(file).digest('hex'), integrity: expected.integrity};
+            });
+          }
+          writeFileSync('receipts/archives.json', JSON.stringify(results, null, 2) + '\n');
+          JS
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
