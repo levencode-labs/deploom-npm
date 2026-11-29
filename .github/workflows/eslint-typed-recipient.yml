@@ -4,33 +4,15 @@ on:
     paths:
       - 'fixtures/eslint9-typed-recipient/**'
       - '.github/workflows/eslint-typed-recipient.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/eslint9-typed-recipient/**'
+      - '.github/workflows/eslint-typed-recipient.yml'
 permissions:
   contents: read
 jobs:
-  lock:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '24.18.0'
-          package-manager-cache: false
-      - run: |
-          set -euo pipefail
-          test "$(npm --version)" = 11.16.0
-          for profile in before after; do
-            npm install --prefix "fixtures/eslint9-typed-recipient/$profile" --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps --engine-strict
-          done
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: eslint-typed-locks
-          path: fixtures/eslint9-typed-recipient/*/package-lock.json
-          if-no-files-found: error
   test:
-    needs: lock
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -45,10 +27,6 @@ jobs:
         with:
           node-version: '24.18.0'
           package-manager-cache: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        with:
-          name: eslint-typed-locks
-          path: fixtures/eslint9-typed-recipient
       - name: Run the pre-existing ESLint migration controls
         shell: pwsh
         run: |
@@ -68,7 +46,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           foreach ($profile in @('before','after')) {
-            npm ci --prefix $profile --ignore-scripts --no-audit --no-fund --strict-peer-deps --engine-strict
+            npm ci --prefix $profile --ignore-scripts --no-audit --no-fund --strict-peer-deps --engine-strict --registry=https://registry.npmjs.org
           }
           $npmRoot = (npm root -g).Trim()
           $cli = Join-Path $npmRoot 'npm/bin/npm-cli.js'
