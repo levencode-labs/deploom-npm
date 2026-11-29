@@ -1,0 +1,146 @@
+name: Thin offline platform selector
+on:
+  pull_request:
+    paths:
+      - 'bin/select-platform.cjs'
+      - 'bin/deploom.cjs'
+      - 'qualification/platform-selector/**'
+      - '.github/workflows/platform-selector.yml'
+permissions:
+  contents: read
+jobs:
+  derive:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Read and repackage exact qualified native inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python qualification/platform-selector/fetch.py "$RUNNER_TEMP/original"
+          python qualification/platform-selector/build.py "$RUNNER_TEMP/original/inputs.json" "$RUNNER_TEMP/derived" 0.2.32
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: platform-selector-identity
+          path: |
+            ${{ runner.temp }}/derived/manifest.json
+            ${{ runner.temp }}/derived/levencode-deploom-selector-0.2.32.tgz
+          retention-days: 7
+      - name: Group equivalent inputs by native target
+        run: |
+          set -euo pipefail
+          for target in win32-x64 linux-x64 linux-arm64 darwin-arm64; do
+            mkdir "$RUNNER_TEMP/$target"
+            cp "$RUNNER_TEMP/original/deploom-$target-0.2.32.tgz" "$RUNNER_TEMP/$target/"
+            cp "$RUNNER_TEMP/derived/levencode-deploom-$target-0.2.32.tgz" "$RUNNER_TEMP/$target/"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: platform-selector-win32-x64
+          path: ${{ runner.temp }}/win32-x64/*.tgz
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: platform-selector-linux-x64
+          path: ${{ runner.temp }}/linux-x64/*.tgz
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: platform-selector-linux-arm64
+          path: ${{ runner.temp }}/linux-arm64/*.tgz
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: platform-selector-darwin-arm64
+          path: ${{ runner.temp }}/darwin-arm64/*.tgz
+          compression-level: 0
+          retention-days: 7
+
+  native:
+    needs: derive
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            target: win32-x64
+          - runner: ubuntu-24.04
+            target: linux-x64
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+          - runner: macos-15
+            target: darwin-arm64
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: platform-selector-identity
+          path: ${{ runner.temp }}/selector
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: platform-selector-${{ matrix.target }}
+          path: ${{ runner.temp }}/archives
+      - name: Prepare the pinned Codex fixture client
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ((npm --version) -ne '11.16.0') { throw 'Unexpected npm version' }
+          npm install --prefix "$env:RUNNER_TEMP/clients" --ignore-scripts --no-fund --no-audit @openai/codex@0.165.0
+          "$env:RUNNER_TEMP/clients/node_modules/.bin" >> $env:GITHUB_PATH
+      - name: Stage locally installed native counterpart
+        shell: pwsh
+        run: Copy-Item -LiteralPath "$env:RUNNER_TEMP/archives/levencode-deploom-$env:TARGET-0.2.32.tgz" -Destination "$env:RUNNER_TEMP/selector/"
+      - name: Qualify local cache-only install on Windows with proxy monitoring
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: python qualification/platform-selector/smoke.py $env:TARGET "$env:RUNNER_TEMP/selector" "$env:RUNNER_TEMP/archives/deploom-$env:TARGET-0.2.32.tgz" "$env:RUNNER_TEMP/platform-receipt.json"
+      - name: Qualify offline install with a loopback-only Linux network namespace
+        if: runner.os == 'Linux'
+        run: |
+          sudo unshare --net -- bash -c 'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"' sh "$(id -un)" "$PATH" "$(command -v python)" \
+            qualification/platform-selector/smoke.py "$TARGET" "$RUNNER_TEMP/selector" "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" "$RUNNER_TEMP/platform-receipt.json"
+      - name: Qualify offline install with macOS loopback-only network
+        if: runner.os == 'macOS'
+        run: |
+          cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
+          (version 1)
+          (allow default)
+          (deny network*)
+          (allow network-bind (local ip "localhost:*"))
+          (allow network-inbound (local ip "localhost:*"))
+          (allow network-outbound (remote ip "localhost:*"))
+          EOF
+          sandbox-exec -f "$RUNNER_TEMP/qualification.sb" "$(command -v python)" \
+            qualification/platform-selector/smoke.py "$TARGET" "$RUNNER_TEMP/selector" "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" "$RUNNER_TEMP/platform-receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: platform-selector-receipt-${{ matrix.target }}
+          path: ${{ runner.temp }}/platform-receipt.json
+          if-no-files-found: warn
