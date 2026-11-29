@@ -13,6 +13,7 @@ import shutil
 import socket
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
@@ -274,16 +275,19 @@ def main():
     args = parser.parse_args()
     work = args.out.resolve()
     work.mkdir()
-    report = {"status": "FAILED", "scope": "NONPUBLISHING_QUALIFICATION", "egressBoundary": args.egress}
+    report = {"status": "FAILED", "scope": "NONPUBLISHING_QUALIFICATION", "egressBoundary": args.egress,
+              "npmInstallCIContext": os.environ.get("CI") == "true"}
     try:
         egress_boundary(args.egress)
-        lifecycle(args.previous, args.candidate, work, report)
+        with TemporaryDirectory(prefix="cli-profile-", dir=work.parent) as temp:
+            lifecycle(args.previous, args.candidate, Path(temp).resolve(), report)
         report["status"] = "PASS"
     except Exception as error:
         report["error"] = str(error)
         raise
     finally:
         dump(work / "receipt.json", report)
+        print(json.dumps(report, sort_keys=True))
 
 
 if __name__ == "__main__":

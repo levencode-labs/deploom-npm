@@ -148,7 +148,7 @@ jobs:
           cp "$RUNNER_TEMP/stage/stage-identity.json" "$RUNNER_TEMP/result/"
           node "$RUNNER_TEMP/stage/ci/pack-posix.cjs" "$RUNNER_TEMP/archives"
           test -f "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz"
-          shasum -a 256 "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" > "$RUNNER_TEMP/result/archive.sha256"
+          shasum -a 256 "$RUNNER_TEMP/archives/deploom-$TARGET-0.2.32.tgz" | tee "$RUNNER_TEMP/result/archive.sha256"
       - name: Install the normal smoke-test clients
         id: clients
         run: |
@@ -170,7 +170,8 @@ jobs:
           test -f "$candidate"
           test -f "$old"
           if [[ "$TARGET" == linux-* ]]; then
-            sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env "PATH=$2" "${@:3}"'               sh "$(id -un)" "$PATH" "$(command -v python3)" "$q" \
+            # Preserve GitHub's CI context when sudo drops the inherited environment.
+            sudo unshare --net -- bash -c 'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"'               sh "$(id -un)" "$PATH" "$(command -v python3)" "$q" \
               --egress linux-loopback-only --previous "$old" --candidate "$candidate" --out "$RUNNER_TEMP/result/lifecycle"
           else
             cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
@@ -190,7 +191,10 @@ jobs:
           name: cli-postmerge-${{ matrix.target }}
           path: |
             ${{ runner.temp }}/archives/*.tgz
-            ${{ runner.temp }}/result/
+            ${{ runner.temp }}/result/*.json
+            ${{ runner.temp }}/result/*.sha256
+            ${{ runner.temp }}/result/*.log
+            ${{ runner.temp }}/result/lifecycle/receipt.json
           if-no-files-found: warn
           retention-days: 7
 
@@ -243,7 +247,9 @@ jobs:
           $archive = Join-Path $output 'levencode-deploom-0.2.32.tgz'
           python -B ci/check_archive.py $package $archive
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant() | Set-Content -Encoding ascii (Join-Path $output 'archive.sha256')
+          $archiveHash = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
+          $archiveHash | Set-Content -Encoding ascii (Join-Path $output 'archive.sha256')
+          Write-Output $archiveHash
       - name: Clean Server Core with no network and no system Visual C++ runtime
         run: ./ci/test-clean-windows.ps1 -Tarball (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz')
       - name: Install the normal smoke-test clients
@@ -262,6 +268,10 @@ jobs:
         if: always()
         with:
           name: cli-postmerge-win32-x64
-          path: ${{ runner.temp }}/result/
+          path: |
+            ${{ runner.temp }}/result/*.tgz
+            ${{ runner.temp }}/result/*.json
+            ${{ runner.temp }}/result/*.sha256
+            ${{ runner.temp }}/result/lifecycle/receipt.json
           if-no-files-found: warn
           retention-days: 7
