@@ -8,11 +8,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
 import sys
 from threading import Thread
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = os.name == "nt"
@@ -120,6 +122,7 @@ def modes(package, python, home, env, report):
         raise ValueError("registered launcher missing")
     checks = {}
     for mode in ("offline", "mirror-only"):
+        report["probePhase"] = mode
         selected = dict(env)
         if mode == "mirror-only":
             selected.pop("DEPLOOM_MCP_LOCAL_CACHE_ONLY")
@@ -135,6 +138,7 @@ def modes(package, python, home, env, report):
         checks[mode] = response
     report["installedKnowledgeModes"] = checks
 
+    report["probePhase"] = "corrupt-active-state"
     active = launcher.with_name("active.json")
     before = active.read_bytes()
     try:
@@ -149,6 +153,7 @@ def modes(package, python, home, env, report):
     state = json.loads(before)
     version_path = base(home) / "versions" / state["version"]
     member = version_path / ("Lib/site-packages" if WINDOWS else "lib/python3.13/site-packages") / "deploom_mcp/__init__.py"
+    report["probePhase"] = "corrupt-installed-runtime"
     before = member.read_bytes()
     try:
         with member.open("ab") as stream:
@@ -181,7 +186,14 @@ def lifecycle(previous, candidate, work, report):
 
     class Reject(BaseHTTPRequestHandler):
         def rejected(self):
-            calls.append(self.command)
+            address = "//" + self.path if self.command == "CONNECT" else self.path
+            try:
+                host = urlsplit(address).hostname
+            except ValueError:
+                host = None
+            if not host or not re.fullmatch(r"[A-Za-z0-9.:-]{1,253}", host):
+                host = "UNKNOWN"
+            calls.append({"phase": report.get("probePhase"), "method": self.command, "host": host})
             self.send_error(503)
         do_CONNECT = do_GET = do_POST = rejected
         def log_message(self, *args):
@@ -194,6 +206,7 @@ def lifecycle(previous, candidate, work, report):
         home = work / "home"
         home.mkdir()
         env = profile_env(home, f"http://127.0.0.1:{monitor.server_port}")
+        report["probePhase"] = "offline-install"
         old = install(previous, work / "previous", home, env, PREVIOUS)
         new = install(candidate, work / "candidate", home, env, CANDIDATE)
         config = home / ".codex/config.toml"
@@ -201,7 +214,9 @@ def lifecycle(previous, candidate, work, report):
         preferences = '# qualification preferences\n[mcp_servers.example]\ncommand = "node"\n'
         config.write_text(preferences, encoding="utf-8")
         steps = report["lifecycle"] = {}
+        report["probePhase"] = "previous-setup"
         configure(old, home, env)
+        report["probePhase"] = "previous-launch"
         old_python = inspect_active(home, PREVIOUS)
         steps["previous"] = binding(old_python, home, env, PREVIOUS_MCP)
         original_config = config.read_bytes()
@@ -216,18 +231,24 @@ def lifecycle(previous, candidate, work, report):
             "fs.renameSync=function(from,to) { const result=rename.apply(this,arguments);\n"
             f"if (to === {json.dumps(str(skill))} && from.startsWith(to+'.stage-')) process.exit(86);\n"
             "return result; };\n", encoding="utf-8")
+        report["probePhase"] = "interrupted-setup"
         configure(new, home, env, node_args=("--require", injector), expected=(86,))
         journal = base(home) / "clients/codex/transaction.json"
         if not journal.is_file():
             raise ValueError("interruption did not leave a transaction")
+        report["probePhase"] = "recovery-launch"
         steps["recovery"] = binding(inspect_active(home, PREVIOUS), home, env, PREVIOUS_MCP)
         if journal.exists() or config.read_bytes() != original_config:
             raise ValueError("registered launch did not recover the interrupted setup")
+        report["probePhase"] = "candidate-setup"
         configure(new, home, env)
+        report["probePhase"] = "candidate-launch"
         new_python = inspect_active(home, CANDIDATE, PREVIOUS)
         steps["updated"] = binding(new_python, home, env, CANDIDATE_MCP)
         modes(new, new_python, home, env, report)
+        report["probePhase"] = "rollback"
         configure(new, home, env, action="rollback")
+        report["probePhase"] = "rollback-launch"
         steps["rollback"] = binding(inspect_active(home, PREVIOUS, CANDIDATE), home, env, PREVIOUS_MCP)
         same(notes.read_bytes(), b"retain user note", "user skill note")
         same(config.read_bytes(), original_config, "client preferences after rollback")
