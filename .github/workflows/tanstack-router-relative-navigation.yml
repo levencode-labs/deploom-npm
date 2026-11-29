@@ -1,0 +1,72 @@
+name: TanStack Router relative navigation recipient
+on:
+  push:
+    branches: ['audit/nov30-r17-tanstack']
+  pull_request:
+    paths:
+      - 'fixtures/tanstack-router-relative-navigation/**'
+      - '.github/workflows/tanstack-router-relative-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  recipient:
+    name: R17 receiving project (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Install and run the same recipient in all three archive sets
+        shell: pwsh
+        working-directory: fixtures/tanstack-router-relative-navigation
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          $r17Root = Join-Path $env:RUNNER_TEMP 'r17-recipient'
+          $r17Cache = Join-Path $r17Root 'npm-cache'
+          $r17Registry = 'https://registry.npmjs.org'
+          $null = New-Item -ItemType Directory -Path $r17Root
+          npm --version | Out-File -FilePath (Join-Path $r17Root 'npm-version.txt') -Encoding utf8
+          foreach ($role in @('before','broken','fixed')) {
+            $r17Case = Join-Path $r17Root $role
+            $null = New-Item -ItemType Directory -Path $r17Case
+            $r17Tarballs = Join-Path $r17Case 'archives'
+            $null = New-Item -ItemType Directory -Path $r17Tarballs
+            Copy-Item -LiteralPath "$role/package.json" -Destination $r17Case
+            Copy-Item -LiteralPath "$role/package-lock.json" -Destination $r17Case
+            npm ci --prefix $r17Case --omit=optional --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps --registry $r17Registry --cache $r17Cache
+            $manifest = Get-Content -LiteralPath (Join-Path $r17Case 'package.json') -Raw | ConvertFrom-Json -AsHashtable
+            $lock = Get-Content -LiteralPath (Join-Path $r17Case 'package-lock.json') -Raw | ConvertFrom-Json -AsHashtable
+            $core = $lock.packages['node_modules/@tanstack/react-router/node_modules/@tanstack/router-core']
+            if (-not $core) { $core = $lock.packages['node_modules/@tanstack/router-core'] }
+            $r17Packages = @(
+              ("@tanstack/react-router@" + $manifest.dependencies['@tanstack/react-router']),
+              ("@tanstack/router-core@" + $core.version)
+            )
+            for ($index = 0; $index -lt $r17Packages.Count; $index++) {
+              npm pack $r17Packages[$index] --json --ignore-scripts --registry $r17Registry --cache $r17Cache --pack-destination $r17Tarballs |
+                Out-File -FilePath (Join-Path $r17Case "pack-$index.json") -Encoding utf8
+            }
+          }
+          'REPOSITORY_FROZEN_LOCKS' | Out-File -FilePath (Join-Path $r17Root 'lock-provenance.txt') -Encoding utf8
+          node check.cjs $r17Root
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: r17-recipient-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/r17-recipient/evidence.json
+            ${{ runner.temp }}/r17-recipient/*.txt
+            ${{ runner.temp }}/r17-recipient/*/package-lock.json
+            ${{ runner.temp }}/r17-recipient/*/pack-*.json
+            ${{ runner.temp }}/r17-recipient/*/archives/*.tgz
+          if-no-files-found: warn
