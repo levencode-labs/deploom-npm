@@ -105,9 +105,9 @@ class CoverageGenerationTests(unittest.TestCase):
         self.assertEqual(1530, prepared["metrics"]["records"])
         self.assertEqual(695, prepared["metrics"]["packages"])
         self.assertEqual(1519, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(206, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(104, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1038, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual(226, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(105, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1091, self.first["provenance"]["retainedInputEntries"])
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
         for state in ("published", "local"):
