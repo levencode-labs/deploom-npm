@@ -66,10 +66,15 @@ function locations(client) {
 }
 
 function writeAtomic(file, data) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  const existing = fs.statSync(file, { throwIfNoEntry: false });
+  const mode = existing ? existing.mode & 0o777 : 0o600;
   const tmp = file + '.' + crypto.randomUUID();
   try {
-    fs.writeFileSync(tmp, data, { flag: 'wx' });
+    // Client settings and rollback journals can contain host credentials. Keep
+    // staging bytes private and retain an existing POSIX file's access policy.
+    fs.writeFileSync(tmp, data, { flag: 'wx', mode: 0o600 });
+    if (process.platform !== 'win32') fs.chmodSync(tmp, mode);
     fs.renameSync(tmp, file);
   } finally { fs.rmSync(tmp, { force: true }); }
 }
