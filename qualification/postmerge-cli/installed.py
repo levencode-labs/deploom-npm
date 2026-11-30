@@ -17,7 +17,15 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
-from stage import CORE_HEAD as EXPECTED_CORE, MCP_VERSION as CANDIDATE_MCP, NPM_VERSION as CANDIDATE, PREVIOUS
+KNOWLEDGE_PROBE = __name__ == '__main__' and len(sys.argv) == 3 and sys.argv[1] == 'knowledge'
+# The installed knowledge probe runs with -I and has no host staging modules.
+if not KNOWLEDGE_PROBE:
+    from stage import (
+        CORE_HEAD as EXPECTED_CORE,
+        MCP_VERSION as CANDIDATE_MCP,
+        NPM_VERSION as CANDIDATE,
+        PREVIOUS,
+    )
 
 ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = os.name == "nt"
@@ -264,7 +272,7 @@ def lifecycle(previous, candidate, work, report):
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == "knowledge":
+    if KNOWLEDGE_PROBE:
         print(json.dumps(asyncio.run(read_knowledge(Path(sys.argv[2])))))
         return
     parser = argparse.ArgumentParser(description=__doc__)
