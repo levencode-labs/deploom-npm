@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  QUALIFIED_RUN: '46295990128'
-  QUALIFIED_HEAD: 'fc9c885eb3c84c0878ee076ea991f4d8faf36820'
+  QUALIFIED_RUN: '46329701587'
+  QUALIFIED_HEAD: '380c7f9a0f7c28c106e3aa2dab5cd9e8ba533394'
 
 jobs:
   input:
@@ -49,7 +49,7 @@ jobs:
           pin=c54e025418e44c9f8f858628cd6fc1b170e6fb5e
           test "$(git rev-parse HEAD)" = "$pin"
           wheel="$RUNNER_TEMP/publisher-mcp/deploom_mcp-0.2.35-py3-none-any.whl"
-          printf '%s  %s\n' bbb4cb18249ce4c27aa230be9d27eef7a1751e16cffd3458c854703e109359af "$wheel" | sha256sum --check
+          printf '%s  %s\n' 275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f "$wheel" | sha256sum --check
           python3 -m venv "$RUNNER_TEMP/publisher-venv"
           "$RUNNER_TEMP/publisher-venv/bin/python" -m pip install --no-index --no-deps "$wheel"
           "$RUNNER_TEMP/publisher-venv/bin/python" cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json \
@@ -71,16 +71,16 @@ jobs:
         include:
           - target: linux-x64
             runner: ubuntu-24.04
-            sha256: 06996a2f7af1f79de46279eae2a7655cf1424383ade296d9f44eae30db6b696a
+            sha256: d32687a04b5a62011a0984506536281c5f858e3eb57eacb6f3514b2ec4b8c653
           - target: linux-arm64
             runner: ubuntu-24.04-arm
-            sha256: 6e2e8f2fd4e97b31c3533ab7140e7b78eac4ac17491d3a3ead7c9260e2864606
+            sha256: 0875de51d6b256a9129e4618bef42fd8ba1fbbbe055b80a583dbc3ded12fa42d
           - target: darwin-arm64
             runner: macos-15
-            sha256: bfb47f3285428df445a415bb45d39f000a0c5d6ab6bfd3cd1505340334a1bbe0
+            sha256: cf76b74f2d3bbe75d97b98845da089038a7d212d175df1dc7343181daa8f98e4
           - target: win32-x64
             runner: windows-2025
-            sha256: 62d860c75763942387849637311eae0a4fd20f331a7bf2c73177f3eea413da43
+            sha256: cc5bb54a6d24be366e084de6beca45fa30e587a94ac6bf3ecfab13c343027bda
     runs-on: ${{ matrix.runner }}
     env:
       TARGET: ${{ matrix.target }}

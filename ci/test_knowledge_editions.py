@@ -106,8 +106,11 @@ def main():
     legacy.add_argument("--legacy-consumer", type=Path)
     legacy.add_argument("--legacy-python", type=Path,
                         help="Interpreter with hash-pinned released 0.2.33 installed; no source PYTHONPATH")
-    parser.add_argument("--installed-lock", type=Path,
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument("--installed-lock", type=Path,
                         help="Require exact installed published Stage A runtime before parity testing")
+    identity.add_argument("--candidate-wheel", type=Path,
+                          help="Require the exact accepted installed CI wheel for the knowledge data gate only")
     parser.add_argument("--signed-freshness", action="store_true",
                         help="Require the new installed reader to verify a complete signed, time-bounded v2/v3 corpus")
     args = parser.parse_args()
@@ -118,6 +121,11 @@ def main():
         installed = check_installed(args.installed_lock)
         if not args.legacy_python:
             raise ValueError("Installed parity requires a separately installed legacy reader")
+    if args.candidate_wheel:
+        from installed_knowledge_candidate import check_installed_candidate
+        installed = check_installed_candidate(args.candidate_wheel)
+        if not args.legacy_python:
+            raise ValueError("Qualified data-reader parity requires a separately installed legacy reader")
     corpus_file = ROOT / "knowledge/v2/records.json"
     corpus = corpus_file.read_bytes()
     ledger = (ROOT / "knowledge/v3/evidence-scopes.json").read_bytes()

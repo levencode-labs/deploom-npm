@@ -2,7 +2,7 @@ name: Deploy public cache to Pages
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', '.github/actions/setup-cache-consumer/**', '.github/workflows/cache-pages.yml']
+    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
   workflow_run:
     workflows: ['Build public OSV release']
     branches: [main]
@@ -137,6 +137,9 @@ jobs:
     needs: sign
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -183,14 +186,30 @@ jobs:
         run: python ci/qualify_installed_release.py --core-tests build/acceptance-core --mcp-tests build/acceptance-mcp --output installed-correctness.json
       - name: Preserve complete corpus, 45 lookups, signature and revision negatives on installed wheels
         run: python ci/test_knowledge_editions.py --installed-lock ci/mcp-release.json --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" > installed-parity.jsonl
-      - name: Read the actual signed candidate before public deployment
-        run: python ci/verify_signed_candidate.py --site build/signed-candidate --revision "$(git rev-list --first-parent --count HEAD)" --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --output installed-candidate.json
+      - name: Preserve actual signed-candidate compatibility with the two published readers
+        run: python ci/verify_signed_candidate.py --site build/signed-candidate --revision "$(git rev-list --first-parent --count HEAD)" --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --output published-reader-candidate.json
+      - id: knowledge-reader
+        uses: ./.github/actions/setup-knowledge-reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Qualify both signed lifetimes with the accepted installed data reader
+        run: |
+          "${{ steps.knowledge-reader.outputs.python }}" ci/test_knowledge_editions.py \
+            --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
+            --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --signed-freshness > freshness-parity.jsonl
+          "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_signed_candidate.py \
+            --site build/signed-candidate --revision "$(git rev-list --first-parent --count HEAD)" \
+            --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
+            --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --output installed-candidate.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-candidate-acceptance
           path: |
             installed-correctness.json
             installed-parity.jsonl
+            published-reader-candidate.json
+            freshness-parity.jsonl
+            ${{ steps.knowledge-reader.outputs.identity }}
             installed-candidate.json
           if-no-files-found: error
   deploy:
@@ -209,6 +228,9 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -221,17 +243,27 @@ jobs:
       - name: Install the released DepLoom runtime from its hash lock
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+      - name: Preserve released runtime readback of the complete published corpus and OSV
+        run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --revision "$(git rev-list --first-parent --count HEAD)" --output released-public-data-verification.json
+      - id: knowledge-reader
+        uses: ./.github/actions/setup-knowledge-reader
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: installed-candidate-acceptance
           path: build/approved-candidate
       - name: Read the approved signed editions with the installed client and check OSV expiry
         run: |
-          python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
+          "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
             --revision "$(git rev-list --first-parent --count HEAD)" \
+            --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
             --signed-candidate build/approved-candidate/installed-candidate.json --output public-data-verification.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-public-data-verification
-          path: public-data-verification.json
+          path: |
+            public-data-verification.json
+            released-public-data-verification.json
+            ${{ steps.knowledge-reader.outputs.identity }}
           if-no-files-found: error

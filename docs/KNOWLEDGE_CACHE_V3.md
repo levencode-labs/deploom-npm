@@ -208,15 +208,41 @@ check exact and major-line matches, empty executable-recipe lists, public v2
 fallback, and rejection of a validly signed equal-revision substitution while
 preserving the previously verified cache.
 
-Release the new MCP wheel and update the npm runtime hash locks before merging
-the dual publisher. The deployment and scheduled verification jobs install that
-released wheel, use one real `refresh_all` call for v1, v2, v3, and OSV, require
-aggregate `READY`, and compare every deployed v3 row with the locally reproduced
-reviewed corpus. Deployment verification also requires its exact requested Git
-revision. Scheduled verification permits an older common data revision when
-unrelated main commits have not republished the unchanged corpus, but requires
-all three signed knowledge editions to share that revision and the v2/v3 source
-digests to match the current source.
+Publish and read back signed freshness before distributing a reader that
+requires it. The ordinary Git history revision can advance even when the
+corpus is unchanged: production revision 85 had no freshness sidecars, while
+the qualified reader requires them from revision 71. Releasing that reader
+first would reject a valid existing cache and prevent a clean knowledge refresh.
+Do not lower the requirement or discard the missing-proof control.
+
+The data publication gate uses two separate installed environments. The
+unchanged public 0.2.34 wheel and strict 0.2.33 reader retain their original
+signature, corpus, 45-lookup, R01/R02 and deployed OSV checks. A separate accepted
+CI wheel verifies the signed lifetime. `ci/knowledge_reader_inputs.py` pins
+successful main CI run `46327460279`, artifact `15336900967`, its original ZIP
+digest, the wheel digest, and the bundled Core revision. Its installation is
+compared byte-for-byte with that wheel. It has `KNOWLEDGE_DATA_GATE_ONLY`
+authority and does not qualify or publish a runtime release. These data-reader
+pins are independent of subsequent runtime candidates.
+
+After the protected signer creates both sidecars, the pre-deployment gate
+checks their four time boundaries and all signed records with the installed
+data reader, while both published readers still check actual candidate bytes.
+Deployment readback compares the exact approved index, statement, signature,
+issue and expiry identities. Scheduled checks run both the published runtime
+and the data reader and require aggregate `READY`, corpus parity and valid
+signed freshness. A later runtime release must still pass its own full matrix
+and ordinary public-install gates; this data qualification does not replace
+them. The accepted artifact expires on 2027-02-28; replace its data-only pin
+with a separately qualified durable wheel before then. Absence or a digest
+change fails closed.
+
+Deployment verification requires its exact requested Git revision. Scheduled
+verification permits an older common data revision when unrelated main
+commits have not republished the unchanged corpus, but requires all three
+signed knowledge editions to share that revision and the v2/v3 source digests
+to match current source. Publication timestamps establish the lifetime of the
+signed edition; they do not turn old fixture results into new project tests.
 
 Archive or project evidence must never be promoted merely to make a health
 check green. Cache availability, source scope, archive verification, and a

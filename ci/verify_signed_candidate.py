@@ -17,7 +17,6 @@ from check_legacy_knowledge import check_stage_b_queries
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cache"))
 from evidence_scopes import annotate_corpus
-from freshness_readback import publication_identity
 
 
 def verify(site, revision, legacy_python, lock):
@@ -48,9 +47,6 @@ def verify(site, revision, legacy_python, lock):
             index = reader.verified_index(index_raw, sig)
             if index["revision"] != revision or index["sourceSha256"] != hashlib.sha256(corpus).hexdigest():
                 raise ValueError("SIGNED_CANDIDATE_SOURCE_MISMATCH")
-            statement_raw, statement_sig = read("freshness.json", 1024), read("freshness.sig", 64)
-            statement = reader.verified_freshness(statement_raw, statement_sig, index_raw, index)
-            publication = publication_identity(index_raw, statement_raw, statement_sig, statement)
             rows = []
             for bucket, descriptors in index["buckets"].items():
                 for descriptor in descriptors:
@@ -61,17 +57,6 @@ def verify(site, revision, legacy_python, lock):
             if not reader.refresh_from_mirror(cache, read):
                 raise ValueError("INSTALLED_READER_REJECTED_SIGNED_CANDIDATE")
             cases = check_stage_b_queries(partial(reader.lookup, cache), reader.SCHEMA)
-            time_fields = {key: statement[key] for key in ("issuedAt", "expiresAt")}
-            for instant, expected_status in ((statement["issuedAt"] - 1, "NOT_YET_VALID"),
-                                             (statement["issuedAt"], "FRESH"),
-                                             (statement["expiresAt"] - 1, "FRESH"),
-                                             (statement["expiresAt"], "EXPIRED")):
-                with patch("time.time", return_value=instant):
-                    hit = reader.lookup(cache, "react-dom", "18.2.0", "18.3.1")
-                if (not hit or hit.get("freshness") != expected_status
-                        or any(hit.get(key) != value for key, value in time_fields.items())
-                        or (hit["status"] == "found") != (expected_status == "FRESH")):
-                    raise ValueError("SIGNED_CANDIDATE_FRESHNESS_BOUNDARY_FAILED")
             for damaged_raw, damaged_sig in ((index_raw + b" ", sig), (index_raw, bytes(64))):
                 try:
                     reader.verified_index(damaged_raw, damaged_sig)
@@ -88,11 +73,9 @@ def verify(site, revision, legacy_python, lock):
                 raise ValueError("SIGNED_CANDIDATE_WRONG_SIGNATURE_DOMAIN_ACCEPTED")
             editions[f"v{reader.SCHEMA}"] = {
                 "revision": revision, "records": len(rows), "sourceSha256": index["sourceSha256"],
-                "signatureVerified": True, "stageBLookups": cases, "tamperRejected": True,
-                "wrongDomainRejected": True, "freshnessBoundariesVerified": True, **publication,
+                "indexSha256": hashlib.sha256(index_raw).hexdigest(), "signatureVerified": True,
+                "stageBLookups": cases, "tamperRejected": True, "wrongDomainRejected": True,
             }
-        if any(editions["v2"][key] != editions["v3"][key] for key in ("issuedAt", "expiresAt")):
-            raise ValueError("SIGNED_CANDIDATE_FRESHNESS_WINDOWS_DIFFER")
     environment = dict(os.environ)
     environment.pop("PYTHONPATH", None)
     result = subprocess.run([str(legacy_python.absolute()), str(ROOT / "ci/check_legacy_knowledge.py"),
@@ -100,7 +83,7 @@ def verify(site, revision, legacy_python, lock):
                              "--signed-candidate", "--installed"], env=environment, check=True,
                             capture_output=True, text=True, timeout=60)
     legacy_report = json.loads(result.stdout)
-    return {"schema": 1, "runtime": identity, "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED", "sourceCommit": trusted,
+    return {"schema": 1, "runtime": identity, "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED",
             "v1": {"revision": revision, "signatureVerified": True}, "knowledge": editions,
             "legacyV2": legacy_report, "publicNetworkRequests": 0,
             "evidenceLevels": dict(sorted(Counter(row["evidenceScope"]["level"] for row in json.loads(annotated)["records"]).items()))}
