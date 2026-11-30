@@ -201,6 +201,7 @@ jobs:
             --site build/signed-candidate --revision "$(git rev-list --first-parent --count HEAD)" \
             --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
             --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --output installed-candidate.json
+          cp "${{ steps.knowledge-reader.outputs.identity }}" knowledge-reader-identity.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-candidate-acceptance
@@ -209,7 +210,7 @@ jobs:
             installed-parity.jsonl
             published-reader-candidate.json
             freshness-parity.jsonl
-            ${{ steps.knowledge-reader.outputs.identity }}
+            knowledge-reader-identity.json
             installed-candidate.json
           if-no-files-found: error
   deploy:
@@ -259,11 +260,12 @@ jobs:
             --revision "$(git rev-list --first-parent --count HEAD)" \
             --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
             --signed-candidate build/approved-candidate/installed-candidate.json --output public-data-verification.json
+          cp "${{ steps.knowledge-reader.outputs.identity }}" knowledge-reader-identity.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: installed-public-data-verification
           path: |
             public-data-verification.json
             released-public-data-verification.json
-            ${{ steps.knowledge-reader.outputs.identity }}
+            knowledge-reader-identity.json
           if-no-files-found: error

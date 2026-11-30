@@ -39,11 +39,12 @@ jobs:
           "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_public_data.py \
             --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
             --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" --output freshness-public-data-verification.json
+          cp "${{ steps.knowledge-reader.outputs.identity }}" knowledge-reader-identity.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: scheduled-public-data-verification
           path: |
             public-data-verification.json
             freshness-public-data-verification.json
-            ${{ steps.knowledge-reader.outputs.identity }}
+            knowledge-reader-identity.json
           if-no-files-found: error
