@@ -13,6 +13,9 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -27,8 +30,20 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
       - name: Verify signed editions, reviewed corpus parity, and aggregate READY
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --output public-data-verification.json
+      - id: knowledge-reader
+        uses: ./.github/actions/setup-knowledge-reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify signed freshness with the accepted data reader before a runtime rollout
+        run: |
+          "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_public_data.py \
+            --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
+            --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" --output freshness-public-data-verification.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: scheduled-public-data-verification
-          path: public-data-verification.json
+          path: |
+            public-data-verification.json
+            freshness-public-data-verification.json
+            ${{ steps.knowledge-reader.outputs.identity }}
           if-no-files-found: error

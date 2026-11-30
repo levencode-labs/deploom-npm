@@ -1,0 +1,51 @@
+name: Install accepted knowledge data reader
+description: Use the independently hash-pinned CI wheel only for the signed knowledge data gate
+outputs:
+  python:
+    description: Isolated interpreter containing the accepted installed wheel
+    value: ${{ steps.install.outputs.python }}
+  wheel:
+    description: Verified local wheel used for installed byte comparison
+    value: ${{ steps.install.outputs.wheel }}
+  identity:
+    description: Data-only installed reader identity, without runtime release authority
+    value: ${{ steps.install.outputs.identity }}
+runs:
+  using: composite
+  steps:
+    - name: Read accepted artifact metadata and verify the original archive bytes
+      shell: bash
+      run: |
+        set -euo pipefail
+        python ci/knowledge_reader_inputs.py artifact-metadata
+        curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
+          --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" \
+          https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15336900967/zip \
+          --output "$RUNNER_TEMP/knowledge-reader.zip"
+        python ci/knowledge_reader_inputs.py extract "$RUNNER_TEMP/knowledge-reader.zip" "$RUNNER_TEMP/knowledge-reader-wheel"
+    - id: install
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m venv "$RUNNER_TEMP/knowledge-reader"
+        python - <<'PY'
+        from pathlib import Path
+        import os
+        root = Path(os.environ['RUNNER_TEMP'])
+        wheel = root / 'knowledge-reader-wheel/deploom_mcp-0.2.35-py3-none-any.whl'
+        lines = Path('bin/posix-requirements.txt').read_text().splitlines()
+        previous = [line for line in lines if line.startswith('deploom-mcp @ ')]
+        if len(previous) != 1:
+            raise ValueError('Expected exactly one published MCP dependency lock')
+        lines.remove(previous[0])
+        lines.append(f'deploom-mcp @ {wheel.as_uri()} --hash=sha256:275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f')
+        (root / 'knowledge-reader-requirements.txt').write_text('\n'.join(lines) + '\n')
+        PY
+        "$RUNNER_TEMP/knowledge-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/knowledge-reader-requirements.txt"
+        unset PYTHONPATH
+        "$RUNNER_TEMP/knowledge-reader/bin/python" ci/installed_knowledge_candidate.py \
+          --wheel "$RUNNER_TEMP/knowledge-reader-wheel/deploom_mcp-0.2.35-py3-none-any.whl" \
+          --output "$RUNNER_TEMP/knowledge-reader-identity.json"
+        echo "python=$RUNNER_TEMP/knowledge-reader/bin/python" >> "$GITHUB_OUTPUT"
+        echo "wheel=$RUNNER_TEMP/knowledge-reader-wheel/deploom_mcp-0.2.35-py3-none-any.whl" >> "$GITHUB_OUTPUT"
+        echo "identity=$RUNNER_TEMP/knowledge-reader-identity.json" >> "$GITHUB_OUTPUT"
