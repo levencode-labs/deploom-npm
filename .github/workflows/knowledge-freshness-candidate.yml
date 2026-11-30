@@ -1,0 +1,74 @@
+name: Installed signed knowledge freshness candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/knowledge-freshness-candidate.yml'
+      - '.github/workflows/cache-pages.yml'
+      - '.github/workflows/public-read.yml'
+      - '.github/actions/setup-knowledge-reader/**'
+      - 'cache/knowledge-freshness.cjs'
+      - 'cache/freshness_readback.py'
+      - 'ci/installed_knowledge_candidate.py'
+      - 'ci/knowledge_reader_inputs.py'
+      - 'ci/test_installed_knowledge_candidate.py'
+      - 'ci/verify_fresh_signed_candidate.py'
+      - 'ci/verify_fresh_public_data.py'
+      - 'ci/test_knowledge_editions.py'
+      - 'knowledge/v2/**'
+      - 'knowledge/v3/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  signed-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Check source, archive, origin and runtime-authority refusal controls
+        run: python -m unittest discover -s ci -p test_installed_knowledge_candidate.py -v
+      - name: Install both unchanged published readers under their existing hashes
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+          python -m venv "$RUNNER_TEMP/legacy-reader"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lines = Path('bin/posix-requirements.txt').read_text().splitlines()
+          lines = [line for line in lines if not line.startswith('deploom-mcp @ ')]
+          lines.append('deploom-mcp @ https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.33/deploom_mcp-0.2.33-py3-none-any.whl --hash=sha256:6b500635388342d959b4013947dec99a4fbfaaea53e75aa27f9bbf6ef1404167')
+          Path(os.environ['RUNNER_TEMP'], 'legacy-requirements.txt').write_text('\n'.join(lines) + '\n')
+          PY
+          "$RUNNER_TEMP/legacy-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/legacy-requirements.txt"
+      - name: Keep the published v2 and v3 compatibility matrix
+        run: python ci/test_knowledge_editions.py --installed-lock ci/mcp-release.json --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" > "$RUNNER_TEMP/published-parity.jsonl"
+      - id: knowledge-reader
+        uses: ./.github/actions/setup-knowledge-reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify the exact installed data reader and both signed lifetimes
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          "${{ steps.knowledge-reader.outputs.python }}" ci/test_knowledge_editions.py \
+            --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" \
+            --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" --signed-freshness > "$RUNNER_TEMP/freshness-parity.jsonl"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: installed-knowledge-freshness-candidate
+          path: |
+            ${{ steps.knowledge-reader.outputs.identity }}
+            ${{ runner.temp }}/published-parity.jsonl
+            ${{ runner.temp }}/freshness-parity.jsonl
+          if-no-files-found: error

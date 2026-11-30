@@ -13,6 +13,7 @@ import os
 import subprocess
 import tempfile
 import sys
+import time
 from collections import Counter
 from functools import partial
 from pathlib import Path
@@ -31,21 +32,100 @@ from check_legacy_knowledge import check_stage_b_queries, check_v2_queries
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, pin, signing_env):
+    site = scratch / "time-bounded"
+    with patch("shards_v2.public_version", side_effect=retained_identity) as metadata:
+        editions = write_editions(corpus, ledger, site, revision=71, trusted_commit=trusted)
+    assert metadata.call_count == len(json.loads(corpus)["records"]) * 4
+    issued = int(time.time())
+    result = {}
+    with patch.object(shared_records_v2, "public_key_file", pin), patch(
+        "socket.getaddrinfo", side_effect=AssertionError("The signed freshness test uses a file mirror only")
+    ):
+        for reader in (shared_records_v2, shared_records_v3):
+            edition = f"v{reader.SCHEMA}"
+            root = site / edition
+            index = root / "index.json"
+            statement = root / "freshness.json"
+            signature = root / "freshness.sig"
+            subprocess.run(["node", str(ROOT / f"cache/sign-shards-{edition}.cjs"),
+                            str(index), str(root / "index.sig"), str(pin)],
+                           env=signing_env, check=True, timeout=30)
+            subprocess.run(["node", str(ROOT / "cache/knowledge-freshness.cjs"),
+                            "prepare", str(index), str(statement), str(issued)], check=True, timeout=30)
+            subprocess.run(["node", str(ROOT / "cache/knowledge-freshness.cjs"),
+                            "sign", str(index), str(statement), str(signature), str(pin)],
+                           env=signing_env, check=True, timeout=30)
+
+            def read(name, maximum):
+                raw = (root / name).read_bytes()
+                assert len(raw) <= maximum
+                return raw
+
+            cache = scratch / f"{edition}-time-bounded-cache"
+            assert reader.refresh_from_mirror(cache, read)
+            publication = reader.verified_freshness(
+                statement.read_bytes(), signature.read_bytes(), index.read_bytes(),
+                reader.verified_index(index.read_bytes(), (root / "index.sig").read_bytes()))
+            expires = issued + 7 * 86400
+            assert (publication["issuedAt"], publication["expiresAt"]) == (issued, expires)
+            assert publication["revision"] == editions[edition]["revision"] == 71
+            for instant, expected in ((issued - 1, "NOT_YET_VALID"), (issued, "FRESH"),
+                                      (expires - 1, "FRESH"), (expires, "EXPIRED")):
+                with patch("time.time", return_value=instant):
+                    hit = reader.lookup(cache, "react-dom", "18.2.0", "18.3.1")
+                assert hit["freshness"] == expected, hit
+                assert (hit["status"] == "found") == (expected == "FRESH"), hit
+
+            def altered(name, limit):
+                return bytes(64) if name == "freshness.sig" else read(name, limit)
+
+            def missing(name, limit):
+                if name == "freshness.json":
+                    raise FileNotFoundError(name)
+                return read(name, limit)
+
+            assert not reader.refresh_from_mirror(scratch / f"{edition}-altered", altered)
+            assert not reader.refresh_from_mirror(scratch / f"{edition}-missing", missing)
+            result[edition] = {"indexSha256": publication["indexSha256"], "records": editions[edition]["recordCount"],
+                               "issuedAt": issued, "expiresAt": expires, "altered": "REFUSED", "missing": "REFUSED"}
+    return result
+
+
+def verify_legacy_reader(interpreter, site, pin, corpus, environment, *, installed, signed=False):
+    if not interpreter.is_absolute() or not interpreter.is_file():
+        raise ValueError("Expected the operator-selected legacy interpreter")
+    options = (["--signed-candidate"] if signed else []) + (["--installed"] if installed else [])
+    subprocess.run([str(interpreter), str(ROOT / "ci/check_legacy_knowledge.py"), str(site),
+                    str(pin), str(corpus), *options], env=environment, shell=False, check=True, timeout=60)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     legacy = parser.add_mutually_exclusive_group(required=True)
     legacy.add_argument("--legacy-consumer", type=Path)
     legacy.add_argument("--legacy-python", type=Path,
                         help="Interpreter with hash-pinned released 0.2.33 installed; no source PYTHONPATH")
-    parser.add_argument("--installed-lock", type=Path,
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument("--installed-lock", type=Path,
                         help="Require exact installed published Stage A runtime before parity testing")
+    identity.add_argument("--candidate-wheel", type=Path,
+                          help="Require the exact accepted installed CI wheel for the knowledge data gate only")
+    parser.add_argument("--signed-freshness", action="store_true",
+                        help="Require the new installed reader to verify a complete signed, time-bounded v2/v3 corpus")
     args = parser.parse_args()
     installed = None
+    freshness_receipt = None
     if args.installed_lock:
         from installed_release_guard import check_installed
         installed = check_installed(args.installed_lock)
         if not args.legacy_python:
             raise ValueError("Installed parity requires a separately installed legacy reader")
+    if args.candidate_wheel:
+        from installed_knowledge_candidate import check_installed_candidate
+        installed = check_installed_candidate(args.candidate_wheel)
+        if not args.legacy_python:
+            raise ValueError("Qualified data-reader parity requires a separately installed legacy reader")
     corpus_file = ROOT / "knowledge/v2/records.json"
     corpus = corpus_file.read_bytes()
     ledger = (ROOT / "knowledge/v3/evidence-scopes.json").read_bytes()
@@ -109,10 +189,8 @@ def main():
         else:
             old_env.pop("PYTHONPATH", None)
         # Resolving a venv interpreter symlink would select the base interpreter.
-        old_python = str(args.legacy_python.absolute()) if args.legacy_python else sys.executable
-        subprocess.run([old_python, str(ROOT / "ci/check_legacy_knowledge.py"), str(site),
-                        str(pin), str(corpus_file), *(["--installed"] if args.legacy_python else [])],
-                       env=old_env, check=True, timeout=60)
+        old_python = args.legacy_python.absolute() if args.legacy_python else Path(sys.executable)
+        verify_legacy_reader(old_python, site, pin, corpus_file, old_env, installed=bool(args.legacy_python))
 
         original_pin = shared_records_v2.public_key_file
         shared_records_v2.public_key_file = pin
@@ -170,13 +248,20 @@ def main():
             assert shared_records_v3.lookup(cache, "react-dom", "18.2.0", "18.3.1")["status"] == "found"
         finally:
             shared_records_v2.public_key_file = original_pin
+        if args.signed_freshness:
+            with patch.object(shared_records_v2, "public_key_file", pin):
+                legacy_hit = shared_records_v3.lookup(cache, "react-dom", "18.2.0", "18.3.1")
+            assert legacy_hit["freshness"] == "NOT_TIME_BOUNDED", legacy_hit
+            freshness_receipt = check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, pin, env)
+            verify_legacy_reader(old_python, scratch / "time-bounded", pin, corpus_file, old_env,
+                                 installed=bool(args.legacy_python), signed=True)
     print(json.dumps({"records": len(rows), "evidenceLevels": dict(Counter(
         row["evidenceScope"]["level"] for row in enriched)), "sourceSha256": result["v3"]["sourceSha256"],
         "legacyV2": "PASS", "scopedV3": "PASS", "signedMissingScope": "REJECTED",
         "v2LookupSemantics": "PASS", "equalRevisionReplacement": "REJECTED",
         "stageBLookups": {"legacyV2": "PASS", "currentV2": current_v2_stage_b,
                           "currentV3": current_v3_stage_b},
-        "registryRequests": 0, "installedRuntime": installed}, sort_keys=True))
+        "registryRequests": 0, "installedRuntime": installed, "signedFreshness": freshness_receipt}, sort_keys=True))
 
 
 if __name__ == "__main__":

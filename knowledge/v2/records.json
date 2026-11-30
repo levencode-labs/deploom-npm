@@ -140,7 +140,8 @@
       ],
       "verification": [
         "Check generated values using the recipient schema and exact CLI/client versions.",
-        "Test database round trips and the external representation of enum values in the receiving application when it exposes them."
+        "Test database round trips and the external representation of enum values in the receiving application when it exposes them.",
+        "A receiving module imported the generated TypeScript enum and serialized ADMIN on Windows and Linux. The consumer received ADMIN on 6.19.0, admin on 7.0.0, and ADMIN again on 7.3.0. Check the exact value your downstream API or storage layer expects. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817088"
       ],
       "negativeControls": [
         {
@@ -385,7 +386,8 @@
       "verification": [
         "Frozen install the exact graph. Run tsup through declaration emission; a JavaScript-only success or passing Vitest run leaves DTS unverified.",
         "Exercise ESM and CJS entry points and declaration consumers with the receiving project’s export map, recording baseline failures.",
-        "Compare generated JavaScript and declarations against a clean baseline and verify downstream typecheck."
+        "Compare generated JavaScript and declarations against a clean baseline and verify downstream typecheck.",
+        "A downstream project-reference build on Windows and Linux preserved declaration bytes after repair. Rebuild both projects, import the emitted types in the consumer, and compare .d.ts bytes with the 5.9.2 baseline. The held 6.0.3 build reported TS5101 and TS5107. https://github.com/levencode-labs/deploom-npm/actions/runs/46299753206"
       ],
       "verifiedTransitions": [
         {
@@ -6243,7 +6245,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 2.0.0. Holding 1.0.0 is incompatible with the target, while 2.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 2.0.0. Holding 1.0.0 is incompatible with the target, while 2.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage.",
       "conditions": [
         "The workspace retains vitest at 1.0.0 or another version outside 2.0.0."
       ],
@@ -6257,12 +6259,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "1.0.0",
@@ -6289,7 +6291,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 3.0.0. Holding 1.0.0 is incompatible with the target, while 3.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 3.0.0. Holding 1.0.0 is incompatible with the target, while 3.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage.",
       "conditions": [
         "The workspace retains vitest at 1.0.0 or another version outside 3.0.0."
       ],
@@ -6303,12 +6305,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "1.0.0",
@@ -6335,9 +6337,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 4.0.0. Holding 1.0.0 is incompatible with the target, while 4.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from ^1.0.0-0 to 4.0.0. Holding 1.0.0 is incompatible with the target, while 4.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage. A separate profile with coverage and Vitest both at 4.0.0 and Vite 7.3.8 installed successfully but failed while loading the coverage provider.",
       "conditions": [
-        "The workspace retains vitest at 1.0.0 or another version outside 4.0.0."
+        "The workspace retains vitest at 1.0.0 or another version outside 4.0.0.",
+        "The verified Vitest 4.0.0 repair pins Vite 6.4.6."
       ],
       "actions": [
         "Align vitest with 4.0.0 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -6349,12 +6352,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "1.0.0",
@@ -6427,7 +6430,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from 2.0.0 to 3.0.0. Holding 2.0.0 is incompatible with the target, while 3.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from 2.0.0 to 3.0.0. Holding 2.0.0 is incompatible with the target, while 3.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage.",
       "conditions": [
         "The workspace retains vitest at 2.0.0 or another version outside 3.0.0."
       ],
@@ -6441,12 +6444,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "2.0.0",
@@ -6473,9 +6476,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from 2.0.0 to 4.0.0. Holding 2.0.0 is incompatible with the target, while 4.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from 2.0.0 to 4.0.0. Holding 2.0.0 is incompatible with the target, while 4.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage. A separate profile with coverage and Vitest both at 4.0.0 and Vite 7.3.8 installed successfully but failed while loading the coverage provider.",
       "conditions": [
-        "The workspace retains vitest at 2.0.0 or another version outside 4.0.0."
+        "The workspace retains vitest at 2.0.0 or another version outside 4.0.0.",
+        "The verified Vitest 4.0.0 repair pins Vite 6.4.6."
       ],
       "actions": [
         "Align vitest with 4.0.0 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -6487,12 +6491,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "2.0.0",
@@ -6565,9 +6569,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for vitest changes from 3.0.0 to 4.0.0. Holding 3.0.0 is incompatible with the target, while 4.0.0 satisfies it.",
+      "summary": "The published peer range for vitest changes from 3.0.0 to 4.0.0. Holding 3.0.0 is incompatible with the target, while 4.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same application test runs and reports 100% line coverage. A separate profile with coverage and Vitest both at 4.0.0 and Vite 7.3.8 installed successfully but failed while loading the coverage provider.",
       "conditions": [
-        "The workspace retains vitest at 3.0.0 or another version outside 4.0.0."
+        "The workspace retains vitest at 3.0.0 or another version outside 4.0.0.",
+        "The verified Vitest 4.0.0 repair pins Vite 6.4.6."
       ],
       "actions": [
         "Align vitest with 4.0.0 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -6579,12 +6584,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/8e57141da415cc1711fd8d221ff07fc2d07d87d4/fixtures/npm-migrations-batch-002/check.cjs",
-        "fixtureSha256": "8d64b926bdfed18f93d84c4d4c4c0c961c8d133059cbdce581c49e0a5af030bc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "@vitest/coverage-v8",
           "from": "3.0.0",
@@ -10567,9 +10572,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the SSR file input preserves its single or multiple selection setting.",
       "conditions": [
-        "The workspace retains react at 17.0.2 or another version outside >= 18."
+        "The workspace retains react at 17.0.2 or another version outside >= 18.",
+        "The verified SSR fixture uses React DOM at the same version as React."
       ],
       "actions": [
         "Align react with >= 18 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -10581,12 +10587,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/63719a1b767a2e1f0bd9382f73506957e4fdb406/fixtures/npm-migrations-batch-003/check.cjs",
-        "fixtureSha256": "bd1f43c1b9e79a3d91f804e463d554ddd763da0b0aef84580fff8230e4ea6f5f",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dropzone",
           "from": "15.0.0",
@@ -10613,9 +10619,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the SSR file input preserves its single or multiple selection setting.",
       "conditions": [
-        "The workspace retains react at 17.0.2 or another version outside >= 18."
+        "The workspace retains react at 17.0.2 or another version outside >= 18.",
+        "The verified SSR fixture uses React DOM at the same version as React."
       ],
       "actions": [
         "Align react with >= 18 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -10627,12 +10634,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/63719a1b767a2e1f0bd9382f73506957e4fdb406/fixtures/npm-migrations-batch-003/check.cjs",
-        "fixtureSha256": "bd1f43c1b9e79a3d91f804e463d554ddd763da0b0aef84580fff8230e4ea6f5f",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dropzone",
           "from": "15.0.0",
@@ -10659,9 +10666,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the SSR file input preserves its single or multiple selection setting.",
       "conditions": [
-        "The workspace retains react at 17.0.2 or another version outside >= 18."
+        "The workspace retains react at 17.0.2 or another version outside >= 18.",
+        "The verified SSR fixture uses React DOM at the same version as React."
       ],
       "actions": [
         "Align react with >= 18 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -10673,12 +10681,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/63719a1b767a2e1f0bd9382f73506957e4fdb406/fixtures/npm-migrations-batch-003/check.cjs",
-        "fixtureSha256": "bd1f43c1b9e79a3d91f804e463d554ddd763da0b0aef84580fff8230e4ea6f5f",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dropzone",
           "from": "15.0.0",
@@ -10705,9 +10713,10 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from >= 16.8 || 18.0.0 to >= 18. Holding 17.0.2 is incompatible with the target, while 18.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the SSR file input preserves its single or multiple selection setting.",
       "conditions": [
-        "The workspace retains react at 17.0.2 or another version outside >= 18."
+        "The workspace retains react at 17.0.2 or another version outside >= 18.",
+        "The verified SSR fixture uses React DOM at the same version as React."
       ],
       "actions": [
         "Align react with >= 18 in the same upgrade, keeping the root and owning workspace pins consistent."
@@ -10719,12 +10728,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/63719a1b767a2e1f0bd9382f73506957e4fdb406/fixtures/npm-migrations-batch-003/check.cjs",
-        "fixtureSha256": "bd1f43c1b9e79a3d91f804e463d554ddd763da0b0aef84580fff8230e4ea6f5f",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dropzone",
           "from": "15.0.0",
@@ -19583,7 +19592,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.13.0. Holding 16.0.0 is incompatible with the target, while 16.13.0 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.13.0. Holding 16.0.0 is incompatible with the target, while 16.13.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.0.0 or another version outside ^16.13.0."
       ],
@@ -19597,12 +19606,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "14.0.0",
@@ -19629,7 +19638,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.16.0. Holding 16.0.0 is incompatible with the target, while 16.16.0 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.16.0. Holding 16.0.0 is incompatible with the target, while 16.16.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.0.0 or another version outside ^16.16.0."
       ],
@@ -19643,12 +19652,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "14.0.0",
@@ -19675,7 +19684,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.23.0. Holding 16.0.0 is incompatible with the target, while 16.23.1 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.0.0 to ^16.23.0. Holding 16.0.0 is incompatible with the target, while 16.23.1 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.0.0 or another version outside ^16.23.0."
       ],
@@ -19689,12 +19698,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "14.0.0",
@@ -19813,7 +19822,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.13.0 to ^16.16.0. Holding 16.13.0 is incompatible with the target, while 16.16.0 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.13.0 to ^16.16.0. Holding 16.13.0 is incompatible with the target, while 16.16.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.13.0 or another version outside ^16.16.0."
       ],
@@ -19827,12 +19836,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "15.0.0",
@@ -19859,7 +19868,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.13.0 to ^16.23.0. Holding 16.13.0 is incompatible with the target, while 16.23.1 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.13.0 to ^16.23.0. Holding 16.13.0 is incompatible with the target, while 16.23.1 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.13.0 or another version outside ^16.23.0."
       ],
@@ -19873,12 +19882,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "15.0.0",
@@ -19997,7 +20006,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for stylelint changes from ^16.16.0 to ^16.23.0. Holding 16.16.0 is incompatible with the target, while 16.23.1 satisfies it.",
+      "summary": "The published peer range for stylelint changes from ^16.16.0 to ^16.23.0. Holding 16.16.0 is incompatible with the target, while 16.23.1 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, the same valid CSS passes and the invalid color is rejected.",
       "conditions": [
         "The workspace retains stylelint at 16.16.0 or another version outside ^16.23.0."
       ],
@@ -20011,12 +20020,12 @@
         {
           "name": "hold-old-contract",
           "expected": "reject",
-          "fixtureAssertion": "assert.deepEqual(result, expected[i].report);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/fa71aff4eb3f8614e43a936e164bef8a4b209c8f/fixtures/npm-migrations-batch-005/check.cjs",
-        "fixtureSha256": "982a60bed19a9cdd9a0fa92f307bb2e6aeae2fe8572cf6fc53b0788830334048",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "stylelint-config-recommended",
           "from": "16.0.0",
@@ -26805,7 +26814,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from ^15.0.0 to ^16.0.0-beta.5. Holding 15.0.0 is incompatible with the target, while 16.14.0 satisfies it.",
+      "summary": "The published peer range for react changes from ^15.0.0 to ^16.0.0-beta.5. Holding 15.0.0 is incompatible with the target, while 16.14.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, static rendering produces the same markup with HTML escaping.",
       "conditions": [
         "The workspace retains react at 15.0.0 or another version outside ^16.0.0-beta.5."
       ],
@@ -26819,12 +26828,12 @@
         {
           "name": "hold-excluded-version",
           "expected": "reject",
-          "fixtureAssertion": "assert.equal(semver.satisfies(range.before, range.b), false);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/9c7212ae6c6d0da9ce7eb6d076fef781ea18915f/fixtures/npm-github-transitions-batch-001/check.cjs",
-        "fixtureSha256": "c28a347d68a4d44c8fa71a32367624c49f878b0f25c6671473058e60fb616cbc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dom",
           "from": "15.0.0",
@@ -26851,7 +26860,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from ^16.0.0-beta.5 to 17.0.0. Holding 16.14.0 is incompatible with the target, while 17.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from ^16.0.0-beta.5 to 17.0.0. Holding 16.14.0 is incompatible with the target, while 17.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, static rendering produces the same markup with HTML escaping.",
       "conditions": [
         "The workspace retains react at 16.14.0 or another version outside 17.0.0."
       ],
@@ -26865,12 +26874,12 @@
         {
           "name": "hold-excluded-version",
           "expected": "reject",
-          "fixtureAssertion": "assert.equal(semver.satisfies(range.before, range.b), false);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/9c7212ae6c6d0da9ce7eb6d076fef781ea18915f/fixtures/npm-github-transitions-batch-001/check.cjs",
-        "fixtureSha256": "c28a347d68a4d44c8fa71a32367624c49f878b0f25c6671473058e60fb616cbc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dom",
           "from": "16.0.0",
@@ -26897,7 +26906,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from 17.0.0 to ^18.0.0. Holding 17.0.0 is incompatible with the target, while 18.2.0 satisfies it.",
+      "summary": "The published peer range for react changes from 17.0.0 to ^18.0.0. Holding 17.0.0 is incompatible with the target, while 18.2.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, static rendering produces the same markup with HTML escaping.",
       "conditions": [
         "The workspace retains react at 17.0.0 or another version outside ^18.0.0."
       ],
@@ -26911,12 +26920,12 @@
         {
           "name": "hold-excluded-version",
           "expected": "reject",
-          "fixtureAssertion": "assert.equal(semver.satisfies(range.before, range.b), false);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/9c7212ae6c6d0da9ce7eb6d076fef781ea18915f/fixtures/npm-github-transitions-batch-001/check.cjs",
-        "fixtureSha256": "c28a347d68a4d44c8fa71a32367624c49f878b0f25c6671473058e60fb616cbc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dom",
           "from": "17.0.0",
@@ -26943,7 +26952,7 @@
         }
       ],
       "title": "Upgrade the package and its peer together",
-      "summary": "The published peer range for react changes from ^18.0.0 to ^19.0.0. Holding 18.2.0 is incompatible with the target, while 19.0.0 satisfies it.",
+      "summary": "The published peer range for react changes from ^18.0.0 to ^19.0.0. Holding 18.2.0 is incompatible with the target, while 19.0.0 satisfies it. The frozen npm fixture rejects the held peer with ERESOLVE. On the baseline and repaired dependencies, static rendering produces the same markup with HTML escaping.",
       "conditions": [
         "The workspace retains react at 18.2.0 or another version outside ^19.0.0."
       ],
@@ -26957,12 +26966,12 @@
         {
           "name": "hold-excluded-version",
           "expected": "reject",
-          "fixtureAssertion": "assert.equal(semver.satisfies(range.before, range.b), false);"
+          "fixtureAssertion": "lines.includes('code ERESOLVE') && lines.includes(found) && conflict"
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/9c7212ae6c6d0da9ce7eb6d076fef781ea18915f/fixtures/npm-github-transitions-batch-001/check.cjs",
-        "fixtureSha256": "c28a347d68a4d44c8fa71a32367624c49f878b0f25c6671473058e60fb616cbc",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/720b0cd1d811b86fc57bb5ce30062844f02b8558/fixtures/peer-migration-receipts/check.cjs",
+        "fixtureSha256": "d7a4c05b2ba92d10b25f2e778ee2c56254efd7571cae3702c903537de56370a8",
         "claim": {
           "package": "react-dom",
           "from": "18.0.0",
@@ -68045,7 +68054,8 @@
         "Keep config loading possible before credentials exist if generation precedes configuration. Verify the runtime adapter separately."
       ],
       "verification": [
-        "Validate the schema, generate the client and test the configured adapter against a controlled database before applying migrations."
+        "Validate the schema, generate the client and test the configured adapter against a controlled database before applying migrations.",
+        "With a retained SQLite row, migrate deploy rejected the held schema before changing migration history. The repaired config applied the next migration once, preserved the row and set its new default. A second deploy kept both history and data unchanged on Windows and Linux. Repeat against a disposable copy of the receiving database. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106"
       ],
       "negativeControls": [
         {
@@ -68092,7 +68102,8 @@
         "Keep custom messages and stable path fields that callers depend on."
       ],
       "verification": [
-        "Exercise valid and invalid requests. Verify the status, custom error message and field path."
+        "Exercise valid and invalid requests. Verify the status, custom error message and field path.",
+        "In the Express recipient, an invalid request changed from 422 to 500 with the held errors accessor, then returned 422 after reading issues. The v3 compatibility entrypoint of the same 4.6.7 package retained its original behavior. Malformed JSON and unrelated domain errors took separate paths. https://github.com/levencode-labs/deploom-npm/actions/runs/46301183830"
       ],
       "negativeControls": [
         {
@@ -68280,7 +68291,8 @@
         "Check metadata, layouts and route handlers for equivalent synchronous access."
       ],
       "verification": [
-        "Request a valid deep link with and without a query parameter. Confirm that an invalid ID still produces 404."
+        "Request a valid deep link with and without a query parameter. Confirm that an invalid ID still produces 404.",
+        "The Chromium 143 recipient checked server HTML, two hydrated counter clicks and a missing ID on Windows and Linux. Held synchronous access returned 404 on valid links; the repaired handler restored 200. Retained receipts include individual Next, React and React DOM tarball sizes and hashes for both versions. https://github.com/levencode-labs/deploom-npm/actions/runs/46298183774"
       ],
       "negativeControls": [
         {
@@ -68421,7 +68433,8 @@
         "If handlers read wildcard captures, check the new capture key and array representation."
       ],
       "verification": [
-        "Request the root, a nested miss and a known route. Compare the actual fallback response body as well as its status."
+        "Request the root, a nested miss and a known route. Compare the actual fallback response body as well as its status.",
+        "A router mounted at /api on Express 5.2.1 required /{*splat} to preserve the response body at the bare mount. Check the bare route, nested route, successful POST, malformed JSON and application error independently. The narrower /*splat silently selected the host fallback. https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106"
       ],
       "negativeControls": [
         {
@@ -70705,6 +70718,107 @@
           "package": "react-router-dom",
           "from": "6.30.3",
           "to": "7.18.4",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "tanstack-router-relative-search-layout",
+      "kind": "breaking-change",
+      "package": "@tanstack/react-router",
+      "fromMajor": 1,
+      "toMajor": 1,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "1.120.13",
+          "to": "1.121.34"
+        }
+      ],
+      "title": "Preserve static nested routes during parent-layout search updates",
+      "summary": "In the retained React application, changing only the router from 1.120.13 to 1.121.34 made a parent-layout useNavigate call with to: '.' move an active /post route to /. The exact explicit /post target restored the route and search in 1.121.34. The original relative call also passed on 1.124.2.",
+      "conditions": [
+        "The parent layout owns a search update on a currently active static nested /post route.",
+        "The handler uses a literal relative dot target and the current child route is part of the expected behavior."
+      ],
+      "actions": [
+        "For the tested static route, use the explicit /post target and retain the original search-field update.",
+        "Evaluate the upstream fixed release 1.124.2 with the same visible-route and history checks.",
+        "Confirm project-specific behavior for dynamic route parameters, loader paths and navigation contracts."
+      ],
+      "verification": [
+        "Run the full frozen recipient checks, including the nested route entry before changing search.",
+        "Compare the URL, memory history, search object and rendered child before the upgrade, on the held target, and after the repair.",
+        "Exercise the application's own route, back-navigation and search behavior in its supported client profiles."
+      ],
+      "negativeControls": [
+        {
+          "name": "held-dot-leaves-static-post",
+          "expected": "reject",
+          "fixtureAssertion": "assert.deepEqual(results.broken, regression, 'only the explicit pathname regression counts');"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a0ceb3cd31a89db64a33d033936e19f020f241e4/fixtures/tanstack-router-relative-navigation/check.cjs",
+        "fixtureSha256": "0d9bc7e25e5768e88ca9d4d1f9d03cf4af7ac7baab0b1f66a1432b3206e523a9",
+        "claim": {
+          "package": "@tanstack/react-router",
+          "from": "1.120.13",
+          "to": "1.121.34",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "nestjs11-reuse-dynamic-module-reference",
+      "kind": "breaking-change",
+      "package": "@nestjs/core",
+      "fromMajor": 10,
+      "toMajor": 11,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "10.4.20",
+          "to": "11.0.0"
+        }
+      ],
+      "title": "Preserve a singleton dynamic provider on NestJS 11",
+      "summary": "The exact NestJS 10.4.20 fixture deduplicates two equivalent dynamic module objects. The frozen 11.0.0 profile preserves both objects and creates two synthetic connections. Reusing the same dynamic module object restores one provider and the expected disposal behavior.",
+      "conditions": [
+        "Two feature modules independently call the same dynamic module factory with equivalent settings.",
+        "Both consumers are intended to share a single provider instance."
+      ],
+      "actions": [
+        "Create the dynamic module once for the shared configuration and import that object from each consuming module.",
+        "Keep independently configured providers in separate dynamic modules.",
+        "Align @nestjs/core and @nestjs/common in the qualified profile and use the receiving project's established configuration."
+      ],
+      "verification": [
+        "Run application-context startup, both consumer responses, provider identity and closure checks across the baseline, held, and repaired cases.",
+        "Keep distinctly configured providers as a separate control and test production lifecycle and resource ownership in the receiving application."
+      ],
+      "negativeControls": [
+        {
+          "name": "equivalent-settings-create-two-providers",
+          "expected": "reject",
+          "fixtureAssertion": "heldV11: duplicate"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a0ceb3cd31a89db64a33d033936e19f020f241e4/fixtures/nestjs11-dynamic-module-reference/check.cjs",
+        "fixtureSha256": "73bdf27cbcb762924c27cf896acdb127dad73bcb90c664adbd1c8ee7b7017b2c",
+        "claim": {
+          "package": "@nestjs/core",
+          "from": "10.4.20",
+          "to": "11.0.0",
           "check": "test",
           "outcome": "passed"
         }

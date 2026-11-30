@@ -102,12 +102,12 @@ class CoverageGenerationTests(unittest.TestCase):
 
     def test_retains_all_corpus_and_explicit_review_counts(self):
         prepared = self.first["states"]["prepared"]
-        self.assertEqual(1530, prepared["metrics"]["records"])
-        self.assertEqual(695, prepared["metrics"]["packages"])
-        self.assertEqual(1519, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(206, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(104, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1038, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual(1532, prepared["metrics"]["records"])
+        self.assertEqual(697, prepared["metrics"]["packages"])
+        self.assertEqual(1521, prepared["metrics"]["exactTransitions"])
+        self.assertEqual(228, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(107, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1109, self.first["provenance"]["retainedInputEntries"])
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
         for state in ("published", "local"):
@@ -126,6 +126,9 @@ class CoverageGenerationTests(unittest.TestCase):
         self.assertNotIn("Firefox", prepared["browsers"])
         evidence = self.first["qualificationEvidence"][0]
         self.assertEqual(10, evidence["verifiedLegs"])
+        for observation in evidence["observations"]:
+            self.assertNotIn("\\", observation["report"])
+            self.assertTrue((ROOT / observation["report"]).is_file())
         self.assertTrue(all(not item["browser"]["physicalDevice"] for item in evidence["observations"] if "browser" in item))
 
     def test_changed_input_and_missing_output_detect_staleness(self):
@@ -230,7 +233,7 @@ class SignedStateTests(unittest.TestCase):
                                  "CREATE TABLE shard(path TEXT PRIMARY KEY,data BLOB);")
                 db.execute("INSERT INTO edition VALUES(1,?,?,0)", ((source / "index.json").read_bytes(), (source / "index.sig").read_bytes()))
                 for item in (source / "shards").rglob("*.json"):
-                    db.execute("INSERT INTO shard VALUES(?,?)", (str(item.relative_to(source)), item.read_bytes()))
+                    db.execute("INSERT INTO shard VALUES(?,?)", (item.relative_to(source).as_posix(), item.read_bytes()))
         before = {str(path): path.read_bytes() for path in cache.iterdir()}
         with patch.object(socket, "create_connection", side_effect=AssertionError("Network is forbidden")):
             actual = coverage_map.local_snapshot(cache, self.rows)

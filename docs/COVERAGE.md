@@ -6,27 +6,27 @@ The prepared corpus does not establish publication or installation in a local cl
 
 | Metric | Count |
 | --- | ---: |
-| Records | 1530 |
-| Distinct recommendations | 1530 |
+| Records | 1532 |
+| Distinct recommendations | 1532 |
 | Merged records | 0 |
-| Packages | 695 |
-| Exact transitions | 1519 |
+| Packages | 697 |
+| Exact transitions | 1521 |
 
 ## Evidence levels
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| fixture-behavior | 206 | 206 |
+| fixture-behavior | 228 | 228 |
 | module-load | 124 | 124 |
 | source-inspection | 70 | 70 |
-| source-pinned-metadata | 1103 | 1103 |
+| source-pinned-metadata | 1083 | 1083 |
 | typecheck | 27 | 27 |
 
 ## Package managers
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| npm | 1528 | 1528 |
+| npm | 1530 | 1530 |
 | pnpm | 3 | 3 |
 | yarn | 3 | 3 |
 
@@ -40,7 +40,7 @@ Manager and evidence-level rows may overlap; do not sum them.
 | Windows | 5 | 5 |
 | Chromium | 2 | 2 |
 
-1525 records have no platform evidence in this map; 1528 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation; physical devices, Firefox, WebKit and macOS are not claimed.
+1527 records have no platform evidence in this map; 1530 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation; physical devices, Firefox, WebKit and macOS are not claimed.
 
 ## Data states
 
@@ -57,11 +57,11 @@ v2 and v3 represent one corpus and are never added together. Supplied signed exp
 Recommendations merge only when package, kind, exact transitions, manager support, verbatim conditions, ordered actions and verification match. Conditions preserve the joint-migration cohort. Titles, summaries and sources do not replace these fields. nodeRef and relative navigation remain distinct recommendations. Exact transition match, evidence level and applicability to your project are separate dimensions.
 
 - Identity: `recommendation-identity.v1`.
-- Trusted ancestor: `66bc76d933cc40459a6b152d179ac2a70ee32c32`.
-- Input set SHA-256: `c332678c0343c0667b5c046c5a3c15dfb476bfb4f4427d5d1b1ccb9f0cd68413`.
-- v2 corpus SHA-256: `bc89d4601eea4d2a57ba87124d147c6c11ab64ed5b89bff996b438a218d520b8`.
-- v3 corpus SHA-256: `1ce0090f5c0479389be7cc9efb4eaa59a0e5ea3cfe3001fcb9b7a40d479c8992`.
-- Reviewed sources: 104; retained input entries: 1038.
+- Trusted ancestor: `7c1ad7870eb5d81f70e2b5aed7f5666a44d25317`.
+- Input set SHA-256: `09a5e30b9bbde63dc6306b6b1a37459c03259f9b8ce9823f9bf61bb9213608d5`.
+- v2 corpus SHA-256: `56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073`.
+- v3 corpus SHA-256: `14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8`.
+- Reviewed sources: 107; retained input entries: 1109.
 
 - [Qualification run 46162323251](https://github.com/levencode-labs/deploom-npm/actions/runs/46162323251): 10 verified legs; `13ae70989bccd4db68ed1cad5df18846b903f77e5234c4f1f9ad6c72e4877fa9`.
 
