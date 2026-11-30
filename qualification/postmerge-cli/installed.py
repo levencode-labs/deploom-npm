@@ -17,13 +17,21 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
+KNOWLEDGE_PROBE = __name__ == '__main__' and len(sys.argv) == 3 and sys.argv[1] == 'knowledge'
+# The installed knowledge probe runs with -I and has no host staging modules.
+if not KNOWLEDGE_PROBE:
+    from stage import (
+        CORE_HEAD as EXPECTED_CORE,
+        MCP_VERSION as CANDIDATE_MCP,
+        NPM_VERSION as CANDIDATE,
+        PREVIOUS,
+    )
+
 ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = os.name == "nt"
 NODE = Path(shutil.which("node") or "node").resolve()
 NPM = NODE.parent / "node_modules/npm/bin/npm-cli.js" if WINDOWS else Path(shutil.which("npm") or "npm").resolve()
-PREVIOUS, CANDIDATE = "0.2.31", "0.2.32"
-PREVIOUS_MCP, CANDIDATE_MCP = "0.2.34", "0.2.35"
-EXPECTED_CORE = "ce9c95886b936c48373ae3e9dfb6f262accde947"
+PREVIOUS_MCP = "0.2.34"
 
 
 def same(given, expected, field):
@@ -264,7 +272,7 @@ def lifecycle(previous, candidate, work, report):
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == "knowledge":
+    if KNOWLEDGE_PROBE:
         print(json.dumps(asyncio.run(read_knowledge(Path(sys.argv[2])))))
         return
     parser = argparse.ArgumentParser(description=__doc__)

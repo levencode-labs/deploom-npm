@@ -2,6 +2,8 @@
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -51,6 +53,22 @@ class StagingTests(unittest.TestCase):
             with patch.object(stage, "public_document", return_value={"version": "0.2.32"}), self.assertRaisesRegex(ValueError, "occupied"):
                 stage.registry(dest)
             self.assertFalse(dest.exists())
+
+    def test_isolated_knowledge_entry_can_run_without_host_staging_imports(self):
+        script = Path(__file__).with_name('installed.py')
+        program = '''import asyncio, runpy, sys
+script = sys.argv[1]
+sys.argv[:] = [script, 'knowledge', 'synthetic-launcher']
+def enter_probe(coroutine):
+    coroutine.close()
+    return {'probeEntered': True}
+asyncio.run = enter_probe
+runpy.run_path(script, run_name='__main__')
+'''
+        result = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(script)],
+                                capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {'probeEntered': True})
 
     def test_unbound_zip_and_wheel_cannot_create_staging_directory(self):
         with tempfile.TemporaryDirectory() as temp:

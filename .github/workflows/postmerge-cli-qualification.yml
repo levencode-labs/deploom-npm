@@ -44,7 +44,7 @@ jobs:
           python3 qualification/postmerge-cli/stage.py artifact-metadata
           curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
             --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15322542182/zip \
+            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15336900967/zip \
             --output "$RUNNER_TEMP/mcp.zip"
           python3 qualification/postmerge-cli/stage.py extract "$RUNNER_TEMP/mcp.zip" "$RUNNER_TEMP/mcp"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -229,10 +229,12 @@ jobs:
           New-Item -ItemType Directory -Path $output | Out-Null
           $stage = Join-Path $env:RUNNER_TEMP 'stage'
           $wheel = Join-Path $inputRoot 'qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl'
-          $wheelHash = 'bbb4cb18249ce4c27aa230be9d27eef7a1751e16cffd3458c854703e109359af'
           python -B qualification/postmerge-cli/stage.py stage $wheel (Join-Path $inputRoot 'qualification-npm-registry/npm-registry.json') $stage
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Copy-Item -LiteralPath (Join-Path $stage 'stage-identity.json') -Destination $output
+          $identity = Join-Path $stage 'stage-identity.json'
+          $wheelHash = (Get-Content -LiteralPath $identity -Raw | ConvertFrom-Json).wheelSha256
+          if ($wheelHash -cnotmatch '^[0-9a-f]{64}$') { throw 'Verified wheel digest missing from stage identity' }
+          Copy-Item -LiteralPath $identity -Destination $output
           $house = Join-Path $env:RUNNER_TEMP 'wheelhouse'
           python -B ci/fetch_inputs.py $house
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
