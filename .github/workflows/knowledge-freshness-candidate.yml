@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      CANDIDATE_MCP: 5a75b4c163c509693d78fba98c916a7fd34f508e
-      CANDIDATE_CORE: 012ebb579eeaa7d40de340f8ec3d99f4310b0a21
+      CANDIDATE_MCP: 0ff43ef1fcf4fdd050c75139c83bb3d633842dc2
+      CANDIDATE_CORE: 725cce877300630f1ebf1d4fb4402bbc1687c168
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
