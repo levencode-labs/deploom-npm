@@ -3,7 +3,7 @@
   "packages": [
     {
       "package": "typescript",
-      "nextCase": "Expand the retained [6.0.2 \u2192 7.0.2 typecheck](https://github.com/levencode-labs/deploom-npm/blob/62b0c9eee41f4a80901b393fa7fd8a53bfe78e6c/fixtures/typescript-csv-transitions/check.cjs) with a pinned consuming project and runtime alias resolution"
+      "nextCase": "Apply the compiler migration to a pinned complete workspace, including package exports, real build scripts and incremental Node/browser consumers"
     },
     {
       "package": "react",
@@ -35,11 +35,11 @@
     },
     {
       "package": "vue",
-      "nextCase": "2 \u2192 3 with a real application API or config change"
+      "nextCase": "Migrate a pinned Vue 2 application with its router, store and component ecosystem; add hydration and lifecycle cases"
     },
     {
       "package": "@angular/core",
-      "nextCase": "21 \u2192 22 on actual CLI, Node.js and TypeScript pins"
+      "nextCase": "Replay an actual indexed Angular application with its builder configuration, templates, RxJS usage and integration tests"
     },
     {
       "package": "prettier",
@@ -55,7 +55,7 @@
     },
     {
       "package": "@testing-library/react",
-      "nextCase": "15 \u2192 16 and the explicit DOM Testing Library peer"
+      "nextCase": "Qualify the explicit DOM peer across real Vitest/Jest consumers and Yarn PnP/pnpm peer policies with React 19"
     },
     {
       "package": "zod",
@@ -67,7 +67,7 @@
     },
     {
       "package": "@testing-library/jest-dom",
-      "nextCase": "6 \u2192 7 when the pinned runner or matcher types change"
+      "nextCase": "Extend the real DOM contract to Vitest, matcher type declarations and a pinned receiving test suite"
     },
     {
       "package": "date-fns",
@@ -91,15 +91,15 @@
     },
     {
       "package": "@vitejs/plugin-react",
-      "nextCase": "5 \u2192 6 with an existing Babel customization"
+      "nextCase": "Replay a pinned indexed React application with its full Babel plugin pipeline, Fast Refresh and production source maps"
     },
     {
       "package": "react-i18next",
-      "nextCase": "16 \u2192 17 with an actual consumer and its i18next peer"
+      "nextCase": "Verify explicit and generated Trans keys across complete locale catalogs, pluralization and client hydration"
     },
     {
       "package": "@babel/core",
-      "nextCase": "7 \u2192 8 transformations with the consuming project\u2019s pinned plug-ins and output assertions"
+      "nextCase": "Replay the pinned consumer plugin and preset graph, checking source maps, helpers and emitted runtime behavior"
     },
     {
       "package": "@tanstack/react-query",
@@ -111,7 +111,7 @@
     },
     {
       "package": "webpack",
-      "nextCase": "4 \u2192 5 for a current webpack 4 consumer, preferably a loader or asset case"
+      "nextCase": "Migrate a pinned webpack 4 application with its loader/plugin graph, chunks, CSS and deployed asset paths"
     },
     {
       "package": "storybook",

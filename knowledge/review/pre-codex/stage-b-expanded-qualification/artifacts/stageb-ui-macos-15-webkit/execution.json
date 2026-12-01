@@ -1,0 +1,298 @@
+{
+  "schema": 2,
+  "fixture": "stageb-react-ui",
+  "status": "passed",
+  "outcome": "passed",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "browser": "webkit",
+  "keyboardNavigation": {
+    "scope": "application",
+    "domain": "org.webkit.Playwright",
+    "key": "AppleKeyboardUIMode",
+    "value": 2,
+    "observation": "defaults-read"
+  },
+  "tools": {
+    "playwright": "1.56.1",
+    "esbuild": "0.25.10",
+    "browser": "26.0",
+    "browserDistribution": "webkit",
+    "browserRevision": "2215",
+    "browserBinarySha256": "e91c7a44fe0b4f1feea6ca62efea226ca19dcae9c6edb4835257acc4a88de3b9",
+    "browserLaunchFileSha256": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b"
+  },
+  "packages": {
+    "before": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "react-router-dom": "6.30.3",
+      "react-transition-group": "4.4.5"
+    },
+    "after": {
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "react-router-dom": "7.18.4",
+      "react-transition-group": "4.4.5"
+    }
+  },
+  "inputs": [
+    {
+      "path": "check.cjs",
+      "bytes": 15707,
+      "sha256": "77b7553b8d21cae0d4cb325e00877ca53f6157c9bf2a5120f090e8329d8d3c1b"
+    },
+    {
+      "path": "diagnostics.cjs",
+      "bytes": 5447,
+      "sha256": "5e7024e222738941e72956a3dcfaf60ac6c1542de487a91e4e655e20b80a72ed"
+    },
+    {
+      "path": "app.jsx",
+      "bytes": 3460,
+      "sha256": "0ecaaaf2b715b181e52031f3af8b461f355890d1ce134d8d18c4f48772a999ff"
+    },
+    {
+      "path": "style.css",
+      "bytes": 1164,
+      "sha256": "f54f31773c3e48e3a59f7e5d0971f3811f1fb15ea49723c0f83014a20dbd476a"
+    },
+    {
+      "path": "package.json",
+      "bytes": 258,
+      "sha256": "b837c670ff38446f33d12e484fb80f3df0e3a8f1e5c7c7dfb3b1d177846b1b93"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 16177,
+      "sha256": "2d6975e4226dd8049d66a7687df4f98c635ef4ab08c301a434bd7528d65d82d7"
+    },
+    {
+      "path": "before/package.json",
+      "bytes": 324,
+      "sha256": "1ad81497ff9519a19cf2805d23c46d425755f4f7fed1e01437def63e15b078b9"
+    },
+    {
+      "path": "before/package-lock.json",
+      "bytes": 6476,
+      "sha256": "fa22a83d91a99e8efe685880ffad0facc329d3f7ef5997b256c3cedd604d416d"
+    },
+    {
+      "path": "after/package.json",
+      "bytes": 323,
+      "sha256": "8ed958199064877bd4dde73b6754bd536a883d0dff0d6b2c4bb0b6e34d2b6211"
+    },
+    {
+      "path": "after/package-lock.json",
+      "bytes": 6817,
+      "sha256": "40bed7cd7f34f7be3ffee2163f5fa424a895d7f66374e2545d03058027680d45"
+    }
+  ],
+  "bundleSha256": {
+    "before": "3dca12521de90eb4dbe30ad39cb81a203052fef2e05605d3a45789dbf8d2369f",
+    "after": "daf9f49e37576b5c83dff81009b67df919818b41518d65df2a101e6f0106ce52"
+  },
+  "claims": [
+    {
+      "package": "react-dom",
+      "from": "18.3.1",
+      "to": "19.3.0",
+      "check": "test",
+      "outcome": "passed"
+    },
+    {
+      "package": "react-router-dom",
+      "from": "6.30.3",
+      "to": "7.18.4",
+      "check": "test",
+      "outcome": "passed"
+    }
+  ],
+  "results": [
+    {
+      "variant": "baseline",
+      "viewport": "desktop",
+      "settings": {
+        "nodeRef": false,
+        "splitRoute": false
+      },
+      "relativeHref": "/dashboard/reports",
+      "absoluteHref": "/dashboard/reports",
+      "navigation": "sibling-route-and-back-passed",
+      "absoluteControl": "passed",
+      "screenshot": {
+        "path": "screenshots/baseline-desktop.png",
+        "sha256": "25298ce9f4014740f529100b57dfca0f66eb4cb2fce80a85a4973079e426ae84"
+      },
+      "transition": "two-enter-exit-cycles-passed",
+      "focusReturn": "open-button-after-each-exit",
+      "events": [
+        {
+          "name": "enter",
+          "firstArgument": "element",
+          "refMatches": null
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        },
+        {
+          "name": "enter",
+          "firstArgument": "element",
+          "refMatches": null
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        }
+      ],
+      "boundaryErrors": [],
+      "keyboardInputAndTabOrder": "passed",
+      "horizontalOverflow": false,
+      "externalRequests": 0
+    },
+    {
+      "variant": "upgraded-unfixed",
+      "viewport": "desktop",
+      "settings": {
+        "nodeRef": false,
+        "splitRoute": false
+      },
+      "relativeHref": "/dashboard/team/reports",
+      "absoluteHref": "/dashboard/reports",
+      "navigation": "wrong-relative-path-confirmed",
+      "absoluteControl": "passed",
+      "transitionError": "import_react_dom.default.findDOMNode is not a function. (In 'import_react_dom.default.findDOMNode(this)', 'import_react_dom.default.findDOMNode' is undefined)",
+      "transition": "removed-findDOMNode-failure-confirmed",
+      "events": [],
+      "boundaryErrors": [
+        "import_react_dom.default.findDOMNode is not a function. (In 'import_react_dom.default.findDOMNode(this)', 'import_react_dom.default.findDOMNode' is undefined)"
+      ],
+      "keyboardInputAndTabOrder": "passed",
+      "horizontalOverflow": false,
+      "externalRequests": 0
+    },
+    {
+      "variant": "transition-fix-only",
+      "viewport": "desktop",
+      "settings": {
+        "nodeRef": true,
+        "splitRoute": false
+      },
+      "relativeHref": "/dashboard/team/reports",
+      "absoluteHref": "/dashboard/reports",
+      "navigation": "wrong-relative-path-confirmed",
+      "absoluteControl": "passed",
+      "screenshot": {
+        "path": "screenshots/transition-fix-only-desktop.png",
+        "sha256": "59a6586d9da7e7c4565c819efd6069106b126a60ffcd98493a1ec2042379269e"
+      },
+      "transition": "two-enter-exit-cycles-passed",
+      "focusReturn": "open-button-after-each-exit",
+      "events": [
+        {
+          "name": "enter",
+          "firstArgument": false,
+          "refMatches": true
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        },
+        {
+          "name": "enter",
+          "firstArgument": false,
+          "refMatches": true
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        }
+      ],
+      "boundaryErrors": [],
+      "keyboardInputAndTabOrder": "passed",
+      "horizontalOverflow": false,
+      "externalRequests": 0
+    },
+    {
+      "variant": "route-fix-only",
+      "viewport": "desktop",
+      "settings": {
+        "nodeRef": false,
+        "splitRoute": true
+      },
+      "relativeHref": "/dashboard/reports",
+      "absoluteHref": "/dashboard/reports",
+      "navigation": "sibling-route-and-back-passed",
+      "absoluteControl": "passed",
+      "transitionError": "import_react_dom.default.findDOMNode is not a function. (In 'import_react_dom.default.findDOMNode(this)', 'import_react_dom.default.findDOMNode' is undefined)",
+      "transition": "removed-findDOMNode-failure-confirmed",
+      "events": [],
+      "boundaryErrors": [
+        "import_react_dom.default.findDOMNode is not a function. (In 'import_react_dom.default.findDOMNode(this)', 'import_react_dom.default.findDOMNode' is undefined)"
+      ],
+      "keyboardInputAndTabOrder": "passed",
+      "horizontalOverflow": false,
+      "externalRequests": 0
+    },
+    {
+      "variant": "both-fixes",
+      "viewport": "desktop",
+      "settings": {
+        "nodeRef": true,
+        "splitRoute": true
+      },
+      "relativeHref": "/dashboard/reports",
+      "absoluteHref": "/dashboard/reports",
+      "navigation": "sibling-route-and-back-passed",
+      "absoluteControl": "passed",
+      "screenshot": {
+        "path": "screenshots/both-fixes-desktop.png",
+        "sha256": "59a6586d9da7e7c4565c819efd6069106b126a60ffcd98493a1ec2042379269e"
+      },
+      "transition": "two-enter-exit-cycles-passed",
+      "focusReturn": "open-button-after-each-exit",
+      "events": [
+        {
+          "name": "enter",
+          "firstArgument": false,
+          "refMatches": true
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        },
+        {
+          "name": "enter",
+          "firstArgument": false,
+          "refMatches": true
+        },
+        {
+          "name": "entered"
+        },
+        {
+          "name": "exited"
+        }
+      ],
+      "boundaryErrors": [],
+      "keyboardInputAndTabOrder": "passed",
+      "horizontalOverflow": false,
+      "externalRequests": 0
+    }
+  ],
+  "limitations": [
+    "Synthetic application, not recipient-project acceptance.",
+    "Desktop only; Playwright WebKit is not a Safari or physical-device qualification."
+  ]
+}

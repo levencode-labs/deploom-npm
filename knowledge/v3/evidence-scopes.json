@@ -19551,7 +19551,7 @@
       ]
     },
     {
-      "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-package-managers/check.cjs",
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-package-managers/check.cjs",
       "fixtureSha256": "da1439f85b88a5f4523c664347c91331038baab0177be8c286e7fdbbc1307804",
       "inputRoots": [
         "fixtures/stageb-package-managers"
@@ -19701,7 +19701,7 @@
       "records": [
         {
           "id": "stageb-prettier3-async-package-managers",
-          "recordSha256": "842cdd1889b67c375f07a663f3c97e58cb6bb0554bb01c09dfd0b21836858689",
+          "recordSha256": "710adb35e935f556817f3a551cfc60b0702f56ea67baa775dbafc59d47eea47c",
           "level": "fixture-behavior",
           "basis": {
             "path": "fixtures/stageb-package-managers/runner.cjs",
@@ -19710,7 +19710,7 @@
         },
         {
           "id": "stageb-zod4-issues-package-managers",
-          "recordSha256": "a266cc6fabb69aaefcd0e380e04c5a98e296e4a9edee5db50a543aee19ae2b84",
+          "recordSha256": "74874de93dfe4b2e3b851b7de66bf2fa86bbc181504e8ed75f5a557de6a635a9",
           "level": "fixture-behavior",
           "basis": {
             "path": "fixtures/stageb-package-managers/runner.cjs",
@@ -19720,26 +19720,26 @@
       ]
     },
     {
-      "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-typescript-workspaces/check.cjs",
-      "fixtureSha256": "c0809fb7d156b41f9357a5dcc68162c909d2cc759d261e20d8aaed62a5dbc1ad",
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-typescript-workspaces/check.cjs",
+      "fixtureSha256": "cfe8249372d09143be3c17f5fec55a79b42157f05a452f9f3adac56e90cf3fc3",
       "inputRoots": [
         "fixtures/stageb-typescript-workspaces"
       ],
       "inputs": [
         {
           "path": "fixtures/stageb-typescript-workspaces/README.md",
-          "bytes": 5871,
-          "sha256": "c63a8d209b8a8c3ad64ac524becde35753df80519197a57e4e601e6e1605d45b"
+          "bytes": 6736,
+          "sha256": "a255b95ca0949189673d6dbedf04f2de1d445655d4c2bad7941d4d5d70f1e110"
         },
         {
           "path": "fixtures/stageb-typescript-workspaces/check.cjs",
-          "bytes": 11927,
-          "sha256": "c0809fb7d156b41f9357a5dcc68162c909d2cc759d261e20d8aaed62a5dbc1ad"
+          "bytes": 14391,
+          "sha256": "cfe8249372d09143be3c17f5fec55a79b42157f05a452f9f3adac56e90cf3fc3"
         },
         {
           "path": "fixtures/stageb-typescript-workspaces/evidence.json",
           "bytes": 245,
-          "sha256": "dd67a18a86b32619e81814eb7942d238439c9af1279adefbc0e83c3bc2508f06"
+          "sha256": "95589ee930df6eb3a3c21b3f31d102795ec57c3a271a1427c4fc2bc9d82d07f3"
         },
         {
           "path": "fixtures/stageb-typescript-workspaces/observed/linux-x64.json",
@@ -19755,6 +19755,26 @@
           "path": "fixtures/stageb-typescript-workspaces/package.json",
           "bytes": 351,
           "sha256": "d6f96848bb665b00df5124cfc4edd9cf9f57edfa76c2d57b825ba3e136286982"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/tools/package-lock.json",
+          "bytes": 47287,
+          "sha256": "1fc22a58a5c2349d89398601b849b28cb710262c8931537a31462c7bfc1cada4"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/tools/package.json",
+          "bytes": 233,
+          "sha256": "93725e27fb2ee974dcb0accc7d7acf8b4d8c800fdb1725ef235e9d8a76db9bb5"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/workspace/.npmrc",
+          "bytes": 137,
+          "sha256": "38d631f4826c6bfe1476182c5a5b80d541f39067f9fc4a6ee6724a5c521dfcd5"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/workspace/.yarnrc.yml",
+          "bytes": 177,
+          "sha256": "60b1a349f10a9ad14d4630ba45463687501314c169572e7ada99890a69aef7a9"
         },
         {
           "path": "fixtures/stageb-typescript-workspaces/workspace/package-lock.json",
@@ -19812,6 +19832,16 @@
           "sha256": "2812907c9f3efd6b69b582e3cefbedb962fe6b1526eaa15466a2c8f035ba0cc2"
         },
         {
+          "path": "fixtures/stageb-typescript-workspaces/workspace/pnpm-lock.yaml",
+          "bytes": 492,
+          "sha256": "321a5eada344b0f947844dda5241630bf6b9099282b8b20873757eb0bfe5d255"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/workspace/pnpm-workspace.yaml",
+          "bytes": 53,
+          "sha256": "1f00d1fd4db99b66f11b7d9feb95bab1fa0648ad43f8b41c9971be73a4ac8618"
+        },
+        {
           "path": "fixtures/stageb-typescript-workspaces/workspace/tsconfig.base.json",
           "bytes": 468,
           "sha256": "1f2ed97242f31174205656bd93112fc6b2e130550275d8aa5796d22bab9c676c"
@@ -19820,12 +19850,17 @@
           "path": "fixtures/stageb-typescript-workspaces/workspace/tsconfig.json",
           "bytes": 68,
           "sha256": "3abcc7d7773fa044983a1e09565f3361b7815fef9d2c3723504bd6329cb0de3e"
+        },
+        {
+          "path": "fixtures/stageb-typescript-workspaces/workspace/yarn.lock",
+          "bytes": 1139,
+          "sha256": "af2be7ed6dbe38a8bf4ffa66b6c8b543bb854f8aed03389ac746e0b34d2a5f73"
         }
       ],
       "records": [
         {
           "id": "stageb-typescript6-composite-workspace",
-          "recordSha256": "2d3fc3352bca54beb4838ed13558971d55907f969f74de3ab4bd66d8d142ec06",
+          "recordSha256": "845267b785ebd5ef295cc6412b2f1c3872b4b53f5e1dc84cb21ba578be08f731",
           "level": "fixture-behavior",
           "basis": {
             "path": "fixtures/stageb-typescript-workspaces/check.cjs",
@@ -19835,8 +19870,8 @@
       ]
     },
     {
-      "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-react-ui/check.cjs",
-      "fixtureSha256": "ba4a7f1a7f736f28cd65e35063f3996e4349afad990a10626ef2bcf164280a11",
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-react-ui/check.cjs",
+      "fixtureSha256": "77b7553b8d21cae0d4cb325e00877ca53f6157c9bf2a5120f090e8329d8d3c1b",
       "inputRoots": [
         "fixtures/stageb-react-ui"
       ],
@@ -19853,8 +19888,8 @@
         },
         {
           "path": "fixtures/stageb-react-ui/README.md",
-          "bytes": 5400,
-          "sha256": "95ed63471227b1bde8aa19df7265d7cf8ebd276d6c5c76fbf7b405decd96bf4e"
+          "bytes": 6634,
+          "sha256": "9ecf3a285eb82b7a8f0c8f9ea99a140c5df69cd7576c42c6e43db7d50f774205"
         },
         {
           "path": "fixtures/stageb-react-ui/after/package-lock.json",
@@ -19883,13 +19918,18 @@
         },
         {
           "path": "fixtures/stageb-react-ui/check.cjs",
-          "bytes": 13195,
-          "sha256": "ba4a7f1a7f736f28cd65e35063f3996e4349afad990a10626ef2bcf164280a11"
+          "bytes": 15707,
+          "sha256": "77b7553b8d21cae0d4cb325e00877ca53f6157c9bf2a5120f090e8329d8d3c1b"
+        },
+        {
+          "path": "fixtures/stageb-react-ui/diagnostics.cjs",
+          "bytes": 5447,
+          "sha256": "5e7024e222738941e72956a3dcfaf60ac6c1542de487a91e4e655e20b80a72ed"
         },
         {
           "path": "fixtures/stageb-react-ui/evidence.json",
           "bytes": 391,
-          "sha256": "ec19012cc3121414a1f2e3700a51ae7bbe8fff10110ce8af0a8d6e265c0bb131"
+          "sha256": "a18ec4edda8de70bb6482fb10304a3d6564e5694bbae69894c6bb11b7b05d82a"
         },
         {
           "path": "fixtures/stageb-react-ui/package-lock.json",
@@ -19910,7 +19950,7 @@
       "records": [
         {
           "id": "stageb-react-dom19-coupled-browser-transition",
-          "recordSha256": "f892f88c6f4bfc11064498ce62c91465d71c56546d8ffab48e3f6404820405e5",
+          "recordSha256": "b5b1ea856afb518481d62ccd7047f2488fd1f61ff383cf2f67b308df215c8fec",
           "level": "fixture-behavior",
           "basis": {
             "path": "fixtures/stageb-react-ui/check.cjs",
@@ -19919,11 +19959,11 @@
         },
         {
           "id": "stageb-react-router7-coupled-browser-splat",
-          "recordSha256": "2799d19ea094e4f5baad48d0b12180c6f9fed6a3776fe5a6aac5acf09334a27f",
+          "recordSha256": "77d82c4ceb1d9ecd47d0c8952684320ffc342fe1d13723581d578ef1c66d1979",
           "level": "fixture-behavior",
           "basis": {
             "path": "fixtures/stageb-react-ui/check.cjs",
-            "contains": "await page.getByTestId('reports-relative').click();\n    await waitLocation(page, origin, observed.relativeHref);\n    assert.equal(await page.getByTestId('route-title').textContent(), item.badRoute ? 'Team page' : 'Reports page');"
+            "contains": "assert.equal(await page.getByTestId('route-title').textContent(), item.badRoute ? 'Team page' : 'Reports page');"
           }
         }
       ]
@@ -20510,6 +20550,378 @@
           "basis": {
             "path": "fixtures/nestjs11-dynamic-module-reference/check.cjs",
             "contains": "heldV11: duplicate"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+      "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+      "inputRoots": [
+        "fixtures/precodex-major-contracts"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/precodex-major-contracts/.gitignore",
+          "bytes": 49,
+          "sha256": "4b105d5bfbb27e0ee34677a3b0011a0b9e2ed6566363b9d058e5adeedfb0cdaf"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/README.md",
+          "bytes": 7149,
+          "sha256": "168d5b2f710454168b345668a256d3bbbab3f0b08377fea370bcf350dadd27ae"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/angular-after/package-lock.json",
+          "bytes": 188710,
+          "sha256": "b64991376abcd108f15b5474eefe0dc7dae0a1e8f5156a7a78906ef452ac5b92"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/angular-after/package.json",
+          "bytes": 425,
+          "sha256": "6f25adcb021d6610cd46f506eb3bb653a0a9a576533cee05124a2c6e09f132f0"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/angular-before/package-lock.json",
+          "bytes": 255807,
+          "sha256": "1ca7598b6846ae3615b2fbb407d8dad0f4e493be612dd932e7b024eb68f476fe"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/angular-before/package.json",
+          "bytes": 433,
+          "sha256": "ce6cd007cef1f26b0152bc4287fe5c513c1c66888d5b8534c8e46672001b2fac"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/angular.cjs",
+          "bytes": 4452,
+          "sha256": "d232d109477af2edbf98c17c921f329beb802dd603c2ef5dbbda94a91dc31bd3"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/babel-after/package-lock.json",
+          "bytes": 21798,
+          "sha256": "9cb133324bd0eab97b99ff8fc865e36cfaca1a0ffed548ed6a42c7721ec450a6"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/babel-after/package.json",
+          "bytes": 251,
+          "sha256": "17781d0d30fd7ec88299b4d92d4843213a397f46c3f993e648a1db632fadc577"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/babel-before/package-lock.json",
+          "bytes": 17564,
+          "sha256": "f96c4db1f53b1829e539286bbe6a2456a5f904f96e9b8039fd40ab1d67bf618e"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/babel-before/package.json",
+          "bytes": 252,
+          "sha256": "a968e267d0c89e5dfdb7eec968ce881b22a0b41c7b58b4a557c2323fdff1a165"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/babel.cjs",
+          "bytes": 2743,
+          "sha256": "25eb876a0cfa962344f04480f3466c4f4ec3ff5a753fcf75159973749c922704"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/cases.json",
+          "bytes": 1421,
+          "sha256": "4f718522316b0046c34fc0654ee2097175919896c4ade89bc9f0ed87405a9000"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/check.cjs",
+          "bytes": 4579,
+          "sha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/common.cjs",
+          "bytes": 4698,
+          "sha256": "5419cb80f16cf20d537734837a1d43519a16eaf416d367383042f98ce382c183"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/consumer-pins.json",
+          "bytes": 18943,
+          "sha256": "b110191f25547274e062180a0a6c05bc0bd2f025fbec0bc1a8801f8fc79ebd6f"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/evidence.json",
+          "bytes": 1389,
+          "sha256": "09325c626059cb6cb721290becee5988bbc83c5de5a8ca496d6d81885ed25348"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/i18next-after/package-lock.json",
+          "bytes": 5115,
+          "sha256": "6415b732912fe461d992461da00bba1ae9ca2e6e0a3ba8322ee940e707bab7d7"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/i18next-after/package.json",
+          "bytes": 219,
+          "sha256": "e9a99e13452fd8736987cba582bfbd56d98ad41b86b0a85b77c6582e3168b00d"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/i18next-before/package-lock.json",
+          "bytes": 5457,
+          "sha256": "47cee95e7f7f35da5cd1a2c4c16b3dd6a9bfa8162bac35a1a76a04a622f73a60"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/i18next-before/package.json",
+          "bytes": 219,
+          "sha256": "a7a3f1deb92ba4a1f09698521f22c0a761468577963e27366a3304d9d5cb2fbb"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/i18next.cjs",
+          "bytes": 1656,
+          "sha256": "a1080c4529c637a3ebbada3aca0629e6e8d984450e80f1a3bbd70ddb99190b6c"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/jest-dom-after/package-lock.json",
+          "bytes": 169917,
+          "sha256": "359c00181b3c135864a29948083b4ca0f53beee5afffa05b9007e01ae8f873da"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/jest-dom-after/package.json",
+          "bytes": 217,
+          "sha256": "346018229cb24de6deba26dea72758ff80adcf2862b184e89809cfcfeaacfb48"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/jest-dom-before/package-lock.json",
+          "bytes": 228324,
+          "sha256": "527f4be41ef7e9fd7e9f6b8be701e080cc6300d2915f1924dbaaf5f6bba8da78"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/jest-dom-before/package.json",
+          "bytes": 219,
+          "sha256": "d1790f25a0c2b2dc5efcc790e9a63313258baed2e175a3a107d37d23db24cdb4"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/jest-dom.cjs",
+          "bytes": 2086,
+          "sha256": "d873ab7568cc8e67a84b3f61204b3d6c36d9d2ddc1911f0b531cb6bad6df8c4b"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-after/package-lock.json",
+          "bytes": 10075,
+          "sha256": "393d66460b51a10edda951bd752b96c2bd70afe3ad9d508edcc241e4c816b69d"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-after/package.json",
+          "bytes": 313,
+          "sha256": "f82be8b53c8cf6e8ac874bda28e0cf938c3a14fba0dfa32e02ac8b2303a92ef8"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-before/package-lock.json",
+          "bytes": 9923,
+          "sha256": "46c2918e5833b39cc43271d51e882fe55933ae936a4dceef2bab731bb5a13ce1"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-before/package.json",
+          "bytes": 276,
+          "sha256": "e1dc32c217f0a5f7911103bbb4f61ddee9ccec7f108aa180612612b51771e455"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-held/package-lock.json",
+          "bytes": 10291,
+          "sha256": "7894e9342ad80c38dd8701c6eb24bc61f3dd6641f4847196bbe78690ec1f5ee9"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library-held/package.json",
+          "bytes": 274,
+          "sha256": "6366efa3a5f82430339fa1769fbcf97cbb6805fc91e335ad67a2f2665f2737ba"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/testing-library.cjs",
+          "bytes": 2340,
+          "sha256": "b62e39eae3c94904eec3e0414726aa167c45d70876ef98bf88f555e1658a13ef"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/tools/package-lock.json",
+          "bytes": 41837,
+          "sha256": "c48f6616df75837cee42d629246e852bb03eed0febde3f544a7176b8db2cdd2f"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/tools/package.json",
+          "bytes": 181,
+          "sha256": "0c1438d55a147272e7728f7fe34a55e72dd5b66534ad9de4731c9b1b64395bbd"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/typescript-after/package-lock.json",
+          "bytes": 12138,
+          "sha256": "1c860bf8cf3948f221a67f9f8bec80ca570df92c3a370f94c2273178cf4c506e"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/typescript-after/package.json",
+          "bytes": 142,
+          "sha256": "4a0f30da7c149f286b78f4e9ff870f3961aa619cc6b81220886fecb6eb347b98"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/typescript-before/package-lock.json",
+          "bytes": 729,
+          "sha256": "571298c9d6f5df853581d336635aa23c7f3869e0478a8a581b11a92e281ced0c"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/typescript-before/package.json",
+          "bytes": 143,
+          "sha256": "180773fcde8f99949888969d2ad59dc04818d390fb3f4f1fce2f663ea23aa8b5"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/typescript.cjs",
+          "bytes": 5252,
+          "sha256": "9335d197f0821027eaae8317d519170fbb0b46db85432a6a0f02d9969d170d28"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vite-react-after/package-lock.json",
+          "bytes": 61045,
+          "sha256": "ed9dc16fbd4becabdaaf817f8680595b88e343fcf6cb5aa33c72f07bf0202f62"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vite-react-after/package.json",
+          "bytes": 291,
+          "sha256": "d8e6ec55508e5b7da248d75bb4220cac48cdfd705a51de35001684a885b83c45"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vite-react-before/package-lock.json",
+          "bytes": 58570,
+          "sha256": "292d0f4245fe6bdc32e1833e48c767e7c0727c0785ae50127498ab46e9e68329"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vite-react-before/package.json",
+          "bytes": 253,
+          "sha256": "251d448d77496b8ceef94da05f5e61204ac95f18140fe5d47c16f18e774d97e9"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vite-react.cjs",
+          "bytes": 3831,
+          "sha256": "a2d10f1bccfc26332261b9f8b107a4a40a0f38dde948dc8bfa6d6d4f378f105d"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vue-after/package-lock.json",
+          "bytes": 10441,
+          "sha256": "96d4ea37d600670be70f3d10dc4d7b68c6367ca40e9e7fb2d7e00dac042b80db"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vue-after/package.json",
+          "bytes": 129,
+          "sha256": "776794f3e41f20d620f698f472df759bd9b173143a01529cc674181d2cd8dc04"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vue-before/package-lock.json",
+          "bytes": 6217,
+          "sha256": "d48e2dcca44dd6a1d0626a17b523561b128fcf78e090649906315d92a9296a51"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vue-before/package.json",
+          "bytes": 130,
+          "sha256": "0d4024569ea48da4743c84b96a11b8b4f8ffd0eded08c00d2aa9dc8e68930da8"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/vue.cjs",
+          "bytes": 2818,
+          "sha256": "b8b8b922b9d72d938a33e1c4255ac70d0fa79928445cf1039adfb11aea4ccea6"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/webpack-after/package-lock.json",
+          "bytes": 42215,
+          "sha256": "35c85af7ce6462f7b5e489176b46c67394ad5ed2fdaf01bd65a6f5679067bb0f"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/webpack-after/package.json",
+          "bytes": 198,
+          "sha256": "f7d4a49130c1fe257a7c2e0a27eb935362942a06accb0396b8b6e9478983f4db"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/webpack-before/package-lock.json",
+          "bytes": 163558,
+          "sha256": "8d104929e3fdca300ba977595a670472ce76f6e48464041ba4e6e54d8bacd999"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/webpack-before/package.json",
+          "bytes": 166,
+          "sha256": "adfc38abcfea1510e21afe8cede032073893f2c6ebe4fe3844cd1f48b6357fd8"
+        },
+        {
+          "path": "fixtures/precodex-major-contracts/webpack.cjs",
+          "bytes": 4002,
+          "sha256": "e320c8fb195a6b346879c32a139a875c8c339c0357da29ea82780dcc08668683"
+        }
+      ],
+      "records": [
+        {
+          "id": "precodex-angular22-create-ng-module-consumer",
+          "recordSha256": "8ff2fc54ba02e2321f5626c4debbe2849a080d7b1d21546b131d3ae8109e0279",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/angular.cjs",
+            "contains": "wrong-provider-builds-but-changes-visible-result"
+          }
+        },
+        {
+          "id": "precodex-babel8-transform-and-execute-consumer",
+          "recordSha256": "66efbbdeefed92c705f1dd4cd4f42070148823f7d56efae636ab827bc5b2b4e5",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/babel.cjs",
+            "contains": "missing-consumer-transform"
+          }
+        },
+        {
+          "id": "precodex-jest-dom6-real-dom-matchers",
+          "recordSha256": "869a7f6b561f3857e0178806ff7a9c44b13134e858acfc339c43865f99f501e2",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/jest-dom.cjs",
+            "contains": "wrong-DOM-content-fails-real-Jest"
+          }
+        },
+        {
+          "id": "precodex-react-i18next17-generated-resource-key",
+          "recordSha256": "7176dbdd0b60fdcfcabe095c3049460d037c1dc20b57fd00452057aa3763805b",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/i18next.cjs",
+            "contains": "missing-resource-falls-back"
+          }
+        },
+        {
+          "id": "precodex-testing-library16-explicit-dom-peer",
+          "recordSha256": "50b56018bc74c7666afec95a8cde9fa3ba2535fb94675deffd3c1781c2810e88",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/testing-library.cjs",
+            "contains": "missing-DOM-peer"
+          }
+        },
+        {
+          "id": "precodex-typescript7-runtime-alias-consumers",
+          "recordSha256": "29161257a77296dabc359090ce8f6eadf62438411a069f7240d10b6fb3d72d6c",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/typescript.cjs",
+            "contains": "failed-typecheck-cannot-reuse-stale-output"
+          }
+        },
+        {
+          "id": "precodex-vite-react6-explicit-babel-transform",
+          "recordSha256": "8645ca3000d38c6eecc0a01344cf310088da0f63d9618442d642d5e9027ffd9f",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/vite-react.cjs",
+            "contains": "Babel-filter-excluding-consumer-loses-transform-in-dev-and-build"
+          }
+        },
+        {
+          "id": "precodex-vue3-create-app-consumer",
+          "recordSha256": "a986a3b0a122af166fbcec4bd1daf1044ba693e43d1a20a0f5698d3f6cdd3d87",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/vue.cjs",
+            "contains": "missing-event-mutation-does-not-increment"
+          }
+        },
+        {
+          "id": "precodex-webpack5-browser-path-and-asset",
+          "recordSha256": "615d0660b10fb511fd49907110d527b55acb678212e0b44506873e7d5067b458",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/precodex-major-contracts/webpack.cjs",
+            "contains": "false-fallback-builds-but-runtime-fails"
           }
         }
       ]

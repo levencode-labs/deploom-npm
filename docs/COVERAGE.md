@@ -6,17 +6,17 @@ The prepared corpus does not establish publication or installation in a local cl
 
 | Metric | Count |
 | --- | ---: |
-| Records | 1532 |
-| Distinct recommendations | 1532 |
+| Records | 1541 |
+| Distinct recommendations | 1541 |
 | Merged records | 0 |
 | Packages | 697 |
-| Exact transitions | 1521 |
+| Exact transitions | 1527 |
 
 ## Evidence levels
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| fixture-behavior | 228 | 228 |
+| fixture-behavior | 237 | 237 |
 | module-load | 124 | 124 |
 | source-inspection | 70 | 70 |
 | source-pinned-metadata | 1083 | 1083 |
@@ -26,9 +26,9 @@ The prepared corpus does not establish publication or installation in a local cl
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| npm | 1530 | 1530 |
-| pnpm | 3 | 3 |
-| yarn | 3 | 3 |
+| npm | 1539 | 1539 |
+| pnpm | 4 | 4 |
+| yarn | 4 | 4 |
 
 Manager and evidence-level rows may overlap; do not sum them.
 
@@ -36,11 +36,14 @@ Manager and evidence-level rows may overlap; do not sum them.
 
 | Evidence | Records | Recommendations |
 | --- | ---: | ---: |
-| Linux | 5 | 5 |
+| Linux | 14 | 14 |
 | Windows | 5 | 5 |
-| Chromium | 2 | 2 |
+| macOS | 5 | 5 |
+| Chromium | 7 | 7 |
+| Firefox | 2 | 2 |
+| WebKit | 2 | 2 |
 
-1527 records have no platform evidence in this map; 1530 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation; physical devices, Firefox, WebKit and macOS are not claimed.
+1527 records have no platform evidence in this map; 1534 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation. The table includes only retained runs bound to records; WebKit does not establish native Safari coverage. Physical devices are untested. Separate manager, platform and browser totals do not establish every combination; observations list the actual combinations.
 
 ## Data states
 
@@ -57,13 +60,15 @@ v2 and v3 represent one corpus and are never added together. Supplied signed exp
 Recommendations merge only when package, kind, exact transitions, manager support, verbatim conditions, ordered actions and verification match. Conditions preserve the joint-migration cohort. Titles, summaries and sources do not replace these fields. nodeRef and relative navigation remain distinct recommendations. Exact transition match, evidence level and applicability to your project are separate dimensions.
 
 - Identity: `recommendation-identity.v1`.
-- Trusted ancestor: `7c1ad7870eb5d81f70e2b5aed7f5666a44d25317`.
-- Input set SHA-256: `09a5e30b9bbde63dc6306b6b1a37459c03259f9b8ce9823f9bf61bb9213608d5`.
-- v2 corpus SHA-256: `56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073`.
-- v3 corpus SHA-256: `14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8`.
-- Reviewed sources: 107; retained input entries: 1109.
+- Trusted ancestor: `b5f23522e5f1ee2283fb16f7d4eec479638f5b8e`.
+- Input set SHA-256: `4cbdfce21e4b069b74a4995eef938c241906af7209d337f047aa43db47360709`.
+- v2 corpus SHA-256: `eadfeba85f8629aa99f3adcf600739120ff352f3117d55d8a4ae5d6a40bc36f6`.
+- v3 corpus SHA-256: `5276f93656ecdabe801859b3792dca60864f0fc84c770f31931a77be061179ad`.
+- Reviewed sources: 108; retained input entries: 1173.
 
 - [Qualification run 46162323251](https://github.com/levencode-labs/deploom-npm/actions/runs/46162323251): 10 verified legs; `13ae70989bccd4db68ed1cad5df18846b903f77e5234c4f1f9ad6c72e4877fa9`.
+- [Qualification run 46625713258](https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258): 20 verified legs; `f5b8dd03bcc448fe408d06badb9407974d4de0384806df98d67fba3c11336f9c`.
+- [Qualification run 46624388263](https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263): 9 verified legs; `d52d1c771ab24cbd14782ab38a9c0c3544267044fdfc06e51baabfe3db7e6ea9`.
 
 Record counts, CI jobs and metadata checks are not a percentage of project compatibility. retainedInputSha256 does not establish that a client has the source files, full manifest or dependency archives.
 

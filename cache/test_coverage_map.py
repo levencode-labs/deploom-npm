@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import socket
+import shutil
 import sqlite3
 import tempfile
 import unittest
@@ -23,6 +24,7 @@ from deploom_mcp import shared_records_v2, shared_records_v3
 ROOT = Path(__file__).resolve().parents[1]
 RAW = json.loads((ROOT / "knowledge/v2/records.json").read_bytes())["records"]
 B_ROWS = [row for row in RAW if row["id"].startswith("stageb-")]
+NINE_ROWS = [row for row in RAW if row["id"].startswith("precodex-")]
 
 
 def scoped(row):
@@ -102,12 +104,14 @@ class CoverageGenerationTests(unittest.TestCase):
 
     def test_retains_all_corpus_and_explicit_review_counts(self):
         prepared = self.first["states"]["prepared"]
-        self.assertEqual(1532, prepared["metrics"]["records"])
+        self.assertEqual(1541, prepared["metrics"]["records"])
         self.assertEqual(697, prepared["metrics"]["packages"])
-        self.assertEqual(1521, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(228, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(107, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1109, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual(1527, prepared["metrics"]["exactTransitions"])
+        self.assertEqual(237, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(108, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1173, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual({"npm": 1539, "pnpm": 4, "yarn": 4},
+                         {name: counts["records"] for name, counts in prepared["metrics"]["packageManagers"].items()})
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
         for state in ("published", "local"):
@@ -117,19 +121,34 @@ class CoverageGenerationTests(unittest.TestCase):
     def test_platform_browser_claims_require_retained_execution_evidence(self):
         prepared = self.first["states"]["prepared"]
         expected = {row["id"] for row in B_ROWS}
-        for platform in ("Linux", "Windows"):
+        new = {row["id"] for row in NINE_ROWS}
+        self.assertEqual(9, len(new))
+        self.assertEqual(expected | new, set(prepared["platforms"]["Linux"]["recordIds"]))
+        self.assertEqual(14, prepared["platforms"]["Linux"]["distinctRecommendations"])
+        for platform in ("Windows", "macOS"):
             self.assertEqual(expected, set(prepared["platforms"][platform]["recordIds"]))
             self.assertEqual(5, prepared["platforms"][platform]["distinctRecommendations"])
-        self.assertEqual(2, prepared["browsers"]["Chromium"]["records"])
-        self.assertEqual(2, prepared["browsers"]["Chromium"]["distinctRecommendations"])
-        self.assertNotIn("macOS", prepared["platforms"])
-        self.assertNotIn("Firefox", prepared["browsers"])
-        evidence = self.first["qualificationEvidence"][0]
-        self.assertEqual(10, evidence["verifiedLegs"])
-        for observation in evidence["observations"]:
-            self.assertNotIn("\\", observation["report"])
-            self.assertTrue((ROOT / observation["report"]).is_file())
-        self.assertTrue(all(not item["browser"]["physicalDevice"] for item in evidence["observations"] if "browser" in item))
+        browser_rows = {row["id"] for row in B_ROWS if row["id"].startswith("stageb-react-")}
+        new_browser_rows = {"precodex-angular22-create-ng-module-consumer", "precodex-typescript7-runtime-alias-consumers",
+                            "precodex-vite-react6-explicit-babel-transform", "precodex-vue3-create-app-consumer",
+                            "precodex-webpack5-browser-path-and-asset"}
+        self.assertEqual(browser_rows | new_browser_rows, set(prepared["browsers"]["Chromium"]["recordIds"]))
+        for browser in ("Firefox", "WebKit"):
+            self.assertEqual(browser_rows, set(prepared["browsers"][browser]["recordIds"]))
+        self.assertEqual(1527, prepared["recordsWithoutPlatformEvidence"])
+        self.assertEqual(1534, prepared["recordsWithoutBrowserEvidence"])
+        matrices = {item["matrix"]: item for item in self.first["qualificationEvidence"]}
+        self.assertEqual({"historical-stageb-10": 10, "precodex-20": 20, "precodex-knowledge-9": 9},
+                         {name: item["verifiedLegs"] for name, item in matrices.items()})
+        self.assertTrue(all(not item["recordIds"] for item in matrices["historical-stageb-10"]["observations"]))
+        for evidence in matrices.values():
+            for observation in evidence["observations"]:
+                self.assertNotIn("\\", observation["report"])
+                self.assertTrue((ROOT / observation["report"]).is_file())
+                if "browser" in observation:
+                    self.assertFalse(observation["browser"]["physicalDevice"])
+                    if observation["browser"]["name"] in ("Firefox", "WebKit"):
+                        self.assertEqual(["desktop"], observation["browser"]["viewports"])
 
     def test_changed_input_and_missing_output_detect_staleness(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -151,6 +170,84 @@ class CoverageGenerationTests(unittest.TestCase):
             return data + b" " if str(path).endswith("execution.json") else data
         with patch.object(coverage_map, "bounded", side_effect=altered), self.assertRaisesRegex(ValueError, "Retained member changed"):
             coverage_map.qualification_coverage(ROOT, "knowledge/review/stage-b/qualification", B_ROWS)
+
+
+class NativeQualificationBindingTests(unittest.TestCase):
+    folder = ROOT / "knowledge/review/pre-codex/knowledge-qualification"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads((cls.folder / "manifest.json").read_bytes())
+        cls.observed = json.loads((cls.folder / "github-observation.json").read_bytes())
+
+    def test_retained_native_jobs_and_source_identity_match(self):
+        self.assertEqual(9, len(coverage_map.native_observation(self.folder, self.manifest)))
+
+    def test_native_job_artifact_and_run_relabeling_is_rejected(self):
+        mutations = [
+            lambda x: x["run"].update(conclusion="failure"),
+            lambda x: x["run"].update(head_sha="a" * 40),
+            lambda x: x["run"].update(path=".github/workflows/other.yml"),
+            lambda x: x["jobs"]["jobs"][0].update(conclusion="failure"),
+            lambda x: x["jobs"]["jobs"][0].update(head_sha="b" * 40),
+            lambda x: x["jobs"]["jobs"][0].update(labels=["macos-15"]),
+            lambda x: x["jobs"]["jobs"][0].update(name="Pre-Codex contract (invented)"),
+            lambda x: x["artifacts"]["artifacts"][0].update(digest="sha256:" + "c" * 64),
+            lambda x: x["artifacts"]["artifacts"][0]["workflow_run"].update(head_sha="d" * 40),
+            lambda x: x["jobs"]["jobs"].append(x["jobs"]["jobs"][0]),
+        ]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                observed = copy.deepcopy(self.observed); mutate(observed)
+                raw = canonical(observed)
+                manifest = copy.deepcopy(self.manifest)
+                manifest["verification"]["githubObservation"]["sha256"] = hashlib.sha256(raw).hexdigest()
+                with patch.object(coverage_map, "bounded", return_value=raw), self.assertRaises(ValueError):
+                    coverage_map.native_observation(self.folder, manifest)
+
+    def test_unarchived_execution_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name) / "qualification"
+            shutil.copytree(self.folder, folder)
+            (folder / "artifacts/invented-execution.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "Unbound retained artifact file"):
+                coverage_map.retained_artifacts(folder, self.manifest)
+
+    def test_symlink_cannot_substitute_an_unarchived_report(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name) / "qualification"
+            shutil.copytree(self.folder, folder)
+            report = next((folder / "artifacts").rglob("execution.json"))
+            target = report.with_name("unarchived.json")
+            report.rename(target); report.symlink_to(target.name)
+            with self.assertRaisesRegex(ValueError, "Non-regular retained"):
+                coverage_map.retained_artifacts(folder, self.manifest)
+
+    def test_source_manager_and_exact_tuple_are_required_for_record_binding(self):
+        row = B_ROWS[0]
+        source, claim = row["evidence"]["source"], row["evidence"]["claim"]
+        self.assertEqual([row["id"]], coverage_map.bound_records([row], source, "npm", [claim]))
+        self.assertEqual([], coverage_map.bound_records([row], source + "-changed", "npm", [claim]))
+        self.assertEqual([], coverage_map.bound_records([row], source, "unverified", [claim]))
+        other = dict(claim, to="999.0.0")
+        self.assertEqual([], coverage_map.bound_records([row], source, "npm", [other]))
+
+    def test_latest_job_context_cannot_relabel_an_original_receipt_attempt(self):
+        bundle = "knowledge/review/pre-codex/stage-b-expanded-qualification"
+        folder = ROOT / bundle
+        manifest_path = folder / "manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        first = json.loads((folder / "github-jobs-attempt-1.json").read_bytes())["jobs"]
+        latest = json.loads((folder / "github-jobs-attempt-2.json").read_bytes())["jobs"]
+        leg = next(row for row in manifest["legs"] if row["runAttempt"] == 1)
+        original_job = next(row for row in first if row["id"] == leg["jobId"])
+        copied_context = next(row for row in latest if row["name"] == original_job["name"])
+        leg.update(jobId=copied_context["id"], runAttempt=2)
+        original = coverage_map.bounded
+        def altered(path, limit=8_000_000):
+            return canonical(manifest) if Path(path) == manifest_path else original(path, limit)
+        with patch.object(coverage_map, "bounded", side_effect=altered), self.assertRaisesRegex(ValueError, "Native verified leg identity differs"):
+            coverage_map.qualification_coverage(ROOT, bundle, B_ROWS)
 
 
 class SignedStateTests(unittest.TestCase):
