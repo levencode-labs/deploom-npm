@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "node": "24.18.0",
+  "npm": "11.16.0",
+  "cases": {
+    "angular": { "package": "@angular/core", "from": "21.2.17", "to": "22.2.3", "arms": ["angular-before", "angular-after"], "browser": true },
+    "babel": { "package": "@babel/core", "from": "7.0.0", "to": "8.0.0", "arms": ["babel-before", "babel-after"], "browser": false },
+    "i18next": { "package": "react-i18next", "from": "16.5.8", "to": "17.0.13", "arms": ["i18next-before", "i18next-after"], "browser": false },
+    "jest-dom": { "package": "@testing-library/jest-dom", "from": "5.17.0", "to": "6.1.5", "arms": ["jest-dom-before", "jest-dom-after"], "browser": false },
+    "testing-library": { "package": "@testing-library/react", "from": "15.0.7", "to": "16.3.3", "arms": ["testing-library-before", "testing-library-held", "testing-library-after"], "browser": false },
+    "typescript": { "package": "typescript", "from": "6.0.2", "to": "7.0.2", "arms": ["typescript-before", "typescript-after"], "browser": true },
+    "vite-react": { "package": "@vitejs/plugin-react", "from": "5.1.2", "to": "6.0.1", "arms": ["vite-react-before", "vite-react-after"], "browser": true },
+    "vue": { "package": "vue", "from": "2.7.16", "to": "3.5.45", "arms": ["vue-before", "vue-after"], "browser": true },
+    "webpack": { "package": "webpack", "from": "4.38.0", "to": "5.106.2", "arms": ["webpack-before", "webpack-after"], "browser": true }
+  }
+}

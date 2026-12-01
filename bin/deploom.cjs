@@ -101,6 +101,9 @@ function activate(profile) {
   if (!version) throw Error('No previous release to restore');
   if (command === 'setup') prepareRuntime(version);
   const launch = path.join(profile, 'launch.cjs');
+  if (process.platform === 'win32') {
+    writeAtomic(path.join(profile, 'windows-runtime-guard.py'), fs.readFileSync(path.join(__dirname, 'windows-runtime-guard.py')));
+  }
   writeAtomic(launch, fs.readFileSync(path.join(__dirname, 'launch.cjs')));
   const scratch = fs.mkdtempSync(path.join(profile, 'config-'));
   try {

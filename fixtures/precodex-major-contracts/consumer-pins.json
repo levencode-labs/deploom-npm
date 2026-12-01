@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "scope": "Pinned consumer lock extracts select exact versions. Fixtures are authored minimal consumers, not whole-project acceptance. Complete recipient source and lockfiles are not claimed as retained here.",
+  "locks": [
+    {
+      "id": "mdn-yari",
+      "source": "https://github.com/mdn/yari/blob/b3f084271a9bfdb529030504f3fc0db30ccf4612/yarn.lock",
+      "bytes": 789863,
+      "sha256": "91f9a790fa52d40af87880158be046b20335f765254eb8c8a7b4fb0711c0d172",
+      "selectedEntries": {
+        "@testing-library/react": "\"@testing-library/react@^15.0.7\":\n  version \"15.0.7\"\n  resolved \"https://registry.yarnpkg.com/@testing-library/react/-/react-15.0.7.tgz#ff733ce0893c875cb5a47672e8e772897128f4ae\"\n  integrity sha512-cg0RvEdD1TIhhkm1IeYMQxrzy0MtUNfa3minv4MjbgcYzJAZ7yD0i0lwoPOTPr+INtiXFezt2o8xMSnyHhEn2Q==\n  dependencies:\n    \"@babel/runtime\" \"^7.12.5\"\n    \"@testing-library/dom\" \"^10.0.0\"\n    \"@types/react-dom\" \"^18.0.0\"\n"
+      }
+    },
+    {
+      "id": "insomnia",
+      "source": "https://github.com/Kong/insomnia/blob/cb79b8d7c1477561294e3c7ba16329563636b58b/package-lock.json",
+      "bytes": 1037445,
+      "sha256": "ff2ae6d1a8c5a382e833a1417629fbb6555e08fcc095708a9d7246171fee7db3",
+      "selectedEntries": {
+        "packages/node_modules/@vitejs/plugin-react": {
+          "version": "5.1.2",
+          "resolved": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.2.tgz",
+          "integrity": "sha512-EcA07pHJouywpzsoTUqNh5NwGayl2PPVEJKUSinGGSxFGYn+shYbqMGBg6FXDqgXum9Ou/ecb+411ssw8HImJQ==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "@babel/core": "^7.28.5",
+            "@babel/plugin-transform-react-jsx-self": "^7.27.1",
+            "@babel/plugin-transform-react-jsx-source": "^7.27.1",
+            "@rolldown/pluginutils": "1.0.0-beta.53",
+            "@types/babel__core": "^7.20.5",
+            "react-refresh": "^0.18.0"
+          },
+          "engines": {
+            "node": "^20.19.0 || >=22.12.0"
+          },
+          "peerDependencies": {
+            "vite": "^4.2.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
+          }
+        },
+        "packages/node_modules/vite": {
+          "version": "7.3.1",
+          "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.1.tgz",
+          "integrity": "sha512-w+N7Hifpc3gRjZ63vYBXA56dvvRlNWRczTdmCBBa+CotUzAPf5b7YMdMR/8CQoeYE5LX3W4wj6RYTgonm1b9DA==",
+          "license": "MIT",
+          "dependencies": {
+            "esbuild": "^0.27.0",
+            "fdir": "^6.5.0",
+            "picomatch": "^4.0.3",
+            "postcss": "^8.5.6",
+            "rollup": "^4.43.0",
+            "tinyglobby": "^0.2.15"
+          },
+          "bin": {
+            "vite": "bin/vite.js"
+          },
+          "engines": {
+            "node": "^20.19.0 || >=22.12.0"
+          },
+          "funding": {
+            "url": "https://github.com/vitejs/vite?sponsor=1"
+          },
+          "optionalDependencies": {
+            "fsevents": "~2.3.3"
+          },
+          "peerDependencies": {
+            "@types/node": "^20.19.0 || >=22.12.0",
+            "jiti": ">=1.21.0",
+            "less": "^4.0.0",
+            "lightningcss": "^1.21.0",
+            "sass": "^1.70.0",
+            "sass-embedded": "^1.70.0",
+            "stylus": ">=0.54.8",
+            "sugarss": "^5.0.0",
+            "terser": "^5.16.0",
+            "tsx": "^4.8.1",
+            "yaml": "^2.4.2"
+          },
+          "peerDependenciesMeta": {
+            "@types/node": {
+              "optional": true
+            },
+            "jiti": {
+              "optional": true
+            },
+            "less": {
+              "optional": true
+            },
+            "lightningcss": {
+              "optional": true
+            },
+            "sass": {
+              "optional": true
+            },
+            "sass-embedded": {
+              "optional": true
+            },
+            "stylus": {
+              "optional": true
+            },
+            "sugarss": {
+              "optional": true
+            },
+            "terser": {
+              "optional": true
+            },
+            "tsx": {
+              "optional": true
+            },
+            "yaml": {
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "habitica",
+      "source": "https://github.com/HabitRPG/habitica/blob/02edf1ae7c298f07d681d2e5817e0fb14852f170/website/client/package-lock.json",
+      "bytes": 393411,
+      "sha256": "1d942b977dcce4dd47f40bee537017d981f7ca385f634096937f9aa13cded05e",
+      "selectedEntries": {
+        "packages/node_modules/vue": {
+          "version": "2.7.16",
+          "resolved": "https://registry.npmjs.org/vue/-/vue-2.7.16.tgz",
+          "integrity": "sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw==",
+          "deprecated": "Vue 2 has reached EOL and is no longer actively maintained. See https://v2.vuejs.org/eol/ for more details.",
+          "license": "MIT",
+          "dependencies": {
+            "@vue/compiler-sfc": "2.7.16",
+            "csstype": "^3.1.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "prefect",
+      "source": "https://github.com/PrefectHQ/prefect/blob/97915452decd5b53b038cdf0e429109343370f9d/ui/package-lock.json",
+      "bytes": 494780,
+      "sha256": "60302391246c3087c4dc41c4faf315daf8b85b67e65ee27e7e60a8a328c59b9f",
+      "selectedEntries": {
+        "packages/node_modules/vue": {
+          "version": "3.5.45",
+          "resolved": "https://registry.npmjs.org/vue/-/vue-3.5.45.tgz",
+          "integrity": "sha512-3cvsib8m9c0vB24+MDKsgcW4+Da4xaBl9Z/5Tbm2pmSIsRPxcil4cdXjXlVsmJ2g64XJo5h+IRd7rsdGT9pZaw==",
+          "license": "MIT",
+          "dependencies": {
+            "@vue/compiler-dom": "3.5.45",
+            "@vue/compiler-sfc": "3.5.45",
+            "@vue/runtime-dom": "3.5.45",
+            "@vue/server-renderer": "3.5.45",
+            "@vue/shared": "3.5.45"
+          },
+          "peerDependencies": {
+            "typescript": "*"
+          },
+          "peerDependenciesMeta": {
+            "typescript": {
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bitwarden",
+      "source": "https://github.com/bitwarden/clients/blob/8f3ca17bfee9a1c87b1e2596d9485a05b936c784/package-lock.json",
+      "bytes": 1765190,
+      "sha256": "9561a940a24150d5f33dd1e9430aad16c18dc162d28f01d6464835e795668f8e",
+      "selectedEntries": {
+        "packages/node_modules/@angular/core": {
+          "version": "21.2.17",
+          "resolved": "https://registry.npmjs.org/@angular/core/-/core-21.2.17.tgz",
+          "integrity": "sha512-wYHpwIdnUnjQFOJJNqRcGx7LS3u64jT+R9L0TnMR/ViBM9dQgGYImlSikkftg2yrFCNo5aKRxhG2LLskQurVdg==",
+          "license": "MIT",
+          "dependencies": {
+            "tslib": "^2.3.0"
+          },
+          "engines": {
+            "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+          },
+          "peerDependencies": {
+            "@angular/compiler": "21.2.17",
+            "rxjs": "^6.5.3 || ^7.4.0",
+            "zone.js": "~0.15.0 || ~0.16.0"
+          },
+          "peerDependenciesMeta": {
+            "@angular/compiler": {
+              "optional": true
+            },
+            "zone.js": {
+              "optional": true
+            }
+          }
+        },
+        "packages/node_modules/@angular/compiler-cli": {
+          "version": "21.2.17",
+          "resolved": "https://registry.npmjs.org/@angular/compiler-cli/-/compiler-cli-21.2.17.tgz",
+          "integrity": "sha512-KithZ3b0HBFH0NbUcswBcjpN9y09vLbarMD7qmGWTnGUBk4W8cn4sbT8zJyv9CRKg9ZcuUBeJYKUfUPn/u/5OQ==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "@babel/core": "7.29.0",
+            "@jridgewell/sourcemap-codec": "^1.4.14",
+            "chokidar": "^5.0.0",
+            "convert-source-map": "^1.5.1",
+            "reflect-metadata": "^0.2.0",
+            "semver": "^7.0.0",
+            "tslib": "^2.3.0",
+            "yargs": "^18.0.0"
+          },
+          "bin": {
+            "ng-xi18n": "bundles/src/bin/ng_xi18n.js",
+            "ngc": "bundles/src/bin/ngc.js"
+          },
+          "engines": {
+            "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+          },
+          "peerDependencies": {
+            "@angular/compiler": "21.2.17",
+            "typescript": ">=5.9 <6.1"
+          },
+          "peerDependenciesMeta": {
+            "typescript": {
+              "optional": true
+            }
+          }
+        },
+        "packages/node_modules/@angular/cli": {
+          "version": "21.2.24",
+          "resolved": "https://registry.npmjs.org/@angular/cli/-/cli-21.2.24.tgz",
+          "integrity": "sha512-lx8baI3gssBv+xuwEf5wvAoBi7XSIB1RRuAmSnuAO2E4CAlJmU4eiVhKxd/haXvONH6peYxFGH2N6mSrkkHfIQ==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "@angular-devkit/architect": "0.2102.24",
+            "@angular-devkit/core": "21.2.24",
+            "@angular-devkit/schematics": "21.2.24",
+            "@inquirer/prompts": "7.10.1",
+            "@listr2/prompt-adapter-inquirer": "3.0.5",
+            "@modelcontextprotocol/sdk": "1.30.0",
+            "@schematics/angular": "21.2.24",
+            "@yarnpkg/lockfile": "1.1.0",
+            "algoliasearch": "5.48.1",
+            "ini": "6.0.0",
+            "jsonc-parser": "3.3.1",
+            "listr2": "9.0.5",
+            "npm-package-arg": "13.0.2",
+            "pacote": "21.5.1",
+            "parse5-html-rewriting-stream": "8.0.0",
+            "semver": "7.7.4",
+            "yargs": "18.0.0",
+            "zod": "4.3.6"
+          },
+          "bin": {
+            "ng": "bin/ng.js"
+          },
+          "engines": {
+            "node": "^20.19.0 || ^22.12.0 || >=24.0.0",
+            "npm": "^6.11.0 || ^7.5.6 || >=8.0.0",
+            "yarn": ">= 1.13.0"
+          }
+        },
+        "packages/node_modules/typescript": {
+          "version": "5.9.3",
+          "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+          "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+          "license": "Apache-2.0",
+          "bin": {
+            "tsc": "bin/tsc",
+            "tsserver": "bin/tsserver"
+          },
+          "engines": {
+            "node": ">=14.17"
+          }
+        },
+        "packages/node_modules/webpack": {
+          "version": "5.106.2",
+          "resolved": "https://registry.npmjs.org/webpack/-/webpack-5.106.2.tgz",
+          "integrity": "sha512-wGN3qcrBQIFmQ/c0AiOAQBvrZ5lmY8vbbMv4Mxfgzqd/B6+9pXtLo73WuS1dSGXM5QYY3hZnIbvx+K1xxe6FyA==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "@types/eslint-scope": "^3.7.7",
+            "@types/estree": "^1.0.8",
+            "@types/json-schema": "^7.0.15",
+            "@webassemblyjs/ast": "^1.14.1",
+            "@webassemblyjs/wasm-edit": "^1.14.1",
+            "@webassemblyjs/wasm-parser": "^1.14.1",
+            "acorn": "^8.16.0",
+            "acorn-import-phases": "^1.0.3",
+            "browserslist": "^4.28.1",
+            "chrome-trace-event": "^1.0.2",
+            "enhanced-resolve": "^5.20.0",
+            "es-module-lexer": "^2.0.0",
+            "eslint-scope": "5.1.1",
+            "events": "^3.2.0",
+            "glob-to-regexp": "^0.4.1",
+            "graceful-fs": "^4.2.11",
+            "loader-runner": "^4.3.1",
+            "mime-db": "^1.54.0",
+            "neo-async": "^2.6.2",
+            "schema-utils": "^4.3.3",
+            "tapable": "^2.3.0",
+            "terser-webpack-plugin": "^5.3.17",
+            "watchpack": "^2.5.1",
+            "webpack-sources": "^3.3.4"
+          },
+          "bin": {
+            "webpack": "bin/webpack.js"
+          },
+          "engines": {
+            "node": ">=10.13.0"
+          },
+          "funding": {
+            "type": "opencollective",
+            "url": "https://opencollective.com/webpack"
+          },
+          "peerDependenciesMeta": {
+            "webpack-cli": {
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "send",
+      "source": "https://github.com/timvisee/send/blob/28669473202fa5e933b401c3bb5adec9c8701bb5/package-lock.json",
+      "bytes": 930478,
+      "sha256": "5be273f418676816c59ef77cd104cd8f57d0aad55bb4d28af85a10899b82c7b6",
+      "selectedEntries": {
+        "packages/node_modules/webpack": {
+          "version": "4.38.0",
+          "resolved": "https://registry.npmjs.org/webpack/-/webpack-4.38.0.tgz",
+          "integrity": "sha512-lbuFsVOq8PZY+1Ytz/mYOvYOo+d4IJ31hHk/7iyoeWtwN33V+5HYotSH+UIb9tq914ey0Hot7z6HugD+je3sWw==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "@webassemblyjs/ast": "1.8.5",
+            "@webassemblyjs/helper-module-context": "1.8.5",
+            "@webassemblyjs/wasm-edit": "1.8.5",
+            "@webassemblyjs/wasm-parser": "1.8.5",
+            "acorn": "^6.2.0",
+            "ajv": "^6.1.0",
+            "ajv-keywords": "^3.1.0",
+            "chrome-trace-event": "^1.0.0",
+            "enhanced-resolve": "^4.1.0",
+            "eslint-scope": "^4.0.0",
+            "json-parse-better-errors": "^1.0.2",
+            "loader-runner": "^2.3.0",
+            "loader-utils": "^1.1.0",
+            "memory-fs": "~0.4.1",
+            "micromatch": "^3.1.8",
+            "mkdirp": "~0.5.0",
+            "neo-async": "^2.5.0",
+            "node-libs-browser": "^2.0.0",
+            "schema-utils": "^1.0.0",
+            "tapable": "^1.1.0",
+            "terser-webpack-plugin": "^1.1.0",
+            "watchpack": "^1.5.0",
+            "webpack-sources": "^1.3.0"
+          },
+          "bin": {
+            "webpack": "bin/webpack.js"
+          },
+          "engines": {
+            "node": ">=6.11.5"
+          }
+        },
+        "packages/node_modules/file-loader": {
+          "version": "6.2.0",
+          "resolved": "https://registry.npmjs.org/file-loader/-/file-loader-6.2.0.tgz",
+          "integrity": "sha512-qo3glqyTa61Ytg4u73GultjHGjdRyig3tG6lPtyX/jOEJvHif9uB0/OCI2Kif6ctF3caQTW2G5gym21oAsI4pw==",
+          "dev": true,
+          "license": "MIT",
+          "dependencies": {
+            "loader-utils": "^2.0.0",
+            "schema-utils": "^3.0.0"
+          },
+          "engines": {
+            "node": ">= 10.13.0"
+          },
+          "funding": {
+            "type": "opencollective",
+            "url": "https://opencollective.com/webpack"
+          },
+          "peerDependencies": {
+            "webpack": "^4.0.0 || ^5.0.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "docmost",
+      "source": "https://github.com/docmost/docmost/blob/494806348576d76b117d13f21e60fd3751cb9896/pnpm-lock.yaml",
+      "bytes": 731159,
+      "sha256": "cdd1cdd3b9bd093d1392ef2717b109ef3681df389f5477d756c16d1458c88dec",
+      "selectedEntries": {
+        "documents/1/importers/apps/client/dependencies/react-i18next": {
+          "specifier": "16.5.8",
+          "version": "16.5.8(i18next@26.7.2(typescript@5.9.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(typescript@5.9.3)"
+        },
+        "documents/1/importers/apps/client/dependencies/i18next": {
+          "specifier": "26.7.2",
+          "version": "26.7.2(typescript@5.9.3)"
+        },
+        "documents/1/importers/apps/client/devDependencies/@vitejs/plugin-react": {
+          "specifier": "6.0.1",
+          "version": "6.0.1(vite@8.3.4(@types/node@22.19.1)(esbuild@0.28.1)(jiti@2.6.1)(sugarss@5.0.1(postcss@8.5.25))(terser@5.39.0)(tsx@4.21.0)(yaml@2.8.3))"
+        },
+        "documents/1/importers/apps/client/devDependencies/vite": {
+          "specifier": "8.3.4",
+          "version": "8.3.4(@types/node@22.19.1)(esbuild@0.28.1)(jiti@2.6.1)(sugarss@5.0.1(postcss@8.5.25))(terser@5.39.0)(tsx@4.21.0)(yaml@2.8.3)"
+        }
+      }
+    },
+    {
+      "id": "paperless",
+      "source": "https://github.com/paperless-ngx/paperless-ngx/blob/faa6f09f289bad52fe8dce9d97ab9e121ae37e6b/src-ui/pnpm-lock.yaml",
+      "bytes": 311277,
+      "sha256": "db8e4acf6f3cadbebd3f1fed421922b6dbec96f4520cc23dda1dab57e80db7ae",
+      "selectedEntries": {
+        "documents/0/importers/./dependencies/@angular/core": {
+          "specifier": "~22.2.3",
+          "version": "22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2)"
+        },
+        "documents/0/importers/./dependencies/rxjs": {
+          "specifier": "^7.8.2",
+          "version": "7.8.2"
+        },
+        "documents/0/importers/./dependencies/tslib": {
+          "specifier": "^2.8.1",
+          "version": "2.8.1"
+        },
+        "documents/0/importers/./devDependencies/@angular/compiler-cli": {
+          "specifier": "~22.2.3",
+          "version": "22.2.3(@angular/compiler@22.2.3)(typescript@6.0.3)"
+        },
+        "documents/0/importers/./devDependencies/@angular/cli": {
+          "specifier": "22.2.4",
+          "version": "22.2.4(@types/node@26.6.5)(chokidar@5.0.0)"
+        },
+        "documents/0/importers/./devDependencies/@angular/build": {
+          "specifier": "22.2.4",
+          "version": "22.2.4(@angular/compiler-cli@22.2.3(@angular/compiler@22.2.3)(typescript@6.0.3))(@angular/compiler@22.2.3)(@angular/core@22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2))(@angular/localize@22.2.3(@angular/compiler-cli@22.2.3(@angular/compiler@22.2.3)(typescript@6.0.3))(@angular/compiler@22.2.3))(@angular/platform-browser@22.2.3(@angular/common@22.2.3(@angular/core@22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2)))(@types/node@26.6.5)(istanbul-lib-instrument@6.0.3(supports-color@8.1.1))(jiti@2.7.0)(postcss@8.5.31)(supports-color@8.1.1)(tslib@2.8.1)(typescript@6.0.3)"
+        },
+        "documents/0/importers/./devDependencies/typescript": {
+          "specifier": "^6.0.3",
+          "version": "6.0.3"
+        }
+      }
+    },
+    {
+      "id": "hedgedoc",
+      "source": "https://github.com/hedgedoc/hedgedoc/blob/c937fd26b5d20ca8b2c5fd26e5b467f0a5c03e08/pnpm-lock.yaml",
+      "bytes": 622638,
+      "sha256": "e505298e2199964375620bf4c5d8ba5d0b9cf1a17a3909b04d0d1fbc84c6be24",
+      "selectedEntries": {
+        "documents/1/importers/frontend/dependencies/react-i18next": {
+          "specifier": "17.0.13",
+          "version": "17.0.13(i18next@26.4.2(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)"
+        },
+        "documents/1/importers/frontend/devDependencies/@testing-library/react": {
+          "specifier": "16.3.3",
+          "version": "16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@18.3.7(@types/react@18.3.27))(@types/react@18.3.27)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)"
+        },
+        "documents/1/importers/frontend/devDependencies/@testing-library/dom": {
+          "specifier": "10.4.1",
+          "version": "10.4.1"
+        }
+      }
+    }
+  ]
+}

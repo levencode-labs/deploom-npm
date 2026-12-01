@@ -3,13 +3,18 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
+import importlib.metadata
 import sys
+import time
+from datetime import datetime, timezone
+from urllib.parse import urlsplit
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
 from deploom_mcp.public_cache import POINTER, RELEASES, get, refresh
-from deploom_mcp import shared_records
+from deploom_mcp import shared_records, public_cache
 
 
 def etag_digest(value):
@@ -18,9 +23,80 @@ def etag_digest(value):
     return hashlib.sha256(value.encode("utf-8", errors="replace")).hexdigest()[:16]
 
 
-def probe(directory):
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def response_metadata(response, started):
+    """Retain public cache headers, never signed URLs or arbitrary header values."""
+    headers = response.headers or {}
+    selected = {}
+    for key in ("Date", "Last-Modified", "Age", "Cache-Control", "Expires", "Content-Length",
+                "Vary", "Content-Encoding", "X-Cache", "X-Cache-Hits"):
+        value = headers.get(key)
+        if isinstance(value, str):
+            selected[key.lower()] = "".join(char for char in value[:256] if 32 <= ord(char) <= 126)
+    host = urlsplit(response.geturl()).hostname
+    known_hosts = {"levencode-labs.github.io", "github.com", "release-assets.githubusercontent.com"}
+    return {"httpCode": getattr(response, "status", getattr(response, "code", None)),
+            "headersReceivedAfterMs": round((time.monotonic() - started) * 1000, 3),
+            "finalHost": host if host in known_hosts else "other",
+            "etagSha256Prefix": etag_digest(headers.get("ETag")), "headers": selected}
+
+
+def observed_get(url, limit, etag, observations):
+    """Observe the installed get() transport without changing retries or requests."""
+    original_build = public_cache.build_opener
+
+    def build(*handlers):
+        opener = original_build(*handlers)
+
+        class Observer:
+            def open(self, *args, **kwargs):
+                started = time.monotonic()
+                try:
+                    response = opener.open(*args, **kwargs)
+                except HTTPError as error:
+                    if len(observations) < 4:
+                        observations.append(response_metadata(error, started))
+                    raise
+                if len(observations) < 4:
+                    observations.append(response_metadata(response, started))
+                return response
+
+        return Observer()
+
+    with patch.object(public_cache, "build_opener", build):
+        return get(url, limit, etag)
+
+
+def classify_warm(cold, warm):
+    """Describe observed byte/validator relationships; do not guess a CDN cause."""
+    before = {row["route"]: row for row in cold if row.get("outcome") == "BODY"}
+    comparisons = []
+    for row in warm:
+        if row.get("outcome") != "BODY":
+            continue
+        previous = before.get(row["route"])
+        if previous is None:
+            observation = "NO_COMPARABLE_COLD_BODY"
+        elif (row.get("bodySha256"), row.get("bytes")) != (previous.get("bodySha256"), previous.get("bytes")):
+            observation = "CHANGED_BYTES"
+        elif row.get("returnedEtagSha256Prefix") != previous.get("returnedEtagSha256Prefix"):
+            observation = "UNCHANGED_BYTES_NEW_ETAG"
+        else:
+            observation = "UNCHANGED_BYTES_FULL_RESPONSE"
+        comparisons.append({"route": row["route"], "observation": observation, "cause": "UNCLASSIFIED"})
+    return comparisons
+
+
+def probe(directory, receipt=None):
     requests = []
-    diagnostics = []
+    trace = {"profile": directory.name if directory.name in {"one", "two"} else "other",
+             "startedAt": utc_now(), "status": "running", "stage": "cold", "cold": [], "warm": []}
+    if receipt is not None:
+        receipt.setdefault("profiles", []).append(trace)
+    diagnostics = trace["cold"]
     routes = {
         POINTER: "osv-pointer",
         shared_records.BASE + "cache.json": "records-index",
@@ -33,10 +109,12 @@ def probe(directory):
             record = {
                 "route": routes.get(url, "osv-release" if url.startswith(RELEASES) else "other"),
                 "requestEtagSha256Prefix": etag_digest(etag),
+                "startedAt": utc_now(), "transport": [],
             }
             diagnostics.append(record)
+        started = time.monotonic()
         try:
-            data, tag = get(url, limit, etag)
+            data, tag = observed_get(url, limit, etag, record["transport"] if record is not None else [])
         except Exception as error:
             if record is not None:
                 http = error if isinstance(error, HTTPError) else None
@@ -45,11 +123,13 @@ def probe(directory):
                 print(json.dumps({"profile": directory.name if directory.name in {"one", "two"} else "other",
                                   "stage": "fetch", "request": record}, separators=(",", ":")),
                       file=sys.stderr, flush=True)
+            trace["status"] = "failed"
             raise
         if record is not None:
-            # A body response does not carry an HTTP status in the installed get() API.
+            record["elapsedMs"] = round((time.monotonic() - started) * 1000, 3)
+            # The observer preserves the installed transport response and its actual status.
             record.update(outcome="NOT_MODIFIED" if data is None else "BODY",
-                          httpCode=304 if data is None else None,
+                          httpCode=304 if data is None else (record["transport"][-1]["httpCode"] if record["transport"] else None),
                           returnedEtagSha256Prefix=etag_digest(tag),
                           bytes=len(data) if data is not None else 0,
                           bodySha256=hashlib.sha256(data).hexdigest() if data is not None else None)
@@ -64,11 +144,14 @@ def probe(directory):
     first = requests[:]
     cold_diagnostics = diagnostics[:]
     requests.clear()
-    diagnostics.clear()
+    diagnostics = trace["warm"]
+    trace["stage"] = "warm"
     second = refresh(directory / "osv", fetch)
     records_ready = shared_records.refresh(directory / "records", fetch)
     urls = [POINTER, shared_records.BASE + "cache.json"]
+    trace["comparisons"] = classify_warm(cold_diagnostics, diagnostics)
     if tag != second or requests != [(url, True, 0) for url in urls]:
+        trace["status"] = "failed"
         print(json.dumps({
             "profile": directory.name if directory.name in {"one", "two"} else "other",
             "stage": "warm",
@@ -77,7 +160,10 @@ def probe(directory):
             "cold": cold_diagnostics,
             "warm": diagnostics,
         }, separators=(",", ":")), file=sys.stderr, flush=True)
-        raise ValueError("The warm client fetched changed data. Rerun if the release advanced.")
+        raise ValueError("Strict warm-cache gate failed; inspect retained transport and byte identities.")
+    trace["status"] = "passed"
+    trace["stage"] = "complete"
+    trace["completedAt"] = utc_now()
     return tag, first, requests
 
 
@@ -130,12 +216,33 @@ if __name__ == "__main__":
     work = parser.parse_args().work
     if work.exists():
         parser.error("work directory must be new")
-    first = probe(work / "one")
-    second = probe(work / "two")
-    if first != second:
-        raise ValueError("Independent clients differed. Rerun if the release advanced.")
-    tamper_test(work / "two")
-    print(json.dumps({"tag": first[0], "coldBytes": [n for _, _, n in first[1]],
-                      "warmBytes": [n for _, _, n in first[2]], "profiles": 2,
-                      "rejectedTamperedSnapshot": True,
-                      "publicAdvisoryFallback": check_public_advisory_fallback(work.resolve())}))
+    receipt_path = work.with_name(work.name + "-receipt.json")
+    if receipt_path.exists():
+        parser.error("The retained receipt path must be new")
+    receipt = {"schema": 1, "status": "running", "startedAt": utc_now(), "profiles": [],
+               "identity": {"python": sys.version.split()[0], "mcp": importlib.metadata.version("deploom-mcp"),
+                            "probeSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                            "publicCacheSha256": hashlib.sha256(Path(public_cache.__file__).read_bytes()).hexdigest(),
+                            "sharedRecordsSha256": hashlib.sha256(Path(shared_records.__file__).read_bytes()).hexdigest(),
+                            "sourceCommit": os.environ.get("GITHUB_SHA"), "workflowRunId": os.environ.get("GITHUB_RUN_ID"),
+                            "workflowAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")},
+               "policy": {"strictEmpty304WarmGate": True, "automaticGateRetry": False}}
+    try:
+        first = probe(work / "one", receipt)
+        second = probe(work / "two", receipt)
+        if first != second:
+            raise ValueError("Independent clients differed; inspect the retained receipt.")
+        tamper_test(work / "two")
+        result = {"tag": first[0], "coldBytes": [n for _, _, n in first[1]],
+                  "warmBytes": [n for _, _, n in first[2]], "profiles": 2,
+                  "rejectedTamperedSnapshot": True,
+                  "publicAdvisoryFallback": check_public_advisory_fallback(work.resolve())}
+        receipt.update(status="passed", result=result)
+        print(json.dumps(result))
+    except BaseException as error:
+        receipt.update(status="failed", errorType=type(error).__name__)
+        raise
+    finally:
+        receipt["completedAt"] = utc_now()
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        receipt_path.write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")

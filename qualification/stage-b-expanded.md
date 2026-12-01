@@ -105,3 +105,16 @@ are represented by a digest, and arbitrary DOM text or local paths are not
 included. The aggregate verifier rejects this diagnostic report; it never
 substitutes for a passing execution receipt. The original failed run had no
 uploaded UI artifact because its success-only report was not written.
+
+## Portable screenshot receipt paths
+
+Run 46622651012 passed all twenty native execution legs, including macOS WebKit,
+but its aggregate verifier correctly rejected Windows screenshot paths containing
+backslashes. The retained Windows artifact 15473377162 has ZIP SHA-256
+`83098fe1eb8be4835bba98ad7a1d39c749e3f614d3562a24de92922db31fe4ba`;
+its original execution report says `passed` and serializes six screenshot names
+with Windows separators. The fixture now emits POSIX-relative receipt paths on
+every host, while filesystem operations still join them to the native output
+directory. The strict screenshot allowlist and byte-digest verification are
+unchanged. A fresh complete matrix must pass the aggregate verifier before
+evidence admission.

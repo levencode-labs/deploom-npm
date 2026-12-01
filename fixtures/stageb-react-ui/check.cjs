@@ -182,7 +182,7 @@ async function replay(browser, origin, item, viewport, reportDirectory) {
       await page.locator('[data-testid="panel"].phase-enter-done').waitFor();
       await page.waitForFunction(() => document.activeElement?.textContent === 'Close details');
       execution.step = 'screenshot';
-      const screenshot = path.join('screenshots', `${item.name}-${viewport.name}.png`);
+      const screenshot = path.posix.join('screenshots', `${item.name}-${viewport.name}.png`);
       fs.mkdirSync(path.join(reportDirectory, 'screenshots'), { recursive: true });
       await page.screenshot({ path: path.join(reportDirectory, screenshot), fullPage: true });
       observed.screenshot = { path: screenshot, sha256: digest(fs.readFileSync(path.join(reportDirectory, screenshot))) };
