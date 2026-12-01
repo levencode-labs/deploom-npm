@@ -1,0 +1,26 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  packages/app:
+    dependencies:
+      '@deploom-stageb/contracts':
+        specifier: 1.0.0
+        version: link:../contracts
+      '@deploom-stageb/domain':
+        specifier: 1.0.0
+        version: link:../domain
+
+  packages/contracts: {}
+
+  packages/domain:
+    dependencies:
+      '@deploom-stageb/contracts':
+        specifier: 1.0.0
+        version: link:../contracts

@@ -6,7 +6,7 @@ const path = require('node:path');
 const { createRequire } = require('node:module');
 const { once } = require('node:events');
 const { build } = require('esbuild');
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
 
 assert.equal(process.version, 'v24.18.0', 'Replay requires the qualified Node version');
 assert.equal(require('esbuild/package.json').version, '0.25.10');
@@ -22,13 +22,25 @@ const matrix = [
   { name: 'route-fix-only', arm: 'after', nodeRef: false, splitRoute: true, badTransition: true, badRoute: false },
   { name: 'both-fixes', arm: 'after', nodeRef: true, splitRoute: true, badTransition: false, badRoute: false },
 ];
-const viewports = [
+const allViewports = [
   { name: 'desktop', viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false },
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ];
 const args = process.argv.slice(2);
-assert.ok(args.length === 0 || args.length === 2 && args[0] === '--output', 'Use --output <report.json>');
-const output = path.resolve(args[1] || path.join(__dirname, 'build', 'execution.json'));
+const options = {};
+for (let i = 0; i < args.length; i += 2) {
+  assert.ok(['--output', '--browser'].includes(args[i]) && args[i + 1] && !Object.hasOwn(options, args[i]), 'Use --browser chromium|firefox|webkit and --output <report.json>');
+  options[args[i]] = args[i + 1];
+}
+const browserName = options['--browser'] || 'chromium';
+const browserPolicy = {
+  chromium: { platforms: ['linux', 'win32'], version: '141.0.7390.37', revision: '1194', distribution: 'chromium-headless-shell' },
+  firefox: { platforms: ['linux'], version: '142.0.1', revision: '1495', distribution: 'firefox' },
+  webkit: { platforms: ['darwin'], version: '26.0', revision: '2215', distribution: 'webkit' },
+}[browserName];
+assert.ok(browserPolicy && browserPolicy.platforms.includes(process.platform), 'Browser/platform not in the qualified matrix');
+const viewports = browserName === 'chromium' ? allViewports : allViewports.filter(item => item.name === 'desktop');
+const output = path.resolve(options['--output'] || path.join(__dirname, 'build', 'execution.json'));
 fs.mkdirSync(path.dirname(output), { recursive: true });
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
@@ -58,7 +70,7 @@ async function buildArms() {
     const result = await build({
       absWorkingDir: path.join(__dirname, arm),
       stdin: { contents: fs.readFileSync(path.join(__dirname, 'app.jsx'), 'utf8'), loader: 'jsx', resolveDir: path.join(__dirname, arm), sourcefile: 'app.jsx' },
-      bundle: true, write: false, format: 'iife', platform: 'browser', target: 'chrome141', jsx: 'automatic',
+      bundle: true, write: false, format: 'iife', platform: 'browser', target: ['chrome141', 'firefox142', 'safari26'], jsx: 'automatic',
       define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent',
     });
     assert.equal(result.outputFiles.length, 1);
@@ -190,20 +202,29 @@ async function main() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = `http://127.0.0.1:${server.address().port}`;
-  // Pin the same Chromium Headless Shell that Playwright uses for its default
-  // headless launch. Resolve it explicitly so the report hashes the binary
-  // actually executed, not the separate full Chrome executable.
-  assert.ok(['linux', 'win32'].includes(process.platform), 'Qualified browser platforms: Linux and Windows');
-  const chromeRoot = path.dirname(path.dirname(chromium.executablePath()));
-  assert.equal(path.basename(chromeRoot), 'chromium-1194');
-  const executablePath = path.join(path.dirname(chromeRoot), 'chromium_headless_shell-1194',
-    process.platform === 'win32' ? 'chrome-win' : 'chrome-linux',
-    process.platform === 'win32' ? 'headless_shell.exe' : 'headless_shell');
+  // Hash the executed binary separately from the WebKit launch shell script.
+  const browserType = { chromium, firefox, webkit }[browserName];
+  let executablePath = browserType.executablePath();
+  let binaryPath = executablePath;
+  if (browserName === 'chromium') {
+    const chromeRoot = path.dirname(path.dirname(executablePath));
+    assert.equal(path.basename(chromeRoot), 'chromium-' + browserPolicy.revision);
+    executablePath = path.join(path.dirname(chromeRoot), 'chromium_headless_shell-' + browserPolicy.revision,
+      process.platform === 'win32' ? 'chrome-win' : 'chrome-linux',
+      process.platform === 'win32' ? 'headless_shell.exe' : 'headless_shell');
+    binaryPath = executablePath;
+  } else if (browserName === 'firefox') {
+    assert.equal(path.basename(path.dirname(path.dirname(executablePath))), 'firefox-' + browserPolicy.revision);
+  } else {
+    assert.equal(path.basename(path.dirname(executablePath)), 'webkit-' + browserPolicy.revision);
+    binaryPath = path.join(path.dirname(executablePath), 'Playwright.app/Contents/MacOS/Playwright');
+  }
+  assert.ok(fs.statSync(binaryPath).isFile(), 'The real browser binary must be retained for identity');
   let browser;
   const results = [];
   try {
-    browser = await chromium.launch({ executablePath, headless: true });
-    assert.equal(browser.version(), '141.0.7390.37');
+    browser = await browserType.launch({ executablePath, headless: true });
+    assert.equal(browser.version(), browserPolicy.version);
     for (const item of matrix) {
       active = item;
       for (const viewport of viewports) {
@@ -212,12 +233,12 @@ async function main() {
       }
     }
     const report = {
-      schema: 1, fixture: 'stageb-react-ui', status: 'passed', outcome: 'passed',
-      node: process.version, platform: process.platform, architecture: process.arch,
-      tools: { playwright: '1.56.1', esbuild: '0.25.10', browser: browser.version(), browserDistribution: 'chromium-headless-shell', browserRevision: '1194', browserBinarySha256: digest(fs.readFileSync(executablePath)) },
+      schema: 2, fixture: 'stageb-react-ui', status: 'passed', outcome: 'passed',
+      node: process.version, platform: process.platform, architecture: process.arch, browser: browserName,
+      tools: { playwright: '1.56.1', esbuild: '0.25.10', browser: browser.version(), browserDistribution: browserPolicy.distribution, browserRevision: browserPolicy.revision, browserBinarySha256: digest(fs.readFileSync(binaryPath)), browserLaunchFileSha256: digest(fs.readFileSync(executablePath)) },
       packages: versions, inputs, bundleSha256: Object.fromEntries(Object.entries(bundles).map(([key, bytes]) => [key, digest(bytes)])),
       claims, results,
-      limitations: ['Synthetic application, not recipient-project acceptance.', 'Chromium only; mobile is a Chromium viewport emulation, not a physical device.'],
+      limitations: ['Synthetic application, not recipient-project acceptance.', browserName === 'chromium' ? 'Mobile is a Chromium viewport emulation, not a physical device.' : 'Desktop only; Playwright WebKit is not a Safari or physical-device qualification.'],
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
     console.log(`Wrote ${output}`);

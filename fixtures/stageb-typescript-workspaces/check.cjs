@@ -9,8 +9,21 @@ const { spawnSync } = require('node:child_process');
 
 const HERE = __dirname;
 const args = process.argv.slice(2);
-assert.ok(args.length === 0 || (args.length === 2 && args[0] === '--output'), 'Usage: node check.cjs [--output report.json]');
-const output = args.length ? path.resolve(args[1]) : null;
+const options = {};
+for (let i = 0; i < args.length; i += 2) {
+  assert.ok(['--output', '--manager'].includes(args[i]) && args[i + 1] && !Object.hasOwn(options, args[i]), 'Use --manager npm|pnpm|yarn and --output report.json');
+  options[args[i]] = args[i + 1];
+}
+const manager = options['--manager'] || 'npm';
+const managers = {
+  npm: { version: '11.16.0', package: 'npm', cli: 'bin/npm-cli.js', lock: 'package-lock.json', mode: 'node-modules' },
+  pnpm: { version: '10.29.3', package: 'pnpm', cli: 'bin/pnpm.cjs', lock: 'pnpm-lock.yaml', mode: 'isolated-node-modules' },
+  yarn: { version: '4.12.0', package: '@yarnpkg/cli-dist', cli: 'bin/yarn.js', lock: 'yarn.lock', mode: 'pnp' },
+};
+assert.ok(Object.hasOwn(managers, manager), 'Unknown manager');
+const policy = managers[manager];
+const managerCLI = path.join(HERE, 'tools/node_modules', policy.package, policy.cli);
+const output = options['--output'] ? path.resolve(options['--output']) : null;
 const expected = { currency: 'USD', subtotalCents: 2500, taxCents: 188, totalCents: 2688 };
 const compiler5 = require('typescript-before');
 const compiler6 = require('typescript-after');
@@ -24,7 +37,8 @@ const json = file => JSON.parse(bytes(file));
 const writeJSON = (file, value) => fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 const normal = text => text.replaceAll('\\', '/');
 const report = {
-  schema: 1,
+  schema: 2,
+  manager,
   fixture: 'stageb-typescript-workspaces',
   status: 'running',
   toolchain: { node: process.version, platform: process.platform, arch: process.arch },
@@ -32,7 +46,9 @@ const report = {
   cases: [],
   fixtureSha256: hash(bytes(__filename)),
   toolchainLockSha256: hash(bytes(path.join(HERE, 'package-lock.json'))),
-  workspaceLockSha256: hash(bytes(path.join(HERE, 'workspace/package-lock.json'))),
+  workspaceLockSha256: hash(bytes(path.join(HERE, 'workspace', policy.lock))),
+  managerToolsLockSha256: hash(bytes(path.join(HERE, 'tools/package-lock.json'))),
+  workspaceLockPath: 'workspace/' + policy.lock,
 };
 let temporary;
 
@@ -40,7 +56,7 @@ function run(executable, argv, cwd) {
   const result = spawnSync(executable, argv, {
     cwd, encoding: 'utf8', timeout: 90000, maxBuffer: 4 * 1024 * 1024,
     windowsHide: true,
-    env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
+    env: { ...process.env, NODE_PATH: '', NODE_OPTIONS: '', NO_COLOR: '1', FORCE_COLOR: '0', CI: '1', YARN_ENABLE_NETWORK: '0' },
   });
   if (result.error) throw result.error;
   assert.equal(result.signal, null, `Process interrupted: ${result.signal}`);
@@ -69,21 +85,46 @@ function configuration(root, mode) {
   writeJSON(file, config);
 }
 
-function installCase(name, mode, npmCLI) {
+function installCase(name, mode) {
   const root = path.join(temporary, name);
   fs.cpSync(path.join(HERE, 'workspace'), root, { recursive: true });
   configuration(root, mode);
-  const lock = path.join(root, 'package-lock.json');
+  const manifestPath = path.join(root, 'package.json');
+  const manifest = json(manifestPath);
+  manifest.packageManager = `${manager}@${policy.version}`;
+  writeJSON(manifestPath, manifest);
+  const lock = path.join(root, policy.lock);
   const before = hash(bytes(lock));
-  const result = run(process.execPath, [npmCLI, 'ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--engine-strict', '--strict-peer-deps'], root);
+  if (manager === 'yarn') fs.mkdirSync(path.join(root, '.yarn/cache'), { recursive: true });
+  const command = manager === 'npm'
+    ? ['ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--engine-strict', '--strict-peer-deps']
+    : manager === 'pnpm'
+      ? ['install', '--offline', '--frozen-lockfile', '--ignore-scripts', '--strict-peer-dependencies', '--store-dir', path.join(temporary, 'pnpm-store')]
+      : ['install', '--immutable', '--immutable-cache', '--mode=skip-build'];
+  const result = run(process.execPath, [managerCLI, ...command], root);
   assert.equal(result.exit, 0, result.stdout + result.stderr);
   assert.equal(hash(bytes(lock)), before, 'Offline workspace install changed the lock');
+  const links = [['app', 'contracts'], ['app', 'domain'], ['domain', 'contracts']];
+  for (const [consumer, dependency] of links) {
+    let linked;
+    if (manager === 'yarn') {
+      const script = "const p=require('pnpapi'); console.log(p.resolveToUnqualified(process.argv[1], process.argv[2]));";
+      const probe = run(process.execPath, ['--require', path.join(root, '.pnp.cjs'), '-e', script,
+        '@deploom-stageb/' + dependency, path.join(root, 'packages', consumer, 'src/index.ts')], root);
+      assert.equal(probe.exit, 0, probe.stdout + probe.stderr);
+      linked = fs.realpathSync(probe.stdout.trim());
+      assert.equal(fs.existsSync(path.join(root, 'node_modules')), false, 'Yarn PnP silently used node_modules');
+    } else {
+      const base = manager === 'npm' ? root : path.join(root, 'packages', consumer);
+      linked = fs.realpathSync(path.join(base, 'node_modules/@deploom-stageb', dependency));
+    }
+    assert.equal(linked, fs.realpathSync(path.join(root, 'packages', dependency)), 'Manager did not resolve the exact local workspace');
+  }
   for (const name of ['contracts', 'domain', 'app']) {
-    const linked = fs.realpathSync(path.join(root, 'node_modules/@deploom-stageb', name));
-    assert.equal(linked, fs.realpathSync(path.join(root, 'packages', name)), 'npm did not link the exact local workspace');
     assert.equal(fs.existsSync(path.join(root, 'packages', name, 'dist')), false, 'A case inherited stale outputs');
   }
-  return { root, install: { exit: 0, mode: 'offline-npm-ci', lockfileUnchanged: true, localWorkspaceLinks: 3 } };
+  return { root, install: { exit: 0, manager, managerVersion: policy.version, mode: policy.mode,
+    offline: true, lockfileUnchanged: true, localWorkspaceLinks: links.length } };
 }
 
 function build(root, compiler, extra = []) {
@@ -91,7 +132,7 @@ function build(root, compiler, extra = []) {
 }
 
 function app(root) {
-  const result = run(process.execPath, [path.join(root, 'packages/app/dist/index.js')], root);
+  const result = run(process.execPath, [...(manager === 'yarn' ? ['--require', path.join(root, '.pnp.cjs')] : []), path.join(root, 'packages/app/dist/index.js')], root);
   assert.equal(result.exit, 0, result.stdout + result.stderr);
   return { exit: result.exit, value: JSON.parse(result.stdout.trim()) };
 }
@@ -119,22 +160,19 @@ try {
   assert.equal(process.version, 'v24.18.0', 'Use the exact fixture Node.js toolchain');
   assert.equal(compiler5.version, '5.9.2');
   assert.equal(compiler6.version, '6.0.3');
-  const candidates = [
-    process.env.npm_execpath,
-    path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'),
-    path.join(path.dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js'),
-  ].filter(Boolean);
-  const npmCLI = candidates.find(file => fs.existsSync(file));
-  assert.ok(npmCLI, 'Cannot locate npm beside the pinned Node.js installation; use npm run check');
-  const npm = run(process.execPath, [npmCLI, '--version'], HERE);
-  assert.equal(npm.exit, 0, npm.stderr);
-  assert.equal(npm.stdout.trim(), '11.16.0', 'Use the exact fixture npm toolchain');
-  report.toolchain.npm = npm.stdout.trim();
+  assert.equal(json(path.join(HERE, 'tools/node_modules', policy.package, 'package.json')).version, policy.version);
+  const managerProbe = run(process.execPath, [managerCLI, '--version'], os.tmpdir());
+  assert.equal(managerProbe.exit, 0, managerProbe.stderr);
+  assert.equal(managerProbe.stdout.trim(), policy.version, 'Use the exact fixture package manager');
+  report.toolchain.manager = manager;
+  report.toolchain.managerVersion = policy.version;
+  report.toolchain.mode = policy.mode;
+  if (manager === 'npm') report.toolchain.npm = policy.version;
   report.toolchain.typescriptBefore = compiler5.version;
   report.toolchain.typescriptAfter = compiler6.version;
   temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'deploom-tsb-'));
 
-  const baseline = installCase('baseline', 'baseline', npmCLI);
+  const baseline = installCase('baseline', 'baseline');
   const baselineBuild = build(baseline.root, '5.9.2');
   assert.equal(baselineBuild.exit, 0, baselineBuild.stdout);
   const baselineApp = app(baseline.root);
@@ -142,18 +180,18 @@ try {
   const baselineBoundary = declarationBoundary(baseline.root, '5.9.2');
   report.cases.push({ id: 'baseline', expected: 'pass', compiler: '5.9.2', install: baseline.install, build: baselineBuild, runtime: baselineApp, ...baselineBoundary });
 
-  const held = installCase('held', 'baseline', npmCLI);
+  const held = installCase('held', 'baseline');
   const heldBuild = build(held.root, '6.0.3');
   reject(heldBuild, [5101, 6305, 7006]);
   assert.equal(fs.existsSync(path.join(held.root, 'packages/app/dist/index.js')), false);
   report.cases.push({ id: 'target-unchanged', expected: 'reject', compiler: '6.0.3', install: held.install, build: heldBuild, runtime: { status: 'blocked' } });
 
-  const partial = installCase('partial', 'removed-only', npmCLI);
+  const partial = installCase('partial', 'removed-only');
   const partialBuild = build(partial.root, '6.0.3');
   reject(partialBuild, [5090, 6305, 7006]);
   report.cases.push({ id: 'remove-baseurl-only', expected: 'reject', compiler: '6.0.3', install: partial.install, build: partialBuild, runtime: { status: 'blocked' } });
 
-  const patched = installCase('patched', 'patched', npmCLI);
+  const patched = installCase('patched', 'patched');
   const patchedBuild = build(patched.root, '6.0.3');
   assert.equal(patchedBuild.exit, 0, patchedBuild.stdout);
   const patchedApp = app(patched.root);
@@ -161,7 +199,7 @@ try {
   const patchedBoundary = declarationBoundary(patched.root, '6.0.3');
   report.cases.push({ id: 'target-patched', expected: 'pass', compiler: '6.0.3', install: patched.install, build: patchedBuild, runtime: patchedApp, ...patchedBoundary });
 
-  const missingReference = installCase('no-reference', 'patched', npmCLI);
+  const missingReference = installCase('no-reference', 'patched');
   const appConfigPath = path.join(missingReference.root, 'packages/app/tsconfig.json');
   const appConfig = json(appConfigPath);
   delete appConfig.references;
@@ -205,7 +243,7 @@ try {
 
   report.status = 'passed';
   report.completedAt = new Date().toISOString();
-  console.log('PASS: TypeScript 5.9.2 -> 6.0.3, three npm workspaces, eight behavioral/build controls.');
+  console.log(`PASS: TypeScript 5.9.2 -> 6.0.3, three ${manager} workspaces, eight behavioral/build controls.`);
 } catch (error) {
   report.status = 'failed';
   report.error = { name: error.name, message: error.message };

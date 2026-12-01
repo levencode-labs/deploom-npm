@@ -101,3 +101,18 @@ inherited config and npm project-reference graph. It supports
 It does not establish acceptance of a recipient project, package-archive
 attestation, Yarn/PnP or pnpm equivalence, arbitrary module modes, asset imports,
 or browser behavior. Those require their own evidence.
+
+## Expanded environment replay
+
+The schema-2 checker now accepts `--manager npm|pnpm|yarn` and runs the same
+eight scenarios using exact hash-locked manager tools in `tools/`. Install both
+the root compiler lock and `tools/package-lock.json` before replay. pnpm uses
+isolated workspace links; Yarn uses PnP, an immutable empty local cache and
+network-disabled installation. Each case changes only its temporary root's
+`packageManager` selector and verifies the retained manager-specific lock
+remains unchanged. The emitted app is launched with the PnP hook for Yarn.
+
+Historical receipts under `observed/` and the retained Stage B qualification
+remain historical npm evidence. The new Windows/macOS/manager claims require
+the complete schema-2 native acceptance artifact described in
+[`qualification/stage-b-expanded.md`](../../qualification/stage-b-expanded.md).
