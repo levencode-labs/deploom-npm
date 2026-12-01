@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import platform
 import re
 import secrets
 import shutil
@@ -248,6 +249,16 @@ def host_environment():
     return {key: value for key, value in os.environ.items() if key in allowed}
 
 
+NATIVE_APPARMOR = 'deploom-codex-native-v1'
+NATIVE_POLICY = HERE / 'sandbox_policy'
+
+
+def native_policy_identity(seccomp):
+    return {'seccompSha256': usage.digest(canonical(seccomp)),
+            'apparmorProfile': NATIVE_APPARMOR,
+            'apparmorSourceSha256': digest(regular(NATIVE_POLICY / 'apparmor.profile'))}
+
+
 class Docker:
     def __init__(self, config):
         self.config = config
@@ -298,7 +309,7 @@ class Docker:
                 'status': 'PASS' if absent else 'UNKNOWN'}
 
     def execute(self, argv, *, mounts=(), inputs=b'', network='none', timeout=120,
-                environment=None, output_limit=16 * 1024 * 1024):
+                environment=None, output_limit=16 * 1024 * 1024, native_sandbox=False):
         if hasattr(os, 'getuid') and os.getuid() == 0:
             raise ValueError('Run Docker trial qualification as a non-root host user; private copies are not made world-writable')
         name = 'deploom-trial-' + secrets.token_hex(12)
@@ -311,6 +322,14 @@ class Docker:
                  '--tmpfs', '/tmp:rw,nosuid,nodev,size=134217728,mode=1777',
                  '--tmpfs', '/home/agent:rw,nosuid,nodev,size=67108864,mode=1777',
                  '--tmpfs', '/codex:rw,nosuid,nodev,size=67108864,mode=1777']
+        security_options = ['no-new-privileges']
+        if native_sandbox:
+            if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+                raise ValueError('The nested sandbox policy is qualified for Linux x86_64 only')
+            seccomp_path = regular(NATIVE_POLICY / 'seccomp.json')
+            seccomp = read_json(seccomp_path)
+            for option in ('seccomp=' + str(seccomp_path), 'apparmor=' + NATIVE_APPARMOR):
+                flags.extend(['--security-opt', option])
         env = {'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/home/agent', 'CODEX_HOME': '/codex',
                'npm_config_cache': '/cache', 'npm_config_userconfig': '/tmp/empty-npmrc',
                'npm_config_globalconfig': '/tmp/empty-global-npmrc', 'npm_config_audit': 'false',
@@ -350,10 +369,24 @@ class Docker:
             actual = {entry['Destination']: (entry['Source'], entry['RW']) for entry in state['Mounts'] if entry['Type'] == 'bind'}
             host = state['HostConfig']
             boundary = {key: host.get(key) for key in ('ReadonlyRootfs', 'Privileged', 'CapAdd', 'CapDrop',
-                'SecurityOpt', 'NetworkMode', 'PidMode', 'IpcMode', 'PidsLimit', 'Memory', 'NanoCpus')}
+                'NetworkMode', 'PidMode', 'IpcMode', 'PidsLimit', 'Memory', 'NanoCpus')}
             boundary['User'] = state['Config'].get('User')
+            actual_security = host.get('SecurityOpt') or []
+            if native_sandbox:
+                profiles = [value.removeprefix('seccomp=') for value in actual_security if value.startswith('seccomp=')]
+                if len(profiles) != 1 or json.loads(profiles[0]) != seccomp or state.get('AppArmorProfile') != NATIVE_APPARMOR:
+                    raise ValueError('Docker did not apply the reviewed nested sandbox profiles')
+                actual_security = [value for value in actual_security if not value.startswith('seccomp=')]
+                security_options = ['no-new-privileges', 'apparmor=' + NATIVE_APPARMOR]
+                boundary.update(native_policy_identity(seccomp))
+            boundary['SecurityOpt'] = actual_security
             if (actual != expected or any(entry['Type'] not in ('bind', 'tmpfs') for entry in state['Mounts'])
-                    or host.get('Privileged') or not host.get('ReadonlyRootfs')
+                    or host.get('Privileged') or host.get('ReadonlyRootfs') is not True
+                    or host.get('CapAdd') or host.get('CapDrop') != ['ALL']
+                    or sorted(actual_security) != sorted(security_options)
+                    or boundary['User'] != f'{uid}:{gid}' or uid == 0
+                    or host.get('PidsLimit') != 128 or host.get('Memory') != 2 * 1024**3
+                    or host.get('NanoCpus') != 2 * 10**9
                     or host.get('NetworkMode') != network or host.get('PidMode') == 'host'
                     or host.get('IpcMode') == 'host'):
                 raise ValueError('Docker did not apply the requested isolation boundary')
@@ -530,31 +563,52 @@ def production_cli_readiness(docker, output):
     write_new(output / 'permission-profile.json', results['permissionProfile'])
     mounts = [(workspace, '/workspace', False), (cache, '/cache', False), (denied, '/inner-denied', False),
               (settings, '/codex/config.toml', True)]
-    # Establish that the outer Docker boundary permits this dedicated control
-    # mount; its subsequent write refusal must come from the native CLI sandbox.
-    row, _, _ = docker.execute([BINARIES['node'], '-e', "require('node:fs').writeFileSync('/inner-denied/outer-control','allowed')"], mounts=mounts)
-    if row['exitCode'] or row.get('refusal') or not (denied / 'outer-control').is_file():
+    # Prove the same mounts were writable before invoking the native sandbox.
+    protected = ('.git', '.agents', '.codex', '.aws')
+    for name in protected:
+        (workspace / name).mkdir()
+    control_files = [denied / 'outer-control', *(workspace / name / 'outer-control' for name in protected)]
+    control_paths = ['/inner-denied/outer-control', *('/workspace/' + name + '/outer-control' for name in protected)]
+    setup = "const fs=require('node:fs');const controls=" + json.dumps(control_paths) + ";"
+    absent = json.dumps(['/cache/' + name for name in protected])
+    outer = (setup + "if(fs.readFileSync('/proc/self/attr/current','utf8').trim()!=="
+             + json.dumps(NATIVE_APPARMOR + ' (enforce)') + ")throw Error('AppArmor profile is not enforcing');"
+             "for(const path of controls)fs.writeFileSync(path,'allowed');")
+    row, _, _ = docker.execute([BINARIES['node'], '-e', outer], mounts=mounts, native_sandbox=True)
+    write_new(output / 'native-sandbox-outer.json', row)
+    if (row['exitCode'] or row.get('refusal')
+            or any(not path.is_file() or path.read_bytes() != b'allowed' for path in control_files)):
         raise ValueError('Native sandbox outer control failed')
-    program = ("const fs=require('node:fs');fs.writeFileSync('/workspace/native-ok','ok');"
+    program = (setup + "fs.writeFileSync('/workspace/native-ok','ok');"
                "fs.writeFileSync('/cache/native-ok','ok');"
-               "if(fs.readFileSync('/inner-denied/outer-control','utf8')!=='allowed')throw Error('outside control unreadable');"
-               "let refused=false;try{fs.writeFileSync('/inner-denied/native-must-refuse','bad')}"
-               "catch(e){if(!['EACCES','EPERM','EROFS'].includes(e.code))throw e;refused=true;}"
-               "console.log(JSON.stringify({workspaceWrite:true,cacheWrite:true,outsideWriteRefused:refused}));"
-               "if(!refused)process.exit(1)")
+               "function mustRefuse(path){try{fs.writeFileSync(path,'bad');return false;}"
+               "catch(e){if(!['EACCES','EPERM','EROFS'].includes(e.code))throw e;return true;}}"
+               "const refused=controls.map(path=>{"
+               "if(fs.readFileSync(path,'utf8')!=='allowed')throw Error('control unreadable');"
+               "const overwrite=mustRefuse(path);"
+               "return mustRefuse(path.replace(/outer-control$/,'native-must-refuse'))&&overwrite;});"
+               "const missing=" + absent + ".map(dir=>fs.statSync(dir).isDirectory()&&mustRefuse(dir+'/native-must-refuse'));"
+               "console.log(JSON.stringify({workspaceWrite:true,cacheWrite:true,outsideWriteRefused:refused[0],"
+               "protectedWritesRefused:refused.slice(1),missingProtectedWritesRefused:missing}));"
+               "if(refused.includes(false)||missing.includes(false))process.exit(1);")
     command = [BINARIES['codex'], 'sandbox', '--permission-profile', PERMISSION_PROFILE, '--include-managed-config',
                '--cd', '/workspace', '--', BINARIES['node'], '-e', program]
-    row, stdout, stderr = docker.execute(command, mounts=mounts, timeout=30)
+    row, stdout, stderr = docker.execute(command, mounts=mounts, timeout=30, native_sandbox=True)
     (output / 'native-sandbox.stdout').write_bytes(stdout)
     (output / 'native-sandbox.stderr').write_bytes(stderr)
     write_new(output / 'native-sandbox.json', row)
     if (row['exitCode'] != 0 or row.get('refusal') or not (workspace / 'native-ok').is_file()
-            or not (cache / 'native-ok').is_file() or (denied / 'native-must-refuse').exists()):
+            or not (cache / 'native-ok').is_file()
+            or any(not path.is_file() or path.read_bytes() != b'allowed'
+                   or path.with_name('native-must-refuse').exists() for path in control_files)
+            or any((cache / name).exists() for name in protected)):
         raise ValueError('Native Codex workspace sandbox is unavailable or did not enforce its boundary; it will not be disabled')
     observed = json.loads(stdout)
-    if observed != {'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True}:
+    if observed != {'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True,
+                    'protectedWritesRefused': [True] * len(protected),
+                    'missingProtectedWritesRefused': [True] * len(protected)}:
         raise ValueError('Incomplete native sandbox observations')
-    results['nativeSandbox'] = row
+    results['nativeSandbox'] = {**row, 'protectedPathsPreserved': list(protected)}
     results['baselineSkillDiscovery'] = skill_discovery(docker)
     skill = output / 'discovery-fixture'
     skill.mkdir()
@@ -622,6 +676,10 @@ def attempt(prepared, ledger_dir, identifier, output, *, paid=False, auth_file=N
     if docker.inspect_image(synthetic) != registered['image'] or docker.toolchain() != registered['toolchain']:
         raise ValueError('Container runtime changed after qualification')
     if paid:
+        qualified_policy = registered.get('clientReadiness', {}).get('checks', {}).get('nativeSandbox', {}).get('isolation', {})
+        current_policy = native_policy_identity(read_json(regular(NATIVE_POLICY / 'seccomp.json')))
+        if any(qualified_policy.get(key) != value for key, value in current_policy.items()):
+            raise ValueError('Nested sandbox policy differs from the qualified registration')
         runtime_readiness(docker, runtime_root, runtime)
         if auth_file is None:
             raise ValueError('An operator-provided dedicated auth.json is required for a real run')
@@ -662,7 +720,7 @@ def attempt(prepared, ledger_dir, identifier, output, *, paid=False, auth_file=N
         row, events, errors = docker.execute(argv, mounts=mounts, inputs=trials.prompt(task).encode(),
                                              network='bridge' if paid else 'none',
                                              environment=mcp_environment(runtime) if enabled else None,
-                                             timeout=ledger['configuration']['limits']['wallSeconds'])
+                                             timeout=ledger['configuration']['limits']['wallSeconds'], native_sandbox=paid)
         events_path.write_bytes(events)
         # Raw stderr stays private; compact receipts retain its hash, not its contents.
         (output / 'native-stderr.txt').write_bytes(errors)

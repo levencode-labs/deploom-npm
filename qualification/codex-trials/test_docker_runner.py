@@ -76,6 +76,44 @@ class DockerRunnerTests(unittest.TestCase):
                 docker.execute(['/usr/local/bin/node', '--version'])
             control.assert_not_called()
 
+    def test_docker_does_not_start_if_inspection_disagrees_with_native_boundary(self):
+        policy = self.root / 'sandbox-policy'
+        policy.mkdir()
+        seccomp = {'defaultAction': 'SCMP_ACT_ERRNO'}
+        (policy / 'seccomp.json').write_bytes(json.dumps(seccomp).encode())
+        (policy / 'apparmor.profile').write_bytes(b'test policy')
+        host = {'ReadonlyRootfs': True, 'Privileged': False, 'CapAdd': None, 'CapDrop': ['ALL'],
+                'SecurityOpt': ['no-new-privileges', 'apparmor=' + runner.NATIVE_APPARMOR,
+                                'seccomp=' + json.dumps(seccomp)],
+                'NetworkMode': 'none', 'PidMode': '', 'IpcMode': 'private',
+                'PidsLimit': 128, 'Memory': 2 * 1024**3, 'NanoCpus': 2 * 10**9}
+        state = {'HostConfig': host, 'Config': {'User': '1001:1001'},
+                 'AppArmorProfile': runner.NATIVE_APPARMOR, 'Mounts': []}
+        mismatches = [('HostConfig', 'CapDrop', []), ('HostConfig', 'NanoCpus', 0),
+                      ('HostConfig', 'SecurityOpt', host['SecurityOpt'][1:]),
+                      ('HostConfig', 'SecurityOpt', host['SecurityOpt'][:2] + ['seccomp={}']),
+                      ('Config', 'User', '0:0'), (None, 'AppArmorProfile', 'docker-default')]
+        with (mock.patch.object(runner.shutil, 'which', return_value='docker'),
+              mock.patch.object(runner.platform, 'system', return_value='Linux'),
+              mock.patch.object(runner.platform, 'machine', return_value='x86_64'),
+              mock.patch.object(runner.os, 'getuid', return_value=1001, create=True),
+              mock.patch.object(runner.os, 'getgid', return_value=1001, create=True),
+              mock.patch.object(runner, 'NATIVE_POLICY', policy),
+              mock.patch.object(runner.subprocess, 'Popen') as start):
+            docker = runner.Docker(self.config)
+            for section, key, wrong in mismatches:
+                with self.subTest(section=section, key=key, wrong=wrong):
+                    inspected = copy.deepcopy(state)
+                    (inspected[section] if section else inspected)[key] = wrong
+                    result = mock.Mock(stdout=json.dumps([inspected]).encode())
+                    with (mock.patch.object(docker, 'control', side_effect=[None, result]) as control,
+                          mock.patch.object(docker, 'remove', return_value={'status': 'PASS'}) as remove,
+                          self.assertRaisesRegex(ValueError, 'Docker did not apply')):
+                        docker.execute([runner.BINARIES['codex'], 'sandbox'], native_sandbox=True)
+                    self.assertIn('seccomp=' + str(policy / 'seccomp.json'), control.call_args_list[0].args[0])
+                    remove.assert_called_once()
+            start.assert_not_called()
+
     def test_runtime_accepts_only_the_sealed_tree_and_exact_artifacts(self):
         root, receipt = runner.verify_runtime(self.config, self.binding)
         artifact = root / receipt['artifacts']['npmArchiveSha256']
@@ -209,9 +247,15 @@ class DockerRunnerTests(unittest.TestCase):
             self.assertNotIn('/codex/auth.json', mounts)
             row = {'command': argv, 'exitCode': 0, 'cleanup': {'status': 'PASS'}}
             if '--help' in argv:
+                self.assertFalse(kwargs.get('native_sandbox', False))
                 return row, b'Usage: codex fixture', b''
+            self.assertTrue(kwargs.get('native_sandbox'))
             if argv[0] == runner.BINARIES['node']:
-                (mounts['/inner-denied'][0] / 'outer-control').write_text('allowed')
+                self.assertIn('deploom-codex-native-v1 (enforce)', argv[-1])
+                (mounts['/inner-denied'][0] / 'outer-control').write_bytes(b'allowed')
+                for name in ('.git', '.agents', '.codex', '.aws'):
+                    self.assertIn(f'/workspace/{name}/outer-control', argv[-1])
+                    (mounts['/workspace'][0] / name / 'outer-control').write_bytes(b'allowed')
                 return row, b'', b''
             # Reproduce the retained 0.165.0 parsing failure unless the
             # standalone subcommand receives its own required argument.
@@ -229,13 +273,34 @@ class DockerRunnerTests(unittest.TestCase):
             self.assertNotIn('model', parsed)
             for path in ('/workspace', '/cache'):
                 (mounts[path][0] / 'native-ok').write_text('ok')
-            return row, json.dumps({'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True}).encode(), b''
+            for name in ('.git', '.agents', '.codex', '.aws'):
+                self.assertIn(f'/workspace/{name}/outer-control', argv[-1])
+                self.assertIn(f'/cache/{name}', argv[-1])
+                self.assertFalse((mounts['/cache'][0] / name).exists())
+            self.assertIn('native-must-refuse', argv[-1])
+            if tamper:
+                target, file = tamper
+                changed = mounts[target][0] / file
+                changed.parent.mkdir(exist_ok=True)
+                changed.write_bytes(b'bad')
+            observed = {'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True,
+                        'protectedWritesRefused': [True, True, True, True],
+                        'missingProtectedWritesRefused': [True, True, True, True]}
+            return row, json.dumps(observed).encode(), b''
         docker = mock.Mock()
         docker.execute.side_effect = execute
+        tamper = None
         with mock.patch.object(runner, 'skill_discovery', return_value={'status': 'FIXTURE_NO_MODEL'}):
             result = runner.production_cli_readiness(docker, self.root / 'native-probe')
+            for index, tamper in enumerate((('/workspace', '.agents/outer-control'),
+                                            ('/workspace', '.codex/native-must-refuse'),
+                                            ('/cache', '.git/native-must-refuse'),
+                                            ('/inner-denied', 'native-must-refuse'))):
+                with self.subTest(tamper=tamper), self.assertRaisesRegex(ValueError, 'did not enforce its boundary'):
+                    runner.production_cli_readiness(docker, self.root / f'tampered-probe-{index}')
         self.assertEqual(result['status'], 'PASS_NATIVE_CLI_NO_MODEL')
         self.assertEqual(result['modelCalls'], 0)
+        self.assertEqual(result['checks']['nativeSandbox']['protectedPathsPreserved'], ['.git', '.agents', '.codex', '.aws'])
         self.assertEqual(result['checks']['permissionProfile']['configSha256'],
                          runner.digest(self.root / 'native-probe/permissions.toml'))
         self.assertFalse(any('exec' in command and '--help' not in command for command in calls))

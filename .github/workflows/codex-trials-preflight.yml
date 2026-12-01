@@ -88,7 +88,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Build exact public Codex and prove its native workspace sandbox without auth
-        run: python qualification/codex-trials/production_image.py --out build/codex-production-client --archive-cache build/codex-client-archives
+        run: bash qualification/codex-trials/sandbox_policy/run-ci.sh python qualification/codex-trials/production_image.py --out build/codex-production-client --archive-cache build/codex-client-archives
       - name: Diagnose host versus unchanged Docker namespace restrictions after failure
         if: failure() && hashFiles('build/codex-production-client/image-id') != ''
         run: python qualification/codex-trials/namespace_diagnostics.py --image-id build/codex-production-client/image-id --out build/codex-production-client/namespace-diagnostics
@@ -98,6 +98,7 @@ jobs:
         with:
           name: no-model-codex-production-client
           path: |
+            build/codex-native-policy.txt
             build/codex-production-client/production-image.json
             build/codex-production-client/image-id
             build/codex-production-client/image-files.json
