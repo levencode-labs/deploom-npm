@@ -11,6 +11,7 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.request import Request
 
 
 def load_probe():
@@ -35,6 +36,87 @@ probe = load_probe()
 
 
 class CacheProbeDiagnosticTests(unittest.TestCase):
+    def test_backend_fingerprints_and_declared_headers_preserve_success_and_304(self):
+        url = probe.POINTER
+        headers = {key: "private-" + key for key in probe.HASHED_RESPONSE_HEADERS}
+        headers["Via"] += "x" * 600
+        for code in (200, 304):
+            with self.subTest(code=code):
+                response = io.BytesIO(b"exact")
+                response.headers, response.status, response.geturl = headers, 200, lambda: url
+                error = HTTPError(url, 304, "Not Modified", headers, None)
+                request = Request(url, headers={"If-None-Match": '"private-validator"', "Accept-Encoding": "identity"})
+                calls = []
+                def opening(*args, **kwargs):
+                    calls.append((args, kwargs))
+                    if code == 304:
+                        raise error
+                    return response
+                def get(*args):
+                    with probe.public_cache.build_opener().open(request, timeout=7) as body:
+                        return body.read(5), '"original-tag"'
+                observations = []
+                with patch.object(probe.public_cache, "build_opener", return_value=types.SimpleNamespace(open=opening)), \
+                     patch.object(probe, "get", get):
+                    if code == 304:
+                        with self.assertRaises(HTTPError) as caught:
+                            probe.observed_get(url, 5, '"private-validator"', observations)
+                        self.assertIs(caught.exception, error)
+                    else:
+                        self.assertEqual(probe.observed_get(url, 5, '"private-validator"', observations),
+                                         (b"exact", '"original-tag"'))
+                self.assertEqual(calls, [((request,), {"timeout": 7})])
+                row, = observations
+                self.assertEqual(row["httpCode"], code)
+                self.assertEqual(set(row["headerFingerprints"]), {key.lower() for key in headers})
+                for key, value in headers.items():
+                    self.assertEqual(row["headerFingerprints"][key.lower()], {
+                        "sha256": probe.hashlib.sha256(value[:512].encode()).hexdigest(), "truncated": len(value) > 512})
+                self.assertEqual(row["declaredRequestHeaders"]["scope"], "REQUEST_OBJECT_ONLY")
+                self.assertEqual(row["declaredRequestHeaders"]["ifNoneMatch"]["sha256"],
+                                 probe.hashlib.sha256(b'"private-validator"').hexdigest())
+                self.assertEqual(row["declaredRequestHeaders"]["acceptEncoding"]["value"], "identity")
+                self.assertNotIn("private-", json.dumps(observations))
+        self.assertNotIn("acceptEncoding", probe.declared_request_headers(Request(url)))
+        explicit = probe.declared_request_headers(Request(url, headers={"Accept-Encoding": "private-value"}))
+        self.assertEqual(explicit["acceptEncoding"]["value"], "OTHER")
+        self.assertNotIn("private-value", json.dumps(explicit))
+
+    def test_classifier_or_sink_failure_preserves_original_response_and_exception(self):
+        class BrokenSink(list):
+            def append(self, value):
+                raise RuntimeError("diagnostic sink failure")
+        for fault in ("response_metadata", "declared_request_headers", "header_fingerprint", "sink"):
+            for failed in (False, True):
+                with self.subTest(fault=fault, failed=failed):
+                    calls = []
+                    headers = {"Server": "private-value"}
+                    response = io.BytesIO(b"exact")
+                    response.headers, response.status, response.geturl = headers, 200, lambda: probe.POINTER
+                    error = HTTPError(probe.POINTER, 304, "Not Modified", headers, None)
+                    request = Request(probe.POINTER)
+                    def opening(*args, **kwargs):
+                        calls.append((args, kwargs))
+                        if failed:
+                            raise error
+                        return response
+                    def get(*args):
+                        with probe.public_cache.build_opener().open(request, timeout=7) as body:
+                            return body.read(5), '"original-tag"'
+                    observations = BrokenSink() if fault == "sink" else []
+                    guard = (patch.object(probe, "response_metadata", wraps=probe.response_metadata) if fault == "sink"
+                             else patch.object(probe, fault, side_effect=RuntimeError("diagnostic failure")))
+                    with guard, patch.object(probe, "get", get), \
+                         patch.object(probe.public_cache, "build_opener", return_value=types.SimpleNamespace(open=opening)):
+                        if failed:
+                            with self.assertRaises(HTTPError) as caught:
+                                probe.observed_get(probe.POINTER, 5, None, observations)
+                            self.assertIs(caught.exception, error)
+                        else:
+                            self.assertEqual(probe.observed_get(probe.POINTER, 5, None, observations),
+                                             (b"exact", '"original-tag"'))
+                    self.assertEqual(calls, [((request,), {"timeout": 7})])
+
     def test_transport_observation_preserves_response_requests_and_safe_headers(self):
         response = types.SimpleNamespace(status=200, headers={"ETag": '"test-etag"', "Age": "2", "X-Cache": "HIT",
             "Location": "https://release-assets.githubusercontent.com/file?jwt=private-token",

@@ -17,9 +17,12 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
+from urllib.request import Request
 
 MAX_REQUESTS = 4112  # Two maximum-size sharded editions, plus their fixed files.
 MAX_FAILURES = 32
+HEADER_HASH_LIMIT = 512
+HASHED_RESPONSE_HEADERS = ("X-Served-By", "Via", "Server", "X-GitHub-Request-Id")
 PUBLIC_HOSTS = {"levencode-labs.github.io", "github.com", "release-assets.githubusercontent.com"}
 PUBLIC_PATH = re.compile(r"/deploom-npm/v[123]/(?:index\.(?:json|sig)|freshness\.(?:json|sig)|"
                          r"cache\.(?:json|sig)|osv\.json|shards/[a-f0-9]{2}/[a-f0-9]{64}\.json)\Z")
@@ -38,6 +41,28 @@ def now():
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def header_fingerprint(value):
+    if not isinstance(value, str):
+        return None
+    return {"sha256": sha(value[:HEADER_HASH_LIMIT].encode("utf-8", errors="replace")),
+            "truncated": len(value) > HEADER_HASH_LIMIT}
+
+
+def declared_request_headers(request):
+    """Only headers present on Request; this is not a wire-level observation."""
+    if not isinstance(request, Request):
+        return {"scope": "NOT_OBSERVED"}
+    result = {"scope": "REQUEST_OBJECT_ONLY"}
+    etag = request.get_header("If-none-match")
+    if isinstance(etag, str):
+        result["ifNoneMatch"] = header_fingerprint(etag)
+    encoding = request.get_header("Accept-encoding")
+    if isinstance(encoding, str):
+        result["acceptEncoding"] = {**header_fingerprint(encoding),
+            "value": encoding if encoding in {"identity", "gzip", "deflate", "br"} else "OTHER"}
+    return result
 
 
 def error_identity(error):
@@ -72,8 +97,11 @@ def response_identity(response):
             selected[key.lower()] = "".join(char for char in value[:256] if 32 <= ord(char) <= 126)
     etag = headers.get("ETag")
     host = urlsplit(response.geturl()).hostname
+    fingerprints = {key.lower(): header_fingerprint(headers.get(key)) for key in HASHED_RESPONSE_HEADERS
+                    if isinstance(headers.get(key), str)}
     return {"httpCode": getattr(response, "status", getattr(response, "code", None)),
             "finalHost": host if host in PUBLIC_HOSTS else "other", "headers": selected,
+            "headerFingerprints": fingerprints,
             "etagSha256": sha(etag.encode("utf-8", errors="replace")) if isinstance(etag, str) else None}
 
 
@@ -238,6 +266,8 @@ class ReadbackObservation:
                             return row
                         recorder.receipt["droppedRequests"] += 1
                     record = recorder.note(begin)
+                    if record is not None:
+                        recorder.note(lambda: record.update(declaredRequestHeaders=declared_request_headers(request)))
                     started = recorder.note(time.monotonic)
                     try:
                         response = opener.open(request, *args, **kwargs)

@@ -12,9 +12,35 @@ from urllib.parse import urlsplit
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.request import Request
 
 from deploom_mcp.public_cache import POINTER, RELEASES, get, refresh
 from deploom_mcp import shared_records, public_cache
+
+HEADER_HASH_LIMIT = 512
+HASHED_RESPONSE_HEADERS = ("X-Served-By", "Via", "Server", "X-GitHub-Request-Id")
+
+
+def header_fingerprint(value):
+    if not isinstance(value, str):
+        return None
+    return {"sha256": hashlib.sha256(value[:HEADER_HASH_LIMIT].encode("utf-8", errors="replace")).hexdigest(),
+            "truncated": len(value) > HEADER_HASH_LIMIT}
+
+
+def declared_request_headers(request):
+    """Do not infer http.client's automatic wire headers from a Request object."""
+    if not isinstance(request, Request):
+        return {"scope": "NOT_OBSERVED"}
+    result = {"scope": "REQUEST_OBJECT_ONLY"}
+    etag = request.get_header("If-none-match")
+    if isinstance(etag, str):
+        result["ifNoneMatch"] = header_fingerprint(etag)
+    encoding = request.get_header("Accept-encoding")
+    if isinstance(encoding, str):
+        result["acceptEncoding"] = {**header_fingerprint(encoding),
+            "value": encoding if encoding in {"identity", "gzip", "deflate", "br"} else "OTHER"}
+    return result
 
 
 def etag_digest(value):
@@ -38,9 +64,12 @@ def response_metadata(response, started):
             selected[key.lower()] = "".join(char for char in value[:256] if 32 <= ord(char) <= 126)
     host = urlsplit(response.geturl()).hostname
     known_hosts = {"levencode-labs.github.io", "github.com", "release-assets.githubusercontent.com"}
+    fingerprints = {key.lower(): header_fingerprint(headers.get(key)) for key in HASHED_RESPONSE_HEADERS
+                    if isinstance(headers.get(key), str)}
     return {"httpCode": getattr(response, "status", getattr(response, "code", None)),
             "headersReceivedAfterMs": round((time.monotonic() - started) * 1000, 3),
             "finalHost": host if host in known_hosts else "other",
+            "headerFingerprints": fingerprints,
             "etagSha256Prefix": etag_digest(headers.get("ETag")), "headers": selected}
 
 
@@ -53,15 +82,27 @@ def observed_get(url, limit, etag, observations):
 
         class Observer:
             def open(self, *args, **kwargs):
-                started = time.monotonic()
+                try:
+                    started = time.monotonic()
+                except Exception:
+                    started = None
+                request = args[0] if args else kwargs.get("fullurl")
+                def retain(response):
+                    # A diagnostic classifier/sink may not change get()'s
+                    # original response, exception, body, or request count.
+                    try:
+                        if len(observations) < 4:
+                            row = response_metadata(response, started)
+                            row["declaredRequestHeaders"] = declared_request_headers(request)
+                            observations.append(row)
+                    except Exception:
+                        pass
                 try:
                     response = opener.open(*args, **kwargs)
                 except HTTPError as error:
-                    if len(observations) < 4:
-                        observations.append(response_metadata(error, started))
+                    retain(error)
                     raise
-                if len(observations) < 4:
-                    observations.append(response_metadata(response, started))
+                retain(response)
                 return response
 
         return Observer()

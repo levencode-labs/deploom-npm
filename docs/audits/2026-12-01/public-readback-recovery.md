@@ -78,13 +78,14 @@ live replay was made; CI must supply the complete fresh readback.
 
 ## Validation and admission boundary
 
-Fifteen local observer controls cover unchanged requests and bytes, HTTP failure,
+Sixteen local observer controls cover unchanged requests and bytes, HTTP failure,
 304, timeout, read failure, swallowed verifier rejection, bounded/redacted
 output, interrupted execution, retention of an earlier attempt, failures
 inside the diagnostic classifiers and sink, and final-write failure. An owned
 child exits abruptly without Python cleanup and verifies that the sixteenth
-response checkpoint remains complete JSON without a successful report. Six existing
-public-cache probe tests still enforce the unchanged empty-304 gate. An
+response checkpoint remains complete JSON without a successful report. Eight
+public-cache probe tests enforce the unchanged empty-304 gate and diagnostic
+non-interference, including backend-header observations on HTTP 200 and 304. An
 additional test using the actual installed released MCP 0.2.34 proves that an
 invalid v3 signature is observed, still returns `False`, requests no shards and
 activates no SQLite edition.
@@ -97,3 +98,72 @@ were reviewed; the eight report-verifier and three cohort regressions pass.
 That source review does not itself publish the new corpus or accept a runtime
 release. Publication must retain a fresh successful readback of its own exact
 revision and bytes after merging the reviewed admission.
+
+## Separate Windows warm-cache failure on the diagnostic source
+
+The [Windows candidate job 142657829999](https://github.com/levencode-labs/deploom-npm/actions/runs/46651657387/job/142657829999)
+for PR #187 head `33e9262efde71a1d4aace6fc60439aed8a78c495` failed its existing
+strict warm-cache gate at 13:09:59 UTC. The actual PR merge-test source was
+`97e4c5b061183e8bbf0439591d0a0570aadff9aa`; the retained receipt identifies
+MCP 0.2.34 and embedded Python 3.13.17. Archive assembly, all four launcher
+ownership cases, clean offline installation, three MCP client routes, and
+activation/recovery/rollback had already passed. This failure is separate
+from the earlier aggregate v3 refresh failure.
+
+The [retained diagnostic artifact 15490976968](https://github.com/levencode-labs/deploom-npm/actions/runs/46651657387/artifacts/15490976968)
+has ZIP SHA-256
+`2f1811f2548e770c4e9f33d7f5cce376026137dc6adb23b5636b97f25f632355`.
+It remains `status: failed`, `strictEmpty304WarmGate: true`, and
+`automaticGateRetry: false`. OSV's warm pointer request returned 304 with zero
+bytes. The v1 knowledge request returned 200 with the same 765 bytes as the
+cold request:
+
+| Observation | Cold | Warm |
+| --- | --- | --- |
+| Body SHA-256 | `4e32cad0c9633f2fdc626a6a51a2841593ba6eb8850e76eb75dea5b4446d79fc` | Same |
+| ETag SHA-256 prefix | `182787444edf3c9e` | `05e6c25407b7ef30` |
+| Last-Modified, UTC | 2026-12-01 11:13:10 | 2026-12-01 11:13:11 |
+| Content-Length | 765 | 765 |
+| Vary | Accept-Encoding | Accept-Encoding |
+
+The warm request carried the cold ETag prefix. Its full body caused the
+production reader to fetch the signature again. The receipt classifies these
+responses as `UNCHANGED_BYTES_NEW_ETAG` and `UNCHANGED_BYTES_FULL_RESPONSE`;
+neither classification authorizes a pass. The gate still requires exactly the
+two original conditional requests, both returning no body.
+
+Read-only inspection of the [Pages deployment history](https://api.github.com/repos/levencode-labs/deploom-npm/deployments?environment=github-pages&per_page=30)
+found one current deployment, `8193850422`, for source `b5f23522` at 11:13.
+Its [status history](https://api.github.com/repos/levencode-labs/deploom-npm/deployments/8193850422/statuses)
+records success at 11:13:16. The previous deployment, `8187092595`, was from
+05:23 and became inactive at 11:13:18. The [deployment job](https://github.com/levencode-labs/deploom-npm/actions/runs/46633001685/job/142596508168)
+selected one `github-pages` artifact, `15479539696`; its verified ZIP SHA-256 is
+`acbe5f0649003dd2c089589959f7a3a1dc14d2fb7e5e3c60f9f23e01b647c756`.
+The actual tar entries for v1 cache, signature, OSV pointer, and both modern
+indices all have mtime **11:11:40**, distinct from both HTTP Last-Modified
+values. A publisher timestamp change therefore has no demonstrated corrective
+mechanism in these observations.
+
+The probe and production transport use the same fixed `/v1/cache.json` URL in
+both requests and add only `If-None-Match` on the second. The
+[pinned Python 3.13.17 transport](https://github.com/python/cpython/blob/v3.13.17/Lib/http/client.py)
+adds `Accept-Encoding: identity` automatically when no explicit encoding header
+was declared. This source inspection is not a wire capture: the failed receipt
+did not retain the actual request headers or backend-identifying response
+headers. Different serving replicas or backend metadata remain an **unproven
+hypothesis**. The available evidence does not establish a deterministic
+publisher fix, a content-negotiation change, or a concurrent publication.
+
+The next diagnostic source adds only SHA-256 fingerprints of response
+`X-Served-By`, `Via`, `Server`, and `X-GitHub-Request-Id`, including 304 error
+responses. Input is bounded to 512 characters and truncation is explicit; raw
+values are never retained. It also fingerprints `If-None-Match` actually
+declared on the Request object. `Accept-Encoding` is recorded only if present
+on that object, with safe fixed value labels. `scope: REQUEST_OBJECT_ONLY`
+expressly excludes automatic headers added later by the HTTP implementation.
+The installed request, bytes, original exception and request count remain
+unchanged even if classification or its diagnostic sink fails.
+
+This missing observation justifies one new-source diagnostic run. The failed
+run is retained without retrying it, weakening the gate, or claiming the serving
+cause is fixed. A repeated failure remains a publication/admission blocker.

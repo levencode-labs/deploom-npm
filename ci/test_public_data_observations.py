@@ -21,6 +21,7 @@ INDEX = {"schema": 3, "revision": 90, "recordCount": 1532, "sourceSha256": "a" *
 class Response(io.BytesIO):
     status = 200
     headers = {"ETag": '"public-etag"', "Age": "2", "Content-Length": "5",
+               "Server": "private-server-value",
                "Authorization": "private-token", "Location": "https://other.invalid/?token=private-token",
                "Set-Cookie": "private-cookie"}
 
@@ -71,8 +72,51 @@ class ReadbackObservationTests(unittest.TestCase):
         self.assertEqual((record["route"], record["httpCode"], record["bytes"]), ("/deploom-npm/v3/index.json", 200, 5))
         self.assertEqual(record["bodySha256"], observed.sha(b"exact"))
         self.assertEqual(observer.receipt["indices"], [INDEX])
-        for secret in ("private-token", "private-cookie", "public-etag", "original-redirect-policy"):
+        for secret in ("private-token", "private-cookie", "public-etag", "private-server-value", "original-redirect-policy"):
             self.assertNotIn(secret, json.dumps(observer.receipt))
+
+    def test_backend_fingerprints_and_declared_request_headers_on_200_and_304(self):
+        headers = {key: "private-" + key for key in observed.HASHED_RESPONSE_HEADERS}
+        headers["X-Served-By"] += "x" * 600
+        for code in (200, 304):
+            with self.subTest(code=code):
+                calls = []
+                response = Response(b"exact")
+                response.headers = headers
+                error = HTTPError(URL, 304, "Not Modified", headers, None)
+                request = Request(URL, headers={"If-None-Match": '"private-validator"',
+                                               "Accept-Encoding": "identity", "Authorization": "private-auth"})
+                def opening(*args, **kwargs):
+                    calls.append((args, kwargs))
+                    if code == 304:
+                        raise error
+                    return response
+                observer = observed.ReadbackObservation(*modules(opening))
+                with observer.observe():
+                    if code == 304:
+                        with self.assertRaises(HTTPError) as caught:
+                            observer.public_cache.build_opener().open(request, timeout=7)
+                        self.assertIs(caught.exception, error)
+                    else:
+                        with observer.public_cache.build_opener().open(request, timeout=7) as body:
+                            self.assertEqual(body.read(5), b"exact")
+                self.assertEqual(calls, [((request,), {"timeout": 7})])
+                row, = observer.receipt["requests"]
+                self.assertEqual(row["httpCode"], code)
+                self.assertEqual(set(row["headerFingerprints"]), {key.lower() for key in headers})
+                for key, value in headers.items():
+                    self.assertEqual(row["headerFingerprints"][key.lower()], {
+                        "sha256": observed.sha(value[:512].encode()), "truncated": len(value) > 512})
+                declared = row["declaredRequestHeaders"]
+                self.assertEqual(declared["scope"], "REQUEST_OBJECT_ONLY")
+                self.assertEqual(declared["ifNoneMatch"]["sha256"], observed.sha(b'"private-validator"'))
+                self.assertEqual(declared["acceptEncoding"]["value"], "identity")
+                self.assertNotIn("private-", json.dumps(observer.receipt))
+        # http.client's automatic Accept-Encoding is not present on Request.
+        self.assertNotIn("acceptEncoding", observed.declared_request_headers(Request(URL)))
+        explicit = observed.declared_request_headers(Request(URL, headers={"Accept-Encoding": "private-value"}))
+        self.assertEqual(explicit["acceptEncoding"]["value"], "OTHER")
+        self.assertNotIn("private-value", json.dumps(explicit))
 
     def test_swallowed_http_error_identifies_exact_v3_route_without_retry(self):
         error = HTTPError(URL + "?secret=private-token", 404, "private-token", Response.headers, None)
@@ -212,7 +256,7 @@ class ReadbackObservationTests(unittest.TestCase):
         class BrokenSink(list):
             def append(self, value):
                 raise RuntimeError("diagnostic sink failure")
-        for fault in ("route", "response_identity", "sink", "checkpoint"):
+        for fault in ("route", "response_identity", "declared_request_headers", "header_fingerprint", "sink", "checkpoint"):
             with self.subTest(fault=fault):
                 calls = []
                 def opening(*args, **kwargs):
@@ -235,18 +279,20 @@ class ReadbackObservationTests(unittest.TestCase):
                 self.assertEqual(observer.receipt["observationErrors"], 1)
 
     def test_failed_http_diagnostic_classifier_preserves_same_transport_exception(self):
-        error = HTTPError(URL, 503, "original failure", {}, None)
-        calls = []
-        def opening(*args, **kwargs):
-            calls.append(1)
-            raise error
-        observer = observed.ReadbackObservation(*modules(opening))
-        with patch.object(observed, "response_identity", side_effect=RuntimeError("diagnostic failure")), observer.observe():
-            with self.assertRaises(HTTPError) as caught:
-                observer.public_cache.build_opener().open(Request(URL), timeout=45)
-        self.assertIs(caught.exception, error)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(observer.receipt["observationErrors"], 1)
+        for classifier in ("response_identity", "header_fingerprint", "declared_request_headers"):
+            with self.subTest(classifier=classifier):
+                error = HTTPError(URL, 503, "original failure", {"Server": "private-value"}, None)
+                calls = []
+                def opening(*args, **kwargs):
+                    calls.append(1)
+                    raise error
+                observer = observed.ReadbackObservation(*modules(opening))
+                with patch.object(observed, classifier, side_effect=RuntimeError("diagnostic failure")), observer.observe():
+                    with self.assertRaises(HTTPError) as caught:
+                        observer.public_cache.build_opener().open(Request(URL), timeout=45)
+                self.assertIs(caught.exception, error)
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(observer.receipt["observationErrors"], 1)
 
     def test_aggregate_retains_only_bounded_public_status_fields(self):
         observer = observed.ReadbackObservation(*modules(lambda *args, **kwargs: None))
