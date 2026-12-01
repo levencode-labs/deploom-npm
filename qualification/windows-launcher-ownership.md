@@ -35,9 +35,11 @@ checksum-locked embedded interpreter and substitutes synthetic MCP entrypoints
 only inside that disposable copy. The exact launcher and guard remain unchanged.
 The four required observations are:
 
-1. Reproduce surviving runtime/worker/grandchild processes after killing the
-   exact historical launcher from commit
-   `b3b65d20ae8fce2d181486699ae38125d2e18a3f`.
+1. Reproduce surviving worker and grandchild processes after killing the exact
+   historical launcher from commit
+   `b3b65d20ae8fce2d181486699ae38125d2e18a3f`. Record whether the direct runtime
+   also survived and whether it observed stdin EOF; its continued existence is
+   not required to demonstrate orphaned descendants.
 2. Kill the corrected launcher abruptly and require all three owned processes
    to stop while an unrelated process remains alive; inherited stdio must have
    completed a round trip before the stop.
@@ -51,6 +53,26 @@ observed result. The test artifact is retained even after a failure. The
 standalone workflow qualifies the ownership mechanism; the full package job
 separately checks real MCP installation and client protocol behavior. A committed
 checker is not a native PASS receipt and no paid model invocation is involved.
+
+## First native attempt retained
+
+[Run 46620160211](https://github.com/levencode-labs/deploom-npm/actions/runs/46620160211),
+job `142547478384`, checked source
+`858e062257f24a2b57eacec8b42ed70721212ca3` and failed before exercising the corrected
+launcher: the original negative control required all three Python processes to
+remain alive. The unchanged artifact receipt is retained in
+`windows-launcher-ownership/first-native-failure.json` (SHA-256
+`0f546533f035700b2dac23075b2cb21c0a88ef827d3be433d51df38f6ea9a4a6`). It was downloaded
+from artifact `15472606984`; the complete artifact ZIP has SHA-256
+`0a5f709a4871cbca60ac1e85eed759f44da023bf6faec5531b5cbfc9f4625129`.
+
+That first receipt has no per-process observations, so it does not establish
+which process exited or why. The fixture's direct runtime reads stdin until EOF;
+Node's pipe cleanup can therefore end that process while independent descendants
+remain. The revised control records each process and the runtime's observed exit
+reason, and requires both worker and grandchild to survive before explicit test
+cleanup. The corrected-launcher check still requires all three processes dead
+and the unrelated process alive. A fresh native run must establish these facts.
 
 ## References
 

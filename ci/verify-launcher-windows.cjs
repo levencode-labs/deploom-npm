@@ -34,6 +34,10 @@ function stop(pid) {
   try { process.kill(pid, 'SIGKILL'); }
   catch (error) { if (error.code !== 'ESRCH') throw error; }
 }
+function treeState(owned) {
+  return Object.fromEntries(['runtime', 'worker', 'grandchild'].map((role, index) =>
+    [role, { pid: owned[index], alive: alive(owned[index]) }]));
+}
 async function until(predicate, message, milliseconds = 8000) {
   const deadline = Date.now() + milliseconds;
   while (Date.now() < deadline) {
@@ -74,9 +78,15 @@ os.replace(temporary,work/'runtime.json')
 subprocess.Popen([sys.executable,'-I','-B','-m','deploom_guard_fixture','worker'],
  stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
  creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW)
+reason='stdin-eof'
 for line in sys.stdin:
- if line.strip()=='exit': break
+ if line.strip()=='exit':
+  reason='explicit-exit'
+  break
  print(json.dumps({'reply':line.strip(),'pid':os.getpid()}),flush=True)
+temporary=work/'runtime-exit.json.tmp'
+temporary.write_text(json.dumps({'pid':os.getpid(),'reason':reason}))
+os.replace(temporary,work/'runtime-exit.json')
 `);
   fs.writeFileSync(path.join(site, 'deploom_guard_fixture.py'), `
 import json, os, subprocess, sys, time
@@ -126,24 +136,41 @@ async function main() {
   await started(control);
   pids.add(control.pid);
   // Reproduce the exact previous launcher's orphan on the same native host.
-  const old = await launched(fixture('legacy-control', true));
+  const legacyFixture = fixture('legacy-control', true);
+  const old = await launched(legacyFixture);
   old.child.kill('SIGKILL');
   await old.exit;
   await pause(200);
-  assert.ok(old.owned.every(alive), 'Legacy orphan control did not reproduce');
-  report.cases.push({ id: 'legacy-hard-parent-stop', expected: 'orphan-reproduced', ownedProcessesSurvived: old.owned.length });
+  // Node's pipe cleanup may deliver EOF to the direct runtime. The ownership
+  // defect is the independently running worker and grandchild, even when that
+  // runtime exits normally. Retain the actual state before any assertion.
+  const legacyState = treeState(old.owned);
+  const exitFile = path.join(legacyFixture.base, 'runtime-exit.json');
+  const legacyCase = { id: 'legacy-hard-parent-stop', expected: 'worker-and-grandchild-orphans',
+    observed: legacyState, runtimeExit: fs.existsSync(exitFile) ? JSON.parse(fs.readFileSync(exitFile)) : null,
+    ownedProcessesSurvived: Object.values(legacyState).filter(item => item.alive).length };
+  report.cases.push(legacyCase);
+  assert.ok(legacyState.worker.alive && legacyState.grandchild.alive,
+    'Legacy worker and grandchild orphan control did not reproduce: ' + JSON.stringify(legacyState));
+  assert.ok(alive(control.pid), 'The unrelated control exited during the legacy check');
+  legacyCase.status = 'passed';
   for (const pid of [...old.owned].reverse()) stop(pid);
   await until(() => old.owned.every(pid => !alive(pid)), 'Legacy fixture cleanup failed');
 
   const guarded = await launched(fixture('guarded-hard-stop'));
+  const hardCase = { id: 'hard-parent-stop', expected: 'all-owned-stopped', status: 'running' };
+  report.cases.push(hardCase);
   guarded.child.kill('SIGKILL');
   await guarded.exit;
-  await until(() => guarded.owned.every(pid => !alive(pid)), 'A guarded descendant survived TerminateProcess');
+  await until(() => {
+    hardCase.observed = treeState(guarded.owned);
+    return Object.values(hardCase.observed).every(item => !item.alive);
+  }, () => 'A guarded descendant survived TerminateProcess: ' + JSON.stringify(hardCase.observed));
   assert.ok(alive(control.pid), 'Ownership escaped into an unrelated process');
   // Abrupt Node death cannot execute its JS unlink handler. The dead-PID lease
   // remains conservative GC input and is distinct from a live orphan.
   assert.ok(fs.existsSync(guarded.lease));
-  report.cases.push({ id: 'hard-parent-stop', expected: 'pass', ownedProcessesStopped: guarded.owned.length,
+  Object.assign(hardCase, { status: 'passed', ownedProcessesStopped: guarded.owned.length,
     unrelatedProcessSurvived: true, deadPidLeaseRetained: true, stdioRoundtrip: true });
 
   const graceful = await launched(fixture('guarded-normal-exit'));
