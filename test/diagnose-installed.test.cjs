@@ -229,3 +229,49 @@ test('malformed packaged wheel hash is not silently treated as an absent expecte
   assert.equal(JSON.parse(result.stdout).runtime.status, 'PACKAGED_RELEASE_METADATA_INVALID');
   assert.doesNotMatch(result.stdout + result.stderr, /invalid-secret-hash/);
 });
+
+function posixLockedDiagnostic(f, lock, source) {
+  const pkg = path.join(f.root, 'posix-package');
+  fs.mkdirSync(path.join(pkg, 'bin'), { recursive: true });
+  fs.writeFileSync(path.join(pkg, 'package.json'), JSON.stringify({ version }));
+  fs.writeFileSync(path.join(pkg, 'bin/posix-requirements.txt'), lock);
+  const module = path.join(__dirname, '../bin/diagnose.cjs');
+  const runner = `const value = require(${JSON.stringify(module)}).installedState({
+    pkg:${JSON.stringify(pkg)},base:${JSON.stringify(f.base)},args:['--json']});
+    console.log(JSON.stringify(value.report)); process.exitCode=value.exitCode;`;
+  return spawnSync(process.execPath, ['--require', f.harness(source), '-e', runner], { env: f.env, encoding: 'utf8' });
+}
+
+const posixLock = 'deploom-mcp @ https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl --hash=sha256:';
+
+test('POSIX lock checks the observed wheel digest just like the Windows manifest', async t => {
+  for (const [digest, expected] of [['a'.repeat(64), 'MATCH'], ['b'.repeat(64), 'MISMATCH']]) {
+    await t.test(expected, t => {
+      const f = fixture(t);
+      const python = f.runtime();
+      const source = successfulProbe(python, version).replace("loadingSource:'INSTALLED_WHEEL'",
+        `loadingSource:'INSTALLED_WHEEL',installOrigin:{archiveSha256:${JSON.stringify(digest)}}`);
+      const result = posixLockedDiagnostic(f, posixLock + 'a'.repeat(64) + '\n', source);
+      const report = JSON.parse(result.stdout);
+      assert.equal(report.expectedRelease.source, 'PACKAGED_MCP_LOCK');
+      assert.equal(report.runtime.expectedPins.wheel, expected);
+      assert.equal(result.status, expected === 'MATCH' ? 0 : 2, result.stderr);
+      if (expected === 'MISMATCH') assert.equal(report.status, 'INCOMPATIBLE');
+    });
+  }
+});
+
+test('malformed, missing and duplicate MCP entries fail closed in a present POSIX lock', async t => {
+  for (const lock of [posixLock + 'invalid-private-value\n', '# no MCP entry\n',
+    (posixLock + 'a'.repeat(64) + '\n').repeat(2)]) {
+    await t.test('reject invalid lock', t => {
+      const f = fixture(t);
+      f.runtime();
+      const result = posixLockedDiagnostic(f, lock,
+        "require('node:child_process').execFileSync = () => { throw Error('unexpected runtime'); };");
+      assert.equal(result.status, 1, result.stderr);
+      assert.equal(JSON.parse(result.stdout).runtime.status, 'PACKAGED_RELEASE_METADATA_INVALID');
+      assert.doesNotMatch(result.stdout + result.stderr, /invalid-private-value/);
+    });
+  }
+});

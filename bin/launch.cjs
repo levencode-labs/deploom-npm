@@ -144,21 +144,46 @@ async function launch(profile) {
     const child = spawn(pythonBin(runtime), ['-I', '-B', '-m', 'deploom_mcp'], {
       stdio: 'inherit', windowsHide: true, env,
     });
+    let lease = starting;
+    let stoppingSignal;
+    let shutdownTimer;
+    const handlers = new Map(['SIGINT', 'SIGTERM'].map(signal => [signal, () => {
+      stoppingSignal ||= signal;
+      child.kill(signal);
+      shutdownTimer ||= setTimeout(() => child.kill('SIGKILL'), 5000);
+      shutdownTimer.unref();
+    }]));
+    const removeHandlers = () => {
+      for (const [signal, handler] of handlers) process.off(signal, handler);
+      clearTimeout(shutdownTimer);
+    };
+    for (const [signal, handler] of handlers) process.on(signal, handler);
+    child.once('exit', (code, signal) => {
+      removeHandlers();
+      fs.rmSync(lease, { force: true });
+      const stopped = stoppingSignal || signal;
+      process.exitCode = stopped ? 128 + (os.constants.signals[stopped] || 1) : code ?? 1;
+    });
     try {
       await new Promise((resolve, reject) => {
         child.once('spawn', resolve);
         child.once('error', reject);
       });
+      const runningLease = path.join(leases, String(child.pid));
+      fs.renameSync(starting, runningLease);
+      lease = runningLease;
     } catch (error) {
-      fs.unlinkSync(starting);
+      // Registration is part of startup ownership. A runtime must not remain
+      // alive if its lease could not be recorded after a successful spawn.
+      if (child.pid && child.exitCode === null && child.signalCode === null) {
+        const exited = new Promise(resolve => child.once('exit', resolve));
+        handlers.get('SIGTERM')();
+        await exited;
+      }
+      removeHandlers();
+      fs.rmSync(starting, { force: true });
       throw error;
     }
-    const lease = path.join(leases, String(child.pid));
-    fs.renameSync(starting, lease);
-    child.once('exit', code => {
-      fs.rmSync(lease, { force: true });
-      process.exitCode = code ?? 1;
-    });
   });
 }
 

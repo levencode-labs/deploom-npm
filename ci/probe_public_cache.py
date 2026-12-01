@@ -42,6 +42,9 @@ def probe(directory):
                 http = error if isinstance(error, HTTPError) else None
                 record.update(outcome="ERROR", httpCode=http.code if http else None, errorType=type(error).__name__,
                               returnedEtagSha256Prefix=etag_digest(http.headers.get("ETag")) if http and http.headers else None)
+                print(json.dumps({"profile": directory.name if directory.name in {"one", "two"} else "other",
+                                  "stage": "fetch", "request": record}, separators=(",", ":")),
+                      file=sys.stderr, flush=True)
             raise
         if record is not None:
             # A body response does not carry an HTTP status in the installed get() API.
