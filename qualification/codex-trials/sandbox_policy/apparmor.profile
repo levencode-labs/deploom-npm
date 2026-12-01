@@ -35,6 +35,12 @@ profile deploom-codex-native-v1 flags=(attach_disconnected,mediate_deleted) {
   mount fstype=proc options=(nosuid,noexec,nodev) -> /newroot/proc/,
   mount fstype=devpts options=(nosuid,noexec) -> /newroot/dev/pts/,
   # The root bind, working roots, metadata and standard devices retain their paths.
+  # Codex's :minimal proc preflight also binds the image's existing platform roots.
+  mount options=rbind /oldroot/bin/ -> /newroot/bin/,
+  mount options=rbind /oldroot/etc/ -> /newroot/etc/,
+  mount options=rbind /oldroot/lib/ -> /newroot/lib/,
+  mount options=rbind /oldroot/lib64/ -> /newroot/lib64/,
+  mount options=rbind /oldroot/usr/ -> /newroot/usr/,
   mount options=rbind /oldroot/ -> /newroot/,
   mount options=rbind /oldroot/workspace/ -> /newroot/workspace/,
   mount options=rbind /oldroot/cache/ -> /newroot/cache/,

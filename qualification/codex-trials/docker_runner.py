@@ -549,7 +549,7 @@ def native_mount_scope(docker, output, workspace, cache, mounts):
     for directory, data in markers.items():
         (directory / 'mount-scope-control').write_bytes(data)
     common = [BUNDLED_BWRAP, '--new-session', '--die-with-parent', '--ro-bind', '/', '/',
-              '--dev', '/dev', '--unshare-user', '--unshare-pid', '--unshare-ipc', '--unshare-net', '--proc', '/proc',
+              '--dev', '/dev', '--unshare-user', '--unshare-pid', '--unshare-ipc', '--unshare-net',
               '--bind', '/workspace', '/workspace', '--bind', '/cache', '/cache', '--cap-drop', 'ALL']
     check = ("const fs=require('node:fs');const markers={'/workspace':'workspace','/cache':'cache',"
              "'/workspace/.git':'git','/workspace/.agents':'agents'};"

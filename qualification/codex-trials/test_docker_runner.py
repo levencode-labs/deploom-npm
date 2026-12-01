@@ -331,6 +331,7 @@ class DockerRunnerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'did not prove denial'):
                     runner.native_mount_scope(docker, output, workspace, cache, [])
         self.assertTrue(all(call.kwargs['native_sandbox'] for call in docker.execute.call_args_list))
+        self.assertTrue(all('--proc' not in call.args[0] for call in docker.execute.call_args_list))
 
     def test_execution_preserves_order_and_rejects_changed_prepared_inputs(self):
         prepared, ledger, _ = self.state()

@@ -67,6 +67,13 @@ and removes it after the probe's Docker containers are absent. An unknown
 Docker cleanup keeps the profile loaded until the disposable runner exits
 and fails the job. No old profile is replaced.
 
+The pinned CLI runs a :minimal preflight before mounting proc. Its platform
+binds are limited to bin, etc, lib, lib64 and usr in this image. Allowing
+those five same-path mounts lets the preflight reach the kernel's proc
+decision. Docker can refuse a fresh proc while the native CLI still proceeds
+with its inherited masked proc under the same sandbox. The separate bind
+controls use that inherited proc to exercise only the mount pairs.
+
 The credential-free probe qualifies these mounts on a disposable runner.
 Record the compiled policy identity and verify that it is enforcing on the
 authorized host before any paid execution.
