@@ -1,0 +1,45 @@
+name: No-model Codex trial preflight
+on:
+  push:
+    branches: [main]
+    paths: ['qualification/codex-trials/**', '.github/workflows/codex-trials-preflight.yml']
+  pull_request:
+    paths: ['qualification/codex-trials/**', '.github/workflows/codex-trials-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    name: No-model controls (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025-vs2026]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Reject grader bypasses and incomplete or replayed accounting
+        run: python -m unittest discover -s qualification/codex-trials -p 'test_*.py' -v
+      - name: Validate six baseline, held and repaired consumers without a model
+        run: python qualification/codex-trials/trials.py prepare --out build/codex-trials-preflight
+      - name: Retain controls and the unstarted assignment plan
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: no-model-codex-preflight-${{ matrix.os }}
+          path: |
+            build/codex-trials-preflight/preflight.json
+            build/codex-trials-preflight/plan.json
+          if-no-files-found: warn
+          retention-days: 90

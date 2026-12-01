@@ -1,10 +1,10 @@
 name: Stage B practical migrations
 on:
   pull_request:
-    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', '.github/workflows/stage-b-practical.yml', '.gitattributes']
+    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', 'ci/test_stage_b_ui_diagnostics.cjs', '.github/workflows/stage-b-practical.yml', '.gitattributes']
   push:
     branches: [main]
-    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', '.github/workflows/stage-b-practical.yml', '.gitattributes']
+    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', 'ci/test_stage_b_ui_diagnostics.cjs', '.github/workflows/stage-b-practical.yml', '.gitattributes']
 permissions:
   contents: read
 env:
@@ -127,6 +127,13 @@ jobs:
       - name: Install the pinned browser revision on Windows or macOS
         if: runner.os != 'Linux'
         run: node fixtures/stageb-react-ui/node_modules/playwright/cli.js install ${{ matrix.browser }}
+      - name: Select and read back WebKit keyboard navigation on the disposable macOS runner
+        if: runner.os == 'macOS'
+        run: |
+          /usr/bin/defaults write org.webkit.Playwright AppleKeyboardUIMode -int 2
+          test "$(/usr/bin/defaults read org.webkit.Playwright AppleKeyboardUIMode)" = 2
+      - name: Check profile refusal and bounded failure diagnostics
+        run: node --test ci/test_stage_b_ui_diagnostics.cjs
       - name: Replay baseline, unfixed, partial fixes and final UI
         run: node fixtures/stageb-react-ui/check.cjs --browser ${{ matrix.browser }} --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs

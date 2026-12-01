@@ -122,6 +122,11 @@ def validate_report(report, key, inputs):
             for field in ("browserBinarySha256", "browserLaunchFileSha256"):
                 require(isinstance(tools.get(field), str) and re.fullmatch(r"[a-f0-9]{64}", tools[field]),
                         "Browser binary binding missing")
+            if browser == "webkit":
+                navigation = report.get("keyboardNavigation")
+                require(isinstance(navigation, dict) and type(navigation.get("value")) is int and navigation == {
+                    "scope": "application", "domain": "org.webkit.Playwright", "key": "AppleKeyboardUIMode",
+                    "value": 2, "observation": "defaults-read"}, "WebKit keyboard navigation binding changed")
             cases = report.get("results", [])
             actual = [f'{row.get("variant")}:{row.get("viewport")}' for row in cases]
             require(all(row.get("keyboardInputAndTabOrder") == "passed" and row.get("horizontalOverflow") is False
@@ -139,7 +144,7 @@ def validate_report(report, key, inputs):
             require(name in retained and name not in seen and row.get("bytes") == retained[name]["bytes"]
                     and row.get("sha256") == retained[name]["sha256"], "Execution input binding changed")
             seen.add(name)
-        required = {"check.cjs", "package-lock.json"} if suite == "react-ui" else {"check.cjs"}
+        required = {"check.cjs", "diagnostics.cjs", "package-lock.json"} if suite == "react-ui" else {"check.cjs"}
         require(required <= seen, "Required input binding missing")
     return sorted(actual)
 

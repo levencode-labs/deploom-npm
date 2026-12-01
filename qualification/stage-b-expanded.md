@@ -20,6 +20,13 @@ Receipts therefore require and retain the actual `ImageOS` and `ImageVersion`,
 along with Node architecture and OS, rather than claiming immutable VM images.
 The browser reports bind both the launched executable and the launch file;
 WebKit's `pw_run.sh` hash is not substituted for its native executable hash.
+The macOS WebKit leg explicitly enables keyboard navigation for the
+`org.webkit.Playwright` application with `AppleKeyboardUIMode=2`. The fixture
+reads that native preference before launch and the schema-2 verifier requires
+the exact application, key, integer value and read-back origin in the report.
+The ordinary Tab-to-button assertion remains required. This is a declared
+keyboard profile for the disposable CI runner, not a claim about a user's
+default Safari preferences.
 
 ## Historical evidence remains separate
 
@@ -54,6 +61,8 @@ acceptance.
 - Browser versions/revisions are the `browsers.json` shipped by the integrity-locked
   `playwright-core@1.56.1` dependency, checked at execution.
 - [Playwright WebKit launch script](https://github.com/microsoft/playwright/blob/v1.56.1/browser_patches/webkit/pw_run.sh)
+- [Playwright's documented macOS button-focus behavior](https://github.com/microsoft/playwright/issues/41808)
+- [Apple keyboard navigation behavior](https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac)
 
 ## First expanded CI attempt and corrective changes
 
@@ -76,3 +85,23 @@ require a new run instead of treating a rerun as proof of the original result.
 - Schema-2 receipts and aggregate acceptance now also bind the two verifier
   files and workflow to their Git blobs and SHA-256 digests. Fixture bindings
   and the immutable historical verifier remain intact.
+
+## macOS WebKit keyboard profile follow-up
+
+[Run 46619775467, job 142546139731](https://github.com/levencode-labs/deploom-npm/actions/runs/46619775467/job/142546139731)
+on source `75fe8aad0595e3cde585fe161c66f9ad43cb7217` stopped in the baseline
+variant at the assertion that Tab from the draft input focuses `Open details`.
+The browser and package versions had already passed. The log retained
+`actual=false` at `check.cjs:111`; it did not retain the active element or the
+macOS keyboard preference. This is consistent with the OS-dependent WebKit
+behavior documented upstream, but the original setting was not measured.
+
+The next source adds the explicit application-specific profile above and
+preserves the original keyboard assertions. A new complete native matrix is
+required to qualify it. Early UI failures now write an `execution.json` with
+`status=failed`, the stage, variant, viewport and a bounded description of the
+active public fixture element before rethrowing the error. Exception messages
+are represented by a digest, and arbitrary DOM text or local paths are not
+included. The aggregate verifier rejects this diagnostic report; it never
+substitutes for a passing execution receipt. The original failed run had no
+uploaded UI artifact because its success-only report was not written.

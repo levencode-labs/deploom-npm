@@ -23,6 +23,8 @@ class ExpandedTransportTests(unittest.TestCase):
         for suite, directory in receipts.SUITES.items():
             target = self.root / directory
             names = ["check.cjs", "package-lock.json"]
+            if suite == "react-ui":
+                names += ["diagnostics.cjs"]
             if suite == "typescript-workspaces":
                 names += ["workspace/package-lock.json", "workspace/pnpm-lock.yaml", "workspace/yarn.lock",
                           "tools/package-lock.json"]
@@ -95,6 +97,9 @@ class ExpandedTransportTests(unittest.TestCase):
                           results=[{"variant": name.split(":")[0], "viewport": name.split(":")[1],
                                     "keyboardInputAndTabOrder": "passed", "horizontalOverflow": False, "externalRequests": 0}
                                    for name in sorted(receipts.expected_cases(suite, browser))])
+            if browser == "webkit":
+                report["keyboardNavigation"] = {"scope": "application", "domain": "org.webkit.Playwright",
+                                                "key": "AppleKeyboardUIMode", "value": 2, "observation": "defaults-read"}
         return report
 
     def verify(self):
@@ -138,6 +143,17 @@ class ExpandedTransportTests(unittest.TestCase):
         self.reject_report(key, lambda row: row.update(manager="pnpm"), "Manager toolchain")
         self.reject_report(key, lambda row: row.update(workspaceLockSha256="c" * 64), "input binding")
         self.reject_report(key, lambda row: next(case for case in row["cases"] if case["id"] == "stale-js-cannot-prove-build").update(accepted=True), "Stale output")
+
+    def test_webkit_native_keyboard_profile_and_failure_are_bound(self):
+        key = ("react-ui", "macos-15", "npm", "webkit")
+        self.reject_report(key, lambda row: row.pop("keyboardNavigation"), "keyboard navigation binding")
+        for field, value in [("value", 0), ("value", "2"), ("value", 2.0), ("scope", "global"), ("domain", "com.apple.Safari"),
+                             ("observation", "assumed")]:
+            with self.subTest(field=field, value=value):
+                self.reject_report(key, lambda row: row["keyboardNavigation"].update({field: value}), "keyboard navigation binding")
+        self.reject_report(key, lambda row: row.update(status="failed", outcome="failed"), "Execution report did not pass")
+        self.reject_report(key, lambda row: row.update(inputs=[item for item in row["inputs"] if item["path"] != "diagnostics.cjs"]),
+                           "Required input binding missing")
 
     def test_original_negative_controls_are_still_required(self):
         key = ("package-managers", "macos-15", "pnpm", "none")
