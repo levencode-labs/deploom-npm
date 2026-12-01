@@ -1,0 +1,211 @@
+{
+  "completedAt": "2026-12-01T13:37:44.750+00:00",
+  "errorType": "ValueError",
+  "identity": {
+    "mcp": "0.2.34",
+    "probeSha256": "ebb3aed3f4c8cfc218c86f0ce32e49904eb576f7fb0d98e7238922765370adf6",
+    "publicCacheSha256": "a16436e9e1ff00822616f9cf5a9e6f9b7bc604ae81e02ce7c3caf00149023768",
+    "python": "3.13.17",
+    "sharedRecordsSha256": "3a5390c11539e463c7bdb0ccafabbd862d72821803af51dcce358e7892db710a",
+    "sourceCommit": "3943f4311d75c00f8a722065fd7ab2a3cee92825",
+    "workflowAttempt": "1",
+    "workflowRunId": "46656467217"
+  },
+  "policy": {
+    "automaticGateRetry": false,
+    "strictEmpty304WarmGate": true
+  },
+  "profiles": [
+    {
+      "cold": [
+        {
+          "bodySha256": "61276a940ba8ea6d6426a046def43d3430d7c87f0e88523253e2ddc6e4723813",
+          "bytes": 269,
+          "elapsedMs": 132.129,
+          "httpCode": 200,
+          "outcome": "BODY",
+          "requestEtagSha256Prefix": null,
+          "returnedEtagSha256Prefix": "b976d46cd2c4ea32",
+          "route": "osv-pointer",
+          "startedAt": "2026-12-01T13:37:43.711+00:00",
+          "transport": [
+            {
+              "declaredRequestHeaders": {
+                "scope": "REQUEST_OBJECT_ONLY"
+              },
+              "etagSha256Prefix": "b976d46cd2c4ea32",
+              "finalHost": "levencode-labs.github.io",
+              "headerFingerprints": {
+                "server": {
+                  "sha256": "6d9f67fd6ba9e185005557243cd8cdc6b05775d8d37e6cb90b450d9162d95d37",
+                  "truncated": false
+                },
+                "via": {
+                  "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+                  "truncated": false
+                },
+                "x-github-request-id": {
+                  "sha256": "b01cada1aea33eb2218d55455001dcc0bcf8e535b52968ab4c8c16b7eaf8c7fc",
+                  "truncated": false
+                },
+                "x-served-by": {
+                  "sha256": "4de3ec8f9fae7866998edd534e92a88d3cbf2696043c3bb4a27df16184638115",
+                  "truncated": false
+                }
+              },
+              "headers": {
+                "age": "0",
+                "cache-control": "max-age=600",
+                "content-length": "269",
+                "date": "Tue, 01 Dec 2026 13:37:43 GMT",
+                "expires": "Tue, 01 Dec 2026 13:47:43 GMT",
+                "last-modified": "Tue, 01 Dec 2026 11:13:10 GMT",
+                "vary": "Accept-Encoding",
+                "x-cache": "MISS",
+                "x-cache-hits": "0"
+              },
+              "headersReceivedAfterMs": 57.65,
+              "httpCode": 200
+            }
+          ]
+        },
+        {
+          "bodySha256": "ce7869b82fb38fc486432504200c1ba728104aecf0e7a78e1d4ce2ace6700018",
+          "bytes": 424,
+          "elapsedMs": 257.835,
+          "httpCode": 200,
+          "outcome": "BODY",
+          "requestEtagSha256Prefix": null,
+          "returnedEtagSha256Prefix": "e496873192755602",
+          "route": "osv-release",
+          "startedAt": "2026-12-01T13:37:43.843+00:00",
+          "transport": [
+            {
+              "declaredRequestHeaders": {
+                "scope": "REQUEST_OBJECT_ONLY"
+              },
+              "etagSha256Prefix": "e496873192755602",
+              "finalHost": "release-assets.githubusercontent.com",
+              "headerFingerprints": {
+                "server": {
+                  "sha256": "7762c3ed4874616301652881dee510ccbe97f598565b7e751e65bf38e18e0726",
+                  "truncated": false
+                },
+                "via": {
+                  "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+                  "truncated": false
+                },
+                "x-served-by": {
+                  "sha256": "bae3d8b498d288cdc9e3ad11aaae1a956000842eb371221729fa0448dc843e75",
+                  "truncated": false
+                }
+              },
+              "headers": {
+                "age": "0",
+                "content-length": "424",
+                "date": "Tue, 01 Dec 2026 13:37:44 GMT",
+                "last-modified": "Mon, 30 Nov 2026 14:31:14 GMT",
+                "x-cache": "HIT",
+                "x-cache-hits": "0"
+              },
+              "headersReceivedAfterMs": 201.099,
+              "httpCode": 200
+            }
+          ]
+        },
+        {
+          "bodySha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+          "bytes": 7371549,
+          "elapsedMs": 332.46,
+          "httpCode": 200,
+          "outcome": "BODY",
+          "requestEtagSha256Prefix": null,
+          "returnedEtagSha256Prefix": "4a9b6b136a04e18a",
+          "route": "osv-release",
+          "startedAt": "2026-12-01T13:37:44.102+00:00",
+          "transport": [
+            {
+              "declaredRequestHeaders": {
+                "scope": "REQUEST_OBJECT_ONLY"
+              },
+              "etagSha256Prefix": "4a9b6b136a04e18a",
+              "finalHost": "release-assets.githubusercontent.com",
+              "headerFingerprints": {
+                "server": {
+                  "sha256": "7762c3ed4874616301652881dee510ccbe97f598565b7e751e65bf38e18e0726",
+                  "truncated": false
+                },
+                "via": {
+                  "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+                  "truncated": false
+                },
+                "x-served-by": {
+                  "sha256": "39414a5c61993580e879a36e3320bb45617581ee73542a471fc3103f732f7336",
+                  "truncated": false
+                }
+              },
+              "headers": {
+                "age": "0",
+                "content-length": "7371549",
+                "date": "Tue, 01 Dec 2026 13:37:44 GMT",
+                "last-modified": "Mon, 30 Nov 2026 14:31:14 GMT",
+                "x-cache": "HIT",
+                "x-cache-hits": "0"
+              },
+              "headersReceivedAfterMs": 199.68,
+              "httpCode": 200
+            }
+          ]
+        },
+        {
+          "errorType": "HTTPError",
+          "httpCode": 503,
+          "outcome": "ERROR",
+          "requestEtagSha256Prefix": null,
+          "returnedEtagSha256Prefix": null,
+          "route": "records-index",
+          "startedAt": "2026-12-01T13:37:44.621+00:00",
+          "transport": [
+            {
+              "declaredRequestHeaders": {
+                "scope": "REQUEST_OBJECT_ONLY"
+              },
+              "etagSha256Prefix": null,
+              "finalHost": "levencode-labs.github.io",
+              "headerFingerprints": {
+                "server": {
+                  "sha256": "0c8fc906c98ae727c4b084a941314b19acabb389262ebf1bac20618169848e56",
+                  "truncated": false
+                },
+                "via": {
+                  "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+                  "truncated": false
+                },
+                "x-served-by": {
+                  "sha256": "9c2089ca6c68dcc15180335d08ef911b3811d110eedd9c040e6906130bd3ed83",
+                  "truncated": false
+                }
+              },
+              "headers": {
+                "content-length": "54887",
+                "date": "Tue, 01 Dec 2026 13:37:44 GMT",
+                "x-cache": "MISS",
+                "x-cache-hits": "0"
+              },
+              "headersReceivedAfterMs": 55.906,
+              "httpCode": 503
+            }
+          ]
+        }
+      ],
+      "profile": "one",
+      "stage": "cold",
+      "startedAt": "2026-12-01T13:37:43.709+00:00",
+      "status": "failed",
+      "warm": []
+    }
+  ],
+  "schema": 1,
+  "startedAt": "2026-12-01T13:37:43.703+00:00",
+  "status": "failed"
+}

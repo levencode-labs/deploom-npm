@@ -1,10 +1,17 @@
 # Codex comparison: preparation and independent scoring
 
-Status: **PRE_MODEL_ENGINEERING**. These commands do not launch Codex, read API
-credentials, or call a model. Package preparation downloads the exact public npm
+Status: **PRE_MODEL_ENGINEERING**. Fixture preparation does not launch Codex,
+read API credentials, or call a model. The separate production-client checks
+launch the exact public CLI without a model thread or turn. Package preparation downloads the exact public npm
 archives in retained integrity locks. Model, budget and final runtime bindings
 are deliberately unset. Passing this preflight is not a paid-client result or
 evidence that DepLoom improves a model's success rate or cost.
+
+The [2026-12-01 continuation task](../../docs/audits/2026-12-01/CODEX_TASK_RU.md)
+records the accepted work and retained failures. The production native sandbox
+gate remains blocked by namespace creation on its observed CI environment;
+synthetic Docker success does not replace this gate. Signed local runtime
+assembly is documented in [RUNTIME_MATERIALIZATION.md](RUNTIME_MATERIALIZATION.md).
 
 ## Registered comparison
 
@@ -146,8 +153,9 @@ original evidence before a new experiment is registered.
 
 These are six controlled migration fixtures with two repetitions, not a broad
 productivity study. They do not prove real-client acceptance on Codex, OpenCode
-or Claude, production release acceptance, or resolution of historical Core
-issue #53. The initial result is strictly **zero model runs**. Paid trials begin
+or Claude, production release acceptance, or resolution of historical
+[MCP issue #53](https://github.com/levencode-labs/deploom-mcp/issues/53).
+The initial result is strictly **zero model runs**. Paid trials begin
 only in the next stage with the qualified Docker runner, a concrete production
 image, installed runtime bindings and the selected budget. The separate
 synthetic Docker receipt is infrastructure evidence and does not change the

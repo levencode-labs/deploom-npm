@@ -342,12 +342,16 @@ class Docker:
         created = False
         cleanup = {'status': 'NOT_CREATED'}
         stdout, stderr, output_bytes, exit_code = b'', b'', 0, None
+        boundary = None
         try:
             created = True
             self.control(flags)
             state = json.loads(self.control(['container', 'inspect', name]).stdout)[0]
             actual = {entry['Destination']: (entry['Source'], entry['RW']) for entry in state['Mounts'] if entry['Type'] == 'bind'}
             host = state['HostConfig']
+            boundary = {key: host.get(key) for key in ('ReadonlyRootfs', 'Privileged', 'CapAdd', 'CapDrop',
+                'SecurityOpt', 'NetworkMode', 'PidMode', 'IpcMode', 'PidsLimit', 'Memory', 'NanoCpus')}
+            boundary['User'] = state['Config'].get('User')
             if (actual != expected or any(entry['Type'] not in ('bind', 'tmpfs') for entry in state['Mounts'])
                     or host.get('Privileged') or not host.get('ReadonlyRootfs')
                     or host.get('NetworkMode') != network or host.get('PidMode') == 'host'
@@ -387,6 +391,7 @@ class Docker:
         row = {'command': argv, 'exitCode': exit_code, 'seconds': round(time.monotonic() - started, 3),
                'stdoutSha256': usage.digest(stdout), 'stderrSha256': usage.digest(stderr),
                'outputBytes': output_bytes, 'cleanup': cleanup, 'network': network}
+        row['isolation'] = boundary
         if refusal:
             row['refusal'] = refusal
         return row, stdout, stderr

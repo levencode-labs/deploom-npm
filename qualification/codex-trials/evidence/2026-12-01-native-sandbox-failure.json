@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "FAIL_NATIVE_SANDBOX_NAMESPACE_CREATION",
+  "runtimeAccepted": false,
+  "modelCalls": 0,
+  "modelApiRequests": 0,
+  "repository": "levencode-labs/deploom-npm",
+  "pullRequest": 189,
+  "headCommit": "6abdeeeb0f55309dcb3d6771374dc3a9af9c58c3",
+  "runId": 46657576624,
+  "productionJobId": 142678072552,
+  "artifact": {
+    "id": 15494190009,
+    "bytes": 99506,
+    "sha256": "773c0bd3085501905f87d568d78e0b652e55b17cae0e28801086cd2eb5cc2660",
+    "independentlyDownloadedAndHashed": true
+  },
+  "image": "sha256:7be2f7db58e54c3475e1b5d952653c7e08e6a4ce5d0992aba12d82b3c288b752",
+  "toolchain": {"codex": "0.165.0", "node": "24.18.0", "npm": "11.16.0"},
+  "permissionProfileSha256": "70718bb3eca4bb392b1ba3e967015b6a060a381d3420c989353fc04b9154f8e0",
+  "nativeProbe": {
+    "exitCode": 1,
+    "network": "none",
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "543f655118f18047f707ebd874ae0b65e856220e1cb5e6f24c6ccc23bc5fc70b",
+    "stderr": "bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. On e.g. debian this can be enabled with 'sysctl kernel.unprivileged_userns_clone=1'.\n",
+    "cleanup": {"status": "PASS", "removed": true, "absent": true}
+  },
+  "otherJobs": {"ubuntuControls": "PASS", "windowsControls": "PASS", "syntheticDockerBoundary": "PASS"},
+  "realAssignments": {"total": 24, "NOT_RUN": 24},
+  "causeAttribution": "UNPROVEN_HOST_VS_CONTAINER_POLICY",
+  "daemonVersion": null,
+  "effectiveSeccompProfileIdentity": null,
+  "nextAction": "One no-model host/container primitive comparison with the existing security boundary; no blind rerun or automatic policy change"
+}

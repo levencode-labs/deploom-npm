@@ -1,0 +1,178 @@
+{
+  "batch": {
+    "freshness": "FRESH",
+    "queries": [
+      {
+        "from_version": "4.1.2",
+        "matchingRecordCount": 2,
+        "package": "chalk",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "5.6.2"
+      },
+      {
+        "from_version": "4.1.1",
+        "matchingRecordCount": 1,
+        "package": "commander",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "7.0.0"
+      },
+      {
+        "from_version": "4.18.1",
+        "matchingRecordCount": 2,
+        "package": "express",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "5.2.1"
+      },
+      {
+        "from_version": "2.8.8",
+        "matchingRecordCount": 3,
+        "package": "prettier",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "3.0.0"
+      },
+      {
+        "from_version": "3.25.76",
+        "matchingRecordCount": 4,
+        "package": "zod",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "4.6.7"
+      },
+      {
+        "from_version": "5.9.2",
+        "matchingRecordCount": 5,
+        "package": "typescript",
+        "package_manager": "npm",
+        "status": "found",
+        "to_version": "6.0.3"
+      }
+    ],
+    "snapshotRevision": 90,
+    "snapshotSchema": 3,
+    "snapshotSha256": "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d"
+  },
+  "kind": "offline-runtime-cache-materialization",
+  "knowledge": {
+    "v1": {
+      "revision": 90,
+      "signatureVerified": true
+    },
+    "v2": {
+      "expiresAt": 1796728282,
+      "freshnessSha256": "7bad24566c4d8fbad6993377e7ec4d212ffe3a458c81f444730d4f038801c6c0",
+      "freshnessSignatureSha256": "60216d8a94a802758f422319f0c78d141658553fc8fe4e22d1c7b46f39ab4201",
+      "indexSha256": "8c568e68d866fdc77a067133f28e81089b4a33fd4b8fc1b028d51ce663e02d55",
+      "issuedAt": 1796123482,
+      "records": 1532,
+      "revision": 90,
+      "sourceSha256": "56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073"
+    },
+    "v3": {
+      "expiresAt": 1796728282,
+      "freshnessSha256": "66295d7826ec7e41803cbafa9ea21976137cb28f659028f8fbac5929b286ade8",
+      "freshnessSignatureSha256": "e4e53e627fc57f9c17955b244d4f978dd42d7cb0833992d5427be57bc8003361",
+      "indexSha256": "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d",
+      "issuedAt": 1796123482,
+      "records": 1532,
+      "revision": 90,
+      "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8"
+    }
+  },
+  "livePublication": "NOT_CHECKED",
+  "osv": {
+    "databaseSha256": "8ee9847eaf8a62be464ae23c2d172f53ff76e7a683b8c6cc9a94220e0b09df0b",
+    "input": "ORIGINAL_RELEASE_ASSETS",
+    "manifestSha256": "ce7869b82fb38fc486432504200c1ba728104aecf0e7a78e1d4ce2ace6700018",
+    "pointerSha256": "61276a940ba8ea6d6426a046def43d3430d7c87f0e88523253e2ddc6e4723813",
+    "sha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+    "tag": "osv-1796038397-d847d5e30c66e469"
+  },
+  "publicNetworkRequests": 0,
+  "requiresProjectVerification": true,
+  "runtime": {
+    "coreIntegrity": "MATCHES_RELEASE_INVENTORY",
+    "coreRevision": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+    "coreVersion": "0.1.23",
+    "loadingSource": "INSTALLED_WHEEL",
+    "mcpVersion": "0.2.35"
+  },
+  "schema": 1,
+  "scope": "LOCAL_MATERIALIZATION",
+  "sources": {
+    "knowledgeV1": {
+      "authority": "ADVISORY_ONLY",
+      "checkedAt": "2026-12-01T13:50:33+00:00",
+      "freshness": "NOT_TIME_BOUNDED",
+      "lastRefresh": {
+        "status": "NOT_RECORDED"
+      },
+      "publicationFreshness": "NOT_CHECKED",
+      "records": 3,
+      "revision": 90,
+      "scope": "LOCAL_CACHE",
+      "sha256": "4e32cad0c9633f2fdc626a6a51a2841593ba6eb8850e76eb75dea5b4446d79fc",
+      "signatureDomain": "DepLoom public migration records v1",
+      "signatureVerified": true,
+      "status": "READY"
+    },
+    "knowledgeV2": {
+      "authority": "ADVISORY_ONLY",
+      "checkedAt": "2026-12-01T13:50:34+00:00",
+      "expiresAt": 1796728282,
+      "freshness": "FRESH",
+      "issuedAt": 1796123482,
+      "lastRefresh": {
+        "status": "NOT_RECORDED"
+      },
+      "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+      "records": 1532,
+      "revision": 90,
+      "scope": "LOCAL_CACHE",
+      "sha256": "8c568e68d866fdc77a067133f28e81089b4a33fd4b8fc1b028d51ce663e02d55",
+      "signatureDomain": "DepLoom public migration records v2",
+      "signatureVerified": true,
+      "sourceSha256": "56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073",
+      "status": "READY"
+    },
+    "knowledgeV3": {
+      "authority": "ADVISORY_ONLY",
+      "checkedAt": "2026-12-01T13:50:34+00:00",
+      "expiresAt": 1796728282,
+      "freshness": "FRESH",
+      "issuedAt": 1796123482,
+      "lastRefresh": {
+        "status": "NOT_RECORDED"
+      },
+      "publicationFreshness": "VERIFIED_SIGNED_WINDOW",
+      "records": 1532,
+      "revision": 90,
+      "scope": "LOCAL_CACHE",
+      "sha256": "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d",
+      "signatureDomain": "DepLoom public migration records v3",
+      "signatureVerified": true,
+      "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8",
+      "status": "READY"
+    },
+    "osv": {
+      "databaseSha256": "8ee9847eaf8a62be464ae23c2d172f53ff76e7a683b8c6cc9a94220e0b09df0b",
+      "edition": "osv-1796038397-d847d5e30c66e469",
+      "expiresAt": "2026-12-07T11:33:17+00:00",
+      "freshness": "fresh",
+      "integrity": "VERIFIED_LOCAL_DIGEST",
+      "lastRefresh": {
+        "status": "NOT_RECORDED"
+      },
+      "publishedAt": "2026-11-30T11:33:17+00:00",
+      "scope": "LOCAL_CACHE",
+      "sha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+      "signatureStatus": "NOT_PROVIDED_BY_OSV_FORMAT",
+      "signatureVerified": null,
+      "status": "READY"
+    }
+  },
+  "status": "READY"
+}
