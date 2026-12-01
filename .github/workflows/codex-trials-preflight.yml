@@ -43,3 +43,63 @@ jobs:
             build/codex-trials-preflight/plan.json
           if-no-files-found: warn
           retention-days: 90
+  docker-boundary:
+    name: No-model Docker execution boundary
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Exercise real mount isolation, independent grading and process cleanup without a model
+        run: python qualification/codex-trials/docker_probe.py --out build/codex-docker-probe
+      - name: Retain the synthetic boundary receipt
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: no-model-codex-docker-boundary
+          path: build/codex-docker-probe/docker-probe.json
+          if-no-files-found: warn
+          retention-days: 90
+  production-client:
+    name: Pinned production CLI without model calls
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Build exact public Codex and prove its native workspace sandbox without auth
+        run: python qualification/codex-trials/production_image.py --out build/codex-production-client --archive-cache build/codex-client-archives
+      - name: Retain the real CLI and native sandbox receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: no-model-codex-production-client
+          path: |
+            build/codex-production-client/production-image.json
+            build/codex-production-client/image-id
+            build/codex-production-client/image-files.json
+            build/codex-production-client/sandbox-probe/*.json
+            build/codex-production-client/sandbox-probe/*.stdout
+            build/codex-production-client/sandbox-probe/*.stderr
+          if-no-files-found: warn
+          retention-days: 90

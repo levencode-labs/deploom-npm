@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "runtimeBinding": {
+    "npmArchiveSha256": null,
+    "mcpWheelSha256": null,
+    "mcpCommit": null,
+    "coreCommit": null,
+    "knowledgeIndexSha256": null,
+    "skillBundleSha256": null
+  },
+  "artifacts": {
+    "npmArchiveSha256": "artifacts/npm.tgz",
+    "mcpWheelSha256": "artifacts/mcp.whl",
+    "knowledgeIndexSha256": "knowledge/index.v3.json"
+  },
+  "mcpCommand": ["/deploom/bin/deploom", "mcp"],
+  "pythonExecutable": "/deploom/python/bin/python3",
+  "helperExecutable": "/deploom/python/bin/deploom-workspace",
+  "skillDirectory": "skills/deploom",
+  "recordsDirectory": "knowledge/records",
+  "osvDirectory": "knowledge/osv"
+}

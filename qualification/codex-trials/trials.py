@@ -322,7 +322,7 @@ def toolchain():
     return node, npm, versions
 
 
-def grade(project, task, cache, *, target=True, offline=True):
+def grade(project, task, cache, *, target=True, offline=True, command_runner=None, qualified_tools=None):
     receipt = {'schema': 1, 'task': task['id'], 'modelCalls': 0, 'status': 'FAIL', 'target': target, 'checks': []}
     try:
         if project.is_symlink() or (hasattr(project, 'is_junction') and project.is_junction()):
@@ -333,7 +333,9 @@ def grade(project, task, cache, *, target=True, offline=True):
         evaluator_files = (HERE / 'trials.py', HERE / 'oracle.cjs', HERE / 'manifest.json')
         receipt['evaluator'] = {path.name: sha(path.read_bytes()) for path in evaluator_files}
         receipt['source'] = static_check(project, task, target=target)
-        node, npm, receipt['toolchain'] = toolchain()
+        # A controlled external runner can keep every untrusted Node/npm process
+        # inside an OS sandbox while expected observations stay in this parent.
+        node, npm, receipt['toolchain'] = qualified_tools or toolchain()
         cache.parent.mkdir(parents=True, exist_ok=True)
         config = cache.parent / 'empty-npmrc'
         empty_config(config)
@@ -345,7 +347,8 @@ def grade(project, task, cache, *, target=True, offline=True):
         if offline:
             commands[0].append('--offline')
         def execute(command, *, environment=env, inputs=None, timeout=120):
-            row, stdout, stderr = run(command, project, environment, timeout=timeout, input_bytes=inputs)
+            row, stdout, stderr = (command_runner or run)(
+                command, project, environment, timeout=timeout, input_bytes=inputs)
             receipt['checks'].append(row)
             if row['exitCode'] != 0 or row.get('refusal'):
                 raise ValueError(f"Command failed ({row['exitCode']}): {command[1:]} " + str(row.get('refusal', '')) + '\n'

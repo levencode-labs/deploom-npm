@@ -108,9 +108,11 @@ execution. Use a fresh model session and an independent copy of the prepared npm
 cache for every arm. Provider-side prompt caching is observed from telemetry;
 this harness does not assume it is cold. Make DepLoom available only in the
 `with-deploom` arm, while keeping all other tools and settings equivalent. The
-future execution adapter must check the registered CLI version and enforce this
-tool/configuration separation before starting a model. That paid adapter and its
-credentials are outside this no-model preflight.
+[Docker runner](DOCKER_RUNNER.md) checks the registered CLI version and enforces
+this tool/configuration separation before starting a model. Its real container
+boundary is qualified separately with a synthetic CLI and no network. A concrete
+production image, accepted runtime bundle and dedicated credentials are inputs
+to the subsequent authorized model stage.
 
 After the run, preserve its actual `codex exec --json` event file privately and
 produce the independent grade. Then record:
@@ -146,5 +148,7 @@ These are six controlled migration fixtures with two repetitions, not a broad
 productivity study. They do not prove real-client acceptance on Codex, OpenCode
 or Claude, production release acceptance, or resolution of historical Core
 issue #53. The initial result is strictly **zero model runs**. Paid trials begin
-only in the next stage with an isolated execution adapter, concrete installed
-runtime bindings and the selected budget.
+only in the next stage with the qualified Docker runner, a concrete production
+image, installed runtime bindings and the selected budget. The separate
+synthetic Docker receipt is infrastructure evidence and does not change the
+count of actual model attempts.
