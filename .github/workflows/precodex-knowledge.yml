@@ -1,0 +1,46 @@
+name: Pre-Codex knowledge contracts
+on:
+  push:
+    branches: [main]
+    paths: ['fixtures/precodex-major-contracts/**', 'ci/install_precodex_fixtures.py', '.github/workflows/precodex-knowledge.yml']
+  pull_request:
+    paths: ['fixtures/precodex-major-contracts/**', 'ci/install_precodex_fixtures.py', '.github/workflows/precodex-knowledge.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    name: Pre-Codex contract (${{ matrix.case }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [angular, babel, i18next, jest-dom, testing-library, typescript, vite-react, vue, webpack]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Install exact arms with strict peers and engines
+        run: python ci/install_precodex_fixtures.py '${{ matrix.case }}'
+      - name: Install pinned Chromium for browser contracts
+        if: contains(fromJSON('["angular","typescript","vite-react","vue","webpack"]'), matrix.case)
+        run: node fixtures/precodex-major-contracts/tools/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Run baseline, held, repair and negative controls
+        run: node fixtures/precodex-major-contracts/check.cjs '${{ matrix.case }}' --report 'build/precodex-knowledge/${{ matrix.case }}/execution.json'
+      - name: Retain the original execution report even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: precodex-knowledge-${{ matrix.case }}
+          path: build/precodex-knowledge/${{ matrix.case }}/execution.json
+          if-no-files-found: warn
+          retention-days: 30
