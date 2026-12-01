@@ -4,9 +4,10 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.metadata
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 from urllib.error import HTTPError
@@ -15,13 +16,15 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 MCP_VERSION = "0.2.35"
-MCP_HEAD = "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2"
-CORE_HEAD = "725cce877300630f1ebf1d4fb4402bbc1687c168"
+MCP_HEAD = "50138fc7ef8ea949bf9e3bc8269691500e7b212d"
+CORE_HEAD = "1113e47d93e3129ff7cd9018b6be22573775bed2"
 WHEEL_NAME = f"deploom_mcp-{MCP_VERSION}-py3-none-any.whl"
-WHEEL_SHA = "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"
-ARCHIVE_SHA = "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a"
-MCP_RUN = 46327460279
-MCP_ARTIFACT = 15336900967
+WHEEL_SHA = "2690db9ac72d9146327817bff9651c45708c8baea276ca15a21860dc63443f63"
+ARCHIVE_SHA = "8b35ba6ade345e3a1d51c482c46819a22f0a4489b67a38c91d045289d8a9fdef"
+MCP_RUN = 46629299434
+MCP_ARTIFACT = 15477244381
+CORE_CONTENT_SHA = "f3e3dc34fbfd15f5b1e5bdc8c13d2b9ba9a4b43db71f4a5c7cc1266a6668c540"
+SKILL_SHA = "b0b7736e705ce670728e7c1718f961d56f53b4750a420bc5132c4681df10b250"
 NPM_VERSION = "0.2.32"
 PREVIOUS = "0.2.31"
 NPM_URL = "https://registry.npmjs.org/@levencode%2fdeploom"
@@ -76,7 +79,8 @@ def registry(output):
 def verify_artifact_metadata():
     run = public_document(f"{MCP_API}/actions/runs/{MCP_RUN}")
     artifact = public_document(f"{MCP_API}/actions/artifacts/{MCP_ARTIFACT}")
-    if ((run["id"], run["head_sha"], run["head_branch"], run["conclusion"]) != (MCP_RUN, MCP_HEAD, "main", "success")
+    if ((run["id"], run["head_sha"], run["head_branch"], run["conclusion"], run["status"], run["event"], run["path"])
+            != (MCP_RUN, MCP_HEAD, "main", "success", "completed", "push", ".github/workflows/ci.yml")
             or artifact["id"] != MCP_ARTIFACT or artifact["name"] != "installed-candidate-distributions"
             or artifact["expired"] is not False or artifact["digest"] != "sha256:" + ARCHIVE_SHA
             or artifact["workflow_run"]["id"] != MCP_RUN or artifact["workflow_run"]["head_sha"] != MCP_HEAD):
@@ -84,19 +88,84 @@ def verify_artifact_metadata():
 
 
 def verify_wheel(wheel):
-    if wheel.name != WHEEL_NAME or charge(wheel) != WHEEL_SHA:
+    if wheel.name != WHEEL_NAME or wheel.is_symlink() or charge(wheel) != WHEEL_SHA:
         raise ValueError("candidate wheel name or digest differs")
     with zipfile.ZipFile(wheel) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError("candidate wheel contains duplicate members")
         identity = json.loads(archive.read("deploom_mcp/resources/release-manifest.json"))
         core = identity["core"]
         if (identity["mcpVersion"], core["version"], core["revision"]) != (MCP_VERSION, "0.1.23", CORE_HEAD):
             raise ValueError("embedded release identity differs")
+        inventory = json.dumps(core["files"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        if (core["contentSha256"] != CORE_CONTENT_SHA or hashlib.sha256(inventory).hexdigest() != CORE_CONTENT_SHA
+                or identity["skill"]["bundleSha256"] != SKILL_SHA):
+            raise ValueError("embedded Core inventory or Skill identity differs")
         for path, expected in core["files"].items():
             raw = archive.read("deploom_mcp/_core/" + path)
             if hashlib.sha256(raw).hexdigest() != expected:
                 raise ValueError(f"bundled Core file does not match its manifest: {path}")
     return {"mcpVersion": MCP_VERSION, "mcpHead": MCP_HEAD, "coreVersion": core["version"],
-            "coreHead": CORE_HEAD, "wheelSha256": WHEEL_SHA}
+            "coreHead": CORE_HEAD, "wheelSha256": WHEEL_SHA, "coreContentSha256": CORE_CONTENT_SHA,
+            "skillBundleSha256": SKILL_SHA, "artifactId": MCP_ARTIFACT, "mcpRunId": MCP_RUN,
+            "artifactSha256": ARCHIVE_SHA}
+
+
+def verify_installed_payload(wheel, installed_root):
+    """Compare installed bytes with the pinned wheel independently of its RECORD."""
+    installed_root = Path(installed_root).resolve()
+    metadata = f"deploom_mcp-{MCP_VERSION}.dist-info/"
+    count = 0
+    package_members = set()
+    package_directories = set()
+    with zipfile.ZipFile(wheel) as archive:
+        for name in archive.namelist():
+            path = PurePosixPath(name)
+            if (path.is_absolute() or ".." in path.parts or "\\" in name
+                    or not name.startswith(("deploom_mcp/", metadata))):
+                raise ValueError("candidate installed member path differs")
+            if name.endswith("/") or name == metadata + "RECORD":
+                continue  # pip regenerates RECORD; the actual payload is checked here.
+            if name.startswith("deploom_mcp/"):
+                package_members.add(name)
+                package_directories.update(str(parent) for parent in path.parents if str(parent) != ".")
+            target = installed_root / name
+            if (target.is_symlink() or not target.resolve().is_relative_to(installed_root)
+                    or target.read_bytes() != archive.read(name)):
+                raise ValueError("candidate installed payload differs")
+            count += 1
+    # An additional native module can shadow a verified .py file. Checking only
+    # the wheel's listed members or a rewritten installed RECORD is insufficient.
+    for path in (installed_root / "deploom_mcp").rglob("*"):
+        name = path.relative_to(installed_root).as_posix()
+        if (path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction())
+                or (path.is_dir() and name not in package_directories)
+                or (not path.is_dir() and (not path.is_file() or name not in package_members))):
+            raise ValueError("candidate installed package contains an unlisted entry")
+    if not count:
+        raise ValueError("candidate installed payload is empty")
+    return count
+
+
+def installed(wheel, output):
+    if os.environ.get("PYTHONPATH"):
+        raise ValueError("candidate installed qualification forbids PYTHONPATH")
+    identity = verify_wheel(wheel)
+    import deploom_mcp
+    from deploom_mcp.distribution import resolve_core_dir, release_manifest_path
+    distribution = importlib.metadata.distribution("deploom-mcp")
+    package = Path(deploom_mcp.__file__).resolve().parent
+    if (package != Path(distribution.locate_file("deploom_mcp")).resolve()
+            or package.parent.name not in {"site-packages", "dist-packages"}
+            or distribution.version != MCP_VERSION or deploom_mcp.__version__ != MCP_VERSION
+            or resolve_core_dir().resolve() != package / "_core"
+            or release_manifest_path().resolve() != package / "resources/release-manifest.json"):
+        raise ValueError("candidate runtime is not the installed bundled distribution")
+    count = verify_installed_payload(wheel, package.parent)
+    encode(output, {**identity, "status": "EXACT_CANDIDATE_WHEEL_INSTALLED",
+                    "scope": "NONPUBLISHING_QUALIFICATION", "sourceImportsAllowed": False,
+                    "runtimeReleaseAccepted": False, "installedArchiveFilesVerified": count})
 
 
 def extract(archive, directory):
@@ -157,6 +226,9 @@ def main():
     pack.add_argument("wheel", type=Path)
     pack.add_argument("receipt", type=Path)
     pack.add_argument("destination", type=Path)
+    check = commands.add_parser("installed")
+    check.add_argument("wheel", type=Path)
+    check.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "artifact-metadata":
         verify_artifact_metadata()
@@ -166,6 +238,8 @@ def main():
         print(json.dumps(verify_wheel(args.wheel), sort_keys=True))
     elif args.command == "extract":
         extract(args.archive, args.destination)
+    elif args.command == "installed":
+        installed(args.wheel, args.output)
     else:
         stage(args.wheel, args.receipt, args.destination)
 
