@@ -1,0 +1,933 @@
+{
+  "authority": "READ_ONLY_CI_CHECKPOINT",
+  "coreMain": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+  "corePr": 50,
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672875882",
+      "completed_at": "2026-12-01T13:40:09Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672875882",
+      "id": 142672875882,
+      "labels": [
+        "macos-15"
+      ],
+      "name": "macOS arm64 Core process and installed CLI",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dRag",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-01T13:25:08Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672875882",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876270",
+      "completed_at": "2026-12-01T13:26:39Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876270",
+      "id": 142672876270,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "core (ubuntu-latest, py3.13)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dS7g",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013281,
+      "runner_name": "GitHub Actions 1000013281",
+      "started_at": "2026-12-01T13:25:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:15Z",
+          "conclusion": "success",
+          "name": "Verify public release sanitization",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "started_at": "2026-12-01T13:25:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:25Z",
+          "conclusion": "success",
+          "name": "Install headless Core",
+          "number": 6,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:25Z",
+          "conclusion": "skipped",
+          "name": "Verify the installed 3.14 distribution outside the checkout",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:35Z",
+          "conclusion": "success",
+          "name": "Headless planner regression suite",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:36Z",
+          "conclusion": "success",
+          "name": "CLI and syntax smoke",
+          "number": 9,
+          "started_at": "2026-12-01T13:26:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:36Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "started_at": "2026-12-01T13:26:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:36Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "started_at": "2026-12-01T13:26:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:36Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "started_at": "2026-12-01T13:26:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:36Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-01T13:26:36Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876270",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876295",
+      "completed_at": "2026-12-01T13:26:53Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876295",
+      "id": 142672876295,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "core (ubuntu-latest, py3.12)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dTBw",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013274,
+      "runner_name": "GitHub Actions 1000013274",
+      "started_at": "2026-12-01T13:25:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:14Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:14Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:16Z",
+          "conclusion": "success",
+          "name": "Verify public release sanitization",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "started_at": "2026-12-01T13:25:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:29Z",
+          "conclusion": "success",
+          "name": "Install headless Core",
+          "number": 6,
+          "started_at": "2026-12-01T13:25:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:29Z",
+          "conclusion": "skipped",
+          "name": "Verify the installed 3.14 distribution outside the checkout",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:47Z",
+          "conclusion": "success",
+          "name": "Headless planner regression suite",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:47Z",
+          "conclusion": "success",
+          "name": "CLI and syntax smoke",
+          "number": 9,
+          "started_at": "2026-12-01T13:26:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "started_at": "2026-12-01T13:26:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "started_at": "2026-12-01T13:26:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "started_at": "2026-12-01T13:26:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:48Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-01T13:26:48Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876295",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876351",
+      "completed_at": "2026-12-01T13:25:22Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876351",
+      "id": 142672876351,
+      "labels": [
+        "ubuntu-22.04"
+      ],
+      "name": "Linux owned process tree",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dTPw",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013278,
+      "runner_name": "GitHub Actions 1000013278",
+      "started_at": "2026-12-01T13:25:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:14Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Require real namespace and detached-child closure",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "started_at": "2026-12-01T13:25:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876351",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876359",
+      "completed_at": "2026-12-01T13:28:20Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876359",
+      "id": 142672876359,
+      "labels": [
+        "windows-latest"
+      ],
+      "name": "core (windows-latest, py3.14)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dTRw",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013279,
+      "runner_name": "GitHub Actions 1000013279",
+      "started_at": "2026-12-01T13:25:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:16Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Verify public release sanitization",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:26Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:40Z",
+          "conclusion": "success",
+          "name": "Install headless Core",
+          "number": 6,
+          "started_at": "2026-12-01T13:25:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:47Z",
+          "conclusion": "success",
+          "name": "Verify the installed 3.14 distribution outside the checkout",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:15Z",
+          "conclusion": "success",
+          "name": "Headless planner regression suite",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:16Z",
+          "conclusion": "success",
+          "name": "CLI and syntax smoke",
+          "number": 9,
+          "started_at": "2026-12-01T13:28:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "started_at": "2026-12-01T13:28:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "started_at": "2026-12-01T13:28:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:18Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "started_at": "2026-12-01T13:28:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:28:18Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-01T13:28:18Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876359",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876473",
+      "completed_at": "2026-12-01T13:40:09Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876473",
+      "id": 142672876473,
+      "labels": [
+        "macos-15"
+      ],
+      "name": "macOS arm64 Core process (py3.12)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dTuQ",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-01T13:25:08Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876473",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876548",
+      "completed_at": "2026-12-01T13:29:36Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876548",
+      "id": 142672876548,
+      "labels": [
+        "windows-latest"
+      ],
+      "name": "core (windows-latest, py3.12)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dUBA",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013280,
+      "runner_name": "GitHub Actions 1000013280",
+      "started_at": "2026-12-01T13:25:11Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:24Z",
+          "conclusion": "success",
+          "name": "Verify public release sanitization",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:33Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "started_at": "2026-12-01T13:25:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:55Z",
+          "conclusion": "success",
+          "name": "Install headless Core",
+          "number": 6,
+          "started_at": "2026-12-01T13:25:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:55Z",
+          "conclusion": "skipped",
+          "name": "Verify the installed 3.14 distribution outside the checkout",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:30Z",
+          "conclusion": "success",
+          "name": "Headless planner regression suite",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:31Z",
+          "conclusion": "success",
+          "name": "CLI and syntax smoke",
+          "number": 9,
+          "started_at": "2026-12-01T13:29:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "started_at": "2026-12-01T13:29:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "started_at": "2026-12-01T13:29:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:34Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "started_at": "2026-12-01T13:29:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:29:34Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-01T13:29:34Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876548",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876618",
+      "completed_at": "2026-12-01T13:26:53Z",
+      "conclusion": "success",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876618",
+      "id": 142672876618,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "core (ubuntu-latest, py3.14)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dUSg",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000013282,
+      "runner_name": "GitHub Actions 1000013282",
+      "started_at": "2026-12-01T13:25:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-01T13:25:13Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-01T13:25:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:17Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-01T13:25:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:18Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-01T13:25:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:21Z",
+          "conclusion": "success",
+          "name": "Verify public release sanitization",
+          "number": 4,
+          "started_at": "2026-12-01T13:25:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:24Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "started_at": "2026-12-01T13:25:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:32Z",
+          "conclusion": "success",
+          "name": "Install headless Core",
+          "number": 6,
+          "started_at": "2026-12-01T13:25:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:25:41Z",
+          "conclusion": "success",
+          "name": "Verify the installed 3.14 distribution outside the checkout",
+          "number": 7,
+          "started_at": "2026-12-01T13:25:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:50Z",
+          "conclusion": "success",
+          "name": "Headless planner regression suite",
+          "number": 8,
+          "started_at": "2026-12-01T13:25:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:50Z",
+          "conclusion": "success",
+          "name": "CLI and syntax smoke",
+          "number": 9,
+          "started_at": "2026-12-01T13:26:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "started_at": "2026-12-01T13:26:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:51Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 17,
+          "started_at": "2026-12-01T13:26:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:51Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 18,
+          "started_at": "2026-12-01T13:26:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T13:26:51Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2026-12-01T13:26:51Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876618",
+      "workflow_name": "headless-core-ci"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-core/check-runs/142672876637",
+      "completed_at": "2026-12-01T13:40:09Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-01T13:25:08Z",
+      "head_branch": "fix/dec01-bounded-source-retention",
+      "head_sha": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "html_url": "https://github.com/levencode-labs/deploom-core/actions/runs/46656103174/job/142672876637",
+      "id": 142672876637,
+      "labels": [
+        "macos-15"
+      ],
+      "name": "core (macos-15, py3.14)",
+      "node_id": "CR_kwDOVaM2Qc8AAAAhN_dUXQ",
+      "run_attempt": 1,
+      "run_id": 46656103174,
+      "run_url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/runs/46656103174",
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-01T13:25:08Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://api.github.com/repos/levencode-labs/deploom-core/actions/jobs/142672876637",
+      "workflow_name": "headless-core-ci"
+    }
+  ],
+  "macOSAnnotations": {
+    "142672875882": [
+      {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      },
+      {
+        "annotation_level": "notice",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      }
+    ],
+    "142672876473": [
+      {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      },
+      {
+        "annotation_level": "notice",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      }
+    ],
+    "142672876637": [
+      {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      },
+      {
+        "annotation_level": "notice",
+        "blob_href": "https://github.com/levencode-labs/deploom-core/blob/fe659e7b7cd40ff5ae974cf22c1787104cdd11b9/.github",
+        "end_column": null,
+        "end_line": 1,
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 1,
+        "title": ""
+      }
+    ]
+  },
+  "mergePerformed": false,
+  "modelCalls": 0,
+  "observedAt": "2026-12-01T13:45:15.154532+00:00",
+  "rerunsPerformed": 0,
+  "runId": 46656103174,
+  "runtimeReleaseAccepted": false,
+  "sourceHead": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+  "windowsProof": {
+    "142672876359": {
+      "nativeWatcherControlsPassed": 2,
+      "newRetentionControlsPassed": 10,
+      "skipped": 10,
+      "suiteTests": 873
+    },
+    "142672876548": {
+      "nativeWatcherControlsPassed": 2,
+      "newRetentionControlsPassed": 10,
+      "skipped": 10,
+      "suiteTests": 873
+    }
+  }
+}

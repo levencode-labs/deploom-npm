@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "OLD_PUBLISHED_CORPUS_ASSEMBLY_VALIDATION",
+  "revision": 90,
+  "records": 1532,
+  "candidateWheelSha256": "2690db9ac72d9146327817bff9651c45708c8baea276ca15a21860dc63443f63",
+  "positive": "READY",
+  "negativeControls": [
+    {
+      "case": "wrong-pin",
+      "exitCode": 1,
+      "successReportCreated": false,
+      "exception": "ValueError: V3_INDEX_DIGEST_PIN_MISMATCH"
+    },
+    {
+      "case": "tampered-index-signature",
+      "exitCode": 1,
+      "successReportCreated": false,
+      "exception": "cryptography.exceptions.InvalidSignature"
+    },
+    {
+      "case": "tampered-shard",
+      "exitCode": 1,
+      "successReportCreated": false,
+      "exception": "ValueError: V3_INSTALLED_READER_REJECTED_ARTIFACT"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cache": {
+    "osv": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/rev90-output/osv",
+    "records": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/rev90-output/records",
+    "v3Index": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/rev90-output/records/v3-index.json"
+  },
+  "knowledge": {
+    "v1": {
+      "revision": 90,
+      "signatureVerified": true
+    },
+    "v2": {
+      "expiresAt": 1796728282,
+      "freshnessSha256": "7bad24566c4d8fbad6993377e7ec4d212ffe3a458c81f444730d4f038801c6c0",
+      "freshnessSignatureSha256": "60216d8a94a802758f422319f0c78d141658553fc8fe4e22d1c7b46f39ab4201",
+      "indexSha256": "8c568e68d866fdc77a067133f28e81089b4a33fd4b8fc1b028d51ce663e02d55",
+      "issuedAt": 1796123482,
+      "records": 1532,
+      "revision": 90,
+      "sourceSha256": "56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073"
+    },
+    "v3": {
+      "expiresAt": 1796728282,
+      "freshnessSha256": "66295d7826ec7e41803cbafa9ea21976137cb28f659028f8fbac5929b286ade8",
+      "freshnessSignatureSha256": "e4e53e627fc57f9c17955b244d4f978dd42d7cb0833992d5427be57bc8003361",
+      "indexSha256": "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d",
+      "issuedAt": 1796123482,
+      "records": 1532,
+      "revision": 90,
+      "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8"
+    }
+  },
+  "materializationReceipt": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/rev90-output/materialization.json",
+  "materializer": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/materialize_runtime_cache.py",
+  "osv": {
+    "compressedBytes": 7371549,
+    "compressedSha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+    "databaseArchivePath": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/osv-release-input/npm-d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680.sqlite.gz",
+    "databaseSha256": "8ee9847eaf8a62be464ae23c2d172f53ff76e7a683b8c6cc9a94220e0b09df0b",
+    "expires": 1796643197,
+    "manifestPath": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/osv-release-input/manifest.json",
+    "manifestSha256": "ce7869b82fb38fc486432504200c1ba728104aecf0e7a78e1d4ce2ace6700018",
+    "published": 1796038397,
+    "releaseUrl": "https://github.com/levencode-labs/deploom-npm/releases/tag/osv-1796038397-d847d5e30c66e469",
+    "root": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/osv-release-input",
+    "rows": 235506,
+    "tag": "osv-1796038397-d847d5e30c66e469",
+    "unpackedBytes": 26882048
+  },
+  "pages": {
+    "archive": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/pages-rev90.zip",
+    "artifactExpiresAt": "2026-12-02T11:11:41Z",
+    "artifactId": 15479539696,
+    "artifactSha256": "acbe5f0649003dd2c089589959f7a3a1dc14d2fb7e5e3c60f9f23e01b647c756",
+    "artifactUrl": "https://github.com/levencode-labs/deploom-npm/actions/runs/46633001685/artifacts/15479539696",
+    "root": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/pages-rev90",
+    "sourceCommit": "b5f23522e5f1ee2283fb16f7d4eec479638f5b8e",
+    "workflowRunId": 46633001685
+  },
+  "prepared1541Published": false,
+  "runtimePython": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/native/bin/python3",
+  "schema": 1,
+  "scope": "OLD_PUBLISHED_CORPUS_ASSEMBLY_VALIDATION",
+  "signedCandidateAlternative": {
+    "archive": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/signed-candidate-rev90.zip",
+    "artifactExpiresAt": "2027-03-01T11:05:14Z",
+    "artifactId": 15480766978,
+    "artifactSha256": "f5848ceab1b92dd7b5961f1206fba8b4ee28c162d819f62ac4bae7d1acfc03c1",
+    "artifactUrl": "https://github.com/levencode-labs/deploom-npm/actions/runs/46633001685/artifacts/15480766978",
+    "exactPagesFileParity": 493,
+    "name": "signed-candidate",
+    "workflowRunId": 46633001685
+  },
+  "validationReceipt": "/workspace/scratch/fedda1c70e8c/work/evidence/cachefixture/materializer-validation-rev90.json"
+}

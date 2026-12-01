@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "NONPUBLISHING_QUALIFICATION",
+  "npmCommit": "44417a522109f299f8f705c31417e6e6300439f3",
+  "npmVersion": "0.2.32",
+  "runtime": {
+    "mcpVersion": "0.2.35",
+    "mcpHead": "50138fc7ef8ea949bf9e3bc8269691500e7b212d",
+    "coreVersion": "0.1.23",
+    "coreHead": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+    "wheelSha256": "2690db9ac72d9146327817bff9651c45708c8baea276ca15a21860dc63443f63",
+    "coreContentSha256": "f3e3dc34fbfd15f5b1e5bdc8c13d2b9ba9a4b43db71f4a5c7cc1266a6668c540",
+    "skillBundleSha256": "b0b7736e705ce670728e7c1718f961d56f53b4750a420bc5132c4681df10b250",
+    "artifactId": 15477244381,
+    "mcpRunId": 46629299434,
+    "artifactSha256": "8b35ba6ade345e3a1d51c482c46819a22f0a4489b67a38c91d045289d8a9fdef"
+  },
+  "archives": [
+    {
+      "target": "linux-x64",
+      "name": "deploom-linux-x64-0.2.32.tgz",
+      "sha256": "cb51b6ca73b80c72bd98a63eb8974f4cef4b311121f232366a9d52aa046c5611",
+      "bytes": 106365076,
+      "receiptSha256": "b8def6095b771e96121e746773368131e513b9ba9de9d4a8952f71401f812354",
+      "installedArchiveFilesVerified": 315
+    },
+    {
+      "target": "linux-arm64",
+      "name": "deploom-linux-arm64-0.2.32.tgz",
+      "sha256": "facfbde8f97b9a48b5ac3825116f59fbf5ff98a6b9e4978838c291d3735010b2",
+      "bytes": 98616947,
+      "receiptSha256": "b8def6095b771e96121e746773368131e513b9ba9de9d4a8952f71401f812354",
+      "installedArchiveFilesVerified": 315
+    },
+    {
+      "target": "darwin-arm64",
+      "name": "deploom-darwin-arm64-0.2.32.tgz",
+      "sha256": "01f375d9e2ed7f9ecfe13f28084d400b9a174da60dc8b46ce44a1ba08b387a92",
+      "bytes": 64580375,
+      "receiptSha256": "52945a57a5ab2f64eee5234fd74c1b581bd1ef13b48eec18c8c00a33e0a5f4e6",
+      "installedArchiveFilesVerified": 315
+    },
+    {
+      "target": "win32-x64",
+      "name": "levencode-deploom-0.2.32.tgz",
+      "sha256": "05c7254ad3fd22c237b65b0ac4dfa15fca7a9aca13cbff334f29b9ad45b032ec",
+      "bytes": 50822312,
+      "receiptSha256": "58a170aedc46af999939fd98c7c930e2312bf837d0e1ae67f7e69a646f56a0fc",
+      "installedArchiveFilesVerified": 315
+    }
+  ],
+  "runtimeReleaseAccepted": false,
+  "modelRuns": 0,
+  "limitations": [
+    "No model-assisted migration has been run.",
+    "Historical Windows MCP issue #53 is not resolved by these native archive checks."
+  ]
+}

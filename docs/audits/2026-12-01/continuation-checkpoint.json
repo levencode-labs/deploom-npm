@@ -1,0 +1,98 @@
+{
+  "handoff": "CODEX_TASK_RU.md",
+  "localIntegratedTests": {
+    "command": "python -B -m unittest discover -s qualification/codex-trials -p 'test_*.py' -v",
+    "modelCalls": 0,
+    "status": "PASS",
+    "tests": 59
+  },
+  "localRuntimeAssembly": {
+    "receipt": "runtime-assembly-checkpoint.json",
+    "scope": "OLD_PUBLISHED_CORPUS_ASSEMBLY_VALIDATION",
+    "status": "PASS_LOCAL_ASSEMBLY"
+  },
+  "merged": [
+    {
+      "mergeCommit": "4c8764783cac45bd0319d6c265ad08cc8b6490ea",
+      "pr": 84,
+      "repository": "deploom-mcp"
+    },
+    {
+      "mergeCommit": "44417a522109f299f8f705c31417e6e6300439f3",
+      "pr": 188,
+      "repository": "deploom-npm"
+    }
+  ],
+  "modelApiRequests": 0,
+  "modelCalls": 0,
+  "observedAt": "2026-12-01T13:52:00Z",
+  "open": [
+    {
+      "blocker": "MACOS_ARM_HOSTED_RUNNER_CAPACITY_NO_TEST_EXECUTION",
+      "cancelledMacosJobs": 3,
+      "observedHead": "fe659e7b7cd40ff5ae974cf22c1787104cdd11b9",
+      "pr": 50,
+      "repository": "deploom-core",
+      "run": 46656103174,
+      "successfulJobs": 6
+    },
+    {
+      "additionalSourceGate": "CURRENT_MAIN_NOT_ANCESTOR_OF_BRANCH_HEAD",
+      "blocker": "COLD_V1_HTTP_503_BEFORE_WARM_PHASE",
+      "observedHead": "40b3b9b5a7491a5a986f3160b29eeb93351f7b38",
+      "pr": 187,
+      "preparedRecords": 1541,
+      "publishedPreparedRecords": false,
+      "repository": "deploom-npm",
+      "run": 46656467217
+    },
+    {
+      "blocker": "PRODUCTION_BWRAP_NAMESPACE_CREATION_DENIED",
+      "cause": "HOST_VS_CONTAINER_POLICY_NOT_YET_PROVEN",
+      "failedJobs": 1,
+      "observedHead": "6abdeeeb0f55309dcb3d6771374dc3a9af9c58c3",
+      "pr": 189,
+      "repository": "deploom-npm",
+      "run": 46657576624,
+      "successfulJobs": 3
+    }
+  ],
+  "previousCandidate": {
+    "containsCorePR50": false,
+    "coreCommit": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+    "mcpCommit": "50138fc7ef8ea949bf9e3bc8269691500e7b212d",
+    "npmCommit": "44417a522109f299f8f705c31417e6e6300439f3",
+    "platforms": [
+      "linux-x64",
+      "linux-arm64",
+      "darwin-arm64",
+      "win32-x64"
+    ],
+    "run": 46653521444,
+    "runtimeReleaseAccepted": false,
+    "scope": "NONPUBLISHING_QUALIFICATION",
+    "status": "PASS"
+  },
+  "schema": 1,
+  "scope": [
+    "levencode-labs/deploom-core",
+    "levencode-labs/deploom-mcp",
+    "levencode-labs/deploom-npm",
+    "levencode-labs/deploom-playground"
+  ],
+  "stableRuntimeReleasePublished": false,
+  "status": "PRE_MODEL_ENGINEERING_BLOCKED",
+  "trialPlan": {
+    "arms": 2,
+    "assignments": 24,
+    "budget": null,
+    "codex": "0.165.0",
+    "fixtureSource": "b3b65d20ae8fce2d181486699ae38125d2e18a3f",
+    "model": null,
+    "node": "24.18.0",
+    "notRun": 24,
+    "npm": "11.16.0",
+    "repeats": 2,
+    "tasks": 6
+  }
+}

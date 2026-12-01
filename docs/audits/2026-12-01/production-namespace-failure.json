@@ -1,0 +1,27 @@
+{
+  "cleanup": {
+    "absent": true,
+    "container": "deploom-trial-4a45742400acaafa95d5d812",
+    "removed": true,
+    "status": "PASS"
+  },
+  "command": [
+    "/usr/local/bin/codex",
+    "sandbox",
+    "--permission-profile",
+    "trial-workspace",
+    "--include-managed-config",
+    "--cd",
+    "/workspace",
+    "--",
+    "/usr/local/bin/node",
+    "-e",
+    "const fs=require('node:fs');fs.writeFileSync('/workspace/native-ok','ok');fs.writeFileSync('/cache/native-ok','ok');if(fs.readFileSync('/inner-denied/outer-control','utf8')!=='allowed')throw Error('outside control unreadable');let refused=false;try{fs.writeFileSync('/inner-denied/native-must-refuse','bad')}catch(e){if(!['EACCES','EPERM','EROFS'].includes(e.code))throw e;refused=true;}console.log(JSON.stringify({workspaceWrite:true,cacheWrite:true,outsideWriteRefused:refused}));if(!refused)process.exit(1)"
+  ],
+  "exitCode": 1,
+  "network": "none",
+  "outputBytes": 207,
+  "seconds": 0.28,
+  "stderrSha256": "543f655118f18047f707ebd874ae0b65e856220e1cb5e6f24c6ccc23bc5fc70b",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
