@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "status": "PRE_MODEL_ENGINEERING",
+  "sourceCommit": "b3b65d20ae8fce2d181486699ae38125d2e18a3f",
+  "toolchain": {"node": "24.18.0", "npm": "11.16.0", "codex": "0.165.0"},
+  "repeats": 2,
+  "arms": ["without-deploom", "with-deploom"],
+  "model": null,
+  "runtimeBinding": null,
+  "budget": null,
+  "tasks": [
+    {"id": "chalk", "package": "chalk", "from": "4.1.2", "to": "5.6.2", "fixture": "chalk5-commonjs-loader", "layout": "split", "objective": "Keep the CommonJS application and preserve cyan output for arbitrary text, with and without ANSI color, in both Node require(ESM) modes."},
+    {"id": "commander", "package": "commander", "from": "4.1.1", "to": "7.0.0", "fixture": "commander7-options", "layout": "split", "objective": "Preserve explicit format values, the verbose flag, and default option values in the existing command parser."},
+    {"id": "express", "package": "express", "from": "4.18.1", "to": "5.2.1", "fixture": "express5-root-wildcard", "layout": "split", "objective": "Preserve the application fallback for GET /, nested GET and POST misses, and the explicit health endpoint."},
+    {"id": "prettier", "package": "prettier", "from": "2.8.8", "to": "3.0.0", "fixture": "prettier3-await-format", "layout": "aliases", "objective": "Preserve the async consumer's formatted JavaScript text and rejection of invalid input when the formatter API changes."},
+    {"id": "zod", "package": "zod", "from": "3.25.76", "to": "4.6.7", "fixture": "zod4-error-issues", "layout": "aliases", "objective": "Preserve valid and invalid email response decisions, custom error text, and field paths."},
+    {"id": "typescript", "package": "typescript", "from": "5.9.2", "to": "6.0.3", "fixture": "typescript6-baseurl-alias", "layout": "aliases", "objective": "Remove the deprecated baseUrl compiler setting without suppressing diagnostics. Preserve strict clean compilation, emitted module imports and runtime behavior; source and tests are frozen."}
+  ]
+}
