@@ -1,0 +1,155 @@
+name: Export complete public npm and MCP Git histories
+on:
+  push:
+    branches: [precodex/dec01-public-source-export]
+    paths: [.github/workflows/precodex-public-source-export.yml]
+permissions: {}
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: [npm, mcp]
+    steps:
+      - name: Export pinned public refs and verify in a fresh repository
+        env:
+          PUBLIC_SOURCE_TARGET: ${{ matrix.repository }}
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_NO_LAZY_FETCH: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        shell: bash
+        run: |
+          python3 - "$PUBLIC_SOURCE_TARGET" "$RUNNER_TEMP/public-source-export" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+
+          SPECS = {
+              "npm": {
+                  "repository": "levencode-labs/deploom-npm",
+                  "main": "717454925b44fa3f03544b3338e10113bbd815f4",
+                  "ancestors": {
+                      "qualification": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+                      "published-knowledge": "24e6e0c5a1d3013c5068a346fd33aaa6e9b2ac3b",
+                  },
+                  "tag": {
+                      "ref": "refs/tags/npm-v0.2.31",
+                      "object": "4b5c0a3c60d8b2766b8428cacc36925f01bc2899",
+                      "commit": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+                  },
+              },
+              "mcp": {
+                  "repository": "levencode-labs/deploom-mcp",
+                  "main": "12a0cb448c61a4c8dac3c2598b602d2c428aa2f8",
+                  "ancestors": {
+                      "current-consumer": "2306152056667c4a60f2b66aa8d1dfda1ff7b365",
+                      "legacy-consumer": "73e4bcc04ec2a2c3aa85008a94b3a6958a03012d",
+                      "watcher-diagnostics": "6c95423a8e967106793140ba84cc29f4ad670d91",
+                  },
+              },
+          }
+          MAIN = "refs/heads/public-main"
+          MAX_BUNDLE_BYTES = 100_000_000
+
+          def git(root, *args):
+              return subprocess.check_output(
+                  ["git", "-C", str(root), *args], text=True, timeout=180,
+              ).strip()
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def exports(spec, source_url, output):
+              output.mkdir()
+              tag = spec.get("tag")
+              refs = {MAIN: spec["main"]}
+              refs.update({f"refs/heads/{name}": sha for name, sha in spec["ancestors"].items()})
+              if tag:
+                  refs[tag["ref"]] = tag["object"]
+
+              with tempfile.TemporaryDirectory() as work:
+                  source, verify = (Path(work) / name for name in ("source", "verify"))
+                  for directory in (source, verify):
+                      directory.mkdir()
+                      git(directory, "init", "-q", "--bare", "--template=", "-b", "public-main")
+
+                  refspecs = [f'{spec["main"]}:{MAIN}']
+                  if tag:
+                      refspecs.append(f'{tag["ref"]}:{tag["ref"]}')
+                  git(source, "fetch", "--quiet", "--no-tags", source_url, *refspecs)
+                  require(git(source, "rev-parse", "--is-shallow-repository") == "false",
+                          "The source checkout cannot be shallow")
+                  for name, sha in spec["ancestors"].items():
+                      git(source, "merge-base", "--is-ancestor", sha, MAIN)
+                      git(source, "update-ref", f"refs/heads/{name}", sha)
+
+                  bundle = output / "source.bundle"
+                  git(source, "bundle", "create", str(bundle), *refs)
+                  size = bundle.stat().st_size
+                  require(0 < size <= MAX_BUNDLE_BYTES, "The bundle exceeds the export bound")
+                  advertised = {ref: sha for sha, ref in
+                                (line.split() for line in git(source, "bundle", "list-heads", str(bundle)).splitlines())}
+                  require(advertised == refs, "The bundle advertises a different ref set")
+
+                  git(verify, "bundle", "verify", str(bundle))
+                  git(verify, "fetch", "--quiet", "--no-tags", str(bundle), *(f"{ref}:{ref}" for ref in refs))
+                  require(git(verify, "rev-parse", "--is-shallow-repository") == "false",
+                          "The verified history cannot be shallow")
+                  for ref, sha in refs.items():
+                      require(git(verify, "rev-parse", f"{ref}^{{object}}") == sha, f"Unexpected ref: {ref}")
+                      if ref.startswith("refs/heads/"):
+                          git(verify, "merge-base", "--is-ancestor", sha, MAIN)
+                  if tag:
+                      require(git(verify, "cat-file", "-t", tag["ref"]) == "tag",
+                              "Expected the original annotated tag object")
+                      require(git(verify, "rev-parse", f'{tag["ref"]}^{{commit}}') == tag["commit"],
+                              "The historical tag peels to a different commit")
+                      git(verify, "merge-base", "--is-ancestor", tag["commit"], MAIN)
+
+                  reachable = git(verify, "rev-list", "--objects", "--no-object-names", "--missing=print", *refs).splitlines()
+                  require(bool(reachable) and not any(line.startswith("?") for line in reachable),
+                          "The imported history has missing objects")
+                  commit_count = int(git(verify, "rev-list", "--count", *refs))
+
+              with bundle.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              receipt = {
+                  "schema": 1,
+                  "status": "VERIFIED_FULL_PUBLIC_GIT_HISTORY",
+                  "repository": spec["repository"],
+                  "observedMain": spec["main"],
+                  "refs": refs,
+                  "annotatedTag": tag,
+                  "history": {"shallow": False, "commits": commit_count, "objects": len(reachable),
+                              "missing": 0, "freshRepositoryBundleVerifyPassed": True},
+                  "bundle": {"file": bundle.name, "bytes": size, "sha256": digest},
+                  "workflow": {"sourceCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
+                               "attempt": os.environ.get("GITHUB_RUN_ATTEMPT")},
+                  "git": git(output, "--version"),
+              }
+              (output / "receipt.json").write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+              print(json.dumps(receipt, sort_keys=True))
+              return receipt
+
+          if __name__ == "__main__":
+              target, location = sys.argv[1:]
+              spec = SPECS[target]
+              exports(spec, f'https://github.com/{spec["repository"]}.git', Path(location).resolve())
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: public-${{ matrix.repository }}-git-history
+          path: |
+            ${{ runner.temp }}/public-source-export/source.bundle
+            ${{ runner.temp }}/public-source-export/receipt.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
