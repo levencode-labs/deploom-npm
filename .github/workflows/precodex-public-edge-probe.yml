@@ -1,0 +1,130 @@
+name: Observe public Pages routes from Windows
+on:
+  push:
+    branches: [precodex/dec01-public-edge-probe]
+    paths: [.github/workflows/precodex-public-edge-probe.yml]
+permissions: {}
+jobs:
+  observe:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.17'
+      - name: Observe cold GET and conditional warm GET once
+        shell: pwsh
+        run: |
+          $script = Join-Path $env:RUNNER_TEMP 'public-edge-probe.py'
+          $report = Join-Path $env:RUNNER_TEMP 'public-edge-probe.json'
+          @'
+          import datetime
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+          from http.client import HTTPException
+          from pathlib import Path
+          
+          BASE = "https://levencode-labs.github.io/deploom-npm/"
+          POINTER = "v1/osv.json"
+          RECORDS = "v1/cache.json"
+          MODERN = ("v2/index.json", "v3/index.json")
+          KNOWN_V3 = "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d"
+          LIMIT = 1_000_000
+          ETAG = re.compile(r'(?:W/)?"[\x21\x23-\x7e]{0,253}"')
+          DATES = re.compile(r"[A-Za-z0-9,: ]{1,40}")
+          FINGERPRINTS = ("Server", "Via", "X-Served-By", "X-GitHub-Request-Id")
+          PUBLIC_SERVERS = ("GitHub.com", "Varnish")
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          def now():
+              return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          
+          def observation(opener, route, etag=None):
+              url = BASE + route
+              row = {"url": url, "startedAt": now(), "requestEtagSha256": digest(etag.encode()) if etag else None}
+              request = urllib.request.Request(url, headers={"If-None-Match": etag} if etag else {})
+              try:
+                  try:
+                      response = opener.open(request, timeout=15)
+                  except urllib.error.HTTPError as error:
+                      response = error
+                  with response:
+                      status = response.code
+                      headers = response.headers
+                      row.update(status=status, headersReceivedAt=now())
+                      row["headerSha256"] = {name: digest(value.encode()) for name in FINGERPRINTS
+                                             if (value := headers.get(name)) and len(value) <= 512}
+                      if headers.get("Server") in PUBLIC_SERVERS:
+                          row["server"] = headers.get("Server")
+                      for name in ("Date", "Last-Modified"):
+                          if (value := headers.get(name)) and DATES.fullmatch(value):
+                              row[name] = value
+                      if (value := headers.get("X-Cache")) and all(token.strip() in {"HIT", "MISS"} for token in value.split(",")) and len(value) <= 20:
+                          row["xCache"] = value
+                      returned = headers.get("ETag", "")
+                      returned = returned if ETAG.fullmatch(returned) else None
+                      if returned:
+                          row["responseEtagSha256"] = digest(returned.encode())
+                      if status == 200:
+                          raw = response.read(LIMIT + 1)
+                          if len(raw) > LIMIT:
+                              raise ValueError("Body exceeds bound")
+                          row.update(bytes=len(raw), sha256=digest(raw))
+                          payload = json.loads(raw)
+                          if not isinstance(payload, dict):
+                              raise ValueError("Expected object")
+                          for name in ("schema", "revision", "recordCount"):
+                              if type(payload.get(name)) is int:
+                                  row[name] = payload[name]
+                      elif status == 304:
+                          row["bytes"] = len(response.read(1))
+                      return row, returned
+              except (OSError, ValueError, HTTPException) as error:
+                  row["errorType"] = type(error).__name__
+                  return row, None
+          
+          def probe(opener):
+              cold = [observation(opener, route) for route in (POINTER, RECORDS)]
+              warm = []
+              if all(row.get("status") == 200 and row.get("bytes", 0) > 0 and "errorType" not in row and etag for row, etag in cold):
+                  warm = [observation(opener, route, etag)[0] for route, (_, etag) in zip((POINTER, RECORDS), cold)]
+              modern = [observation(opener, route)[0] for route in MODERN]
+              recovered = (len(warm) == 2 and all(row.get("status") == 304 and row.get("bytes") == 0 for row in warm)
+                           and all(row.get("status") == 200 and row.get("bytes", 0) > 0 and "errorType" not in row for row in modern))
+              return {"scope": "PUBLIC_ROUTES_DIAGNOSTIC_ONLY", "cold": [row for row, _ in cold], "warm": warm, "modern": modern,
+                      "knownPreviousV3IndexSha256": KNOWN_V3, "sameKnownV3Index": modern[1].get("sha256") == KNOWN_V3,
+                      "outcome": "STABLE_WARM_VALIDATORS_OBSERVED" if recovered else "RECOVERY_NOT_OBSERVED"}
+          
+          if __name__ == "__main__":
+              report = probe(urllib.request.build_opener(NoRedirect()))
+              report.update(source=os.environ["GITHUB_SHA"], runId=os.environ["GITHUB_RUN_ID"],
+                            runAttempt=os.environ["GITHUB_RUN_ATTEMPT"], platform=platform.version(),
+                            imageVersion=os.environ.get("ImageVersion"), python=platform.python_version(),
+                            probeSha256=digest(Path(__file__).read_bytes()), completedAt=now())
+              with Path(sys.argv[1]).open("x", encoding="utf-8") as receipt:
+                  json.dump(report, receipt, indent=2)
+                  receipt.write("\n")
+              print(report["outcome"])
+              sys.exit(report["outcome"] != "STABLE_WARM_VALIDATORS_OBSERVED")
+          '@ | Set-Content -LiteralPath $script -Encoding utf8NoBOM
+          python -I -B $script $report
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: public-edge-observation
+          path: ${{ runner.temp }}/public-edge-probe.json
+          if-no-files-found: error
+          retention-days: 90
