@@ -182,6 +182,64 @@ class DockerRunnerTests(unittest.TestCase):
         self.assertEqual(env['DEPLOOM_MCP_OSV_DIR'], '/deploom/osv')
         self.assertTrue(env['PATH'].startswith('/deploom:'))
 
+    def test_paid_exec_selects_the_qualified_profile_without_legacy_overrides(self):
+        native = tomllib.loads(runner.permissions_config())
+        paid = tomllib.loads(runner.container_config('fixed-model', 'medium'))
+        profile = native['default_permissions']
+        self.assertEqual(paid['default_permissions'], profile)
+        self.assertEqual(paid['permissions'], native['permissions'])
+        self.assertEqual(paid['approval_policy'], 'never')
+        self.assertEqual(native['permissions'][profile], {
+            'extends': ':workspace', 'workspace_roots': {'/workspace': True, '/cache': True},
+            'network': {'enabled': False}})
+        argv = runner.exec_command()
+        self.assertIn('--strict-config', argv)
+        self.assertEqual(argv[argv.index('-c') + 1], 'default_permissions=' + json.dumps(profile))
+        self.assertNotIn('--sandbox', argv)  # 0.165.0 would force legacy policy selection.
+        self.assertNotIn('--add-dir', argv)
+        self.assertNotIn('--dangerously-bypass-approvals-and-sandbox', argv)
+
+    def test_production_probe_supplies_standalone_profile_and_readonly_config_without_auth(self):
+        calls = []
+        def execute(argv, **kwargs):
+            calls.append(argv)
+            self.assertEqual(kwargs.get('network', 'none'), 'none')
+            self.assertNotIn('inputs', kwargs)  # No prompt can reach a model.
+            mounts = {target: (Path(source), readonly) for source, target, readonly in kwargs.get('mounts', ())}
+            self.assertNotIn('/codex/auth.json', mounts)
+            row = {'command': argv, 'exitCode': 0, 'cleanup': {'status': 'PASS'}}
+            if '--help' in argv:
+                return row, b'Usage: codex fixture', b''
+            if argv[0] == runner.BINARIES['node']:
+                (mounts['/inner-denied'][0] / 'outer-control').write_text('allowed')
+                return row, b'', b''
+            # Reproduce the retained 0.165.0 parsing failure unless the
+            # standalone subcommand receives its own required argument.
+            if argv[1] != 'sandbox' or '--permission-profile' not in argv:
+                return dict(row, exitCode=2), b'', b'--permission-profile <NAME> is required'
+            profile = argv[argv.index('--permission-profile') + 1]
+            self.assertIn('--include-managed-config', argv)
+            settings, readonly = mounts['/codex/config.toml']
+            self.assertTrue(readonly)
+            parsed = tomllib.loads(settings.read_text())
+            self.assertEqual(parsed['default_permissions'], profile)
+            self.assertEqual(parsed['permissions'][profile]['extends'], ':workspace')
+            self.assertEqual(parsed['permissions'][profile]['workspace_roots'], {'/workspace': True, '/cache': True})
+            self.assertEqual(parsed['permissions'][profile]['network'], {'enabled': False})
+            self.assertNotIn('model', parsed)
+            for path in ('/workspace', '/cache'):
+                (mounts[path][0] / 'native-ok').write_text('ok')
+            return row, json.dumps({'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True}).encode(), b''
+        docker = mock.Mock()
+        docker.execute.side_effect = execute
+        with mock.patch.object(runner, 'skill_discovery', return_value={'status': 'FIXTURE_NO_MODEL'}):
+            result = runner.production_cli_readiness(docker, self.root / 'native-probe')
+        self.assertEqual(result['status'], 'PASS_NATIVE_CLI_NO_MODEL')
+        self.assertEqual(result['modelCalls'], 0)
+        self.assertEqual(result['checks']['permissionProfile']['configSha256'],
+                         runner.digest(self.root / 'native-probe/permissions.toml'))
+        self.assertFalse(any('exec' in command and '--help' not in command for command in calls))
+
     def test_execution_preserves_order_and_rejects_changed_prepared_inputs(self):
         prepared, ledger, _ = self.state()
         with self.assertRaisesRegex(ValueError, 'AB/BA'):

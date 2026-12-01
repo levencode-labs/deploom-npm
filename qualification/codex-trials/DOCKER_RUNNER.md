@@ -121,6 +121,21 @@ The helper labels the image `org.deploom.codex-trials=production` and checks the
 actual CLI `--version`, `exec --help` and `sandbox --help`. Its native sandbox
 probe proves that the workspace/cache remain writable while an otherwise
 writable outside control is refused. No auth, prompt or model is involved.
+Codex 0.165.0 requires a separate selector for this standalone command:
+`codex sandbox --permission-profile trial-workspace --include-managed-config`.
+The probe mounts the same readonly permissions configuration used by a paid
+attempt. The `trial-workspace` profile extends the built-in `:workspace` policy
+and explicitly adds `/workspace` and `/cache` as workspace roots. This preserves
+the built-in temporary roots, restricted network policy and protected-path
+rules. The retained `permissions.toml` and its SHA-256 identify that policy.
+Paid `exec` selects it with `-c default_permissions="trial-workspace"` and
+`--strict-config`; it sets approval policy to `never`. It deliberately omits
+legacy `--sandbox` and `--add-dir` overrides, because 0.165.0's `--sandbox`
+selects the legacy policy path even when a named default profile is configured.
+The versioned [configuration schema](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/core/config.schema.json),
+[permission resolution](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/core/src/config/permissions.rs)
+and [standalone sandbox implementation](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/cli/src/debug_sandbox.rs)
+define these settings; actual enforcement remains the native CI probe's gate.
 An unavailable kernel sandbox is a qualification failure, never a reason to
 disable the inner sandbox. Both experiment arms use the same qualified image.
 Skill discovery is also checked with the real client's `initialize` and

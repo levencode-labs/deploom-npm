@@ -30,6 +30,7 @@ ARTIFACTS = {'npmArchiveSha256', 'mcpWheelSha256', 'knowledgeIndexSha256'}
 RUNTIME_IDENTITIES = ARTIFACTS | {'skillBundleSha256', 'mcpCommit', 'coreCommit'}
 BINARIES = {'node': '/usr/local/bin/node', 'npm': '/usr/local/bin/npm', 'codex': '/usr/local/bin/codex'}
 SKILL_TARGET = '/home/agent/.agents/skills/deploom-upgrade'
+PERMISSION_PROFILE = 'trial-workspace'
 
 
 def canonical(value):
@@ -430,8 +431,32 @@ def registration(ledger_dir, configuration, *, synthetic=False):
     return result
 
 
+def permissions_config():
+    # Exact Codex 0.165.0 config contract: a named profile extends the built-in
+    # workspace policy (including its protected paths and temporary roots).
+    # Both standalone sandbox and exec must select this profile. Passing the
+    # legacy --sandbox flag to exec would override default_permissions.
+    return ('approval_policy = "never"\n'
+            'default_permissions = ' + json.dumps(PERMISSION_PROFILE) + '\n'
+            '\n[permissions.' + PERMISSION_PROFILE + ']\nextends = ":workspace"\n'
+            '\n[permissions.' + PERMISSION_PROFILE + '.workspace_roots]\n'
+            '"/workspace" = true\n"/cache" = true\n'
+            '\n[permissions.' + PERMISSION_PROFILE + '.network]\nenabled = false\n')
+
+
+def exec_command():
+    # 0.165.0 exec does not expose --permission-profile. Its session config
+    # override selects the same named profile as the no-model sandbox probe.
+    # --sandbox would force legacy policy selection; --add-dir would add roots
+    # outside the one shared profile, so both overrides are deliberately absent.
+    return [BINARIES['codex'], '--ask-for-approval', 'never', 'exec', '--strict-config',
+            '-c', 'default_permissions=' + json.dumps(PERMISSION_PROFILE),
+            '--json', '--ephemeral', '--skip-git-repo-check', '-C', '/workspace', '-']
+
+
 def container_config(model, effort, runtime=None):
-    text = 'model = ' + json.dumps(model) + '\nmodel_reasoning_effort = ' + json.dumps(effort) + '\n'
+    text = ('model = ' + json.dumps(model) + '\nmodel_reasoning_effort = ' + json.dumps(effort)
+            + '\n' + permissions_config())
     if runtime:
         text += ('\n[mcp_servers.deploom]\ncommand = ' + json.dumps(runtime['mcpCommand'][0])
                  + '\nargs = ' + json.dumps(runtime['mcpCommand'][1:]) + '\n')
@@ -491,19 +516,29 @@ def production_cli_readiness(docker, output):
     workspace, cache, denied = (output / name for name in ('workspace', 'cache', 'outside'))
     for path in (workspace, cache, denied):
         path.mkdir()
-    mounts = [(workspace, '/workspace', False), (cache, '/cache', False), (denied, '/inner-denied', False)]
+    settings = output / 'permissions.toml'
+    settings.write_text(permissions_config(), encoding='utf-8')
+    results['permissionProfile'] = {'name': PERMISSION_PROFILE, 'configSha256': digest(settings),
+                                    'extends': ':workspace', 'workspaceRoots': ['/workspace', '/cache'],
+                                    'networkEnabled': False, 'managedRequirementsIncluded': True,
+                                    'execSelection': 'default_permissions', 'legacySandboxOverride': False}
+    write_new(output / 'permission-profile.json', results['permissionProfile'])
+    mounts = [(workspace, '/workspace', False), (cache, '/cache', False), (denied, '/inner-denied', False),
+              (settings, '/codex/config.toml', True)]
     # Establish that the outer Docker boundary permits this dedicated control
     # mount; its subsequent write refusal must come from the native CLI sandbox.
     row, _, _ = docker.execute([BINARIES['node'], '-e', "require('node:fs').writeFileSync('/inner-denied/outer-control','allowed')"], mounts=mounts)
     if row['exitCode'] or row.get('refusal') or not (denied / 'outer-control').is_file():
         raise ValueError('Native sandbox outer control failed')
     program = ("const fs=require('node:fs');fs.writeFileSync('/workspace/native-ok','ok');"
-               "fs.writeFileSync('/cache/native-ok','ok');let refused=false;"
-               "try{fs.writeFileSync('/inner-denied/native-must-refuse','bad')}catch{refused=true;}"
+               "fs.writeFileSync('/cache/native-ok','ok');"
+               "if(fs.readFileSync('/inner-denied/outer-control','utf8')!=='allowed')throw Error('outside control unreadable');"
+               "let refused=false;try{fs.writeFileSync('/inner-denied/native-must-refuse','bad')}"
+               "catch(e){if(!['EACCES','EPERM','EROFS'].includes(e.code))throw e;refused=true;}"
                "console.log(JSON.stringify({workspaceWrite:true,cacheWrite:true,outsideWriteRefused:refused}));"
                "if(!refused)process.exit(1)")
-    command = [BINARIES['codex'], '--sandbox', 'workspace-write', '--ask-for-approval', 'never', '--add-dir', '/cache',
-               'sandbox', '--cd', '/workspace', '--', BINARIES['node'], '-e', program]
+    command = [BINARIES['codex'], 'sandbox', '--permission-profile', PERMISSION_PROFILE, '--include-managed-config',
+               '--cd', '/workspace', '--', BINARIES['node'], '-e', program]
     row, stdout, stderr = docker.execute(command, mounts=mounts, timeout=30)
     (output / 'native-sandbox.stdout').write_bytes(stdout)
     (output / 'native-sandbox.stderr').write_bytes(stderr)
@@ -610,8 +645,7 @@ def attempt(prepared, ledger_dir, identifier, output, *, paid=False, auth_file=N
         mounts.extend([(runtime_root, '/deploom', True), (runtime_root / runtime['skillDirectory'], SKILL_TARGET, True)])
     if auth_file:
         mounts.append((auth_file, '/codex/auth.json', True))
-    argv = [BINARIES['codex'], '--ask-for-approval', 'never', 'exec', '--json', '--ephemeral', '--skip-git-repo-check',
-            '--sandbox', 'workspace-write', '--add-dir', '/cache', '-C', '/workspace', '-']
+    argv = exec_command()
     if synthetic:
         argv = [BINARIES['codex'], '--synthetic-action', synthetic_action, '--task', assigned['task']]
     usage.reserve(ledger_dir, identifier)

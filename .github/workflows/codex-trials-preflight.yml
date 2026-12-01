@@ -101,5 +101,6 @@ jobs:
             build/codex-production-client/sandbox-probe/*.json
             build/codex-production-client/sandbox-probe/*.stdout
             build/codex-production-client/sandbox-probe/*.stderr
+            build/codex-production-client/sandbox-probe/permissions.toml
           if-no-files-found: warn
           retention-days: 90
