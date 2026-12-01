@@ -238,7 +238,8 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      - id: readback-python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
       - name: Install the released DepLoom runtime from its hash lock
@@ -248,15 +249,20 @@ jobs:
         run: python -m unittest discover -s ci -p test_installed_readback_observation.py -v
       - name: Preserve released runtime readback of the complete published corpus and OSV
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --revision "$(git rev-list --first-parent --count HEAD)" --output released-public-data-verification.json
+      # The fresh reader still runs after a failed released-runtime readback.
       - id: knowledge-reader
+        if: ${{ !cancelled() && steps.readback-python.outcome == 'success' }}
         uses: ./.github/actions/setup-knowledge-reader
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - id: signed-approval
+        if: ${{ !cancelled() && steps.knowledge-reader.outcome == 'success' }}
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: installed-candidate-acceptance
           path: build/approved-candidate
       - name: Read the approved signed editions with the installed client and check OSV expiry
+        if: ${{ !cancelled() && steps.signed-approval.outcome == 'success' }}
         run: |
           "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
             --revision "$(git rev-list --first-parent --count HEAD)" \
