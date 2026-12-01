@@ -290,7 +290,8 @@ class DockerRunnerTests(unittest.TestCase):
         docker = mock.Mock()
         docker.execute.side_effect = execute
         tamper = None
-        with mock.patch.object(runner, 'skill_discovery', return_value={'status': 'FIXTURE_NO_MODEL'}):
+        with (mock.patch.object(runner, 'skill_discovery', return_value={'status': 'FIXTURE_NO_MODEL'}),
+              mock.patch.object(runner, 'native_mount_scope', return_value={'status': 'FIXTURE_NO_MODEL'})):
             result = runner.production_cli_readiness(docker, self.root / 'native-probe')
             for index, tamper in enumerate((('/workspace', '.agents/outer-control'),
                                             ('/workspace', '.codex/native-must-refuse'),
@@ -304,6 +305,32 @@ class DockerRunnerTests(unittest.TestCase):
         self.assertEqual(result['checks']['permissionProfile']['configSha256'],
                          runner.digest(self.root / 'native-probe/permissions.toml'))
         self.assertFalse(any('exec' in command and '--help' not in command for command in calls))
+
+    def test_production_mount_scope_rejects_an_unrelated_error_or_success(self):
+        workspace = self.root / 'workspace'
+        cache = self.root / 'cache'
+        for directory in (workspace / '.git', workspace / '.agents', cache):
+            directory.mkdir(parents=True, exist_ok=True)
+        docker = mock.Mock()
+        good = {'exitCode': 0, 'cleanup': {'status': 'PASS'}}
+        denied = dict(good, exitCode=1)
+        matched = good, b'MOUNT_PAIRS_UNCHANGED', b''
+        bind_error = b'Unable to mount source on destination: Permission denied'
+        root_alias = denied, b'', b"bwrap: Can't bind mount /oldroot/workspace on /newroot/cache: " + bind_error
+        metadata_prefix = b"bwrap: Can't bind mount /oldroot/workspace/.git on /newroot/workspace/.agents: "
+        metadata = denied, b'', metadata_prefix + bind_error
+        later_remount = denied, b'', (metadata_prefix
+            + b'Unable to remount destination "/newroot/workspace/.agents" with correct flags: Permission denied')
+        for index, (last, expect_success) in enumerate(((metadata, True), (matched, False), (later_remount, False))):
+            output = self.root / f'bind-test-{index}'
+            output.mkdir()
+            docker.execute.side_effect = [matched, root_alias, last]
+            if expect_success:
+                self.assertEqual(len(runner.native_mount_scope(docker, output, workspace, cache, [])), 3)
+            else:
+                with self.assertRaisesRegex(ValueError, 'did not prove denial'):
+                    runner.native_mount_scope(docker, output, workspace, cache, [])
+        self.assertTrue(all(call.kwargs['native_sandbox'] for call in docker.execute.call_args_list))
 
     def test_execution_preserves_order_and_rejects_changed_prepared_inputs(self):
         prepared, ledger, _ = self.state()

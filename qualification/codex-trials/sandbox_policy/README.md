@@ -52,11 +52,12 @@ type nor the target path. AppArmor mediates those separately.
 The named enforcing policy preserves Docker's file, network, capability,
 proc/sys, same-profile ptrace and signal rules for this unconfined Docker
 daemon. It permits specific tmpfs/proc/devpts staging paths, including Codex's
-/tmp/codex-daemon-${uid} socket mask and missing .git, .agents, .codex and .aws directories,
-bind from
-`/oldroot/` to `/newroot/`, bind remount within the staged root, the private
-staging bind and propagation changes, and the two staged pivots and
-detachments. Mount changes happen inside the Linux mount namespace. Kernel
+socket mask and missing protected directories. The listed bind pairs keep
+the same path relative to the old and new roots. They cover the root mount,
+workspace, cache and tmp, their four protected metadata names, the private
+mount-target registry for runner UID 1001 and six standard devices. The four proc cover mounts
+are paired individually. The policy also permits bind remounts within the
+staged root, staging and propagation changes, and both pivots and detachments. Mount changes happen inside the Linux mount namespace. Kernel
 capability checks and locked inherited mounts still apply. The actual probe
 is required to prove preservation of the outer boundary and native sandbox.
 
@@ -66,9 +67,6 @@ and removes it after the probe's Docker containers are absent. An unknown
 Docker cleanup keeps the profile loaded until the disposable runner exits
 and fails the job. No old profile is replaced.
 
-The credential-free CI probe qualifies these mounts on a disposable runner.
-The staged bind rule covers pairs below `/oldroot/` and `/newroot/`.
-Path-specific Docker denials need separate verification if the same source
-can be exposed under another destination. Record that verification and the
-loaded policy identity on the authorized experiment host before using this
-profile for any paid execution.
+The credential-free probe qualifies these mounts on a disposable runner.
+Record the compiled policy identity and verify that it is enforcing on the
+authorized host before any paid execution.

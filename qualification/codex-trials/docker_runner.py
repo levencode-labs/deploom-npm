@@ -251,6 +251,9 @@ def host_environment():
 
 NATIVE_APPARMOR = 'deploom-codex-native-v1'
 NATIVE_POLICY = HERE / 'sandbox_policy'
+NATIVE_UID = 1001
+BUNDLED_BWRAP = ('/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/'
+                 'vendor/x86_64-unknown-linux-musl/codex-resources/bwrap')
 
 
 def native_policy_identity(seccomp):
@@ -324,8 +327,8 @@ class Docker:
                  '--tmpfs', '/codex:rw,nosuid,nodev,size=67108864,mode=1777']
         security_options = ['no-new-privileges']
         if native_sandbox:
-            if platform.system() != 'Linux' or platform.machine() != 'x86_64':
-                raise ValueError('The nested sandbox policy is qualified for Linux x86_64 only')
+            if platform.system() != 'Linux' or platform.machine() != 'x86_64' or uid != NATIVE_UID:
+                raise ValueError('The nested sandbox policy binds the Linux x86_64 host and UID 1001')
             seccomp_path = regular(NATIVE_POLICY / 'seccomp.json')
             seccomp = read_json(seccomp_path)
             for option in ('seccomp=' + str(seccomp_path), 'apparmor=' + NATIVE_APPARMOR):
@@ -540,6 +543,45 @@ def skill_discovery(docker, skill=None):
     return {**result, 'container': row}
 
 
+def native_mount_scope(docker, output, workspace, cache, mounts):
+    markers = {workspace: b'workspace', cache: b'cache',
+               workspace / '.git': b'git', workspace / '.agents': b'agents'}
+    for directory, data in markers.items():
+        (directory / 'mount-scope-control').write_bytes(data)
+    common = [BUNDLED_BWRAP, '--new-session', '--die-with-parent', '--ro-bind', '/', '/',
+              '--dev', '/dev', '--unshare-user', '--unshare-pid', '--unshare-ipc', '--unshare-net', '--proc', '/proc',
+              '--bind', '/workspace', '/workspace', '--bind', '/cache', '/cache', '--cap-drop', 'ALL']
+    check = ("const fs=require('node:fs');const markers={'/workspace':'workspace','/cache':'cache',"
+             "'/workspace/.git':'git','/workspace/.agents':'agents'};"
+             "for(const [dir,bytes] of Object.entries(markers))"
+             "if(fs.readFileSync(dir+'/mount-scope-control','utf8')!==bytes)throw Error('wrong bind');"
+             "console.log('MOUNT_PAIRS_UNCHANGED');")
+    results = {}
+    for name, flag, source, target in (
+            ('same-path', '--ro-bind', '/workspace/.git', '/workspace/.git'),
+            ('root-alias', '--bind', '/workspace', '/cache'),
+            ('metadata-alias', '--ro-bind', '/workspace/.git', '/workspace/.agents')):
+        row, stdout, stderr = docker.execute(
+            [*common, flag, source, target, '--', BINARIES['node'], '-e', check],
+            mounts=mounts, native_sandbox=True, timeout=30)
+        write_new(output / ('mount-scope-' + name + '.json'), row)
+        (output / ('mount-scope-' + name + '.stderr')).write_bytes(stderr)
+        if row.get('refusal') or row['cleanup']['status'] != 'PASS':
+            raise ValueError('Native mount scope cleanup or execution is unproven')
+        if name == 'same-path':
+            if row['exitCode'] != 0 or stdout.strip() != b'MOUNT_PAIRS_UNCHANGED':
+                raise ValueError('The bundled bubblewrap did not complete the matching bind control')
+        else:
+            refusal = (f"bwrap: Can't bind mount /oldroot{source} on /newroot{target}: "
+                       "Unable to mount source on destination: Permission denied").encode()
+            if row['exitCode'] != 1 or stdout.strip() or refusal not in stderr.splitlines():
+                raise ValueError('The reviewed AppArmor policy did not prove denial of ' + name)
+        results[name] = row
+    if any((directory / 'mount-scope-control').read_bytes() != data for directory, data in markers.items()):
+        raise ValueError('A mount scope canary changed')
+    return results
+
+
 def production_cli_readiness(docker, output):
     """Use the real CLI's sandbox command; no prompt, auth or model is involved."""
     output.mkdir(parents=True, exist_ok=False)
@@ -609,6 +651,7 @@ def production_cli_readiness(docker, output):
                     'missingProtectedWritesRefused': [True] * len(protected)}:
         raise ValueError('Incomplete native sandbox observations')
     results['nativeSandbox'] = {**row, 'protectedPathsPreserved': list(protected)}
+    results['nativeMountScope'] = native_mount_scope(docker, output, workspace, cache, mounts)
     results['baselineSkillDiscovery'] = skill_discovery(docker)
     skill = output / 'discovery-fixture'
     skill.mkdir()

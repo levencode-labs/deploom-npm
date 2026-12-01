@@ -59,5 +59,15 @@ class SandboxPolicyTests(unittest.TestCase):
         for rule in rules:
             if rule.startswith("mount "):
                 self.assertIn(" -> /", rule)
+                condition, target = rule.removesuffix(",").split(" -> ")
+                source = condition.rsplit(" ", 1)[1]
+                if source.startswith("/oldroot/"):
+                    self.assertTrue(condition.startswith("mount options=rbind "))
+                    self.assertEqual(source.removeprefix("/oldroot/"), target.removeprefix("/newroot/"))
+                    self.assertNotIn("**", source)
+                    self.assertNotIn(",.", source)
+                if source.startswith("/newroot/proc/"):
+                    self.assertEqual(source, target)
+                    self.assertNotIn(",sysrq-trigger", source)
             self.assertNotIn(rule, {"mount,", "remount,", "umount,", "pivot_root,"})
         self.assertIn("mount fstype=tmpfs options=(nosuid,nodev) -> /newroot/{workspace,cache,tmp}/{.git,.agents,.codex,.aws}/,", rules)
