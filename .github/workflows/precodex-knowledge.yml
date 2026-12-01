@@ -30,7 +30,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install exact arms with strict peers and engines
-        run: python ci/install_precodex_fixtures.py '${{ matrix.case }}'
+        run: |
+          python -m unittest discover -s ci -p test_install_precodex_fixtures.py -v
+          python ci/install_precodex_fixtures.py '${{ matrix.case }}'
       - name: Install pinned Chromium for browser contracts
         if: contains(fromJSON('["angular","typescript","vite-react","vue","webpack"]'), matrix.case)
         run: node fixtures/precodex-major-contracts/tools/node_modules/playwright/cli.js install --with-deps chromium
