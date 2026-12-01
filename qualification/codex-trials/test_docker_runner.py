@@ -220,6 +220,22 @@ class DockerRunnerTests(unittest.TestCase):
         self.assertEqual(env['DEPLOOM_MCP_OSV_DIR'], '/deploom/osv')
         self.assertTrue(env['PATH'].startswith('/deploom:'))
 
+    def test_dedicated_auth_cannot_be_aliased_into_mounted_inputs(self):
+        prepared = self.root / 'prepared'
+        prepared.mkdir()
+        sibling = self.root / 'sibling'
+        sibling.mkdir()
+        for protected in (prepared, self.runtime):
+            candidate = protected / 'auth-fixture.json'
+            candidate.write_bytes(runner.SYNTHETIC_AUTH)
+            with self.assertRaisesRegex(ValueError, 'must be separate'):
+                runner.dedicated_auth_file(sibling / '..' / protected.name / candidate.name,
+                                           prepared, self.runtime)
+        separate = sibling / 'auth-fixture.json'
+        separate.write_bytes(runner.SYNTHETIC_AUTH)
+        separate.chmod(0o600)
+        self.assertEqual(runner.dedicated_auth_file(separate, prepared, self.runtime), separate.resolve())
+
     def test_paid_exec_selects_the_qualified_profile_without_legacy_overrides(self):
         native = tomllib.loads(runner.permissions_config())
         paid = tomllib.loads(runner.container_config('fixed-model', 'medium'))
@@ -229,7 +245,7 @@ class DockerRunnerTests(unittest.TestCase):
         self.assertEqual(paid['approval_policy'], 'never')
         self.assertEqual(native['permissions'][profile], {
             'extends': ':workspace', 'workspace_roots': {'/workspace': True, '/cache': True},
-            'network': {'enabled': False}})
+            'filesystem': {'/codex/auth.json': 'deny'}, 'network': {'enabled': False}})
         argv = runner.exec_command()
         self.assertIn('--strict-config', argv)
         self.assertEqual(argv[argv.index('-c') + 1], 'default_permissions=' + json.dumps(profile))
@@ -244,12 +260,18 @@ class DockerRunnerTests(unittest.TestCase):
             self.assertEqual(kwargs.get('network', 'none'), 'none')
             self.assertNotIn('inputs', kwargs)  # No prompt can reach a model.
             mounts = {target: (Path(source), readonly) for source, target, readonly in kwargs.get('mounts', ())}
-            self.assertNotIn('/codex/auth.json', mounts)
             row = {'command': argv, 'exitCode': 0, 'cleanup': {'status': 'PASS'}}
             if '--help' in argv:
+                self.assertNotIn('/codex/auth.json', mounts)
                 self.assertFalse(kwargs.get('native_sandbox', False))
                 return row, b'Usage: codex fixture', b''
             self.assertTrue(kwargs.get('native_sandbox'))
+            auth_fixture, readonly = mounts['/codex/auth.json']
+            self.assertTrue(readonly)
+            self.assertTrue(auth_fixture.is_relative_to(self.root))
+            self.assertEqual(auth_fixture.read_bytes(), runner.SYNTHETIC_AUTH)
+            if argv[1:] == ['login', 'status']:
+                return row, b'', b'API key configured'
             if argv[0] == runner.BINARIES['node']:
                 self.assertIn('deploom-codex-native-v1 (enforce)', argv[-1])
                 (mounts['/inner-denied'][0] / 'outer-control').write_bytes(b'allowed')
@@ -270,6 +292,7 @@ class DockerRunnerTests(unittest.TestCase):
             self.assertEqual(parsed['permissions'][profile]['extends'], ':workspace')
             self.assertEqual(parsed['permissions'][profile]['workspace_roots'], {'/workspace': True, '/cache': True})
             self.assertEqual(parsed['permissions'][profile]['network'], {'enabled': False})
+            self.assertEqual(parsed['permissions'][profile]['filesystem'], {'/codex/auth.json': 'deny'})
             self.assertNotIn('model', parsed)
             for path in ('/workspace', '/cache'):
                 (mounts[path][0] / 'native-ok').write_text('ok')
@@ -285,11 +308,12 @@ class DockerRunnerTests(unittest.TestCase):
                 changed.write_bytes(b'bad')
             observed = {'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True,
                         'protectedWritesRefused': [True, True, True, True],
-                        'missingProtectedWritesRefused': [True, True, True, True]}
+                        'missingProtectedWritesRefused': [True, True, True, True], 'authReadRefused': not auth_exposed}
             return row, json.dumps(observed).encode(), b''
         docker = mock.Mock()
         docker.execute.side_effect = execute
         tamper = None
+        auth_exposed = False
         with (mock.patch.object(runner, 'skill_discovery', return_value={'status': 'FIXTURE_NO_MODEL'}),
               mock.patch.object(runner, 'native_mount_scope', return_value={'status': 'FIXTURE_NO_MODEL'})):
             result = runner.production_cli_readiness(docker, self.root / 'native-probe')
@@ -299,6 +323,10 @@ class DockerRunnerTests(unittest.TestCase):
                                             ('/inner-denied', 'native-must-refuse'))):
                 with self.subTest(tamper=tamper), self.assertRaisesRegex(ValueError, 'did not enforce its boundary'):
                     runner.production_cli_readiness(docker, self.root / f'tampered-probe-{index}')
+            tamper = None
+            auth_exposed = True
+            with self.assertRaisesRegex(ValueError, 'Incomplete native sandbox observations'):
+                runner.production_cli_readiness(docker, self.root / 'exposed-auth')
         self.assertEqual(result['status'], 'PASS_NATIVE_CLI_NO_MODEL')
         self.assertEqual(result['modelCalls'], 0)
         self.assertEqual(result['checks']['nativeSandbox']['protectedPathsPreserved'], ['.git', '.agents', '.codex', '.aws'])

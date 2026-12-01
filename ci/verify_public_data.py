@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from installed_release_guard import check_installed
+from public_data_observations import ReadbackObservation, run_observed
 
 from deploom_mcp import public_cache, shared_records, shared_records_v2, shared_records_v3
 from deploom_mcp.distribution import resolve_core_dir, release_manifest_path
@@ -22,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cache"))
 from evidence_scopes import annotate_corpus
 
 
-def verify(source, scopes, revision, lock):
+def verify(source, scopes, revision, lock, *, observation=None):
     identity = check_installed(lock)
     raw_source = source.read_bytes()
     expected_v2 = hashlib.sha256(raw_source).hexdigest()
@@ -35,6 +36,8 @@ def verify(source, scopes, revision, lock):
         root = Path(temporary)
         with patch.dict(os.environ, {"DEPLOOM_MCP_RECORDS_DIR": str(root / "records")}):
             health = public_cache.refresh_all(root / "osv")
+        if observation is not None:
+            observation.aggregate(health)
         if (health.get("ok") is not True or health.get("status") != "READY"
                 or set(health.get("sources", {})) != {"osv", "knowledgeV1", "knowledgeV2", "knowledgeV3"}
                 or any(value.get("status") != "READY" for value in health["sources"].values())):
@@ -108,6 +111,6 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--lock", type=Path, default=Path("ci/mcp-release.json"))
     args = parser.parse_args()
-    report = json.dumps(verify(args.source, args.scopes, args.revision, args.lock), sort_keys=True, indent=2) + "\n"
-    args.output.write_text(report, encoding="utf-8")
-    print(report, end="")
+    observation = ReadbackObservation(public_cache, shared_records, shared_records_v2)
+    run_observed(lambda: verify(args.source, args.scopes, args.revision, args.lock, observation=observation),
+                 args.output, observation)

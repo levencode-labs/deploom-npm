@@ -69,6 +69,7 @@ profile deploom-codex-native-v1 flags=(attach_disconnected,mediate_deleted) {
   mount options=rbind /newroot/proc/irq{,/} -> /newroot/proc/irq{,/},
   mount options=rbind /newroot/proc/bus{,/} -> /newroot/proc/bus{,/},
   mount options=rbind /bindfile?????? -> /newroot/{workspace,cache,tmp}/{.git,.agents,.codex,.aws},
+  mount options=rbind /bindfile?????? -> /newroot/codex/auth.json,
   remount options in (bind,silent,ro,nosuid,nodev,noexec,noatime,nodiratime,relatime) /newroot/{,**},
 
   mount options in (rprivate,silent) -> /oldroot/,

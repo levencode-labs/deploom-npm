@@ -21,6 +21,7 @@ from evidence_scopes import annotate_corpus, canonical
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
 import stage_b_receipts
+import precodex_knowledge_receipts
 
 DEFINITIONS = {
     "records": "Distinct validated record IDs in one logical corpus. v2 and v3 are representations, never summed.",
@@ -30,7 +31,7 @@ DEFINITIONS = {
     "exactTransitions": "Distinct (package, exact from version, exact to version) tuples; not major-line candidates.",
     "packageManagers": "Records and recommendations declaring a manager; manager rows overlap and must not be summed.",
     "evidenceLevels": "Explicit reviewed scope levels; a group with sources at different levels appears in each corresponding group count. Legacy unscoped evidence is UNKNOWN.",
-    "platforms": "Record IDs bound to complete retained qualification reports for that platform; absence means not evidenced here, not unsupported.",
+    "platforms": "Record IDs bound to complete retained qualification reports for that platform; absence means not evidenced here, not unsupported. Manager/platform/browser combinations are listed in observations; separate totals never imply their Cartesian product.",
     "browsers": "Record IDs bound to retained browser execution reports; emulated mobile viewports do not count as physical-device coverage.",
     "prepared": "Reviewed source corpus; no publisher revision or signature is claimed until signed snapshot bytes are supplied.",
     "published": "Optional signed export labelled as publication evidence. Signatures and all shards are verified offline; live endpoint availability is not checked.",
@@ -85,16 +86,9 @@ def metrics(rows):
     }
 
 
-def qualification_coverage(root, bundle, rows):
-    """Accept only retained, source-bound reports after the complete B verifier."""
-    folder = relative(root, bundle)
-    manifest_raw = bounded(folder / "manifest.json")
-    manifest = json.loads(manifest_raw)
-    commit = manifest["source"]["commit"]
-    run_id = manifest["qualification"]["workflowRunId"]
-    require(manifest["qualification"]["status"] == "passed", "Qualification did not pass")
-    verifier = bounded(relative(root, manifest["verification"]["verifier"]["sourcePath"]))
-    require(digest(verifier) == manifest["verification"]["verifier"]["sha256"], "Qualification verifier changed")
+def retained_artifacts(folder, manifest):
+    """Check every original ZIP and extracted byte before interpreting a report."""
+    retained = set()
     for artifact in manifest["artifacts"]:
         archive = artifact["archive"]
         archive_path = relative(folder, archive["path"])
@@ -104,14 +98,116 @@ def qualification_coverage(root, bundle, rows):
         with zipfile.ZipFile(archive_path) as handle:
             require(sorted(handle.namelist()) == sorted(item["path"] for item in artifact["members"]),
                     "Retained archive member set changed")
+            require(len(handle.namelist()) == len(set(handle.namelist())), "Duplicate archive member")
             for item in artifact["members"]:
-                raw = bounded(relative(folder, artifact["extractedDirectory"] + "/" + item["path"]))
+                name = artifact["extractedDirectory"] + "/" + item["path"]
+                require(not (folder / name).is_symlink(), "Non-regular retained artifact member")
+                path = relative(folder, name)
+                require(path.is_relative_to((folder / "artifacts").resolve()) and path not in retained,
+                        "Unbound or duplicate retained member")
+                retained.add(path)
+                require(handle.getinfo(item["path"]).file_size == item["bytes"] <= 8_000_000,
+                        "Retained archive member exceeds bound")
+                raw = bounded(path)
                 require(len(raw) == item["bytes"] and digest(raw) == item["sha256"]
                         and raw == handle.read(item["path"]), "Retained member changed")
-    verified = stage_b_receipts.verify(root, folder / "artifacts", commit, run_id)
-    acceptance = bounded(relative(folder, manifest["verification"]["acceptancePath"]))
-    require(canonical(verified) == acceptance
-            and digest(acceptance) == manifest["verification"]["acceptanceSha256"], "Qualification acceptance differs")
+    actual = {path.resolve() for path in (folder / "artifacts").rglob("*") if path.is_file()}
+    require(actual == retained, "Unbound retained artifact file")
+
+
+def native_observation(folder, manifest):
+    """Bind reviewed API observations to the exact run, jobs and artifact IDs.
+
+    The retained observation is reviewable provenance, not a GitHub signature.
+    Successful native jobs were inspected when this bundle entered the repository.
+    """
+    binding = manifest["verification"]["githubObservation"]
+    raw = bounded(relative(folder, binding["path"]))
+    require(digest(raw) == binding["sha256"], "GitHub observation changed")
+    observed = json.loads(raw)
+    commit, run_id = manifest["source"]["commit"], manifest["qualification"]["workflowRunId"]
+    run = observed["run"]
+    require(run["id"] == run_id and run["head_sha"] == commit and run["status"] == "completed"
+            and run["conclusion"] == "success" and run["repository"]["full_name"] == "levencode-labs/deploom-npm",
+            "Native run identity or result differs")
+    expected_workflow = {"precodex-20": ".github/workflows/stage-b-practical.yml",
+                         "precodex-knowledge-9": ".github/workflows/precodex-knowledge.yml"}[manifest["matrix"]]
+    require(run["path"] == expected_workflow, "Native workflow differs")
+    # GitHub's latest-jobs view can copy successful old jobs into a new attempt
+    # while artifacts keep their original receipt attempt. Use the original
+    # per-attempt API response for each execution; never relabel a receipt.
+    attempts = observed.get("jobAttempts")
+    if attempts is None:
+        attempts = [{"attempt": run["run_attempt"], "jobs": observed["jobs"]}]
+    require(isinstance(attempts, list) and 1 <= len(attempts) <= 16
+            and len({item["attempt"] for item in attempts}) == len(attempts), "Invalid native job attempt set")
+    job_by_id = {}
+    for collection in attempts:
+        attempt = collection["attempt"]
+        require(type(attempt) is int and 1 <= attempt <= run["run_attempt"], "Invalid native job attempt")
+        if "jobAttempts" in observed:
+            expected_url = f"https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100"
+            require(collection.get("url") == expected_url, "Native job attempt source differs")
+            raw_jobs = bounded(relative(folder, collection["responsePath"]))
+            require(digest(raw_jobs) == collection["responseSha256"], "Native job response changed")
+            response = json.loads(raw_jobs)
+        else:
+            response = collection["jobs"]
+        jobs = response["jobs"]
+        require(response["total_count"] == len(jobs) == len({row["id"] for row in jobs}),
+                "Native job observation is incomplete or duplicated")
+        for job in jobs:
+            require(job["id"] not in job_by_id and job["run_attempt"] == attempt
+                    and job["run_id"] == run_id and job["head_sha"] == commit, "Native job attempt identity differs")
+            job_by_id[job["id"]] = job
+    api_artifacts = observed["artifacts"]["artifacts"]
+    artifact_by_id = {row["id"]: row for row in api_artifacts}
+    require(len(artifact_by_id) == len(api_artifacts) == len(manifest["artifacts"]),
+            "Native artifact observation is incomplete or duplicated")
+    for artifact in manifest["artifacts"]:
+        entry = artifact_by_id.get(artifact["id"], {})
+        workflow = entry.get("workflow_run", {})
+        require(entry.get("name") == artifact["name"] and entry.get("digest") == artifact["githubDigest"]
+                and entry.get("size_in_bytes") == artifact["archive"]["bytes"]
+                and workflow.get("id") == run_id and workflow.get("head_sha") == commit,
+                "Native artifact identity differs")
+    require(len(manifest["legs"]) == manifest["qualification"]["requiredLegs"]
+            and len({row["jobId"] for row in manifest["legs"]}) == len(manifest["legs"]),
+            "Native qualification job set differs")
+    for leg in manifest["legs"]:
+        job = job_by_id.get(leg["jobId"], {})
+        require(job.get("run_id") == run_id and job.get("head_sha") == commit
+                and job.get("status") == "completed" and job.get("conclusion") == "success"
+                and job.get("run_attempt") == leg["runAttempt"]
+                and leg["artifactId"] in artifact_by_id and leg["runner"] in job.get("labels", []),
+                "Native leg identity or result differs")
+        artifact = artifact_by_id[leg["artifactId"]]
+        require(artifact["name"] == leg["artifactName"], "Native leg artifact differs")
+        if manifest["matrix"] == "precodex-knowledge-9":
+            require(job.get("name") == "Pre-Codex contract (" + leg["case"] + ")"
+                    and artifact["name"] == "precodex-knowledge-" + leg["case"], "Native case identity differs")
+        else:
+            if leg["suite"] == "react-ui":
+                job_name = f"Coupled React browser migration ({leg['runner']}, {leg['browser']})"
+                artifact_name = f"stageb-ui-{leg['runner']}-{leg['browser']}"
+            else:
+                suite, prefix = {"package-managers": ("Package managers", "managers"),
+                                 "typescript-workspaces": ("TypeScript workspaces", "workspaces")}[leg["suite"]]
+                job_name = f"{suite} ({leg['runner']}, {leg['manager']})"
+                artifact_name = f"stageb-{prefix}-{leg['runner']}-{leg['manager']}"
+            require(job.get("name") == job_name and artifact["name"] == artifact_name,
+                    "Native Stage B leg identity differs")
+    return manifest["legs"]
+
+
+def bound_records(rows, source, manager, claims):
+    tuples = {(item["package"], item["from"], item["to"]) for item in claims}
+    return [row["id"] for row in rows if row["evidence"]["source"] == source
+            and manager in row["packageManagers"]
+            and (row["package"], row["evidence"]["claim"]["from"], row["evidence"]["claim"]["to"]) in tuples]
+
+
+def stage_b_observations(root, folder, commit, rows, *, expanded=False):
     platforms, browsers = defaultdict(set), defaultdict(set)
     observations = []
     for receipt_path in sorted((folder / "artifacts").rglob("receipt.json")):
@@ -122,25 +218,97 @@ def qualification_coverage(root, bundle, rows):
                   + stage_b_receipts.SUITES[suite] + "/check.cjs")
         claims = (report["results"][0]["cases"] if suite == "package-managers" else
                   [report["transition"]] if suite == "typescript-workspaces" else report["claims"])
-        tuples = {(item["package"], item["from"], item["to"]) for item in claims}
-        bound = [row["id"] for row in rows if row["evidence"]["source"] == source
-                 and receipt["manager"] in row["packageManagers"]
-                 and (row["package"], row["evidence"]["claim"]["from"], row["evidence"]["claim"]["to"]) in tuples]
-        platform = stage_b_receipts.RUNNERS[receipt["runner"]]
+        bound = bound_records(rows, source, receipt["manager"], claims)
+        platform = ({"Linux": "Linux", "Windows": "Windows", "Darwin": "macOS"}[receipt["runtime"]["system"]]
+                    if expanded else stage_b_receipts.RUNNERS[receipt["runner"]])
         platforms[platform].update(bound)
         observation = {"suite": suite, "platform": platform, "manager": receipt["manager"],
                        "recordIds": sorted(bound), "reportSha256": receipt["execution"]["sha256"],
                        "report": receipt_path.parent.relative_to(root).as_posix() + "/" + receipt["execution"]["path"]}
         if suite == "react-ui":
             tools = report["tools"]
-            require(tools["browserDistribution"] == "chromium-headless-shell", "Unreviewed browser distribution")
-            browsers["Chromium"].update(bound)
-            observation["browser"] = {"name": "Chromium", "version": tools["browser"],
+            browser = {"chromium-headless-shell": "Chromium", "firefox": "Firefox", "webkit": "WebKit"}.get(tools["browserDistribution"])
+            require(browser is not None and (expanded or browser == "Chromium"), "Unreviewed browser distribution")
+            browsers[browser].update(bound)
+            observation["browser"] = {"name": browser, "version": tools["browser"],
                                       "revision": tools["browserRevision"], "binarySha256": tools["browserBinarySha256"],
-                                      "viewports": ["desktop", "emulated-mobile"], "physicalDevice": False}
+                                      "viewports": ["desktop", "emulated-mobile"] if browser == "Chromium" else ["desktop"],
+                                      "physicalDevice": False}
         observations.append(observation)
+    return platforms, browsers, observations
+
+
+def knowledge_observations(root, folder, commit, rows, verified):
+    platforms, browsers, observations = defaultdict(set), defaultdict(set), []
+    source = "https://github.com/levencode-labs/deploom-npm/blob/" + commit + "/" + precodex_knowledge_receipts.PREFIX + "check.cjs"
+    for leg in verified["verifiedLegs"]:
+        bound = bound_records(rows, source, leg["manager"], [leg])
+        platforms[leg["platform"]].update(bound)
+        observation = {"suite": "precodex-major-contracts", "case": leg["case"], "platform": leg["platform"],
+                       "manager": leg["manager"], "recordIds": sorted(bound), "reportSha256": leg["executionSha256"],
+                       "report": (folder / "artifacts" / leg["report"]).relative_to(root).as_posix()}
+        if "browser" in leg:
+            browsers[leg["browser"]["name"]].update(bound)
+            observation["browser"] = {**leg["browser"], "viewports": ["desktop"], "physicalDevice": False}
+        observations.append(observation)
+    return platforms, browsers, observations
+
+
+def qualification_coverage(root, bundle, rows):
+    """Accept complete retained matrices, with claims bound to their exact source."""
+    folder = relative(root, bundle)
+    manifest_raw = bounded(folder / "manifest.json")
+    manifest = json.loads(manifest_raw)
+    commit, run_id = manifest["source"]["commit"], manifest["qualification"]["workflowRunId"]
+    require(isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit)
+            and manifest["source"]["repository"] == "levencode-labs/deploom-npm", "Qualification repository identity differs")
+    tree = subprocess.check_output(["git", "rev-parse", commit + "^{tree}"], cwd=root, text=True, timeout=30).strip()
+    require(tree == manifest["source"]["tree"], "Qualification source tree differs")
+    matrix = manifest.get("matrix", "historical-stageb-10")
+    require(manifest["qualification"]["status"] == "passed", "Qualification did not pass")
+    if matrix == "historical-stageb-10":
+        module = stage_b_receipts
+    elif matrix == "precodex-20":
+        import stage_b_expanded_receipts
+        module = stage_b_expanded_receipts
+    elif matrix == "precodex-knowledge-9":
+        module = precodex_knowledge_receipts
+    else:
+        raise ValueError("Unknown qualification matrix")
+    source_path = "ci/" + module.__name__ + ".py"
+    require(manifest["verification"]["verifier"]["sourcePath"] == source_path, "Wrong qualification verifier")
+    verifier = bounded(root / source_path)
+    require(digest(verifier) == manifest["verification"]["verifier"]["sha256"], "Qualification verifier changed")
+    retained_artifacts(folder, manifest)
+    verified = module.verify(root, folder / "artifacts", commit, run_id)
+    acceptance = bounded(relative(folder, manifest["verification"]["acceptancePath"]))
+    require(canonical(verified) == acceptance
+            and digest(acceptance) == manifest["verification"]["acceptanceSha256"], "Qualification acceptance differs")
+    if matrix != "historical-stageb-10":
+        legs = native_observation(folder, manifest)
+        require(verified["requiredLegs"] == len(legs), "Native verified matrix differs")
+        fields = ("case",) if matrix == "precodex-knowledge-9" else ("suite", "runner", "manager", "browser")
+        def identity(row): return tuple(row[key] for key in fields) + (row["runAttempt"],)
+        require({identity(row) for row in legs} == {identity(row) for row in verified["verifiedLegs"]},
+                "Native verified leg identity differs")
+        artifacts = {row["id"]: row for row in manifest["artifacts"]}
+        for leg in legs:
+            artifact = artifacts[leg["artifactId"]]
+            if matrix == "precodex-knowledge-9":
+                report_path = artifact["extractedDirectory"] + "/execution.json"
+                expected = next(row for row in verified["verifiedLegs"] if row["case"] == leg["case"])
+                require(report_path == "artifacts/" + expected["report"], "Native report artifact differs")
+            else:
+                receipt = json.loads(bounded(relative(folder, artifact["extractedDirectory"] + "/receipt.json")))
+                require(tuple(receipt[key] for key in fields) == tuple(leg[key] for key in fields)
+                        and receipt["workflow"]["attempt"] == leg["runAttempt"], "Native receipt artifact differs")
+    if matrix == "precodex-knowledge-9":
+        platforms, browsers, observations = knowledge_observations(root, folder, commit, rows, verified)
+    else:
+        platforms, browsers, observations = stage_b_observations(root, folder, commit, rows, expanded=matrix == "precodex-20")
     return {
         "input": {"path": bundle + "/manifest.json", "sha256": digest(manifest_raw)},
+        "matrix": matrix,
         "sourceCommit": commit, "runId": run_id, "workflowUrl": manifest["qualification"]["workflowUrl"],
         "acceptanceSha256": digest(acceptance), "verifiedLegs": len(verified["verifiedLegs"]),
         "platforms": {key: sorted(value) for key, value in sorted(platforms.items())},
@@ -262,7 +430,11 @@ def build(root=ROOT, *, published=None, local=None):
     inputs = [{"path": name, "sha256": digest(bounded(root / name))} for name in (
         "knowledge/v2/records.json", "knowledge/v3/evidence-scopes.json", "knowledge/coverage-inputs.json",
         "cache/coverage_map.py", "cache/coverage_identity.py", "cache/evidence_scopes.py", "ci/stage_b_receipts.py",
+        "ci/precodex_knowledge_receipts.py",
         ".github/actions/setup-cache-consumer/action.yml", "ci/cache-requirements.txt")]
+    expanded_verifier = root / "ci/stage_b_expanded_receipts.py"
+    if expanded_verifier.is_file():
+        inputs.append({"path": "ci/stage_b_expanded_receipts.py", "sha256": digest(bounded(expanded_verifier))})
     inputs.extend(item["input"] for item in evidence)
     packages = []
     for package in sorted({row["package"] for row in rows}):
@@ -316,10 +488,14 @@ def markdown(value, *, russian=False):
             lines.append(f"| {name} | {counts['records']} | {counts['distinctRecommendations']} |")
     lines += ["", (f"Для {prepared['recordsWithoutPlatformEvidence']} записей в этой карте нет подтверждения платформы; "
                    f"для {prepared['recordsWithoutBrowserEvidence']} нет подтверждения браузера. Это неизвестность, а не несовместимость. "
-                   "Мобильный Chromium означает эмуляцию viewport/touch; физические устройства, Firefox, WebKit и macOS не заявлены."
+                   "Мобильный Chromium означает эмуляцию viewport/touch. В таблице перечислены только привязанные к записям "
+                   "сохранённые прогоны; WebKit не означает native Safari. Физические устройства не проверены. "
+                   "Отдельные итоги менеджеров, платформ и браузеров не подтверждают все их сочетания; точные сочетания указаны в observations."
                    if russian else f"{prepared['recordsWithoutPlatformEvidence']} records have no platform evidence in this map; "
                    f"{prepared['recordsWithoutBrowserEvidence']} have no browser evidence. This is unknown coverage, not incompatibility. "
-                   "Mobile Chromium is viewport/touch emulation; physical devices, Firefox, WebKit and macOS are not claimed."), "",
+                   "Mobile Chromium is viewport/touch emulation. The table includes only retained runs bound to records; "
+                   "WebKit does not establish native Safari coverage. Physical devices are untested. "
+                   "Separate manager, platform and browser totals do not establish every combination; observations list the actual combinations."), "",
               "## " + ("Состояния данных" if russian else "Data states"), "", "| " +
               ("Состояние | Результат | Редакция" if russian else "State | Result | Revision") + " |", "| --- | --- | --- |"]
     for name, state in value["states"].items():

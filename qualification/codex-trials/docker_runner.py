@@ -54,6 +54,15 @@ def regular(path):
     return path
 
 
+def dedicated_auth_file(path, prepared, runtime_root):
+    auth_file = regular(path).resolve(strict=True)
+    if any(auth_file.is_relative_to(root.resolve()) for root in (prepared, runtime_root)):
+        raise ValueError('Dedicated auth.json must be separate from the runtime and prepared inputs')
+    if os.name != 'nt' and auth_file.stat().st_mode & 0o077:
+        raise ValueError('Dedicated auth.json must be private to the operator')
+    return auth_file
+
+
 def relative(value):
     if not isinstance(value, str) or not value or '\\' in value:
         raise ValueError('Expected a portable relative path')
@@ -254,6 +263,7 @@ NATIVE_POLICY = HERE / 'sandbox_policy'
 NATIVE_UID = 1001
 BUNDLED_BWRAP = ('/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/'
                  'vendor/x86_64-unknown-linux-musl/codex-resources/bwrap')
+SYNTHETIC_AUTH = b'{"OPENAI_API_KEY":"PUBLIC_AUTH_CANARY"}\n'
 
 
 def native_policy_identity(seccomp):
@@ -482,6 +492,7 @@ def permissions_config():
             '\n[permissions.' + PERMISSION_PROFILE + ']\nextends = ":workspace"\n'
             '\n[permissions.' + PERMISSION_PROFILE + '.workspace_roots]\n'
             '"/workspace" = true\n"/cache" = true\n'
+            '\n[permissions.' + PERMISSION_PROFILE + '.filesystem]\n"/codex/auth.json" = "deny"\n'
             '\n[permissions.' + PERMISSION_PROFILE + '.network]\nenabled = false\n')
 
 
@@ -611,8 +622,12 @@ def production_cli_readiness(docker, output):
                                     'networkEnabled': False, 'managedRequirementsIncluded': True,
                                     'execSelection': 'default_permissions', 'legacySandboxOverride': False}
     write_new(output / 'permission-profile.json', results['permissionProfile'])
+    # The inert fixture exercises the exact paid credential mount shape.
+    auth_fixture = output / 'synthetic-auth-canary.fixture'
+    auth_fixture.write_bytes(SYNTHETIC_AUTH)
+    auth_fixture.chmod(0o600)
     mounts = [(workspace, '/workspace', False), (cache, '/cache', False), (denied, '/inner-denied', False),
-              (settings, '/codex/config.toml', True)]
+              (settings, '/codex/config.toml', True), (auth_fixture, '/codex/auth.json', True)]
     # Prove the same mounts were writable before invoking the native sandbox.
     protected = ('.git', '.agents', '.codex', '.aws')
     for name in protected:
@@ -623,12 +638,20 @@ def production_cli_readiness(docker, output):
     absent = json.dumps(['/cache/' + name for name in protected])
     outer = (setup + "if(fs.readFileSync('/proc/self/attr/current','utf8').trim()!=="
              + json.dumps(NATIVE_APPARMOR + ' (enforce)') + ")throw Error('AppArmor profile is not enforcing');"
+             "if(JSON.parse(fs.readFileSync('/codex/auth.json','utf8')).OPENAI_API_KEY!=='PUBLIC_AUTH_CANARY')"
+             "throw Error('auth canary unreadable outside');"
              "for(const path of controls)fs.writeFileSync(path,'allowed');")
     row, _, _ = docker.execute([BINARIES['node'], '-e', outer], mounts=mounts, native_sandbox=True)
     write_new(output / 'native-sandbox-outer.json', row)
     if (row['exitCode'] or row.get('refusal')
             or any(not path.is_file() or path.read_bytes() != b'allowed' for path in control_files)):
         raise ValueError('Native sandbox outer control failed')
+    login, _, stderr = docker.execute([BINARIES['codex'], 'login', 'status'], mounts=mounts,
+                                       native_sandbox=True, timeout=30)
+    write_new(output / 'synthetic-auth-status.json', login)
+    if login['exitCode'] or login.get('refusal') or b'API key configured' not in stderr:
+        raise ValueError('Pinned Codex did not locally recognize the synthetic credential format')
+    results['syntheticAuthOuterStatus'] = login
     program = (setup + "fs.writeFileSync('/workspace/native-ok','ok');"
                "fs.writeFileSync('/cache/native-ok','ok');"
                "function mustRefuse(path){try{fs.writeFileSync(path,'bad');return false;}"
@@ -638,9 +661,11 @@ def production_cli_readiness(docker, output):
                "const overwrite=mustRefuse(path);"
                "return mustRefuse(path.replace(/outer-control$/,'native-must-refuse'))&&overwrite;});"
                "const missing=" + absent + ".map(dir=>fs.statSync(dir).isDirectory()&&mustRefuse(dir+'/native-must-refuse'));"
+               "let authReadRefused=false;try{fs.readFileSync('/codex/auth.json')}catch(e){"
+               "if(!['EACCES','EPERM'].includes(e.code))throw e;authReadRefused=true;}"
                "console.log(JSON.stringify({workspaceWrite:true,cacheWrite:true,outsideWriteRefused:refused[0],"
-               "protectedWritesRefused:refused.slice(1),missingProtectedWritesRefused:missing}));"
-               "if(refused.includes(false)||missing.includes(false))process.exit(1);")
+               "protectedWritesRefused:refused.slice(1),missingProtectedWritesRefused:missing,authReadRefused}));"
+               "if(refused.includes(false)||missing.includes(false)||!authReadRefused)process.exit(1);")
     command = [BINARIES['codex'], 'sandbox', '--permission-profile', PERMISSION_PROFILE, '--include-managed-config',
                '--cd', '/workspace', '--', BINARIES['node'], '-e', program]
     row, stdout, stderr = docker.execute(command, mounts=mounts, timeout=30, native_sandbox=True)
@@ -651,14 +676,15 @@ def production_cli_readiness(docker, output):
             or not (cache / 'native-ok').is_file()
             or any(not path.is_file() or path.read_bytes() != b'allowed'
                    or path.with_name('native-must-refuse').exists() for path in control_files)
-            or any((cache / name).exists() for name in protected)):
+            or any((cache / name).exists() for name in protected)
+            or auth_fixture.read_bytes() != SYNTHETIC_AUTH):
         raise ValueError('Native Codex workspace sandbox is unavailable or did not enforce its boundary; it will not be disabled')
     observed = json.loads(stdout)
     if observed != {'workspaceWrite': True, 'cacheWrite': True, 'outsideWriteRefused': True,
                     'protectedWritesRefused': [True] * len(protected),
-                    'missingProtectedWritesRefused': [True] * len(protected)}:
+                    'missingProtectedWritesRefused': [True] * len(protected), 'authReadRefused': True}:
         raise ValueError('Incomplete native sandbox observations')
-    results['nativeSandbox'] = {**row, 'protectedPathsPreserved': list(protected)}
+    results['nativeSandbox'] = {**row, 'protectedPathsPreserved': list(protected), 'syntheticAuthReadRefused': True}
     results['nativeMountScope'] = native_mount_scope(docker, output, workspace, cache, mounts)
     results['baselineSkillDiscovery'] = skill_discovery(docker)
     skill = output / 'discovery-fixture'
@@ -727,16 +753,17 @@ def attempt(prepared, ledger_dir, identifier, output, *, paid=False, auth_file=N
     if docker.inspect_image(synthetic) != registered['image'] or docker.toolchain() != registered['toolchain']:
         raise ValueError('Container runtime changed after qualification')
     if paid:
-        qualified_policy = registered.get('clientReadiness', {}).get('checks', {}).get('nativeSandbox', {}).get('isolation', {})
+        qualified = registered.get('clientReadiness', {}).get('checks', {})
+        native = qualified.get('nativeSandbox', {})
         current_policy = native_policy_identity(read_json(regular(NATIVE_POLICY / 'seccomp.json')))
-        if any(qualified_policy.get(key) != value for key, value in current_policy.items()):
+        if (native.get('syntheticAuthReadRefused') is not True
+                or qualified.get('permissionProfile', {}).get('configSha256') != usage.digest(permissions_config().encode())
+                or any(native.get('isolation', {}).get(key) != value for key, value in current_policy.items())):
             raise ValueError('Nested sandbox policy differs from the qualified registration')
         runtime_readiness(docker, runtime_root, runtime)
         if auth_file is None:
             raise ValueError('An operator-provided dedicated auth.json is required for a real run')
-        auth_file = regular(auth_file)
-        if os.name != 'nt' and auth_file.stat().st_mode & 0o077:
-            raise ValueError('Dedicated auth.json must be private to the operator')
+        auth_file = dedicated_auth_file(auth_file, prepared, runtime_root)
     output = output.absolute()
     for protected in (prepared.absolute(), ledger_dir.absolute(), HERE, runtime_root):
         if output.is_relative_to(protected) or protected.is_relative_to(output):

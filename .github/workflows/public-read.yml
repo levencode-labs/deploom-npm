@@ -28,6 +28,8 @@ jobs:
       - name: Install the released DepLoom runtime from its hash lock
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+      - name: Confirm observations preserve the installed reader's signature rejection
+        run: python -m unittest discover -s ci -p test_installed_readback_observation.py -v
       - name: Verify signed editions, reviewed corpus parity, and aggregate READY
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --output public-data-verification.json
       - id: knowledge-reader
@@ -41,10 +43,14 @@ jobs:
             --candidate-wheel "${{ steps.knowledge-reader.outputs.wheel }}" --output freshness-public-data-verification.json
           cp "${{ steps.knowledge-reader.outputs.identity }}" knowledge-reader-identity.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
         with:
           name: scheduled-public-data-verification
           path: |
             public-data-verification.json
             freshness-public-data-verification.json
+            public-data-verification-diagnostics.json
+            freshness-public-data-verification-diagnostics.json
             knowledge-reader-identity.json
           if-no-files-found: error
+          retention-days: 90

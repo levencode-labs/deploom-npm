@@ -45,13 +45,12 @@ executes as a host child through this runner. A missing cleanup receipt prevents
 grading and blocks the next assignment.
 
 This boundary is not a security certification against kernel or Docker Engine
-vulnerabilities. Real client containers need API network access. The explicitly
-supplied per-run `auth.json` is available inside that container to Codex; this
-design does not claim to hide it from hostile code running as the same container
-user. Use a dedicated API project credential and the provider controls chosen
-for the experiment. Other host credentials are not inherited. No auth file is
-used by the no-model tests, and raw events/stderr are never uploaded by the CI
-workflow.
+vulnerabilities. Real client containers need API network access. The per-run
+`auth.json` is mounted read-only for the outer Codex client. Its native sandbox
+masks that path for child commands. Separate trusted processes in the outer
+container, including the sealed stdio MCP server, share the container UID.
+The no-model check uses an inert fixture to confirm local recognition by Codex
+and a denied read by a sandboxed command. It retains the verdict and digests.
 
 ## Register exact inputs without starting Codex
 
@@ -125,9 +124,10 @@ Codex 0.165.0 requires a separate selector for this standalone command:
 `codex sandbox --permission-profile trial-workspace --include-managed-config`.
 The probe mounts the same readonly permissions configuration used by a paid
 attempt. The `trial-workspace` profile extends the built-in `:workspace` policy
-and explicitly adds `/workspace` and `/cache` as workspace roots. This preserves
-the built-in temporary roots, restricted network policy and protected-path
-rules. The retained `permissions.toml` and its SHA-256 identify that policy.
+and explicitly adds `/workspace` and `/cache` as workspace roots. It denies
+reads of `/codex/auth.json` while preserving the built-in temporary roots,
+restricted network policy and protected paths. The retained `permissions.toml`
+and its SHA-256 identify the policy used in qualification and registration.
 Paid `exec` selects it with `-c default_permissions="trial-workspace"` and
 `--strict-config`; it sets approval policy to `never`. It deliberately omits
 legacy `--sandbox` and `--add-dir` overrides, because 0.165.0's `--sandbox`

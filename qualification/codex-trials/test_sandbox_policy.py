@@ -53,6 +53,7 @@ class SandboxPolicyTests(unittest.TestCase):
         self.assertIn("profile deploom-codex-native-v1 flags=(attach_disconnected,mediate_deleted) {", rules)
         self.assertIn("deny @{PROC}/sysrq-trigger rwklx,", rules)
         self.assertIn("deny /sys/kernel/security/** rwklx,", rules)
+        self.assertIn("mount options=rbind /bindfile?????? -> /newroot/codex/auth.json,", rules)
         for name in ("bin", "etc", "lib", "lib64", "usr"):
             self.assertIn(f"mount options=rbind /oldroot/{name}/ -> /newroot/{name}/,", rules)
         self.assertEqual([rule for rule in rules if rule.startswith("pivot_root")],

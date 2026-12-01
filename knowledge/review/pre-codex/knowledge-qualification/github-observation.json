@@ -1,0 +1,1547 @@
+{
+  "run": {
+    "id": 46624388263,
+    "name": "Pre-Codex knowledge contracts",
+    "node_id": "WFR_kwLOV1uTv88AAAAK2we0pw",
+    "head_branch": "precodex/dec01-twenty-environments",
+    "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+    "path": ".github/workflows/precodex-knowledge.yml",
+    "display_title": "Complete pre-Codex knowledge and native-platform engineering qualification",
+    "run_number": 3,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 436789003,
+    "check_suite_id": 126098689684,
+    "check_suite_node_id": "CS_kwDOV1uTv88AAAAdXBFOlA",
+    "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+    "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls/183",
+        "id": 5582858900,
+        "number": 183,
+        "head": {
+          "ref": "precodex/dec01-twenty-environments",
+          "sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+          "repo": {
+            "id": 1465619391,
+            "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+            "name": "deploom-npm"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "fed63d5b0a29d5847572a4273f47b1c80a2e5444",
+          "repo": {
+            "id": 1465619391,
+            "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+            "name": "deploom-npm"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-01T10:13:22Z",
+    "updated_at": "2026-12-01T10:18:07Z",
+    "actor": {
+      "login": "AlexanderLevenskikh",
+      "id": 15143813,
+      "node_id": "MDQ6VXNlcjE1MTQzODEz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15143813?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AlexanderLevenskikh",
+      "html_url": "https://github.com/AlexanderLevenskikh",
+      "followers_url": "https://api.github.com/users/AlexanderLevenskikh/followers",
+      "following_url": "https://api.github.com/users/AlexanderLevenskikh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AlexanderLevenskikh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AlexanderLevenskikh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AlexanderLevenskikh/subscriptions",
+      "organizations_url": "https://api.github.com/users/AlexanderLevenskikh/orgs",
+      "repos_url": "https://api.github.com/users/AlexanderLevenskikh/repos",
+      "events_url": "https://api.github.com/users/AlexanderLevenskikh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AlexanderLevenskikh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-01T10:13:22Z",
+    "triggering_actor": {
+      "login": "AlexanderLevenskikh",
+      "id": 15143813,
+      "node_id": "MDQ6VXNlcjE1MTQzODEz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15143813?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AlexanderLevenskikh",
+      "html_url": "https://github.com/AlexanderLevenskikh",
+      "followers_url": "https://api.github.com/users/AlexanderLevenskikh/followers",
+      "following_url": "https://api.github.com/users/AlexanderLevenskikh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AlexanderLevenskikh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AlexanderLevenskikh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AlexanderLevenskikh/subscriptions",
+      "organizations_url": "https://api.github.com/users/AlexanderLevenskikh/orgs",
+      "repos_url": "https://api.github.com/users/AlexanderLevenskikh/repos",
+      "events_url": "https://api.github.com/users/AlexanderLevenskikh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AlexanderLevenskikh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263/jobs",
+    "logs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263/logs",
+    "check_suite_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-suites/126098689684",
+    "artifacts_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263/artifacts",
+    "cancel_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263/cancel",
+    "rerun_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/workflows/436789003",
+    "head_commit": {
+      "id": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+      "tree_id": "a29bb2b6b7f371e9bba7c0288af3860cedb68df5",
+      "message": "Integrate reviewed pre-Codex engineering fixes and portable evidence for full qualification",
+      "timestamp": "2026-12-01T10:13:13Z",
+      "author": {
+        "name": "AlexanderLevenskikh",
+        "email": "a.levenskikh@gmail.com"
+      },
+      "committer": {
+        "name": "AlexanderLevenskikh",
+        "email": "a.levenskikh@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1465619391,
+      "node_id": "R_kgDOV1uTvw",
+      "name": "deploom-npm",
+      "full_name": "levencode-labs/deploom-npm",
+      "private": false,
+      "owner": {
+        "login": "levencode-labs",
+        "id": 353995698,
+        "node_id": "O_kgDOFRmLsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/353995698?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/levencode-labs",
+        "html_url": "https://github.com/levencode-labs",
+        "followers_url": "https://api.github.com/users/levencode-labs/followers",
+        "following_url": "https://api.github.com/users/levencode-labs/following{/other_user}",
+        "gists_url": "https://api.github.com/users/levencode-labs/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/levencode-labs/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/levencode-labs/subscriptions",
+        "organizations_url": "https://api.github.com/users/levencode-labs/orgs",
+        "repos_url": "https://api.github.com/users/levencode-labs/repos",
+        "events_url": "https://api.github.com/users/levencode-labs/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/levencode-labs/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/levencode-labs/deploom-npm",
+      "description": "Install DepLoom MCP and its upgrade Skill on Windows, Linux and macOS through npm. Includes offline installers and a public dependency migration cache.",
+      "fork": false,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+      "forks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/forks",
+      "keys_url": "https://api.github.com/repos/levencode-labs/deploom-npm/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/levencode-labs/deploom-npm/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/levencode-labs/deploom-npm/teams",
+      "hooks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/hooks",
+      "issue_events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/events",
+      "assignees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/levencode-labs/deploom-npm/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/tags",
+      "blobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/levencode-labs/deploom-npm/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/levencode-labs/deploom-npm/languages",
+      "stargazers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/stargazers",
+      "contributors_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contributors",
+      "subscribers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscribers",
+      "subscription_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscription",
+      "commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/levencode-labs/deploom-npm/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/levencode-labs/deploom-npm/merges",
+      "archive_url": "https://api.github.com/repos/levencode-labs/deploom-npm/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/levencode-labs/deploom-npm/downloads",
+      "issues_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/levencode-labs/deploom-npm/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/levencode-labs/deploom-npm/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/levencode-labs/deploom-npm/labels{/name}",
+      "releases_url": "https://api.github.com/repos/levencode-labs/deploom-npm/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/deployments"
+    },
+    "head_repository": {
+      "id": 1465619391,
+      "node_id": "R_kgDOV1uTvw",
+      "name": "deploom-npm",
+      "full_name": "levencode-labs/deploom-npm",
+      "private": false,
+      "owner": {
+        "login": "levencode-labs",
+        "id": 353995698,
+        "node_id": "O_kgDOFRmLsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/353995698?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/levencode-labs",
+        "html_url": "https://github.com/levencode-labs",
+        "followers_url": "https://api.github.com/users/levencode-labs/followers",
+        "following_url": "https://api.github.com/users/levencode-labs/following{/other_user}",
+        "gists_url": "https://api.github.com/users/levencode-labs/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/levencode-labs/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/levencode-labs/subscriptions",
+        "organizations_url": "https://api.github.com/users/levencode-labs/orgs",
+        "repos_url": "https://api.github.com/users/levencode-labs/repos",
+        "events_url": "https://api.github.com/users/levencode-labs/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/levencode-labs/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/levencode-labs/deploom-npm",
+      "description": "Install DepLoom MCP and its upgrade Skill on Windows, Linux and macOS through npm. Includes offline installers and a public dependency migration cache.",
+      "fork": false,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+      "forks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/forks",
+      "keys_url": "https://api.github.com/repos/levencode-labs/deploom-npm/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/levencode-labs/deploom-npm/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/levencode-labs/deploom-npm/teams",
+      "hooks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/hooks",
+      "issue_events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/events",
+      "assignees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/levencode-labs/deploom-npm/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/tags",
+      "blobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/levencode-labs/deploom-npm/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/levencode-labs/deploom-npm/languages",
+      "stargazers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/stargazers",
+      "contributors_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contributors",
+      "subscribers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscribers",
+      "subscription_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscription",
+      "commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/levencode-labs/deploom-npm/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/levencode-labs/deploom-npm/merges",
+      "archive_url": "https://api.github.com/repos/levencode-labs/deploom-npm/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/levencode-labs/deploom-npm/downloads",
+      "issues_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/levencode-labs/deploom-npm/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/levencode-labs/deploom-npm/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/levencode-labs/deploom-npm/labels{/name}",
+      "releases_url": "https://api.github.com/repos/levencode-labs/deploom-npm/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 9,
+    "jobs": [
+      {
+        "id": 142562150849,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3JwQ",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562150849",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562150849",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:13:25Z",
+        "completed_at": "2026-12-01T10:14:18Z",
+        "name": "Pre-Codex contract (typescript)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:13:26Z",
+            "completed_at": "2026-12-01T10:13:27Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:13:27Z",
+            "completed_at": "2026-12-01T10:13:29Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:13:29Z",
+            "completed_at": "2026-12-01T10:13:34Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:13:34Z",
+            "completed_at": "2026-12-01T10:13:34Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:13:34Z",
+            "completed_at": "2026-12-01T10:13:39Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:13:39Z",
+            "completed_at": "2026-12-01T10:14:04Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:14:04Z",
+            "completed_at": "2026-12-01T10:14:08Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:14:08Z",
+            "completed_at": "2026-12-01T10:14:15Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:14:15Z",
+            "completed_at": "2026-12-01T10:14:15Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:14:15Z",
+            "completed_at": "2026-12-01T10:14:15Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:14:15Z",
+            "completed_at": "2026-12-01T10:14:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:14:15Z",
+            "completed_at": "2026-12-01T10:14:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562150849",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012937,
+        "runner_name": "GitHub Actions 1000012937",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151059,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3Kkw",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151059",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151059",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:13:25Z",
+        "completed_at": "2026-12-01T10:13:50Z",
+        "name": "Pre-Codex contract (testing-library)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:13:25Z",
+            "completed_at": "2026-12-01T10:13:27Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:13:27Z",
+            "completed_at": "2026-12-01T10:13:29Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:13:29Z",
+            "completed_at": "2026-12-01T10:13:34Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:13:34Z",
+            "completed_at": "2026-12-01T10:13:34Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:13:34Z",
+            "completed_at": "2026-12-01T10:13:39Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-01T10:13:39Z",
+            "completed_at": "2026-12-01T10:13:39Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:13:39Z",
+            "completed_at": "2026-12-01T10:13:41Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:13:41Z",
+            "completed_at": "2026-12-01T10:13:47Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:13:47Z",
+            "completed_at": "2026-12-01T10:13:47Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:13:47Z",
+            "completed_at": "2026-12-01T10:13:48Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:13:48Z",
+            "completed_at": "2026-12-01T10:13:48Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:13:48Z",
+            "completed_at": "2026-12-01T10:13:48Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151059",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012936,
+        "runner_name": "GitHub Actions 1000012936",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151243,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3LSw",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151243",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151243",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:13:30Z",
+        "completed_at": "2026-12-01T10:14:17Z",
+        "name": "Pre-Codex contract (vue)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:13:31Z",
+            "completed_at": "2026-12-01T10:13:32Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:13:32Z",
+            "completed_at": "2026-12-01T10:13:34Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:13:34Z",
+            "completed_at": "2026-12-01T10:13:39Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:13:39Z",
+            "completed_at": "2026-12-01T10:13:39Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:13:39Z",
+            "completed_at": "2026-12-01T10:13:43Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:13:43Z",
+            "completed_at": "2026-12-01T10:14:10Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:14:10Z",
+            "completed_at": "2026-12-01T10:14:12Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:14:12Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:14:13Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:14:13Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:14:13Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:14:13Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151243",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012939,
+        "runner_name": "GitHub Actions 1000012939",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151289,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3LeQ",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151289",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151289",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:13:25Z",
+        "completed_at": "2026-12-01T10:14:17Z",
+        "name": "Pre-Codex contract (vite-react)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:13:25Z",
+            "completed_at": "2026-12-01T10:13:27Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:13:27Z",
+            "completed_at": "2026-12-01T10:13:29Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:13:29Z",
+            "completed_at": "2026-12-01T10:13:35Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:13:35Z",
+            "completed_at": "2026-12-01T10:13:35Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:13:35Z",
+            "completed_at": "2026-12-01T10:13:40Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:13:40Z",
+            "completed_at": "2026-12-01T10:14:07Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:14:07Z",
+            "completed_at": "2026-12-01T10:14:12Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:14:12Z",
+            "completed_at": "2026-12-01T10:14:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:14:13Z",
+            "completed_at": "2026-12-01T10:14:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:14:14Z",
+            "completed_at": "2026-12-01T10:14:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:14:14Z",
+            "completed_at": "2026-12-01T10:14:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:14:14Z",
+            "completed_at": "2026-12-01T10:14:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151289",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012938,
+        "runner_name": "GitHub Actions 1000012938",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151356,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3LvA",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151356",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151356",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:14:25Z",
+        "completed_at": "2026-12-01T10:16:40Z",
+        "name": "Pre-Codex contract (webpack)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:14:26Z",
+            "completed_at": "2026-12-01T10:14:27Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:14:27Z",
+            "completed_at": "2026-12-01T10:14:28Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:14:28Z",
+            "completed_at": "2026-12-01T10:14:34Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:14:34Z",
+            "completed_at": "2026-12-01T10:14:34Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:14:34Z",
+            "completed_at": "2026-12-01T10:14:39Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:14:39Z",
+            "completed_at": "2026-12-01T10:16:33Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:16:33Z",
+            "completed_at": "2026-12-01T10:16:36Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:16:36Z",
+            "completed_at": "2026-12-01T10:16:37Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:16:37Z",
+            "completed_at": "2026-12-01T10:16:37Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:16:37Z",
+            "completed_at": "2026-12-01T10:16:37Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:16:37Z",
+            "completed_at": "2026-12-01T10:16:37Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:16:37Z",
+            "completed_at": "2026-12-01T10:16:37Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151356",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012949,
+        "runner_name": "GitHub Actions 1000012949",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151363,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3Lww",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151363",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151363",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:14:58Z",
+        "completed_at": "2026-12-01T10:15:18Z",
+        "name": "Pre-Codex contract (i18next)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:14:59Z",
+            "completed_at": "2026-12-01T10:15:00Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:15:00Z",
+            "completed_at": "2026-12-01T10:15:02Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:15:02Z",
+            "completed_at": "2026-12-01T10:15:09Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:15:09Z",
+            "completed_at": "2026-12-01T10:15:09Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:15:09Z",
+            "completed_at": "2026-12-01T10:15:13Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-01T10:15:13Z",
+            "completed_at": "2026-12-01T10:15:13Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:15:13Z",
+            "completed_at": "2026-12-01T10:15:13Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:15:13Z",
+            "completed_at": "2026-12-01T10:15:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:15:14Z",
+            "completed_at": "2026-12-01T10:15:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:15:14Z",
+            "completed_at": "2026-12-01T10:15:15Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:15:15Z",
+            "completed_at": "2026-12-01T10:15:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:15:15Z",
+            "completed_at": "2026-12-01T10:15:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151363",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012952,
+        "runner_name": "GitHub Actions 1000012952",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151465,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3MKQ",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151465",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151465",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:13:40Z",
+        "completed_at": "2026-12-01T10:14:05Z",
+        "name": "Pre-Codex contract (jest-dom)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:13:41Z",
+            "completed_at": "2026-12-01T10:13:43Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:13:43Z",
+            "completed_at": "2026-12-01T10:13:45Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:13:45Z",
+            "completed_at": "2026-12-01T10:13:50Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:13:50Z",
+            "completed_at": "2026-12-01T10:13:50Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:13:50Z",
+            "completed_at": "2026-12-01T10:13:57Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-01T10:13:57Z",
+            "completed_at": "2026-12-01T10:13:57Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:13:57Z",
+            "completed_at": "2026-12-01T10:14:00Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:14:01Z",
+            "completed_at": "2026-12-01T10:14:02Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:14:02Z",
+            "completed_at": "2026-12-01T10:14:02Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:14:02Z",
+            "completed_at": "2026-12-01T10:14:02Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:14:02Z",
+            "completed_at": "2026-12-01T10:14:02Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:14:02Z",
+            "completed_at": "2026-12-01T10:14:02Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151465",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012940,
+        "runner_name": "GitHub Actions 1000012940",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562151502,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3MTg",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562151502",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562151502",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:22Z",
+        "started_at": "2026-12-01T10:15:41Z",
+        "completed_at": "2026-12-01T10:18:06Z",
+        "name": "Pre-Codex contract (angular)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:15:42Z",
+            "completed_at": "2026-12-01T10:15:43Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:15:43Z",
+            "completed_at": "2026-12-01T10:15:45Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:15:45Z",
+            "completed_at": "2026-12-01T10:15:49Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:15:49Z",
+            "completed_at": "2026-12-01T10:15:50Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:15:50Z",
+            "completed_at": "2026-12-01T10:16:06Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:16:06Z",
+            "completed_at": "2026-12-01T10:17:48Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:17:48Z",
+            "completed_at": "2026-12-01T10:18:02Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:18:02Z",
+            "completed_at": "2026-12-01T10:18:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:18:03Z",
+            "completed_at": "2026-12-01T10:18:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:18:03Z",
+            "completed_at": "2026-12-01T10:18:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:18:03Z",
+            "completed_at": "2026-12-01T10:18:04Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:18:04Z",
+            "completed_at": "2026-12-01T10:18:04Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562151502",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012964,
+        "runner_name": "GitHub Actions 1000012964",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142562152400,
+        "run_id": 46624388263,
+        "workflow_name": "Pre-Codex knowledge contracts",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46624388263",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMV3P0A",
+        "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142562152400",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46624388263/job/142562152400",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:13:23Z",
+        "started_at": "2026-12-01T10:16:57Z",
+        "completed_at": "2026-12-01T10:17:17Z",
+        "name": "Pre-Codex contract (babel)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:16:58Z",
+            "completed_at": "2026-12-01T10:17:00Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:17:00Z",
+            "completed_at": "2026-12-01T10:17:01Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:17:01Z",
+            "completed_at": "2026-12-01T10:17:06Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:17:06Z",
+            "completed_at": "2026-12-01T10:17:07Z"
+          },
+          {
+            "name": "Install exact arms with strict peers and engines",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:17:07Z",
+            "completed_at": "2026-12-01T10:17:12Z"
+          },
+          {
+            "name": "Install pinned Chromium for browser contracts",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-01T10:17:12Z",
+            "completed_at": "2026-12-01T10:17:12Z"
+          },
+          {
+            "name": "Run baseline, held, repair and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:17:12Z",
+            "completed_at": "2026-12-01T10:17:13Z"
+          },
+          {
+            "name": "Retain the original execution report even on failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:17:13Z",
+            "completed_at": "2026-12-01T10:17:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:17:14Z",
+            "completed_at": "2026-12-01T10:17:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T10:17:14Z",
+            "completed_at": "2026-12-01T10:17:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:17:14Z",
+            "completed_at": "2026-12-01T10:17:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:17:15Z",
+            "completed_at": "2026-12-01T10:17:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142562152400",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012980,
+        "runner_name": "GitHub Actions 1000012980",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15475270475,
+        "name": "precodex-knowledge-typescript",
+        "size_in_bytes": 3583,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475270475",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475270475/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:14:14Z",
+        "expires_at": "2026-12-31T10:14:08Z",
+        "updated_at": "2026-12-01T10:14:14Z",
+        "digest": "sha256:9443b1c75f457ab8eff5c75e694f53d147a4898f58c5516c1555c34256169d8c",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15475206489,
+        "name": "precodex-knowledge-babel",
+        "size_in_bytes": 3488,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475206489",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475206489/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:17:14Z",
+        "expires_at": "2026-12-31T10:17:13Z",
+        "updated_at": "2026-12-01T10:17:14Z",
+        "digest": "sha256:65f145b674fb59fde1155341f11214870e2f80ae11d3270fb57199b1c7636f39",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15475111040,
+        "name": "precodex-knowledge-jest-dom",
+        "size_in_bytes": 3461,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475111040",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475111040/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:14:02Z",
+        "expires_at": "2026-12-31T10:14:01Z",
+        "updated_at": "2026-12-01T10:14:02Z",
+        "digest": "sha256:ab59eb8aea323b28b2550ef6935534b6b055e7675f4912b74f64ee6aa739c2f9",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15475091697,
+        "name": "precodex-knowledge-webpack",
+        "size_in_bytes": 3590,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475091697",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15475091697/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:16:37Z",
+        "expires_at": "2026-12-31T10:16:36Z",
+        "updated_at": "2026-12-01T10:16:37Z",
+        "digest": "sha256:d345b825f2c23ed93c9fa73be63cc225ed31326d3aff7d5a845b605c849e1dcf",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15474935496,
+        "name": "precodex-knowledge-testing-library",
+        "size_in_bytes": 3529,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474935496",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474935496/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:13:47Z",
+        "expires_at": "2026-12-31T10:13:41Z",
+        "updated_at": "2026-12-01T10:13:47Z",
+        "digest": "sha256:f90f2c15b82b5280980265f2dbcba5dc8a004d331b48f61f1caf4aaae85ce37d",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15474531037,
+        "name": "precodex-knowledge-vite-react",
+        "size_in_bytes": 3690,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474531037",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474531037/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:14:13Z",
+        "expires_at": "2026-12-31T10:14:12Z",
+        "updated_at": "2026-12-01T10:14:13Z",
+        "digest": "sha256:a15968a68bc3cec509e6e4de5d2b826c51b41829bd2df17793925ee2a23e7a91",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15474527649,
+        "name": "precodex-knowledge-angular",
+        "size_in_bytes": 3693,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474527649",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15474527649/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:18:03Z",
+        "expires_at": "2026-12-31T10:18:02Z",
+        "updated_at": "2026-12-01T10:18:03Z",
+        "digest": "sha256:ed13ef654006bc5a7b6f38cba0e1e10815a1d4b992d6319f27da076874dd0f59",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15473868008,
+        "name": "precodex-knowledge-i18next",
+        "size_in_bytes": 3442,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15473868008",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15473868008/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:15:14Z",
+        "expires_at": "2026-12-31T10:15:13Z",
+        "updated_at": "2026-12-01T10:15:14Z",
+        "digest": "sha256:d9b4bba508c410259b863b0f4d29ddc0310ede34b2a126988ac37b930a3ea672",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      },
+      {
+        "id": 15473254846,
+        "name": "precodex-knowledge-vue",
+        "size_in_bytes": 3575,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15473254846",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/15473254846/zip",
+        "expired": false,
+        "created_at": "2026-12-01T10:14:13Z",
+        "expires_at": "2026-12-31T10:14:12Z",
+        "updated_at": "2026-12-01T10:14:13Z",
+        "digest": "sha256:67723aa862e343a5eb6eef14e0ea729a1023f562ed22dbc21221e41ffda0dd24",
+        "workflow_run": {
+          "id": 46624388263,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "precodex/dec01-twenty-environments",
+          "head_sha": "a8da8a6a9305329b1086d8de3eb5354e1f8c72a4"
+        }
+      }
+    ]
+  }
+}
+

@@ -12,7 +12,7 @@ import tempfile
 from unittest.mock import patch
 
 from installed_knowledge_candidate import check_installed_candidate
-from check_legacy_knowledge import check_stage_b_queries
+from check_legacy_knowledge import check_stage_b_queries, check_current_corpus_queries, uses_current_contracts
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cache"))
@@ -25,6 +25,7 @@ def verify(site, revision, legacy_python, candidate_wheel):
     from deploom_mcp import shared_records, shared_records_v2, shared_records_v3
     source = ROOT / "knowledge/v2/records.json"
     raw = source.read_bytes()
+    current_contracts = uses_current_contracts(json.loads(raw)["records"])
     trusted = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     annotated = annotate_corpus(raw, (ROOT / "knowledge/v3/evidence-scopes.json").read_bytes(), trusted_commit=trusted)
     legacy = shared_records.verified((site / "v1/cache.json").read_bytes(), (site / "v1/cache.sig").read_bytes())
@@ -60,7 +61,8 @@ def verify(site, revision, legacy_python, candidate_wheel):
                 raise ValueError("SIGNED_CANDIDATE_RECORD_PARITY_FAILED")
             if not reader.refresh_from_mirror(cache, read):
                 raise ValueError("INSTALLED_READER_REJECTED_SIGNED_CANDIDATE")
-            cases = check_stage_b_queries(partial(reader.lookup, cache), reader.SCHEMA)
+            query_check = check_current_corpus_queries if current_contracts else check_stage_b_queries
+            cases = query_check(partial(reader.lookup, cache), reader.SCHEMA)
             time_fields = {key: statement[key] for key in ("issuedAt", "expiresAt")}
             for instant, expected_status in ((statement["issuedAt"] - 1, "NOT_YET_VALID"),
                                              (statement["issuedAt"], "FRESH"),
@@ -97,7 +99,7 @@ def verify(site, revision, legacy_python, candidate_wheel):
     environment.pop("PYTHONPATH", None)
     result = subprocess.run([str(legacy_python.absolute()), str(ROOT / "ci/check_legacy_knowledge.py"),
                              str(site), str(ROOT / "cache/records-public.hex"), str(source),
-                             "--signed-candidate", "--installed"], env=environment, check=True,
+                             "--signed-candidate", "--installed", *(["--current-corpus"] if current_contracts else [])], env=environment, check=True,
                             capture_output=True, text=True, timeout=60)
     legacy_report = json.loads(result.stdout)
     return {"schema": 1, "runtime": identity, "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED", "sourceCommit": trusted,
