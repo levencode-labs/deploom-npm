@@ -6,17 +6,22 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-RUN = 46302362732
-HEAD = "1bfff0bf4ba1a3729cd4936a6df636fe3aa70f1e"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "postmerge-cli"))
+from stage import MCP_HEAD, MCP_VERSION, CORE_HEAD, WHEEL_SHA
+
+RUN = 46329701587
+ATTEMPT = 1
+HEAD = "380c7f9a0f7c28c106e3aa2dab5cd9e8ba533394"
 API = "https://api.github.com/repos/levencode-labs/deploom-npm"
 PINS = {
-    "win32-x64": (15326304710, "3330b8fb4f7bb24b4f2dc9ee30a3deab94fd0edf51b41416e56588ee1537debb"),
-    "linux-x64": (15326980281, "55e793bdcbf3c538ef6408e7aa55ddf4e43bc2de73a1c122d71f236e57c69689"),
-    "linux-arm64": (15326995144, "4290a40e5ed598113ca836609010fa624e47230cfb00ffe987b7a1ff68914158"),
-    "darwin-arm64": (15326039737, "9923916b23c90ee3c310032c9b87c9b15b870e6f9deb75ddd70585bf2bcd5370"),
+    "win32-x64": (15337996388, "783e0996c8ce166eb70e685e91ab910307df3d3fbf06a8ec4f3c742f6a3ea359"),
+    "linux-x64": (15337278141, "155bee405bfb2ff894ffc44720d71e4a104cf258b5823582704478348967c5e5"),
+    "darwin-arm64": (15337278125, "6623d4f8c58d266d075915b487c3296257acc365c9513e8e10756c5af95e09fa"),
+    "linux-arm64": (15337202368, "e8760172fc3e9ca4308df320d4fa20de4fb1161b45ad350a5e20bab6d2cf4999"),
 }
 
 
@@ -65,6 +70,14 @@ def receive(root, target, pin):
         raise ValueError("qualification ZIP digest changed")
     tgz = root / ("deploom-" + target + "-0.2.32.tgz")
     with ZipFile(archive) as source, tgz.open("xb") as out:
+        staged, = (row for row in source.infolist() if row.filename.endswith("stage-identity.json"))
+        if staged.is_dir() or staged.file_size > 4096:
+            raise ValueError("unexpected historical staging identity")
+        identity = json.loads(source.read(staged))
+        if tuple(identity.get(field) for field in ("mcpVersion", "mcpHead", "coreHead", "wheelSha256")) != (
+            MCP_VERSION, MCP_HEAD, CORE_HEAD, WHEEL_SHA
+        ):
+            raise ValueError("qualified native archive differs from the accepted MCP/Core baseline")
         pkg, = (row for row in source.infolist() if row.filename.endswith(".tgz"))
         receipt, = (row for row in source.infolist() if row.filename.endswith("archive.sha256"))
         if pkg.file_size > 256 * 1024 * 1024 or receipt.file_size > 512:
@@ -88,8 +101,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     run = api(f"/actions/runs/{RUN}")
-    if (run["head_sha"], run["conclusion"], run["path"]) != (
-        HEAD, "success", ".github/workflows/postmerge-cli-qualification.yml"
+    if (run["id"], run["head_sha"], run["status"], run["conclusion"], run["run_attempt"], run["path"]) != (
+        RUN, HEAD, "completed", "success", ATTEMPT, ".github/workflows/postmerge-cli-qualification.yml"
     ):
         raise ValueError("qualification run is not the pinned successful run")
     root = args.output.resolve()
