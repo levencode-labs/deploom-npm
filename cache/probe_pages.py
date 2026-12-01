@@ -31,6 +31,29 @@ def check_freshness(manifest, now):
         raise ValueError("Published OSV edition expires within 48 hours; publish a fresh signed snapshot")
 
 
+def check_conditional(url, name, body, etag):
+    """Retain the strict 304 gate and make a failed public read diagnosable."""
+    try:
+        with urlopen(Request(url, headers={"If-None-Match": etag}), timeout=30) as second:
+            repeated = second.read(2_000_001)
+            if len(repeated) > 2_000_000:
+                raise ValueError(f"{name} conditional response exceeds limit")
+            returned_etag = second.headers.get("ETag")
+            diagnostic = {
+                "resource": name, "status": second.status,
+                "sameBody": repeated == body, "sameETag": returned_etag == etag,
+                "firstSha256": hashlib.sha256(body).hexdigest(),
+                "repeatSha256": hashlib.sha256(repeated).hexdigest(),
+                "repeatBytes": len(repeated),
+            }
+            # Do not log response content, signed redirect URLs or raw headers.
+            raise ValueError("Conditional GET requires 304: " + json.dumps(diagnostic, sort_keys=True))
+    except HTTPError as response:
+        with response:
+            if response.code != 304 or response.read(1):
+                raise
+
+
 def main():
     snapshots = {}
     for name in ("osv", "history", "knowledge"):
@@ -39,13 +62,7 @@ def main():
         snapshots[name] = json.loads(body)
         if not etag:
             raise ValueError("Missing ETag for " + name)
-        try:
-            with urlopen(Request(url, headers={"If-None-Match": etag}), timeout=30) as second:
-                raise ValueError(f"{name} conditional GET returned {second.status}")
-        except HTTPError as response:
-            with response:
-                if response.code != 304 or response.read(1):
-                    raise
+        check_conditional(url, name, body, etag)
         print(f"{name}: {len(body)} bytes, repeat 304 with empty body")
     pointer = snapshots["osv"]
     release = RELEASES + pointer["tag"] + "/"

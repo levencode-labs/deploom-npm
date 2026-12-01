@@ -29,11 +29,16 @@ function expectedRelease(pkg, cliVersion) {
     return { source: 'PACKAGED_RUNTIME_MANIFEST', mcpVersion: value.mcpVersion, coreRevision: value.coreRevision,
       wheelSha256: typeof value.mcpWheelSha256 === 'string' && /^[a-f0-9]{64}$/.test(value.mcpWheelSha256) ? value.mcpWheelSha256 : null };
   }
-  try {
-    const raw = fs.readFileSync(path.join(pkg, 'bin/posix-requirements.txt'), 'utf8');
-    const match = /^deploom-mcp @ https:\/\/github\.com\/levencode-labs\/deploom-mcp\/releases\/download\/v([0-9]+\.[0-9]+\.[0-9]+)\/deploom_mcp-\1-py3-none-any\.whl --hash=sha256:[a-f0-9]{64}$/m.exec(raw);
-    return { source: match ? 'PACKAGED_MCP_LOCK' : 'NOT_AVAILABLE', mcpVersion: match?.[1] || null, coreRevision: null };
-  } catch { return { source: 'NOT_AVAILABLE', mcpVersion: null, coreRevision: null }; }
+  let raw;
+  try { raw = fs.readFileSync(path.join(pkg, 'bin/posix-requirements.txt'), 'utf8'); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return { source: 'NOT_AVAILABLE', mcpVersion: null, coreRevision: null };
+  }
+  const entries = raw.split(/\r?\n/).filter(line => /^\s*deploom-mcp\b/.test(line));
+  const match = entries.length === 1 && /^deploom-mcp @ https:\/\/github\.com\/levencode-labs\/deploom-mcp\/releases\/download\/v([0-9]+\.[0-9]+\.[0-9]+)\/deploom_mcp-\1-py3-none-any\.whl --hash=sha256:([a-f0-9]{64})$/.exec(entries[0]);
+  if (!match) throw Error('Invalid packaged MCP lock');
+  return { source: 'PACKAGED_MCP_LOCK', mcpVersion: match[1], coreRevision: null, wheelSha256: match[2] };
 }
 
 function diagnosticFailure(code, cli, selection, profiles) {
