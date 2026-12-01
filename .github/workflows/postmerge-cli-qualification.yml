@@ -1,9 +1,15 @@
 name: Postmerge CLI offline qualification
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/postmerge-cli-qualification.yml'
+      - 'qualification/postmerge-cli/**'
   pull_request:
     paths:
       - '.github/workflows/postmerge-cli-qualification.yml'
       - 'qualification/postmerge-cli/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -17,7 +23,7 @@ jobs:
       - name: Establish npm vacancy independently of the MCP artifact
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s qualification/postmerge-cli -p test_stage.py
+          python3 -B -m unittest discover -s qualification/postmerge-cli -p 'test_*.py'
           python3 qualification/postmerge-cli/stage.py registry "$RUNNER_TEMP/npm-registry.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
@@ -44,7 +50,7 @@ jobs:
           python3 qualification/postmerge-cli/stage.py artifact-metadata
           curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
             --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15336900967/zip \
+            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/15477244381/zip \
             --output "$RUNNER_TEMP/mcp.zip"
           python3 qualification/postmerge-cli/stage.py extract "$RUNNER_TEMP/mcp.zip" "$RUNNER_TEMP/mcp"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -52,7 +58,39 @@ jobs:
           name: qualification-pinned-mcp
           path: ${{ runner.temp }}/mcp/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
+
+  acceptance:
+    needs: [registry, candidate-input, previous, solver, posix, windows]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Require every original platform and qualification dependency
+        env:
+          QUALIFICATION_RESULTS: ${{ toJson(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = json.loads(os.environ['QUALIFICATION_RESULTS'])
+          if set(results) != {'registry', 'candidate-input', 'previous', 'solver', 'posix', 'windows'} or any(row['result'] != 'success' for row in results.values()):
+              raise SystemExit('Complete native candidate qualification did not pass')
+          PY
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: cli-postmerge-*
+          path: candidate-inputs
+      - name: Bind all installed receipts and archive bytes to one candidate
+        run: python3 qualification/postmerge-cli/aggregate.py candidate-inputs unified-candidate.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: unified-candidate-acceptance
+          path: unified-candidate.json
+          if-no-files-found: error
+          retention-days: 90
 
   previous:
     runs-on: ubuntu-24.04
@@ -172,7 +210,8 @@ jobs:
           if [[ "$TARGET" == linux-* ]]; then
             # Preserve GitHub's CI context when sudo drops the inherited environment.
             sudo unshare --net -- bash -c 'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"'               sh "$(id -un)" "$PATH" "$(command -v python3)" "$q" \
-              --egress linux-loopback-only --previous "$old" --candidate "$candidate" --out "$RUNNER_TEMP/result/lifecycle"
+              --egress linux-loopback-only --previous "$old" --candidate "$candidate" \
+              --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
           else
             cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
           (version 1)
@@ -183,7 +222,8 @@ jobs:
           (allow network-outbound (remote ip "localhost:*"))
           EOF
             sandbox-exec -f "$RUNNER_TEMP/qualification.sb" "$(command -v python3)" "$q" \
-              --egress macos-loopback-only --previous "$old" --candidate "$candidate" --out "$RUNNER_TEMP/result/lifecycle"
+              --egress macos-loopback-only --previous "$old" --candidate "$candidate" \
+              --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
           fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -196,7 +236,7 @@ jobs:
             ${{ runner.temp }}/result/*.log
             ${{ runner.temp }}/result/lifecycle/receipt.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 90
 
   windows:
     needs: [registry, candidate-input, previous, solver]
@@ -264,7 +304,7 @@ jobs:
       - name: Native real old to candidate to old and mirror/launcher controls
         if: ${{ !cancelled() && steps.clients.outcome == 'success' && needs.previous.result == 'success' }}
         run: |
-          python -B qualification/postmerge-cli/installed.py --previous (Join-Path $env:RUNNER_TEMP 'inputs/qualification-real-previous/levencode-deploom-0.2.31.tgz') --candidate (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') --out (Join-Path $env:RUNNER_TEMP 'result/lifecycle') --egress proxy-observed
+          python -B qualification/postmerge-cli/installed.py --previous (Join-Path $env:RUNNER_TEMP 'inputs/qualification-real-previous/levencode-deploom-0.2.31.tgz') --candidate (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') --candidate-wheel (Join-Path $env:RUNNER_TEMP 'inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl') --out (Join-Path $env:RUNNER_TEMP 'result/lifecycle') --egress proxy-observed
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -276,4 +316,4 @@ jobs:
             ${{ runner.temp }}/result/*.sha256
             ${{ runner.temp }}/result/lifecycle/receipt.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 90

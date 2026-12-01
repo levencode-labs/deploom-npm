@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -13,6 +14,70 @@ import stage
 
 
 class StagingTests(unittest.TestCase):
+    def test_artifact_must_be_the_successful_main_push_ci_on_exact_source(self):
+        run = {"id": stage.MCP_RUN, "head_sha": stage.MCP_HEAD, "head_branch": "main", "conclusion": "success",
+               "status": "completed", "event": "push", "path": ".github/workflows/ci.yml"}
+        artifact = {"id": stage.MCP_ARTIFACT, "name": "installed-candidate-distributions", "expired": False,
+                    "digest": "sha256:" + stage.ARCHIVE_SHA,
+                    "workflow_run": {"id": stage.MCP_RUN, "head_sha": stage.MCP_HEAD}}
+        with patch.object(stage, "public_document", side_effect=[run, artifact]):
+            stage.verify_artifact_metadata()
+        for field, value in (("status", "in_progress"), ("event", "pull_request"),
+                             ("path", ".github/workflows/other.yml"), ("head_sha", "0" * 40)):
+            with self.subTest(field=field), patch.object(stage, "public_document", side_effect=[{**run, field: value}, artifact]):
+                with self.assertRaisesRegex(ValueError, "accepted public postmerge"):
+                    stage.verify_artifact_metadata()
+
+    def test_installed_payload_is_compared_to_archive_even_if_record_is_rewritten(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            wheel = root / "fixture.whl"
+            name = "deploom_mcp/__init__.py"
+            record = f"deploom_mcp-{stage.MCP_VERSION}.dist-info/RECORD"
+            with zipfile.ZipFile(wheel, "w") as archive:
+                archive.writestr(name, b"accepted payload")
+                archive.writestr(record, b"original record")
+            installed = root / "site-packages"
+            (installed / name).parent.mkdir(parents=True)
+            (installed / record).parent.mkdir(parents=True)
+            (installed / name).write_bytes(b"accepted payload")
+            (installed / record).write_bytes(b"pip regenerated record")
+            self.assertEqual(stage.verify_installed_payload(wheel, installed), 1)
+            (installed / name).write_bytes(b"changed payload")
+            (installed / record).write_bytes(b"changed record agrees with changed payload")
+            with self.assertRaisesRegex(ValueError, "installed payload differs"):
+                stage.verify_installed_payload(wheel, installed)
+
+    def test_installed_payload_rejects_traversal_and_empty_archive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for entry in ("../escape", "deploom_mcp/../../escape", "deploom_mcp\\escape", None):
+                with self.subTest(entry=entry):
+                    wheel = root / "fixture.whl"
+                    with zipfile.ZipFile(wheel, "w") as archive:
+                        if entry:
+                            archive.writestr(entry, b"bad")
+                    with self.assertRaisesRegex(ValueError, "member path|empty"):
+                        stage.verify_installed_payload(wheel, root)
+
+    def test_extra_native_module_cannot_shadow_a_verified_python_module(self):
+        import importlib.machinery
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            wheel = root / "fixture.whl"
+            package = root / "site-packages/deploom_mcp"
+            package.mkdir(parents=True)
+            with zipfile.ZipFile(wheel, "w") as archive:
+                archive.writestr("deploom_mcp/distribution.py", b"verified python module")
+            (package / "distribution.py").write_bytes(b"verified python module")
+            self.assertEqual(stage.verify_installed_payload(wheel, package.parent), 1)
+            shadow = package / ("distribution" + importlib.machinery.EXTENSION_SUFFIXES[0])
+            shadow.write_bytes(b"not executed: native import precedence control")
+            found = importlib.machinery.PathFinder.find_spec("distribution", [str(package)])
+            self.assertEqual(found.origin, str(shadow))
+            with self.assertRaisesRegex(ValueError, "unlisted entry"):
+                stage.verify_installed_payload(wheel, package.parent)
+
     def test_workflow_token_applies_only_to_the_two_metadata_requests_and_never_to_redirects(self):
         from urllib.request import HTTPRedirectHandler
 

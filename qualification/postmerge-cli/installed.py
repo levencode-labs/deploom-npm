@@ -190,7 +190,7 @@ def egress_boundary(mode):
             raise ValueError("macOS network sandbox allowed the egress canary")
 
 
-def lifecycle(previous, candidate, work, report):
+def lifecycle(previous, candidate, candidate_wheel, work, report):
     calls = []
 
     class Reject(BaseHTTPRequestHandler):
@@ -254,6 +254,10 @@ def lifecycle(previous, candidate, work, report):
         report["probePhase"] = "candidate-launch"
         new_python = inspect_active(home, CANDIDATE, PREVIOUS)
         steps["updated"] = binding(new_python, home, env, CANDIDATE_MCP)
+        identity_path = work / "candidate-identity.json"
+        run([new_python, "-I", "-B", Path(__file__).with_name("stage.py"), "installed",
+             candidate_wheel.resolve(), identity_path], env, home)
+        report["candidateRuntime"] = json.loads(identity_path.read_bytes())
         modes(new, new_python, home, env, report)
         report["probePhase"] = "rollback"
         configure(new, home, env, action="rollback")
@@ -278,6 +282,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--candidate-wheel", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--egress", required=True, choices=("linux-loopback-only", "macos-loopback-only", "proxy-observed"))
     args = parser.parse_args()
@@ -288,7 +293,7 @@ def main():
     try:
         egress_boundary(args.egress)
         with TemporaryDirectory(prefix="cli-profile-", dir=work.parent) as temp:
-            lifecycle(args.previous, args.candidate, Path(temp).resolve(), report)
+            lifecycle(args.previous, args.candidate, args.candidate_wheel, Path(temp).resolve(), report)
         report["status"] = "PASS"
     except Exception as error:
         report["error"] = str(error)
