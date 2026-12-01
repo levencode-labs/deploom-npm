@@ -8,7 +8,7 @@ from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 
-from shards_v2 import write_shards, trusted_fixture
+from shards_v2 import write_shards, trusted_fixture, _TrustedFixtureVerifier
 
 
 class NativeKnowledgeShardTests(unittest.TestCase):
@@ -21,6 +21,19 @@ class NativeKnowledgeShardTests(unittest.TestCase):
 
     def raw(self):
         return (json.dumps(self.doc, sort_keys=True) + "\n").encode()
+
+    def test_active_consumer_sources_fit_the_existing_admission_contract(self):
+        # Structural preflight only: trusting HEAD for this test does not admit
+        # a record or attest execution. The publisher still requires main.
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.repo, text=True).strip()
+        with chdir(self.repo):
+            verifier = _TrustedFixtureVerifier(commit)
+            for root in ("precodex-major-contracts", "stageb-package-managers", "stageb-typescript-workspaces", "stageb-react-ui"):
+                with self.subTest(root=root):
+                    source = f"https://github.com/levencode-labs/deploom-npm/blob/{commit}/fixtures/{root}/check.cjs"
+                    actual_sha, claims, _ = verifier._source(source)
+                    self.assertEqual(64, len(actual_sha))
+                    self.assertTrue(claims)
 
     def test_deterministic_unsigned_index_and_exact_shard_digests(self):
         a = write_shards(self.raw(), self.root / "a", revision=42)

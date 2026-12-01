@@ -88,12 +88,7 @@ async function buildArms() {
   return bundles;
 }
 
-async function waitLocation(page, origin, expected) {
-  await page.waitForURL(`${origin}${expected}`);
-  // Router 7 commits its React transition after changing browser history.
-  // Wait for the application's route output as well as the address bar.
-  await page.waitForFunction(value => document.querySelector('[data-testid="location"]')?.textContent === value, expected);
-}
+const waitLocation = diagnostics.waitLocation;
 
 async function replay(browser, origin, item, viewport, reportDirectory) {
   Object.assign(execution, { step: 'browser-context', variant: item.name, viewport: viewport.name, activeElement: null });
@@ -242,22 +237,7 @@ async function main() {
     execution.step = 'browser-binary';
     // Hash the executed binary separately from the WebKit launch shell script.
     const browserType = { chromium, firefox, webkit }[browserName];
-    let executablePath = browserType.executablePath();
-    let binaryPath = executablePath;
-    if (browserName === 'chromium') {
-      const chromeRoot = path.dirname(path.dirname(executablePath));
-      assert.equal(path.basename(chromeRoot), 'chromium-' + browserPolicy.revision);
-      executablePath = path.join(path.dirname(chromeRoot), 'chromium_headless_shell-' + browserPolicy.revision,
-        process.platform === 'win32' ? 'chrome-win' : 'chrome-linux',
-        process.platform === 'win32' ? 'headless_shell.exe' : 'headless_shell');
-      binaryPath = executablePath;
-    } else if (browserName === 'firefox') {
-      assert.equal(path.basename(path.dirname(path.dirname(executablePath))), 'firefox-' + browserPolicy.revision);
-    } else {
-      assert.equal(path.basename(path.dirname(executablePath)), 'webkit-' + browserPolicy.revision);
-      binaryPath = path.join(path.dirname(executablePath), 'Playwright.app/Contents/MacOS/Playwright');
-    }
-    assert.ok(fs.statSync(binaryPath).isFile(), 'The real browser binary must be retained for identity');
+    const { executablePath, binaryPath } = diagnostics.browserPaths(browserType, browserName, browserPolicy);
     execution.step = 'keyboard-profile';
     const keyboardNavigation = diagnostics.keyboardNavigation(browserName);
     execution.keyboardNavigation = keyboardNavigation;
