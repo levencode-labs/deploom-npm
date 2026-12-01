@@ -1,0 +1,2947 @@
+{
+  "run": {
+    "id": 46625713258,
+    "name": "Stage B practical migrations",
+    "node_id": "WFR_kwLOV1uTv88AAAAK2xvsag",
+    "head_branch": "precodex/dec01-twenty-environments",
+    "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+    "path": ".github/workflows/stage-b-practical.yml",
+    "display_title": "Complete pre-Codex knowledge and native-platform engineering qualification",
+    "run_number": 11,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 433841084,
+    "check_suite_id": 126102292164,
+    "check_suite_node_id": "CS_kwDOV1uTv88AAAAdXEhGxA",
+    "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+    "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls/183",
+        "id": 5582858900,
+        "number": 183,
+        "head": {
+          "ref": "precodex/dec01-twenty-environments",
+          "sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+          "repo": {
+            "id": 1465619391,
+            "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+            "name": "deploom-npm"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "fed63d5b0a29d5847572a4273f47b1c80a2e5444",
+          "repo": {
+            "id": 1465619391,
+            "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+            "name": "deploom-npm"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-01T10:21:15Z",
+    "updated_at": "2026-12-01T10:39:11Z",
+    "actor": {
+      "login": "AlexanderLevenskikh",
+      "id": 15143813,
+      "node_id": "MDQ6VXNlcjE1MTQzODEz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15143813?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AlexanderLevenskikh",
+      "html_url": "https://github.com/AlexanderLevenskikh",
+      "followers_url": "https://api.github.com/users/AlexanderLevenskikh/followers",
+      "following_url": "https://api.github.com/users/AlexanderLevenskikh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AlexanderLevenskikh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AlexanderLevenskikh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AlexanderLevenskikh/subscriptions",
+      "organizations_url": "https://api.github.com/users/AlexanderLevenskikh/orgs",
+      "repos_url": "https://api.github.com/users/AlexanderLevenskikh/repos",
+      "events_url": "https://api.github.com/users/AlexanderLevenskikh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AlexanderLevenskikh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-01T10:21:15Z",
+    "triggering_actor": {
+      "login": "AlexanderLevenskikh",
+      "id": 15143813,
+      "node_id": "MDQ6VXNlcjE1MTQzODEz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15143813?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AlexanderLevenskikh",
+      "html_url": "https://github.com/AlexanderLevenskikh",
+      "followers_url": "https://api.github.com/users/AlexanderLevenskikh/followers",
+      "following_url": "https://api.github.com/users/AlexanderLevenskikh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AlexanderLevenskikh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AlexanderLevenskikh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AlexanderLevenskikh/subscriptions",
+      "organizations_url": "https://api.github.com/users/AlexanderLevenskikh/orgs",
+      "repos_url": "https://api.github.com/users/AlexanderLevenskikh/repos",
+      "events_url": "https://api.github.com/users/AlexanderLevenskikh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AlexanderLevenskikh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258/jobs",
+    "logs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258/logs",
+    "check_suite_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-suites/126102292164",
+    "artifacts_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258/artifacts",
+    "cancel_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258/cancel",
+    "rerun_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/workflows/433841084",
+    "head_commit": {
+      "id": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+      "tree_id": "c3d729e24bc7f1579b6277154297eff7379630e3",
+      "message": "refactor: keep consumer evidence within unchanged admission bounds and check early",
+      "timestamp": "2026-12-01T10:21:07Z",
+      "author": {
+        "name": "AlexanderLevenskikh",
+        "email": "a.levenskikh@gmail.com"
+      },
+      "committer": {
+        "name": "AlexanderLevenskikh",
+        "email": "a.levenskikh@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1465619391,
+      "node_id": "R_kgDOV1uTvw",
+      "name": "deploom-npm",
+      "full_name": "levencode-labs/deploom-npm",
+      "private": false,
+      "owner": {
+        "login": "levencode-labs",
+        "id": 353995698,
+        "node_id": "O_kgDOFRmLsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/353995698?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/levencode-labs",
+        "html_url": "https://github.com/levencode-labs",
+        "followers_url": "https://api.github.com/users/levencode-labs/followers",
+        "following_url": "https://api.github.com/users/levencode-labs/following{/other_user}",
+        "gists_url": "https://api.github.com/users/levencode-labs/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/levencode-labs/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/levencode-labs/subscriptions",
+        "organizations_url": "https://api.github.com/users/levencode-labs/orgs",
+        "repos_url": "https://api.github.com/users/levencode-labs/repos",
+        "events_url": "https://api.github.com/users/levencode-labs/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/levencode-labs/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/levencode-labs/deploom-npm",
+      "description": "Install DepLoom MCP and its upgrade Skill on Windows, Linux and macOS through npm. Includes offline installers and a public dependency migration cache.",
+      "fork": false,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+      "forks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/forks",
+      "keys_url": "https://api.github.com/repos/levencode-labs/deploom-npm/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/levencode-labs/deploom-npm/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/levencode-labs/deploom-npm/teams",
+      "hooks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/hooks",
+      "issue_events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/events",
+      "assignees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/levencode-labs/deploom-npm/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/tags",
+      "blobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/levencode-labs/deploom-npm/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/levencode-labs/deploom-npm/languages",
+      "stargazers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/stargazers",
+      "contributors_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contributors",
+      "subscribers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscribers",
+      "subscription_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscription",
+      "commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/levencode-labs/deploom-npm/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/levencode-labs/deploom-npm/merges",
+      "archive_url": "https://api.github.com/repos/levencode-labs/deploom-npm/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/levencode-labs/deploom-npm/downloads",
+      "issues_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/levencode-labs/deploom-npm/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/levencode-labs/deploom-npm/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/levencode-labs/deploom-npm/labels{/name}",
+      "releases_url": "https://api.github.com/repos/levencode-labs/deploom-npm/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/deployments"
+    },
+    "head_repository": {
+      "id": 1465619391,
+      "node_id": "R_kgDOV1uTvw",
+      "name": "deploom-npm",
+      "full_name": "levencode-labs/deploom-npm",
+      "private": false,
+      "owner": {
+        "login": "levencode-labs",
+        "id": 353995698,
+        "node_id": "O_kgDOFRmLsg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/353995698?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/levencode-labs",
+        "html_url": "https://github.com/levencode-labs",
+        "followers_url": "https://api.github.com/users/levencode-labs/followers",
+        "following_url": "https://api.github.com/users/levencode-labs/following{/other_user}",
+        "gists_url": "https://api.github.com/users/levencode-labs/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/levencode-labs/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/levencode-labs/subscriptions",
+        "organizations_url": "https://api.github.com/users/levencode-labs/orgs",
+        "repos_url": "https://api.github.com/users/levencode-labs/repos",
+        "events_url": "https://api.github.com/users/levencode-labs/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/levencode-labs/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/levencode-labs/deploom-npm",
+      "description": "Install DepLoom MCP and its upgrade Skill on Windows, Linux and macOS through npm. Includes offline installers and a public dependency migration cache.",
+      "fork": false,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-npm",
+      "forks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/forks",
+      "keys_url": "https://api.github.com/repos/levencode-labs/deploom-npm/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/levencode-labs/deploom-npm/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/levencode-labs/deploom-npm/teams",
+      "hooks_url": "https://api.github.com/repos/levencode-labs/deploom-npm/hooks",
+      "issue_events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/levencode-labs/deploom-npm/events",
+      "assignees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/levencode-labs/deploom-npm/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/tags",
+      "blobs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/levencode-labs/deploom-npm/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/levencode-labs/deploom-npm/languages",
+      "stargazers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/stargazers",
+      "contributors_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contributors",
+      "subscribers_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscribers",
+      "subscription_url": "https://api.github.com/repos/levencode-labs/deploom-npm/subscription",
+      "commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/levencode-labs/deploom-npm/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/levencode-labs/deploom-npm/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/levencode-labs/deploom-npm/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/levencode-labs/deploom-npm/merges",
+      "archive_url": "https://api.github.com/repos/levencode-labs/deploom-npm/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/levencode-labs/deploom-npm/downloads",
+      "issues_url": "https://api.github.com/repos/levencode-labs/deploom-npm/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/levencode-labs/deploom-npm/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/levencode-labs/deploom-npm/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/levencode-labs/deploom-npm/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/levencode-labs/deploom-npm/labels{/name}",
+      "releases_url": "https://api.github.com/repos/levencode-labs/deploom-npm/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/levencode-labs/deploom-npm/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 21,
+    "jobs": [
+      {
+        "id": 142566758051,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQWow",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758051",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758051",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:27:39Z",
+        "completed_at": "2026-12-01T10:28:48Z",
+        "name": "Coupled React browser migration (macos-15, webkit)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:27:40Z",
+            "completed_at": "2026-12-01T10:27:42Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:27:42Z",
+            "completed_at": "2026-12-01T10:27:44Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:27:44Z",
+            "completed_at": "2026-12-01T10:27:52Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:27:52Z",
+            "completed_at": "2026-12-01T10:28:16Z"
+          },
+          {
+            "name": "Install exact browser tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:28:16Z",
+            "completed_at": "2026-12-01T10:28:17Z"
+          },
+          {
+            "name": "Install the baseline dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:28:17Z",
+            "completed_at": "2026-12-01T10:28:18Z"
+          },
+          {
+            "name": "Install the target dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:28:18Z",
+            "completed_at": "2026-12-01T10:28:20Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Linux",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-01T10:28:20Z",
+            "completed_at": "2026-12-01T10:28:20Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Windows or macOS",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:28:20Z",
+            "completed_at": "2026-12-01T10:28:29Z"
+          },
+          {
+            "name": "Select and read back WebKit keyboard navigation on the disposable macOS runner",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-01T10:28:29Z",
+            "completed_at": "2026-12-01T10:28:29Z"
+          },
+          {
+            "name": "Check profile refusal and bounded failure diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-01T10:28:29Z",
+            "completed_at": "2026-12-01T10:28:30Z"
+          },
+          {
+            "name": "Replay baseline, unfixed, partial fixes and final UI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-01T10:28:30Z",
+            "completed_at": "2026-12-01T10:28:41Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-01T10:28:41Z",
+            "completed_at": "2026-12-01T10:28:42Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:28:42Z",
+            "completed_at": "2026-12-01T10:28:44Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-01T10:28:44Z",
+            "completed_at": "2026-12-01T10:28:44Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-01T10:28:44Z",
+            "completed_at": "2026-12-01T10:28:44Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-01T10:28:44Z",
+            "completed_at": "2026-12-01T10:28:45Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-01T10:28:45Z",
+            "completed_at": "2026-12-01T10:28:45Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758051",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 1000013037,
+        "runner_name": "GitHub Actions 1000013037",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758116,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQW5A",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758116",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758116",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:18Z",
+        "completed_at": "2026-12-01T10:22:36Z",
+        "name": "Coupled React browser migration (ubuntu-22.04, firefox)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:19Z",
+            "completed_at": "2026-12-01T10:21:21Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:21Z",
+            "completed_at": "2026-12-01T10:21:22Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:22Z",
+            "completed_at": "2026-12-01T10:21:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:27Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Install exact browser tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:37Z"
+          },
+          {
+            "name": "Install the baseline dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:21:37Z",
+            "completed_at": "2026-12-01T10:21:38Z"
+          },
+          {
+            "name": "Install the target dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:21:38Z",
+            "completed_at": "2026-12-01T10:21:38Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Linux",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:21:38Z",
+            "completed_at": "2026-12-01T10:22:20Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Windows or macOS",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-01T10:22:20Z",
+            "completed_at": "2026-12-01T10:22:20Z"
+          },
+          {
+            "name": "Select and read back WebKit keyboard navigation on the disposable macOS runner",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-01T10:22:20Z",
+            "completed_at": "2026-12-01T10:22:20Z"
+          },
+          {
+            "name": "Check profile refusal and bounded failure diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-01T10:22:20Z",
+            "completed_at": "2026-12-01T10:22:20Z"
+          },
+          {
+            "name": "Replay baseline, unfixed, partial fixes and final UI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-01T10:22:20Z",
+            "completed_at": "2026-12-01T10:22:30Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-01T10:22:30Z",
+            "completed_at": "2026-12-01T10:22:30Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:22:30Z",
+            "completed_at": "2026-12-01T10:22:32Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-01T10:22:32Z",
+            "completed_at": "2026-12-01T10:22:32Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-01T10:22:32Z",
+            "completed_at": "2026-12-01T10:22:32Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-01T10:22:32Z",
+            "completed_at": "2026-12-01T10:22:33Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-01T10:22:33Z",
+            "completed_at": "2026-12-01T10:22:33Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758116",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012994,
+        "runner_name": "GitHub Actions 1000012994",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758282,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXig",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758282",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758282",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:19Z",
+        "completed_at": "2026-12-01T10:22:14Z",
+        "name": "TypeScript workspaces (ubuntu-22.04, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:19Z",
+            "completed_at": "2026-12-01T10:21:23Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:23Z",
+            "completed_at": "2026-12-01T10:21:34Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:34Z",
+            "completed_at": "2026-12-01T10:21:39Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:39Z",
+            "completed_at": "2026-12-01T10:21:49Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:21:49Z",
+            "completed_at": "2026-12-01T10:21:52Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:21:52Z",
+            "completed_at": "2026-12-01T10:21:53Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:21:53Z",
+            "completed_at": "2026-12-01T10:22:09Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:22:09Z",
+            "completed_at": "2026-12-01T10:22:10Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:22:10Z",
+            "completed_at": "2026-12-01T10:22:11Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:22:11Z",
+            "completed_at": "2026-12-01T10:22:11Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:22:11Z",
+            "completed_at": "2026-12-01T10:22:11Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:22:11Z",
+            "completed_at": "2026-12-01T10:22:11Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:22:11Z",
+            "completed_at": "2026-12-01T10:22:11Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758282",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012998,
+        "runner_name": "GitHub Actions 1000012998",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758283,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXiw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758283",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758283",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:18Z",
+        "completed_at": "2026-12-01T10:21:38Z",
+        "name": "Package managers (ubuntu-22.04, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:18Z",
+            "completed_at": "2026-12-01T10:21:19Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:19Z",
+            "completed_at": "2026-12-01T10:21:20Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:20Z",
+            "completed_at": "2026-12-01T10:21:24Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:24Z",
+            "completed_at": "2026-12-01T10:21:32Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:21:32Z",
+            "completed_at": "2026-12-01T10:21:33Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:21:33Z",
+            "completed_at": "2026-12-01T10:21:34Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:21:34Z",
+            "completed_at": "2026-12-01T10:21:34Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:21:34Z",
+            "completed_at": "2026-12-01T10:21:34Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:21:34Z",
+            "completed_at": "2026-12-01T10:21:35Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:21:35Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758283",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012996,
+        "runner_name": "GitHub Actions 1000012996",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758286,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXjg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758286",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758286",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:58Z",
+        "completed_at": "2026-12-01T10:24:09Z",
+        "name": "TypeScript workspaces (windows-2025-vs2026, pnpm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:59Z",
+            "completed_at": "2026-12-01T10:23:00Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:23:00Z",
+            "completed_at": "2026-12-01T10:23:07Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:07Z",
+            "completed_at": "2026-12-01T10:23:14Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:14Z",
+            "completed_at": "2026-12-01T10:23:47Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:47Z",
+            "completed_at": "2026-12-01T10:23:52Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:52Z",
+            "completed_at": "2026-12-01T10:23:53Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:53Z",
+            "completed_at": "2026-12-01T10:24:04Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:24:04Z",
+            "completed_at": "2026-12-01T10:24:05Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:24:05Z",
+            "completed_at": "2026-12-01T10:24:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:24:06Z",
+            "completed_at": "2026-12-01T10:24:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:24:06Z",
+            "completed_at": "2026-12-01T10:24:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:24:07Z",
+            "completed_at": "2026-12-01T10:24:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:24:08Z",
+            "completed_at": "2026-12-01T10:24:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758286",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013024,
+        "runner_name": "GitHub Actions 1000013024",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758298,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXmg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758298",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758298",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:18Z",
+        "completed_at": "2026-12-01T10:22:27Z",
+        "name": "Coupled React browser migration (ubuntu-22.04, chromium)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:19Z",
+            "completed_at": "2026-12-01T10:21:20Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:21Z",
+            "completed_at": "2026-12-01T10:21:22Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:22Z",
+            "completed_at": "2026-12-01T10:21:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:27Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Install exact browser tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:37Z"
+          },
+          {
+            "name": "Install the baseline dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:21:37Z",
+            "completed_at": "2026-12-01T10:21:38Z"
+          },
+          {
+            "name": "Install the target dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:21:38Z",
+            "completed_at": "2026-12-01T10:21:38Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Linux",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:21:38Z",
+            "completed_at": "2026-12-01T10:22:06Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Windows or macOS",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 9,
+            "started_at": "2026-12-01T10:22:06Z",
+            "completed_at": "2026-12-01T10:22:06Z"
+          },
+          {
+            "name": "Select and read back WebKit keyboard navigation on the disposable macOS runner",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-01T10:22:06Z",
+            "completed_at": "2026-12-01T10:22:06Z"
+          },
+          {
+            "name": "Check profile refusal and bounded failure diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-01T10:22:06Z",
+            "completed_at": "2026-12-01T10:22:06Z"
+          },
+          {
+            "name": "Replay baseline, unfixed, partial fixes and final UI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-01T10:22:06Z",
+            "completed_at": "2026-12-01T10:22:21Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-01T10:22:21Z",
+            "completed_at": "2026-12-01T10:22:21Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:22:21Z",
+            "completed_at": "2026-12-01T10:22:23Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-01T10:22:23Z",
+            "completed_at": "2026-12-01T10:22:23Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-01T10:22:23Z",
+            "completed_at": "2026-12-01T10:22:23Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-01T10:22:23Z",
+            "completed_at": "2026-12-01T10:22:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-01T10:22:23Z",
+            "completed_at": "2026-12-01T10:22:23Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758298",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012995,
+        "runner_name": "GitHub Actions 1000012995",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758311,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXpw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758311",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758311",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:05Z",
+        "completed_at": "2026-12-01T10:23:38Z",
+        "name": "Coupled React browser migration (windows-2025-vs2026, chromium)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:06Z",
+            "completed_at": "2026-12-01T10:22:07Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:07Z",
+            "completed_at": "2026-12-01T10:22:14Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:22:14Z",
+            "completed_at": "2026-12-01T10:22:21Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:22:21Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Install exact browser tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:04Z"
+          },
+          {
+            "name": "Install the baseline dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:04Z",
+            "completed_at": "2026-12-01T10:23:05Z"
+          },
+          {
+            "name": "Install the target dependency cohort",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:05Z",
+            "completed_at": "2026-12-01T10:23:07Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Linux",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:07Z",
+            "completed_at": "2026-12-01T10:23:07Z"
+          },
+          {
+            "name": "Install the pinned browser revision on Windows or macOS",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:07Z",
+            "completed_at": "2026-12-01T10:23:19Z"
+          },
+          {
+            "name": "Select and read back WebKit keyboard navigation on the disposable macOS runner",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10,
+            "started_at": "2026-12-01T10:23:19Z",
+            "completed_at": "2026-12-01T10:23:19Z"
+          },
+          {
+            "name": "Check profile refusal and bounded failure diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-01T10:23:19Z",
+            "completed_at": "2026-12-01T10:23:19Z"
+          },
+          {
+            "name": "Replay baseline, unfixed, partial fixes and final UI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-01T10:23:19Z",
+            "completed_at": "2026-12-01T10:23:32Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-01T10:23:32Z",
+            "completed_at": "2026-12-01T10:23:33Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-01T10:23:33Z",
+            "completed_at": "2026-12-01T10:23:34Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-01T10:23:34Z",
+            "completed_at": "2026-12-01T10:23:34Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-01T10:23:34Z",
+            "completed_at": "2026-12-01T10:23:35Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-01T10:23:35Z",
+            "completed_at": "2026-12-01T10:23:36Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-01T10:23:36Z",
+            "completed_at": "2026-12-01T10:23:36Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758311",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013009,
+        "runner_name": "GitHub Actions 1000013009",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758343,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQXxw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758343",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758343",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:57Z",
+        "completed_at": "2026-12-01T10:23:37Z",
+        "name": "TypeScript workspaces (ubuntu-22.04, pnpm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:58Z",
+            "completed_at": "2026-12-01T10:22:59Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:59Z",
+            "completed_at": "2026-12-01T10:23:01Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:01Z",
+            "completed_at": "2026-12-01T10:23:06Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:06Z",
+            "completed_at": "2026-12-01T10:23:14Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:14Z",
+            "completed_at": "2026-12-01T10:23:16Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:16Z",
+            "completed_at": "2026-12-01T10:23:17Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:17Z",
+            "completed_at": "2026-12-01T10:23:31Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:31Z",
+            "completed_at": "2026-12-01T10:23:31Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:31Z",
+            "completed_at": "2026-12-01T10:23:32Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:32Z",
+            "completed_at": "2026-12-01T10:23:32Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:32Z",
+            "completed_at": "2026-12-01T10:23:32Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:23:32Z",
+            "completed_at": "2026-12-01T10:23:33Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:23:33Z",
+            "completed_at": "2026-12-01T10:23:33Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758343",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000013023,
+        "runner_name": "GitHub Actions 1000013023",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758384,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQX8A",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758384",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758384",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:40Z",
+        "completed_at": "2026-12-01T10:23:35Z",
+        "name": "TypeScript workspaces (windows-2025-vs2026, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:41Z",
+            "completed_at": "2026-12-01T10:21:42Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:42Z",
+            "completed_at": "2026-12-01T10:21:51Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:51Z",
+            "completed_at": "2026-12-01T10:22:01Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:22:01Z",
+            "completed_at": "2026-12-01T10:22:55Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:22:55Z",
+            "completed_at": "2026-12-01T10:23:03Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:03Z",
+            "completed_at": "2026-12-01T10:23:05Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:05Z",
+            "completed_at": "2026-12-01T10:23:27Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:27Z",
+            "completed_at": "2026-12-01T10:23:29Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:29Z",
+            "completed_at": "2026-12-01T10:23:31Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:31Z",
+            "completed_at": "2026-12-01T10:23:31Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:31Z",
+            "completed_at": "2026-12-01T10:23:31Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:23:31Z",
+            "completed_at": "2026-12-01T10:23:34Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:23:34Z",
+            "completed_at": "2026-12-01T10:23:34Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758384",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013002,
+        "runner_name": "GitHub Actions 1000013002",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758390,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQX9g",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758390",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758390",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:23:07Z",
+        "completed_at": "2026-12-01T10:24:01Z",
+        "name": "Package managers (macos-15, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:23:07Z",
+            "completed_at": "2026-12-01T10:23:08Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:23:08Z",
+            "completed_at": "2026-12-01T10:23:12Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:12Z",
+            "completed_at": "2026-12-01T10:23:20Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:20Z",
+            "completed_at": "2026-12-01T10:23:48Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:48Z",
+            "completed_at": "2026-12-01T10:23:51Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:51Z",
+            "completed_at": "2026-12-01T10:23:54Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:54Z",
+            "completed_at": "2026-12-01T10:23:55Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:55Z",
+            "completed_at": "2026-12-01T10:23:55Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:55Z",
+            "completed_at": "2026-12-01T10:23:56Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:56Z",
+            "completed_at": "2026-12-01T10:23:57Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:57Z",
+            "completed_at": "2026-12-01T10:23:57Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:23:57Z",
+            "completed_at": "2026-12-01T10:23:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:23:57Z",
+            "completed_at": "2026-12-01T10:23:59Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758390",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 1000013027,
+        "runner_name": "GitHub Actions 1000013027",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758415,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYDw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758415",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758415",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:40Z",
+        "completed_at": "2026-12-01T10:23:08Z",
+        "name": "Package managers (windows-2025-vs2026, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:41Z",
+            "completed_at": "2026-12-01T10:21:42Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:42Z",
+            "completed_at": "2026-12-01T10:21:50Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:50Z",
+            "completed_at": "2026-12-01T10:21:58Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:58Z",
+            "completed_at": "2026-12-01T10:22:46Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:22:46Z",
+            "completed_at": "2026-12-01T10:22:53Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:22:53Z",
+            "completed_at": "2026-12-01T10:22:58Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:22:58Z",
+            "completed_at": "2026-12-01T10:23:00Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:00Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:03Z",
+            "completed_at": "2026-12-01T10:23:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:03Z",
+            "completed_at": "2026-12-01T10:23:04Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:23:04Z",
+            "completed_at": "2026-12-01T10:23:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:23:06Z",
+            "completed_at": "2026-12-01T10:23:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758415",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013003,
+        "runner_name": "GitHub Actions 1000013003",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758426,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYGg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758426",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758426",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:16Z",
+        "completed_at": "2026-12-01T10:39:04Z",
+        "name": "Package managers (macos-15, yarn)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758426",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 142566758452,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYNA",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758452",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758452",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:42Z",
+        "completed_at": "2026-12-01T10:23:05Z",
+        "name": "Package managers (ubuntu-22.04, yarn)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:43Z",
+            "completed_at": "2026-12-01T10:22:44Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:44Z",
+            "completed_at": "2026-12-01T10:22:45Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:22:45Z",
+            "completed_at": "2026-12-01T10:22:50Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:22:50Z",
+            "completed_at": "2026-12-01T10:22:57Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:22:57Z",
+            "completed_at": "2026-12-01T10:22:58Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:22:58Z",
+            "completed_at": "2026-12-01T10:22:59Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:22:59Z",
+            "completed_at": "2026-12-01T10:23:00Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:00Z",
+            "completed_at": "2026-12-01T10:23:01Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:01Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:23:02Z",
+            "completed_at": "2026-12-01T10:23:02Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758452",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000013019,
+        "runner_name": "GitHub Actions 1000013019",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758459,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYOw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758459",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758459",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:23:02Z",
+        "completed_at": "2026-12-01T10:24:59Z",
+        "name": "TypeScript workspaces (windows-2025-vs2026, yarn)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:23:03Z",
+            "completed_at": "2026-12-01T10:23:05Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:23:05Z",
+            "completed_at": "2026-12-01T10:23:14Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:14Z",
+            "completed_at": "2026-12-01T10:23:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:27Z",
+            "completed_at": "2026-12-01T10:24:20Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:24:20Z",
+            "completed_at": "2026-12-01T10:24:29Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:24:29Z",
+            "completed_at": "2026-12-01T10:24:30Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:24:30Z",
+            "completed_at": "2026-12-01T10:24:51Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:24:51Z",
+            "completed_at": "2026-12-01T10:24:53Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:24:53Z",
+            "completed_at": "2026-12-01T10:24:55Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:24:55Z",
+            "completed_at": "2026-12-01T10:24:55Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:24:55Z",
+            "completed_at": "2026-12-01T10:24:55Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:24:55Z",
+            "completed_at": "2026-12-01T10:24:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:24:57Z",
+            "completed_at": "2026-12-01T10:24:58Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758459",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013025,
+        "runner_name": "GitHub Actions 1000013025",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758466,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYQg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758466",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758466",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:18Z",
+        "completed_at": "2026-12-01T10:22:02Z",
+        "name": "TypeScript workspaces (ubuntu-22.04, yarn)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:21:19Z",
+            "completed_at": "2026-12-01T10:21:20Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:21:20Z",
+            "completed_at": "2026-12-01T10:21:22Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:21:22Z",
+            "completed_at": "2026-12-01T10:21:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:21:27Z",
+            "completed_at": "2026-12-01T10:21:36Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:21:36Z",
+            "completed_at": "2026-12-01T10:21:39Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:21:39Z",
+            "completed_at": "2026-12-01T10:21:39Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:21:39Z",
+            "completed_at": "2026-12-01T10:21:57Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:21:57Z",
+            "completed_at": "2026-12-01T10:21:57Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:21:57Z",
+            "completed_at": "2026-12-01T10:21:58Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:21:58Z",
+            "completed_at": "2026-12-01T10:21:58Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:21:58Z",
+            "completed_at": "2026-12-01T10:21:59Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:21:59Z",
+            "completed_at": "2026-12-01T10:21:59Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:21:59Z",
+            "completed_at": "2026-12-01T10:21:59Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758466",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000012997,
+        "runner_name": "GitHub Actions 1000012997",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758479,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYTw",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758479",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758479",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:50Z",
+        "completed_at": "2026-12-01T10:24:24Z",
+        "name": "Package managers (windows-2025-vs2026, yarn)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:51Z",
+            "completed_at": "2026-12-01T10:22:52Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:52Z",
+            "completed_at": "2026-12-01T10:23:01Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:01Z",
+            "completed_at": "2026-12-01T10:23:10Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:10Z",
+            "completed_at": "2026-12-01T10:24:03Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:24:03Z",
+            "completed_at": "2026-12-01T10:24:12Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:24:12Z",
+            "completed_at": "2026-12-01T10:24:14Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:24:14Z",
+            "completed_at": "2026-12-01T10:24:17Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:24:17Z",
+            "completed_at": "2026-12-01T10:24:19Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:24:19Z",
+            "completed_at": "2026-12-01T10:24:20Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:24:20Z",
+            "completed_at": "2026-12-01T10:24:20Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:24:20Z",
+            "completed_at": "2026-12-01T10:24:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:24:21Z",
+            "completed_at": "2026-12-01T10:24:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:24:23Z",
+            "completed_at": "2026-12-01T10:24:23Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758479",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013022,
+        "runner_name": "GitHub Actions 1000013022",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758510,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYbg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758510",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758510",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:21:16Z",
+        "completed_at": "2026-12-01T10:39:01Z",
+        "name": "Package managers (macos-15, pnpm)",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758510",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 142566758556,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYnA",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758556",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758556",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:36Z",
+        "completed_at": "2026-12-01T10:22:56Z",
+        "name": "Package managers (ubuntu-22.04, pnpm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:36Z",
+            "completed_at": "2026-12-01T10:22:37Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:37Z",
+            "completed_at": "2026-12-01T10:22:38Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:22:38Z",
+            "completed_at": "2026-12-01T10:22:43Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:22:43Z",
+            "completed_at": "2026-12-01T10:22:50Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:22:50Z",
+            "completed_at": "2026-12-01T10:22:51Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:22:51Z",
+            "completed_at": "2026-12-01T10:22:52Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:22:52Z",
+            "completed_at": "2026-12-01T10:22:52Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:22:52Z",
+            "completed_at": "2026-12-01T10:22:53Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:22:53Z",
+            "completed_at": "2026-12-01T10:22:54Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:22:54Z",
+            "completed_at": "2026-12-01T10:22:54Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:22:54Z",
+            "completed_at": "2026-12-01T10:22:54Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:22:54Z",
+            "completed_at": "2026-12-01T10:22:54Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:22:54Z",
+            "completed_at": "2026-12-01T10:22:54Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758556",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000013016,
+        "runner_name": "GitHub Actions 1000013016",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758593,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYwQ",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758593",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758593",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:22:46Z",
+        "completed_at": "2026-12-01T10:24:11Z",
+        "name": "Package managers (windows-2025-vs2026, pnpm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:22:47Z",
+            "completed_at": "2026-12-01T10:22:48Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:22:48Z",
+            "completed_at": "2026-12-01T10:22:57Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:22:57Z",
+            "completed_at": "2026-12-01T10:23:05Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:05Z",
+            "completed_at": "2026-12-01T10:23:53Z"
+          },
+          {
+            "name": "Install the hash-locked manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:53Z",
+            "completed_at": "2026-12-01T10:24:00Z"
+          },
+          {
+            "name": "Install both arms with immutable locks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:24:00Z",
+            "completed_at": "2026-12-01T10:24:02Z"
+          },
+          {
+            "name": "Check behavior and resolution isolation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:24:02Z",
+            "completed_at": "2026-12-01T10:24:04Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:24:04Z",
+            "completed_at": "2026-12-01T10:24:06Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:24:06Z",
+            "completed_at": "2026-12-01T10:24:07Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:24:07Z",
+            "completed_at": "2026-12-01T10:24:07Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:24:07Z",
+            "completed_at": "2026-12-01T10:24:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:24:07Z",
+            "completed_at": "2026-12-01T10:24:09Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:24:09Z",
+            "completed_at": "2026-12-01T10:24:09Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758593",
+        "labels": [
+          "windows-2025-vs2026"
+        ],
+        "runner_id": 1000013021,
+        "runner_name": "GitHub Actions 1000013021",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142566758604,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMaQYzA",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142566758604",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142566758604",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-01T10:21:16Z",
+        "started_at": "2026-12-01T10:23:11Z",
+        "completed_at": "2026-12-01T10:24:03Z",
+        "name": "TypeScript workspaces (macos-15, npm)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:23:11Z",
+            "completed_at": "2026-12-01T10:23:12Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T10:23:12Z",
+            "completed_at": "2026-12-01T10:23:15Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T10:23:15Z",
+            "completed_at": "2026-12-01T10:23:21Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T10:23:21Z",
+            "completed_at": "2026-12-01T10:23:44Z"
+          },
+          {
+            "name": "Install exact package manager tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T10:23:44Z",
+            "completed_at": "2026-12-01T10:23:47Z"
+          },
+          {
+            "name": "Install exact compiler toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T10:23:47Z",
+            "completed_at": "2026-12-01T10:23:47Z"
+          },
+          {
+            "name": "Verify clean builds, declarations, runtime and negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T10:23:47Z",
+            "completed_at": "2026-12-01T10:23:58Z"
+          },
+          {
+            "name": "Bind execution to the checked-out source and inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T10:23:58Z",
+            "completed_at": "2026-12-01T10:23:58Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:23:58Z",
+            "completed_at": "2026-12-01T10:23:59Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T10:23:59Z",
+            "completed_at": "2026-12-01T10:23:59Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T10:23:59Z",
+            "completed_at": "2026-12-01T10:24:00Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-01T10:24:00Z",
+            "completed_at": "2026-12-01T10:24:00Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-01T10:24:00Z",
+            "completed_at": "2026-12-01T10:24:01Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142566758604",
+        "labels": [
+          "macos-15"
+        ],
+        "runner_id": 1000013020,
+        "runner_name": "GitHub Actions 1000013020",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 142577178382,
+        "run_id": 46625713258,
+        "workflow_name": "Stage B practical migrations",
+        "head_branch": "precodex/dec01-twenty-environments",
+        "run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/46625713258",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV1uTv88AAAAhMkMXDg",
+        "head_sha": "2cad91f2506a76c27555b8e4b65bd359be1c1f97",
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/jobs/142577178382",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258/job/142577178382",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-01T10:39:04Z",
+        "started_at": "2026-12-01T10:39:06Z",
+        "completed_at": "2026-12-01T10:39:10Z",
+        "name": "Verify all twenty source-bound evidence legs",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T10:39:07Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Require all execution groups to succeed",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 2,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 3,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Verify the tamper and incomplete-matrix controls",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 5,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Verify every original report and retained input",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-01T10:39:08Z",
+            "completed_at": "2026-12-01T10:39:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/levencode-labs/deploom-npm/check-runs/142577178382",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "runner_id": 1000013047,
+        "runner_name": "GitHub Actions 1000013047",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "observation": "Attempt 1: eighteen native legs succeeded; two macOS manager jobs ended cancelled with no steps or runner. Aggregate rejected MANAGERS_RESULT=abandoned. Cancellation cause is not inferred from other runs."
+}
+

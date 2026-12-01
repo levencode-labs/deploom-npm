@@ -28,6 +28,7 @@ from evidence_scopes import annotate_corpus, canonical
 from shards_v2 import write_shards
 from shards_v3 import write_editions
 from check_legacy_knowledge import check_stage_b_queries, check_v2_queries
+import check_legacy_knowledge as lookup_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,10 +93,12 @@ def check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, 
     return result
 
 
-def verify_legacy_reader(interpreter, site, pin, corpus, environment, *, installed, signed=False):
+def verify_legacy_reader(interpreter, site, pin, corpus, environment, *, installed, signed=False, current_corpus=False):
     if not interpreter.is_absolute() or not interpreter.is_file():
         raise ValueError("Expected the operator-selected legacy interpreter")
     options = (["--signed-candidate"] if signed else []) + (["--installed"] if installed else [])
+    if current_corpus:
+        options.append("--current-corpus")
     subprocess.run([str(interpreter), str(ROOT / "ci/check_legacy_knowledge.py"), str(site),
                     str(pin), str(corpus), *options], env=environment, shell=False, check=True, timeout=60)
 
@@ -132,6 +135,11 @@ def main():
     from knowledge_trust import trusted_commit
     trusted = trusted_commit(ROOT)
     rows = json.loads(corpus)["records"]
+    # Historical tag readback copies this driver into the old source tree. Its
+    # old helper and corpus retain the original cohort and need no new keyword.
+    current_contracts = any(row["id"].startswith("precodex-") for row in rows)
+    if current_contracts:
+        assert lookup_checks.uses_current_contracts(rows)
     identities = {(row["package"], item[version]) for row in rows for item in row["verifiedTransitions"]
                   for version in ("from", "to")}
     def retained_identity(package, version):
@@ -190,12 +198,15 @@ def main():
             old_env.pop("PYTHONPATH", None)
         # Resolving a venv interpreter symlink would select the base interpreter.
         old_python = args.legacy_python.absolute() if args.legacy_python else Path(sys.executable)
-        verify_legacy_reader(old_python, site, pin, corpus_file, old_env, installed=bool(args.legacy_python))
+        verify_legacy_reader(old_python, site, pin, corpus_file, old_env, installed=bool(args.legacy_python),
+                             current_corpus=current_contracts)
 
         original_pin = shared_records_v2.public_key_file
         shared_records_v2.public_key_file = pin
         try:
-            current_v2_stage_b = check_v2_queries(site / "v2", scratch / "current-v2-only-client", intermediate=True)
+            query_options = {"current_corpus": True} if current_contracts else {}
+            current_v2_stage_b = check_v2_queries(site / "v2", scratch / "current-v2-only-client", intermediate=True,
+                                                 **query_options)
             current = site / "v3"
             def read(path, limit):
                 raw = (current / path).read_bytes()
@@ -218,7 +229,8 @@ def main():
                 assert hit["snapshotSchema"] == 3 and hit["status"] == "found", hit
                 assert any(row["id"] == expected_id and row["evidenceScope"]["level"] == level
                            for row in hit["knowledge"]), hit
-            current_v3_stage_b = check_stage_b_queries(partial(shared_records_v3.lookup, cache), 3)
+            query_check = lookup_checks.check_current_corpus_queries if current_contracts else check_stage_b_queries
+            current_v3_stage_b = query_check(partial(shared_records_v3.lookup, cache), 3)
 
             # A valid v3 signature still cannot authorize unscoped legacy rows.
             damaged = copy.deepcopy(enriched)
@@ -254,7 +266,7 @@ def main():
             assert legacy_hit["freshness"] == "NOT_TIME_BOUNDED", legacy_hit
             freshness_receipt = check_signed_freshness(corpus, ledger, trusted, retained_identity, scratch, pin, env)
             verify_legacy_reader(old_python, scratch / "time-bounded", pin, corpus_file, old_env,
-                                 installed=bool(args.legacy_python), signed=True)
+                                 installed=bool(args.legacy_python), signed=True, current_corpus=current_contracts)
     print(json.dumps({"records": len(rows), "evidenceLevels": dict(Counter(
         row["evidenceScope"]["level"] for row in enriched)), "sourceSha256": result["v3"]["sourceSha256"],
         "legacyV2": "PASS", "scopedV3": "PASS", "signedMissingScope": "REJECTED",

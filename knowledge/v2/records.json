@@ -70428,7 +70428,7 @@
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-package-managers/check.cjs",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-package-managers/check.cjs",
         "fixtureSha256": "da1439f85b88a5f4523c664347c91331038baab0177be8c286e7fdbbc1307804",
         "claim": {
           "package": "prettier",
@@ -70497,7 +70497,7 @@
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-package-managers/check.cjs",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-package-managers/check.cjs",
         "fixtureSha256": "da1439f85b88a5f4523c664347c91331038baab0177be8c286e7fdbbc1307804",
         "claim": {
           "package": "zod",
@@ -70516,7 +70516,9 @@
       "fromMajor": 5,
       "toMajor": 6,
       "packageManagers": [
-        "npm"
+        "npm",
+        "yarn",
+        "pnpm"
       ],
       "verifiedTransitions": [
         {
@@ -70527,10 +70529,10 @@
       "title": "Preserve TypeScript 6 workspace declarations and runtime after removing baseUrl",
       "summary": "The three-package composite workspace builds and runs with TypeScript 5.9.2. The unchanged 6.0.3 build reports TS5101 for baseUrl; removing only baseUrl exposes TS5090 for non-relative paths targets. Removing baseUrl and making those targets explicitly relative restores the clean build, emitted-declaration consumption and executable result. Separate controls reject missing references, altered declarations and a failed rebuild whose stale JavaScript still runs.",
       "conditions": [
-        "The exact transition is TypeScript 5.9.2 to 6.0.3 using Node 24.18.0 and npm 11.16.0 with three linked npm workspaces: contracts, domain and app.",
+        "The exact transition is TypeScript 5.9.2 to 6.0.3 using Node 24.18.0 with three linked workspaces: contracts, domain and app. The retained replay covers npm 11.16.0 node_modules, pnpm 10.29.3 isolated node_modules and Yarn 4.12.0 Plug'n'Play with their frozen workspace locks. Native npm replay covers Linux, Windows and macOS; Yarn and pnpm workspace replay covers Linux and Windows.",
         "Each package uses composite project references, strict checking, declaration output, explicit rootDir/outDir, noEmitOnError and Node16 CommonJS emission.",
         "An inherited config declares baseUrl: '.' with non-relative paths targets such as packages/contracts/src/index.ts; those aliases match real workspace package names with main/types pointing to emitted dist files.",
-        "The evidence covers this npm package boundary and solution build. Yarn/pnpm workspaces, bundler aliases, ESM conversion and the recipient's full source graph need separate verification."
+        "The evidence covers these workspace package boundaries, emitted declarations and solution builds in the three qualified manager layouts. Bundler aliases, ESM conversion, additional third-party PnP type resolution and the recipient's full source graph require separate verification."
       ],
       "actions": [
         "Remove baseUrl from the owning inherited config and resolve each paths target relative to that config, adding './' where needed to preserve the original target location.",
@@ -70543,7 +70545,8 @@
         "Inspect the app's --listFilesOnly result: contracts and domain must contribute emitted .d.ts files, with their upstream .ts source files absent from the app compilation.",
         "Delete the app's project references and expect TS6059/TS6307; change the emitted domain return declaration to Promise<Receipt> and expect TS2739 without editing its source.",
         "Change the upstream tax constant from 750 to 1000 basis points, rebuild incrementally and assert the new declaration literal and runtime total of 2750 cents.",
-        "Introduce an invalid EUR currency and require TS2322 rejection even though unchanged stale JavaScript remains executable; then repeat the recipient's own clean build and behavioral acceptance."
+        "Introduce an invalid EUR currency and require TS2322 rejection even though unchanged stale JavaScript remains executable; then repeat the recipient's own clean build and behavioral acceptance.",
+        "Replay the clean and negative cases using the selected manager's frozen workspace lock and runtime loader. The Yarn runtime must use the generated PnP loader; do not substitute a parent node_modules tree."
       ],
       "negativeControls": [
         {
@@ -70578,8 +70581,8 @@
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-typescript-workspaces/check.cjs",
-        "fixtureSha256": "c0809fb7d156b41f9357a5dcc68162c909d2cc759d261e20d8aaed62a5dbc1ad",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-typescript-workspaces/check.cjs",
+        "fixtureSha256": "cfe8249372d09143be3c17f5fec55a79b42157f05a452f9f3adac56e90cf3fc3",
         "claim": {
           "package": "typescript",
           "from": "5.9.2",
@@ -70609,9 +70612,9 @@
       "summary": "In the exact React/DOM/Router cohort, upgrading the old application makes react-transition-group 4.4.5 fail on the removed findDOMNode API. Passing the same stable DOM ref to CSSTransition and its child restores two real browser enter/exit cycles, visible panel state and focus return. A separate Router repair is also required for the intended sibling route; each partial repair leaves the other failure observable.",
       "conditions": [
         "The coupled baseline is React 18.3.1, react-dom 18.3.1, react-router-dom 6.30.3 and react-transition-group 4.4.5; the target is React 19.3.0, react-dom 19.3.0, react-router-dom 7.18.4 and unchanged react-transition-group 4.4.5.",
-        "The fixture uses npm 11.16.0 on Node 24.18.0, esbuild 0.25.10 with the automatic JSX transform, Playwright 1.56.1 and Chromium Headless Shell 141.0.7390.37, revision 1194.",
-        "This is a BrowserRouter application with declarative routes, one unkeyed CSSTransition and local form state. Hydration, data loaders, keyed transition lists and other browser engines are outside the retained evidence.",
-        "Browser behavior is replayed at 1280x800 and an emulated 390x844 mobile viewport. The mobile case is Chromium viewport and touch emulation, not a physical-device result.",
+        "The fixture uses npm 11.16.0 on Node 24.18.0, esbuild 0.25.10 and Playwright 1.56.1. Qualified browser legs are Chromium Headless Shell 141.0.7390.37 revision 1194 on Linux and Windows, Firefox 142.0.1 revision 1495 on Linux, and WebKit 26.0 revision 2215 on macOS 15.",
+        "This is a BrowserRouter application with declarative routes, one unkeyed CSSTransition and local form state. Hydration, data loaders and keyed transition lists are outside the retained evidence. The macOS WebKit runner sets and reads back the application-scoped AppleKeyboardUIMode value 2 before keyboard replay.",
+        "All four browser/platform legs replay a 1280x800 desktop viewport. Only the two Chromium legs additionally replay an emulated 390x844 viewport with touch. The evidence does not establish physical-device or native Safari behavior.",
         "The baseline CSSTransition omits nodeRef, unmounts on exit and moves focus between its open and close buttons; a separate dashboard/* route contains a relative reports link."
       ],
       "actions": [
@@ -70621,11 +70624,11 @@
         "Replay the recipient's transitions, focus handling, route history and state retention with its supported browsers before accepting the coupled upgrade."
       ],
       "verification": [
-        "Replay old graph/old code, new graph/old code, each single repair and both repairs at desktop and emulated mobile sizes; assert the specified failure or behavior in every arm.",
+        "Replay old graph/old code, new graph/old code, each single repair and both repairs on every qualified desktop browser leg and on Chromium emulated mobile; assert the specified failure or behavior in every arm.",
         "Use the keyboard to type a draft, Tab to the opener, open with Space and close with Enter. Assert visibility and opacity 1 on the first enter; complete two enter/exit cycles with panel removal and focus returned to the opener after each exit.",
         "Check the nodeRef callback's first argument and that the ref points to the panel; verify the form value survives relative navigation, an absolute-link control, browser Back and transition cycles.",
         "Require both intended sibling navigation and transition success on the repaired cohort, no unexpected page errors, no external requests and no horizontal overflow.",
-        "Retain browser/tool versions, package and input hashes, emitted bundle hashes and screenshots; separately test recipient hydration, keyed lists and other browser engines when used."
+        "Retain browser/tool versions, package and input hashes, emitted bundle hashes and screenshots. Separately test recipient hydration, keyed lists, native Safari and physical devices when those outcomes are required."
       ],
       "negativeControls": [
         {
@@ -70645,8 +70648,8 @@
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-react-ui/check.cjs",
-        "fixtureSha256": "ba4a7f1a7f736f28cd65e35063f3996e4349afad990a10626ef2bcf164280a11",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-react-ui/check.cjs",
+        "fixtureSha256": "77b7553b8d21cae0d4cb325e00877ca53f6157c9bf2a5120f090e8329d8d3c1b",
         "claim": {
           "package": "react-dom",
           "from": "18.3.1",
@@ -70676,9 +70679,9 @@
       "summary": "With the retained coupled React/DOM/Router upgrade, a relative reports link rendered under /dashboard/* at /dashboard/team moves to /dashboard/team/reports and leaves the intended Reports page unopened. Splitting the parent and splat child and changing the link to ../reports restores the sibling URL, rendered page and browser Back behavior. The accompanying transition still needs its independent nodeRef repair.",
       "conditions": [
         "The coupled baseline is React 18.3.1, react-dom 18.3.1, react-router-dom 6.30.3 and react-transition-group 4.4.5; the target is React 19.3.0, react-dom 19.3.0, react-router-dom 7.18.4 and unchanged react-transition-group 4.4.5.",
-        "The fixture uses npm 11.16.0 on Node 24.18.0, esbuild 0.25.10 with the automatic JSX transform, Playwright 1.56.1 and Chromium Headless Shell 141.0.7390.37, revision 1194.",
-        "This is a BrowserRouter application with declarative routes, one unkeyed CSSTransition and local form state. Hydration, data loaders, keyed transition lists and other browser engines are outside the retained evidence.",
-        "Browser behavior is replayed at 1280x800 and an emulated 390x844 mobile viewport. The mobile case is Chromium viewport and touch emulation, not a physical-device result.",
+        "The fixture uses npm 11.16.0 on Node 24.18.0, esbuild 0.25.10 and Playwright 1.56.1. Qualified browser legs are Chromium Headless Shell 141.0.7390.37 revision 1194 on Linux and Windows, Firefox 142.0.1 revision 1495 on Linux, and WebKit 26.0 revision 2215 on macOS 15.",
+        "This is a BrowserRouter application with declarative routes, one unkeyed CSSTransition and local form state. Hydration, data loaders and keyed transition lists are outside the retained evidence. The macOS WebKit runner sets and reads back the application-scoped AppleKeyboardUIMode value 2 before keyboard replay.",
+        "All four browser/platform legs replay a 1280x800 desktop viewport. Only the two Chromium legs additionally replay an emulated 390x844 viewport with touch. The evidence does not establish physical-device or native Safari behavior.",
         "A multi-segment splat route /dashboard/* renders Link to='reports' from /dashboard/team with the intention of navigating to the sibling /dashboard/reports route; the baseline does not opt into the v7 relative-splat behavior."
       ],
       "actions": [
@@ -70690,9 +70693,9 @@
       "verification": [
         "At /dashboard/team, click the relative link and check both /dashboard/reports in browser history and the rendered Reports page; use Back and assert the original route and retained draft value.",
         "Run the absolute-link control in every arm, including the broken relative-route arms, so navigation availability alone cannot satisfy sibling-route acceptance.",
-        "Run all five old/new/partial/full repair arms at desktop and emulated mobile sizes. The new graph without the route repair must expose /dashboard/team/reports even if the transition is repaired.",
+        "Run all five old/new/partial/full repair arms on every qualified desktop browser leg and on Chromium emulated mobile. The new graph without the route repair must expose /dashboard/team/reports even if the transition is repaired.",
         "Require both fixes to preserve keyboard entry, two transition cycles, focus return, form state and the intended sibling route without unexpected page errors or external requests.",
-        "Run the recipient's actual route, index, data-loader and hydration cases where present; the retained declarative Chromium application does not establish those broader outcomes."
+        "Run the recipient's actual route, index, data-loader and hydration cases where present; the retained declarative browser application does not establish those broader outcomes."
       ],
       "negativeControls": [
         {
@@ -70712,8 +70715,8 @@
         }
       ],
       "evidence": {
-        "source": "https://github.com/levencode-labs/deploom-npm/blob/d90fd3f01dbf84778222b7e3ba1c11f22e89b2dc/fixtures/stageb-react-ui/check.cjs",
-        "fixtureSha256": "ba4a7f1a7f736f28cd65e35063f3996e4349afad990a10626ef2bcf164280a11",
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/2cad91f2506a76c27555b8e4b65bd359be1c1f97/fixtures/stageb-react-ui/check.cjs",
+        "fixtureSha256": "77b7553b8d21cae0d4cb325e00877ca53f6157c9bf2a5120f090e8329d8d3c1b",
         "claim": {
           "package": "react-router-dom",
           "from": "6.30.3",
@@ -70819,6 +70822,449 @@
           "package": "@nestjs/core",
           "from": "10.4.20",
           "to": "11.0.0",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-testing-library16-explicit-dom-peer",
+      "kind": "breaking-change",
+      "package": "@testing-library/react",
+      "fromMajor": 15,
+      "toMajor": 16,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "15.0.7",
+          "to": "16.3.3"
+        }
+      ],
+      "title": "Keep DOM Testing Library explicit when omitting peers",
+      "summary": "The exact React Testing Library 15.0.7 counter renders, accepts a click and cleans up when all arms use npm peer omission. On 16.3.3, the same policy omits the newly external DOM peer and the consumer cannot load. Declaring DOM 10.4.1 restores the rendered queries and interaction.",
+      "conditions": [
+        "The test workspace uses React Testing Library 15.0.7 and React/React DOM 18.3.1.",
+        "The target is 16.3.3 and the workspace omits peer installation or requires explicit peer declarations. Modern npm with automatic peer installation is a separate case."
+      ],
+      "actions": [
+        "Declare @testing-library/dom 10.4.1 in the owning test workspace alongside the tested target and keep the React cohort aligned.",
+        "Update the lock with the receiving package manager and its actual peer policy; do not copy this fixture lock into a different project."
+      ],
+      "verification": [
+        "Run the receiving component render, role query, click, state update and cleanup checks.",
+        "Check that missing buttons and obsolete labels remain rejected, and compare the same peer installation policy in the baseline and target."
+      ],
+      "negativeControls": [
+        {
+          "name": "testing-library-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "missing-DOM-peer"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "@testing-library/react",
+          "from": "15.0.7",
+          "to": "16.3.3",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-vite-react6-explicit-babel-transform",
+      "kind": "breaking-change",
+      "package": "@vitejs/plugin-react",
+      "fromMajor": 5,
+      "toMajor": 6,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "5.1.2",
+          "to": "6.0.1"
+        }
+      ],
+      "title": "Move a Vite React Babel customization to an explicit plug-in",
+      "summary": "The fixed Vite 7.3.1 / React plug-in 5.1.2 consumer transforms a visible React label in both development and production. Updating to Vite 8.3.4 / plug-in 6.0.1 with the old inline Babel option loses that transform. The pinned Rolldown Babel integration restores both results and click behavior.",
+      "conditions": [
+        "The consumer relies on a custom Babel transform configured through the Vite React plug-in Babel option.",
+        "The tested target cohort is Vite 8.3.4, @vitejs/plugin-react 6.0.1, @rolldown/plugin-babel 0.1.7, @babel/core 7.29.0 and React/React DOM 18.3.1."
+      ],
+      "actions": [
+        "Move the custom Babel plugins into an explicit @rolldown/plugin-babel instance and keep the React plug-in for React transforms.",
+        "Keep the transform include/exclude rules aligned with the actual JSX entry files and preserve compatible Vite and Babel peers."
+      ],
+      "verification": [
+        "Verify actual transformed application output and interaction using both the development server and a production build.",
+        "Exclude the consumer from Babel as a negative control; a build exit code alone must not count as a successful transformation."
+      ],
+      "negativeControls": [
+        {
+          "name": "vite-react-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "Babel-filter-excluding-consumer-loses-transform-in-dev-and-build"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "@vitejs/plugin-react",
+          "from": "5.1.2",
+          "to": "6.0.1",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-vue3-create-app-consumer",
+      "kind": "breaking-change",
+      "package": "vue",
+      "fromMajor": 2,
+      "toMajor": 3,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "2.7.16",
+          "to": "3.5.45"
+        }
+      ],
+      "title": "Migrate the Vue constructor and render event contract",
+      "summary": "A browser counter on Vue 2.7.16 uses the Vue constructor, render-function event map and instance disposal. The exact Vue 3.5.45 target rejects the constructor. createApp, Vue 3 event props and unmount restore the visible state update and disposal.",
+      "conditions": [
+        "The consumer creates a root through new Vue and uses Vue 2 render-function event maps.",
+        "The tested target is Vue 3.5.45; companion router, store and component libraries require separate receiving-project checks."
+      ],
+      "actions": [
+        "Create and mount the root with createApp; update render-function event props to the Vue 3 form.",
+        "Retain the application handle and call unmount when disposing the root."
+      ],
+      "verification": [
+        "Run a real browser check that mounts the consumer, clicks its button, observes updated state and removes the app.",
+        "A handler that does not mutate state must leave the count unchanged; a successful mount alone is insufficient."
+      ],
+      "negativeControls": [
+        {
+          "name": "vue-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "missing-event-mutation-does-not-increment"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "vue",
+          "from": "2.7.16",
+          "to": "3.5.45",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-angular22-create-ng-module-consumer",
+      "kind": "breaking-change",
+      "package": "@angular/core",
+      "fromMajor": 21,
+      "toMajor": 22,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "21.2.17",
+          "to": "22.2.3"
+        }
+      ],
+      "title": "Replace createNgModuleRef in a qualified Angular 22 toolchain",
+      "summary": "The Angular 21.2.17 / CLI 21.2.24 / TypeScript 5.9.3 fixture builds with AOT and uses a dynamically created NgModule provider in a browser component. Core 22.2.3 / CLI 22.2.4 / TypeScript 6.0.3 rejects the removed createNgModuleRef export. createNgModule restores the provider result and click interaction.",
+      "conditions": [
+        "The application calls createNgModuleRef to construct an NgModule and obtain its configured providers.",
+        "The exact target cohort aligns Angular core/compiler/compiler-cli/platform-browser/common 22.2.3, CLI/build 22.2.4, TypeScript 6.0.3, RxJS 7.8.2 and tslib 2.8.1 on Node 24.18.0."
+      ],
+      "actions": [
+        "Replace createNgModuleRef with createNgModule while preserving the NgModule class and parent injector.",
+        "Align the Angular framework and build/compiler peers before running the production build."
+      ],
+      "verification": [
+        "Run the real Angular CLI AOT production build and a browser interaction that checks the injected provider and visible state update.",
+        "Keep an intentionally wrong provider value as a negative control; successful compilation does not prove the configured provider behavior."
+      ],
+      "negativeControls": [
+        {
+          "name": "angular-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "wrong-provider-builds-but-changes-visible-result"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "@angular/core",
+          "from": "21.2.17",
+          "to": "22.2.3",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-react-i18next17-generated-resource-key",
+      "kind": "breaking-change",
+      "package": "react-i18next",
+      "fromMajor": 16,
+      "toMajor": 17,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "16.5.8",
+          "to": "17.0.13"
+        }
+      ],
+      "title": "Update generated Trans resource keys for kept HTML tags",
+      "summary": "With i18next 26.7.2 held fixed, the react-i18next 16.5.8 consumer resolves a generated indexed Trans key to German. The 17.0.13 target generates a kept strong-tag key and the unchanged resource falls back to English. Updating the resource key restores translated interpolation and markup.",
+      "conditions": [
+        "Trans has no explicit i18nKey and a kept basic HTML tag contains an interpolated value.",
+        "Existing locale resources use the old generated indexed-tag key. The tested cohort holds i18next 26.7.2 and React/React DOM 18.3.1 fixed."
+      ],
+      "actions": [
+        "Regenerate or update the affected resource keys to match the target generated tag format, or adopt an explicit stable key for the receiving component.",
+        "Preserve the interpolation variable and intended HTML element while updating each relevant locale."
+      ],
+      "verification": [
+        "Render the component against real initialized locale resources and assert translated text, the interpolated value and preserved strong element.",
+        "Keep the old-key and missing-resource controls: both must remain distinguishable from a successful translation."
+      ],
+      "negativeControls": [
+        {
+          "name": "i18next-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "missing-resource-falls-back"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "react-i18next",
+          "from": "16.5.8",
+          "to": "17.0.13",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-webpack5-browser-path-and-asset",
+      "kind": "breaking-change",
+      "package": "webpack",
+      "fromMajor": 4,
+      "toMajor": 5,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "4.38.0",
+          "to": "5.106.2"
+        }
+      ],
+      "title": "Provide the browser path behavior explicitly on webpack 5",
+      "summary": "The webpack 4.38.0 consumer bundles a Node path call and a file-loader asset. The exact 5.106.2 target fails without the formerly automatic path polyfill. An explicit path-browserify fallback restores the visible path result and fetched asset bytes. A false fallback builds but fails in the browser.",
+      "conditions": [
+        "Browser application code depends on Node path behavior that webpack 4 previously provided automatically.",
+        "The tested fixture holds file-loader 6.2.0 and uses path-browserify 1.0.1 on webpack 5.106.2. The old 4.38.0 replay uses the same legacy OpenSSL test-process flag in both arms."
+      ],
+      "actions": [
+        "Provide an explicit compatible browser implementation through resolve.fallback for the required Node module, or remove that Node dependency from browser code.",
+        "Preserve the asset loader configuration and check actual emitted asset requests; setting a required module fallback to false does not implement its API."
+      ],
+      "verification": [
+        "Build from clean outputs, execute the browser path call and fetch the emitted file-loader asset to compare its bytes.",
+        "Keep the false-fallback control: it must fail at runtime even when compilation succeeds. Do not copy the baseline OpenSSL replay flag into production as a migration fix."
+      ],
+      "negativeControls": [
+        {
+          "name": "webpack-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "false-fallback-builds-but-runtime-fails"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "webpack",
+          "from": "4.38.0",
+          "to": "5.106.2",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-babel8-transform-and-execute-consumer",
+      "kind": "breaking-change",
+      "package": "@babel/core",
+      "fromMajor": 7,
+      "toMajor": 8,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "7.0.0",
+          "to": "8.0.0"
+        }
+      ],
+      "title": "Verify Babel 8 loader and actual consumer transformations",
+      "summary": "The exact Babel 7.0.0 fixture loads through CommonJS, transforms arrows/modules and a consumer string literal, and executes the emitted result. With synchronous ESM require disabled in both arms, Babel 8.0.0 rejects the old loader. Dynamic ESM import restores the pinned transforms; omitted transforms are independently rejected.",
+      "conditions": [
+        "The consumer uses a CommonJS loader in a runtime that does not support synchronous ESM require; the fixture represents that condition with --no-require-module in both arms.",
+        "The target coordinates Babel core and the tested arrow/module transform plugins at 8.0.0. The output contract requires transformed arrows and the custom consumer label."
+      ],
+      "actions": [
+        "Load the ESM Babel entry with import() or an appropriate ESM module and align the transform plugin versions.",
+        "Preserve the actual consumer plugin pipeline and check emitted behavior rather than treating a successful import as transformation evidence."
+      ],
+      "verification": [
+        "Assert the required emitted syntax and execute the generated module to check its numeric result and transformed label.",
+        "Omit the arrow transform and the consumer transform separately; each must violate its corresponding output contract."
+      ],
+      "negativeControls": [
+        {
+          "name": "babel-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "missing-consumer-transform"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "@babel/core",
+          "from": "7.0.0",
+          "to": "8.0.0",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-jest-dom6-real-dom-matchers",
+      "kind": "breaking-change",
+      "package": "@testing-library/jest-dom",
+      "fromMajor": 5,
+      "toMajor": 6,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "5.17.0",
+          "to": "6.1.5"
+        }
+      ],
+      "title": "Verify the jest-dom 6 setup using real DOM matchers",
+      "summary": "The jest-dom 5.17.0 setup subpath registers matchers in a real Jest 29.7.0/jsdom run. On 6.1.5 the removed subpath fails; loading the package root restores document membership, text, accessible-name and removal assertions. An intentionally wrong DOM label fails the real test runner.",
+      "conditions": [
+        "The Jest setup file imports @testing-library/jest-dom/extend-expect.",
+        "The qualified target is jest-dom 6.1.5 with Jest and jest-environment-jsdom 29.7.0; different runners and matcher type configurations require their own checks."
+      ],
+      "actions": [
+        "Replace the removed extend-expect setup subpath with the package root in the appropriate Jest setupFilesAfterEnv entry.",
+        "Preserve the receiving DOM environment and existing matcher assertions."
+      ],
+      "verification": [
+        "Run the actual test runner and assert document membership, visible text, accessible name, missing nodes and removal.",
+        "Poison visible text while retaining the setup; the runner must fail its matcher assertion."
+      ],
+      "negativeControls": [
+        {
+          "name": "jest-dom-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "wrong-DOM-content-fails-real-Jest"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "@testing-library/jest-dom",
+          "from": "5.17.0",
+          "to": "6.1.5",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "precodex-typescript7-runtime-alias-consumers",
+      "kind": "breaking-change",
+      "package": "typescript",
+      "fromMajor": 6,
+      "toMajor": 7,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "6.0.2",
+          "to": "7.0.2"
+        }
+      ],
+      "title": "Preserve Node and browser alias resolution after baseUrl removal",
+      "summary": "TypeScript 6.0.2 builds and executes a Node and browser consumer with the retained alias configuration. The 7.0.2 target rejects baseUrl; explicit paths restore clean emission. Separate Node imports and bundler alias mappings remain necessary. Negative controls reject missing runtime mappings and stale JavaScript after a failed build.",
+      "conditions": [
+        "The project uses the removed baseUrl option with a bare or package-import alias; this exact fixture uses #app/config.",
+        "Node execution uses an imports mapping and the browser build uses esbuild 0.25.10 with the TypeScript alias configuration. TypeScript paths do not rewrite emitted module specifiers."
+      ],
+      "actions": [
+        "Replace baseUrl-dependent paths with explicit relative path targets while preserving the appropriate module and moduleResolution settings.",
+        "Keep the Node package imports mapping and the bundler alias resolution aligned with the emitted and bundled files.",
+        "Clear or invalidate stale outputs and require a successful build before executing generated JavaScript."
+      ],
+      "verification": [
+        "Compile with the exact compiler, execute newly emitted Node JavaScript, and inspect the production browser result.",
+        "Check missing Node mapping and missing bundler mapping independently even when typechecking passes.",
+        "Seed old output, introduce a real type error, and verify that failed compilation cannot produce an accepted stale execution."
+      ],
+      "negativeControls": [
+        {
+          "name": "typescript-independent-control",
+          "expected": "reject",
+          "fixtureAssertion": "failed-typecheck-cannot-reuse-stale-output"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/a8da8a6a9305329b1086d8de3eb5354e1f8c72a4/fixtures/precodex-major-contracts/check.cjs",
+        "fixtureSha256": "5a0044c954a4b309125179e5eb86c51acb7dfe578138838e36217b8b3701c61d",
+        "claim": {
+          "package": "typescript",
+          "from": "6.0.2",
+          "to": "7.0.2",
           "check": "test",
           "outcome": "passed"
         }

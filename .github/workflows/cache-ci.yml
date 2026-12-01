@@ -24,6 +24,8 @@ jobs:
         run: python -m unittest discover -s ci -p test_installed_release_guard.py -v
       - name: Keep data-reader admission separate from published runtime authority
         run: python -m unittest discover -s ci -p test_installed_knowledge_candidate.py -v
+      - name: Verify native knowledge report tamper controls
+        run: python -m unittest discover -s ci -p test_precodex_knowledge_receipts.py -v
       - name: Verify current and historical trust anchors using real Git history
         run: python -m unittest discover -s ci -p test_knowledge_trust.py -v
       - run: node fixtures/react-renderers/check.cjs
@@ -67,6 +69,7 @@ jobs:
           PYTHONPATH: build/consumer-v2/src:cache
         run: |
           python -m unittest discover -s cache -v
+          python -m unittest discover -s ci -p test_knowledge_query_cohorts.py -v
           python ci/test_knowledge_editions.py --legacy-consumer build/consumer-legacy
           python cache/coverage_map.py --check
           python cache/major_priorities.py --check
