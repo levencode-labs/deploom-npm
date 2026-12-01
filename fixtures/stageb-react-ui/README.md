@@ -1,4 +1,4 @@
-# Coupled React, React DOM and Router migration in Chromium
+# Coupled React, React DOM and Router browser migration
 
 This fixture moves one small report application from React/React DOM `18.3.1`
 and `react-router-dom` `6.30.3` to React/React DOM `19.3.0` and Router `7.18.4`.
@@ -12,7 +12,9 @@ sibling link to `../reports`. The other application code stays identical.
 
 ## Observable behavior and negative controls
 
-Every row runs at `1280×800` and at an emulated mobile `390×844` viewport:
+Chromium runs every row at `1280×800` and at an emulated mobile `390×844`
+viewport. The expanded environment matrix also requires desktop-only Firefox
+and macOS WebKit executions of the same rows:
 
 | Arm | Enter/exit behavior | Relative navigation |
 | --- | --- | --- |
@@ -22,7 +24,7 @@ Every row runs at `1280×800` and at an emulated mobile `390×844` viewport:
 | New graph, only route fixed | Still fails on `findDOMNode` | Opens the intended sibling route |
 | New graph, both fixes | Completes both cycles | Opens the intended sibling route |
 
-The assertions exercise actual bundled JavaScript in Chromium Headless Shell.
+The assertions exercise actual bundled JavaScript in the selected pinned browser.
 They check the report page after clicking the relative link and returning with
 browser history. An absolute link is a separate working control in every arm.
 The test waits for both the address bar and the rendered route: Router 7 can
@@ -62,7 +64,8 @@ Linux CI images without the browser's OS libraries can use Playwright's
 `install --with-deps chromium` command. The browser replay itself only permits
 the fixture's loopback origin; external page requests fail the check.
 
-The JSON result is written only after all ten matrix cases pass. It records
+The passing JSON result is written only after all required cases for that
+browser pass. It records
 actual Node/platform/architecture, installed package versions, browser version
 and executable SHA-256, executable source and lockfile digests, emitted bundle
 digests, each arm's observations, and screenshot digests. The source inputs
@@ -71,14 +74,30 @@ the publisher's separate Git manifest retains the entire fixture directory.
 Outputs belong under `build/` or the CI artifact directory and never update
 the committed `evidence.json` during replay.
 
+For the expanded macOS WebKit leg, the disposable CI runner sets
+`defaults write org.webkit.Playwright AppleKeyboardUIMode -int 2`. The fixture
+reads this application-specific preference before launch and records its actual
+value as `keyboardNavigation`; the receipt verifier requires that binding.
+Ordinary Tab must still reach the button. The fixture does not change this
+preference on a developer's machine. See the [expanded matrix](../../qualification/stage-b-expanded.md)
+for the exact browser/platform pairs and the native qualification requirement.
+
+An early execution failure writes a separate failed result to the same output
+path before propagating the error. It retains the failing stage, variant,
+viewport, browser version and recognised public active-element identifiers.
+Unavailable observations stay unavailable. The report excludes arbitrary DOM
+text and stores a digest of the exception message; it is diagnostic evidence
+and cannot be accepted as a passing qualification.
+
 ## Scope
 
 Both migration claims have `fixture-behavior` evidence. This is a synthetic
 application with npm, a declarative router, no data loaders, no hydration and
 no keyed transition list. It is not acceptance of a recipient project. Mobile
-means Chromium viewport/touch emulation, not a physical device. Firefox,
-WebKit, reduced-motion policy and other package-manager layouts need their own
-evidence. Archive and recipient-project statuses remain `UNKNOWN`.
+means Chromium viewport/touch emulation, not a physical device. Firefox and
+WebKit require their own passing native matrix receipts; WebKit is not a native
+Safari qualification. Reduced-motion policy and other package-manager layouts
+need their own evidence. Archive and recipient-project statuses remain `UNKNOWN`.
 
 The earlier isolated cases are `fixtures/react-dom19-transition-ref` and
 `fixtures/react-router7-relative-splat`. This fixture adds coupled package

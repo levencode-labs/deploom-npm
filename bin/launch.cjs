@@ -141,7 +141,10 @@ async function launch(profile) {
     fs.mkdirSync(leases, { recursive: true });
     const starting = path.join(leases, 'starting-' + crypto.randomUUID());
     fs.writeFileSync(starting, '', { flag: 'wx' });
-    const child = spawn(pythonBin(runtime), ['-I', '-B', '-m', 'deploom_mcp'], {
+    const arguments_ = process.platform === 'win32'
+      ? ['-I', '-B', path.join(profile, 'windows-runtime-guard.py'), String(process.pid)]
+      : ['-I', '-B', '-m', 'deploom_mcp'];
+    const child = spawn(pythonBin(runtime), arguments_, {
       stdio: 'inherit', windowsHide: true, env,
     });
     let lease = starting;

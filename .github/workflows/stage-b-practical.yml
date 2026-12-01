@@ -1,10 +1,10 @@
 name: Stage B practical migrations
 on:
   pull_request:
-    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', '.github/workflows/stage-b-practical.yml', '.gitattributes']
+    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', 'ci/test_stage_b_ui_diagnostics.cjs', '.github/workflows/stage-b-practical.yml', '.gitattributes']
   push:
     branches: [main]
-    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', '.github/workflows/stage-b-practical.yml', '.gitattributes']
+    paths: ['fixtures/stageb-*/**', 'ci/stage_b_receipts.py', 'ci/test_stage_b_receipts.py', 'ci/stage_b_expanded_receipts.py', 'ci/test_stage_b_expanded_receipts.py', 'ci/test_stage_b_ui_diagnostics.cjs', '.github/workflows/stage-b-practical.yml', '.gitattributes']
 permissions:
   contents: read
 env:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04, windows-2025-vs2026, macos-15]
         manager: [npm, yarn, pnpm]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -38,7 +38,7 @@ jobs:
       - name: Check behavior and resolution isolation
         run: node fixtures/stageb-package-managers/check.cjs --manager ${{ matrix.manager }} --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
-        run: python ci/stage_b_receipts.py capture --suite package-managers --runner ${{ matrix.os }} --manager ${{ matrix.manager }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
+        run: python ci/stage_b_expanded_receipts.py capture --suite package-managers --runner ${{ matrix.os }} --manager ${{ matrix.manager }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
@@ -47,13 +47,17 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   workspaces:
-    name: TypeScript workspaces (${{ matrix.os }})
+    name: TypeScript workspaces (${{ matrix.os }}, ${{ matrix.manager }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04, windows-2025-vs2026]
+        manager: [npm, pnpm, yarn]
+        include:
+          - os: macos-15
+            manager: npm
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -66,27 +70,37 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13.9'
+      - name: Install exact package manager tools
+        run: npm ci --prefix fixtures/stageb-typescript-workspaces/tools --ignore-scripts --no-audit --no-fund --engine-strict
       - name: Install exact compiler toolchains
         run: npm ci --prefix fixtures/stageb-typescript-workspaces --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
       - name: Verify clean builds, declarations, runtime and negative controls
-        run: node fixtures/stageb-typescript-workspaces/check.cjs --output build/stage-b/execution.json
+        run: node fixtures/stageb-typescript-workspaces/check.cjs --manager ${{ matrix.manager }} --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
-        run: python ci/stage_b_receipts.py capture --suite typescript-workspaces --runner ${{ matrix.os }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
+        run: python ci/stage_b_expanded_receipts.py capture --suite typescript-workspaces --runner ${{ matrix.os }} --manager ${{ matrix.manager }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: stageb-workspaces-${{ matrix.os }}
+          name: stageb-workspaces-${{ matrix.os }}-${{ matrix.manager }}
           path: build/stage-b/
           if-no-files-found: warn
           retention-days: 90
   ui:
-    name: Coupled React browser migration (${{ matrix.os }})
+    name: Coupled React browser migration (${{ matrix.os }}, ${{ matrix.browser }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        include:
+          - os: ubuntu-22.04
+            browser: chromium
+          - os: windows-2025-vs2026
+            browser: chromium
+          - os: ubuntu-22.04
+            browser: firefox
+          - os: macos-15
+            browser: webkit
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/fixtures/stageb-react-ui/.browser-cache
     steps:
@@ -107,25 +121,32 @@ jobs:
         run: npm ci --prefix fixtures/stageb-react-ui/before --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
       - name: Install the target dependency cohort
         run: npm ci --prefix fixtures/stageb-react-ui/after --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
-      - name: Install the pinned Chromium revision on Linux
+      - name: Install the pinned browser revision on Linux
         if: runner.os == 'Linux'
-        run: node fixtures/stageb-react-ui/node_modules/playwright/cli.js install --with-deps chromium
-      - name: Install the pinned Chromium revision on Windows
-        if: runner.os == 'Windows'
-        run: node fixtures/stageb-react-ui/node_modules/playwright/cli.js install chromium
+        run: node fixtures/stageb-react-ui/node_modules/playwright/cli.js install --with-deps ${{ matrix.browser }}
+      - name: Install the pinned browser revision on Windows or macOS
+        if: runner.os != 'Linux'
+        run: node fixtures/stageb-react-ui/node_modules/playwright/cli.js install ${{ matrix.browser }}
+      - name: Select and read back WebKit keyboard navigation on the disposable macOS runner
+        if: runner.os == 'macOS'
+        run: |
+          /usr/bin/defaults write org.webkit.Playwright AppleKeyboardUIMode -int 2
+          test "$(/usr/bin/defaults read org.webkit.Playwright AppleKeyboardUIMode)" = 2
+      - name: Check profile refusal and bounded failure diagnostics
+        run: node --test ci/test_stage_b_ui_diagnostics.cjs
       - name: Replay baseline, unfixed, partial fixes and final UI
-        run: node fixtures/stageb-react-ui/check.cjs --output build/stage-b/execution.json
+        run: node fixtures/stageb-react-ui/check.cjs --browser ${{ matrix.browser }} --output build/stage-b/execution.json
       - name: Bind execution to the checked-out source and inputs
-        run: python ci/stage_b_receipts.py capture --suite react-ui --runner ${{ matrix.os }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
+        run: python ci/stage_b_expanded_receipts.py capture --suite react-ui --runner ${{ matrix.os }} --browser ${{ matrix.browser }} --report build/stage-b/execution.json --output build/stage-b/receipt.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: stageb-ui-${{ matrix.os }}
+          name: stageb-ui-${{ matrix.os }}-${{ matrix.browser }}
           path: build/stage-b/
           if-no-files-found: warn
           retention-days: 90
   evidence:
-    name: Verify all ten source-bound evidence legs
+    name: Verify all twenty source-bound evidence legs
     if: always()
     needs: [managers, workspaces, ui]
     runs-on: ubuntu-22.04
@@ -148,13 +169,13 @@ jobs:
         with:
           python-version: '3.13.9'
       - name: Verify the tamper and incomplete-matrix controls
-        run: python -m unittest discover -s ci -p test_stage_b_receipts.py -v
+        run: python -m unittest discover -s ci -p "test_stage_b*receipts.py" -v
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: stageb-*
           path: build/stage-b-artifacts
       - name: Verify every original report and retained input
-        run: python ci/stage_b_receipts.py verify build/stage-b-artifacts --commit "$STAGE_B_SOURCE" --run-id "$GITHUB_RUN_ID" --output build/stage-b-acceptance.json
+        run: python ci/stage_b_expanded_receipts.py verify build/stage-b-artifacts --commit "$STAGE_B_SOURCE" --run-id "$GITHUB_RUN_ID" --output build/stage-b-acceptance.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: stageb-acceptance

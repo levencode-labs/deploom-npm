@@ -1,0 +1,37 @@
+name: Native Windows launcher ownership
+on:
+  pull_request:
+    paths: ['bin/launch.cjs', 'bin/deploom.cjs', 'bin/windows-runtime-guard.py', 'ci/verify-launcher-windows.cjs', 'ci/prepare-launcher-test-runtime.py', 'ci/assemble.py', 'ci/fetch_inputs.py', 'ci/windows-x64.lock.json', '.github/workflows/windows-launcher-ownership.yml']
+  push:
+    branches: [main]
+    paths: ['bin/launch.cjs', 'bin/deploom.cjs', 'bin/windows-runtime-guard.py', 'ci/verify-launcher-windows.cjs', 'ci/prepare-launcher-test-runtime.py', 'ci/assemble.py', 'ci/fetch_inputs.py', 'ci/windows-x64.lock.json', '.github/workflows/windows-launcher-ownership.yml']
+permissions:
+  contents: read
+jobs:
+  ownership:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13.9'
+      - name: Fetch and verify the exact embedded interpreter
+        run: python ci/prepare-launcher-test-runtime.py build/launcher-test-runtime
+      - name: Reproduce legacy orphans and verify kernel ownership
+        run: node ci/verify-launcher-windows.cjs build/launcher-test-runtime build/windows-launcher-ownership.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: native-windows-launcher-ownership
+          path: build/windows-launcher-ownership.json
+          if-no-files-found: warn
+          retention-days: 90

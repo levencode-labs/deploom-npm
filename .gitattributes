@@ -1,2 +1,6 @@
 # Keep the exact retained fixture bytes on both qualification platforms.
 fixtures/stageb-*/** text=auto eol=lf
+# The expanded native receipt also binds its verifier and workflow bytes.
+ci/stage_b*receipts.py text eol=lf
+.github/workflows/stage-b-practical.yml text eol=lf
+.gitattributes text eol=lf
