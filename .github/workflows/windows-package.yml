@@ -122,6 +122,15 @@ jobs:
           Pop-Location
           $tarball = (Get-ChildItem build/*.tgz).FullName
           python -B ci/check_archive.py build/package $tarball
+      - name: Qualify launcher ownership across abrupt and normal Windows exits
+        run: node ci/verify-launcher-windows.cjs build/package/runtime build/windows-launcher-ownership.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: windows-launcher-ownership
+          path: build/windows-launcher-ownership.json
+          if-no-files-found: warn
+          retention-days: 90
       - name: Install offline in a clean Windows Server Core container
         run: ./ci/test-clean-windows.ps1 -Tarball (Get-ChildItem build/*.tgz).FullName
       - name: Install supported clients for the smoke test
@@ -140,6 +149,13 @@ jobs:
       - name: Verify anonymous public cache from two installed profiles
         run: |
           & ./build/smoke/install/node_modules/@levencode/deploom/runtime/python.exe -I -B ci/probe_public_cache.py build/live-cache
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: windows-public-cache-diagnostics
+          path: build/live-cache-receipt.json
+          if-no-files-found: warn
+          retention-days: 90
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         if: inputs.release
         with:
