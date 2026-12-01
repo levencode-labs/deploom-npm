@@ -506,24 +506,32 @@ def container_config(model, effort, runtime=None):
     return text
 
 
-def runtime_readiness(docker, root, runtime):
+def runtime_readiness(docker, root, runtime, *, diagnostic=None):
     request = {'binding': runtime['runtimeBinding'], 'pythonExecutable': runtime['pythonExecutable'],
                'helperExecutable': runtime['helperExecutable'], 'transitions': [
         {'package': task['package'], 'from_version': task['from'], 'to_version': task['to'], 'package_manager': 'npm'}
         for task in trials.MANIFEST['tasks']]}
-    row, stdout, _ = docker.execute([runtime['pythonExecutable'], '/readiness.py'],
-                                    mounts=[(root, '/deploom', True), (HERE / 'runtime_readiness.py', '/readiness.py', True)],
-                                    environment=mcp_environment(runtime), inputs=canonical(request), timeout=60)
+    row, stdout, stderr = docker.execute([runtime['pythonExecutable'], '-I', '-B', '/readiness.py'],
+                                         mounts=[(root, '/deploom', True), (HERE / 'runtime_readiness.py', '/readiness.py', True)],
+                                         environment=mcp_environment(runtime), inputs=canonical(request), timeout=60)
     if row['exitCode'] != 0 or row.get('refusal') or row['cleanup']['status'] != 'PASS':
+        if diagnostic is not None:
+            # This probe mounts only the public sealed artifacts.
+            write_new(diagnostic, {'status': 'FAIL', 'phase': 'installed-reader', 'modelCalls': 0,
+                                   'container': row, 'stderr': stderr[-4096:].decode('utf-8', 'replace')})
         raise ValueError('Installed offline MCP runtime readiness failed')
     result = json.loads(stdout)
     if (result.get('status') != 'PASS_INSTALLED_OFFLINE_MCP' or result.get('modelCalls') != 0
             or result.get('indexSha256') != runtime['runtimeBinding']['knowledgeIndexSha256']
+            or result.get('runtimeReadonly') is not True
             or result.get('queriesFound') != len(request['transitions'])):
         raise ValueError('Offline readiness receipt does not bind the registered index and queries')
-    helper, _, _ = docker.execute([runtime['helperExecutable'], '--help'], mounts=[(root, '/deploom', True)],
-                                  environment=mcp_environment(runtime), timeout=30)
+    helper, _, stderr = docker.execute([runtime['helperExecutable'], '--help'], mounts=[(root, '/deploom', True)],
+                                       environment=mcp_environment(runtime), timeout=30)
     if helper['exitCode'] or helper.get('refusal'):
+        if diagnostic is not None:
+            write_new(diagnostic, {'status': 'FAIL', 'phase': 'workspace-helper', 'modelCalls': 0,
+                                   'container': helper, 'stderr': stderr[-4096:].decode('utf-8', 'replace')})
         raise ValueError('Installed Skill workspace helper is not runnable')
     discovery = skill_discovery(docker, root / runtime['skillDirectory'])
     return {**result, 'container': row, 'helper': helper, 'skillDiscovery': discovery}
@@ -828,7 +836,7 @@ def main():
         docker = Docker(config)
         result = {'schema': 1, 'status': 'PASS_RUNTIME_NO_MODEL', 'modelCalls': 0,
                   'image': docker.inspect_image(False), 'toolchain': docker.toolchain(),
-                  'runtime': runtime_readiness(docker, root, runtime)}
+                  'runtime': runtime_readiness(docker, root, runtime, diagnostic=args.out.with_suffix('.diagnostics.json'))}
         write_new(args.out, result)
     elif args.command == 'register':
         result = registration(args.ledger, args.config, synthetic=args.synthetic)

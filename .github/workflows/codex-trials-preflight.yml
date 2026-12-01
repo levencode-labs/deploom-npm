@@ -132,6 +132,7 @@ jobs:
             build/codex-runtime-inputs/input-binding.json
             build/codex-installed-runtime/stage/evidence/*.json
             build/codex-installed-runtime/runtime-readiness.json
+            build/codex-installed-runtime/runtime-readiness.diagnostics.json
             build/codex-installed-runtime/qualification.json
           if-no-files-found: warn
           retention-days: 90

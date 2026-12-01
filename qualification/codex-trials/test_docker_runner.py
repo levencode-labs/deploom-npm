@@ -333,6 +333,24 @@ class DockerRunnerTests(unittest.TestCase):
         self.assertTrue(all(call.kwargs['native_sandbox'] for call in docker.execute.call_args_list))
         self.assertTrue(all('--proc' not in call.args[0] for call in docker.execute.call_args_list))
 
+    def test_installed_reader_retains_bounded_failure_without_readiness_pass(self):
+        runtime = {'runtimeBinding': self.binding, 'pythonExecutable': '/deploom/runtime/bin/python3.13',
+                   'helperExecutable': '/deploom/runtime/bin/deploom-workspace',
+                   'recordsDirectory': 'knowledge/records', 'osvDirectory': 'knowledge/osv'}
+        docker = mock.Mock()
+        hint = b'public probe failed during interpreter startup'
+        row = {'exitCode': 1, 'cleanup': {'status': 'PASS'}, 'network': 'none'}
+        docker.execute.return_value = row, b'', 5000 * b'x' + hint
+        receipt = self.root / 'readiness.diagnostics.json'
+        with self.assertRaisesRegex(ValueError, 'Installed offline'):
+            runner.runtime_readiness(docker, self.runtime, runtime, diagnostic=receipt)
+        observed = runner.read_json(receipt)
+        self.assertEqual(observed['status'], 'FAIL')
+        self.assertEqual(observed['container'], row)
+        self.assertTrue(observed['stderr'].endswith(hint.decode()))
+        self.assertEqual(len(observed['stderr']), 4096)
+        self.assertEqual(docker.execute.call_args.args[0][1:3], ['-I', '-B'])
+
     def test_execution_preserves_order_and_rejects_changed_prepared_inputs(self):
         prepared, ledger, _ = self.state()
         with self.assertRaisesRegex(ValueError, 'AB/BA'):

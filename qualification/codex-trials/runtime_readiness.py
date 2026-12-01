@@ -24,6 +24,8 @@ def main():
     records = directory()
     if not records.is_absolute() or not records.is_relative_to('/deploom'):
         raise ValueError('MCP did not use the explicitly bound readonly records directory')
+    if not all(os.statvfs(path).f_flag & os.ST_RDONLY for path in ('/deploom', records)):
+        raise ValueError('The installed runtime and records mounts must be readonly')
     # The actual batch reader uses SQLite mode=ro&immutable=1, verifies the
     # production signature, freshness and requested shards, and hashes raw index
     # bytes into snapshotSha256. sourceSha256 is the separate corpus identity.
@@ -41,6 +43,7 @@ def main():
                       'indexSha256': response['snapshotSha256'], 'sourceSha256': response['sourceSha256'],
                       'snapshotSchema': response['snapshotSchema'], 'snapshotRevision': response['snapshotRevision'],
                       'freshness': response['freshness'], 'queriesFound': len(response['results']),
+                      'runtimeReadonly': True,
                       'coreRevision': state['coreRevision'], 'mcpVersion': state['mcpVersion'],
                       'lookupSha256': hashlib.sha256(json.dumps(response, sort_keys=True, separators=(',', ':')).encode()).hexdigest()}))
 

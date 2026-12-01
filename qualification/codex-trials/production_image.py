@@ -75,6 +75,11 @@ def build(output, cache):
     try:
         pins = runner.read_json(INPUTS)['packages']
         context, root = image_builder.stage_base(output)
+        # Portable Python needs two glibc libraries outside Node/Git's closure.
+        glibc = Path('/lib/x86_64-linux-gnu')
+        for library in ('libutil.so.1', 'librt.so.1'):
+            path = glibc / library
+            image_builder.copy_binary(root, path, str(path))
         package_root = root / 'usr/local/lib/node_modules/@openai/codex'
         for spec, destination in zip(pins, (package_root, package_root / 'node_modules/@openai/codex-linux-x64')):
             extract(retained_archive(cache, spec), destination, spec)
