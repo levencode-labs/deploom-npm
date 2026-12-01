@@ -14,7 +14,7 @@ file describes required execution; it does not claim that a native run has passe
 | Same coupled UI migration | macOS 15 arm64 | Playwright WebKit 26.0, revision 2215; desktop | 1 | 5 |
 
 Node 24.18.0, Python 3.13.9, Playwright 1.56.1 and esbuild 0.25.10 remain
-pinned. The Windows runner uses the explicit `windows-2025` label instead of
+pinned. The Windows runner uses the explicit `windows-2025-vs2026` label instead of
 `windows-latest`. Runner labels pin OS families; GitHub refreshes VM images.
 Receipts therefore require and retain the actual `ImageOS` and `ImageVersion`,
 along with Node architecture and OS, rather than claiming immutable VM images.
@@ -54,3 +54,25 @@ acceptance.
 - Browser versions/revisions are the `browsers.json` shipped by the integrity-locked
   `playwright-core@1.56.1` dependency, checked at execution.
 - [Playwright WebKit launch script](https://github.com/microsoft/playwright/blob/v1.56.1/browser_patches/webkit/pw_run.sh)
+
+## First expanded CI attempt and corrective changes
+
+[Run 46616885059](https://github.com/levencode-labs/deploom-npm/actions/runs/46616885059)
+on source `9d2568bbd8130b17840ceeca37593ca818d7e158` did not qualify the matrix.
+The original run and its failed artifacts remain retained; the following changes
+require a new run instead of treating a rerun as proof of the original result.
+
+- GitHub resolved the `windows-2025` label to the
+  `windows-2025-vs2026` image, version `20261123.321.1`. The expected image family
+  was `win25`, so receipt capture correctly refused those reports. The expanded
+  workflow now selects `windows-2025-vs2026` explicitly and requires
+  `ImageOS=win25-vs2026`; it does not allow an arbitrary Windows image.
+- The pnpm workspace fixture resolved a junction to the long Windows user path
+  while Node's non-native realpath retained the same directory's `RUNNER~1`
+  alias on the expected side. The checker now uses `fs.realpathSync.native` for
+  both observed and expected paths. The exact local-directory equality and all
+  eight migration controls remain required; no paths are lowercased or compared
+  by suffix. The original pnpm failure occurred before the baseline build.
+- Schema-2 receipts and aggregate acceptance now also bind the two verifier
+  files and workflow to their Git blobs and SHA-256 digests. Fixture bindings
+  and the immutable historical verifier remain intact.

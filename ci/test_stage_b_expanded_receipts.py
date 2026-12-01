@@ -30,6 +30,10 @@ class ExpandedTransportTests(unittest.TestCase):
                 path = target / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"Synthetic transport-test input, not migration evidence.\n")
+        for name in receipts.VERIFICATION_PATHS:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"# Synthetic verifier/workflow input.\n")
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
         subprocess.run(["git", "-c", "user.name=Receipt Test", "-c", "user.email=receipt@example.invalid",
                         "commit", "-qm", "Synthetic transport inputs"], cwd=self.root, check=True)
@@ -130,7 +134,7 @@ class ExpandedTransportTests(unittest.TestCase):
         self.reject_report(key, lambda row: row["tools"].update(browserRevision="0"), "Browser toolchain")
 
     def test_workspace_manager_lock_and_stale_output_control_are_bound(self):
-        key = ("typescript-workspaces", "windows-2025", "yarn", "none")
+        key = ("typescript-workspaces", "windows-2025-vs2026", "yarn", "none")
         self.reject_report(key, lambda row: row.update(manager="pnpm"), "Manager toolchain")
         self.reject_report(key, lambda row: row.update(workspaceLockSha256="c" * 64), "input binding")
         self.reject_report(key, lambda row: next(case for case in row["cases"] if case["id"] == "stale-js-cannot-prove-build").update(accepted=True), "Stale output")
@@ -147,6 +151,15 @@ class ExpandedTransportTests(unittest.TestCase):
         row["runtime"]["imageOS"] = "ubuntu22"
         path.write_bytes(receipts.canonical(row))
         with self.assertRaisesRegex(ValueError, "Runner image identity"):
+            self.verify()
+
+    def test_verifier_and_workflow_bindings_cannot_be_substituted(self):
+        path = next(iter(self.paths.values()))
+        row = json.loads(path.read_bytes())
+        row["verificationInputs"][0]["sha256"] = "c" * 64
+        row["verificationInputsSha256"] = receipts.sha256(receipts.canonical(row["verificationInputs"]))
+        path.write_bytes(receipts.canonical(row))
+        with self.assertRaisesRegex(ValueError, "Verification input binding changed"):
             self.verify()
 
     def test_report_tamper_source_run_and_duplicate_remain_rejected(self):

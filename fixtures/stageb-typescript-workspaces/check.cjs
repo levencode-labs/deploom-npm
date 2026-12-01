@@ -112,13 +112,13 @@ function installCase(name, mode) {
       const probe = run(process.execPath, ['--require', path.join(root, '.pnp.cjs'), '-e', script,
         '@deploom-stageb/' + dependency, path.join(root, 'packages', consumer, 'src/index.ts')], root);
       assert.equal(probe.exit, 0, probe.stdout + probe.stderr);
-      linked = fs.realpathSync(probe.stdout.trim());
+      linked = fs.realpathSync.native(probe.stdout.trim());
       assert.equal(fs.existsSync(path.join(root, 'node_modules')), false, 'Yarn PnP silently used node_modules');
     } else {
       const base = manager === 'npm' ? root : path.join(root, 'packages', consumer);
-      linked = fs.realpathSync(path.join(base, 'node_modules/@deploom-stageb', dependency));
+      linked = fs.realpathSync.native(path.join(base, 'node_modules/@deploom-stageb', dependency));
     }
-    assert.equal(linked, fs.realpathSync(path.join(root, 'packages', dependency)), 'Manager did not resolve the exact local workspace');
+    assert.equal(linked, fs.realpathSync.native(path.join(root, 'packages', dependency)), 'Manager did not resolve the exact local workspace');
   }
   for (const name of ['contracts', 'domain', 'app']) {
     assert.equal(fs.existsSync(path.join(root, 'packages', name, 'dist')), false, 'A case inherited stale outputs');
@@ -145,7 +145,7 @@ function reject(result, codes) {
 function declarationBoundary(root, compiler) {
   const result = run(process.execPath, [compilers[compiler], '--project', 'packages/app', '--listFilesOnly', '--pretty', 'false'], root);
   assert.equal(result.exit, 0, result.stdout + result.stderr);
-  const identity = file => normal(fs.realpathSync(file));
+  const identity = file => normal(fs.realpathSync.native(file));
   const files = result.stdout.split(/\r?\n/).filter(Boolean).map(identity);
   for (const name of ['contracts', 'domain']) {
     assert.ok(files.includes(identity(path.join(root, 'packages', name, 'dist/index.d.ts'))), 'Consumer did not use the emitted declaration');

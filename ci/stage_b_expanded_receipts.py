@@ -16,7 +16,7 @@ from stage_b_receipts import (ROOT, NODE, SUITES, MANAGER_TOOLS, canonical, git,
                               input_manifest, node_version, read_json, require, sha256)
 
 RUNNERS = {"ubuntu-22.04": ("Linux", "linux", "x64", "ubuntu22"),
-           "windows-2025": ("Windows", "win32", "x64", "win25"),
+           "windows-2025-vs2026": ("Windows", "win32", "x64", "win25-vs2026"),
            "macos-15": ("Darwin", "darwin", "arm64", "macos15")}
 BROWSERS = {"chromium": ("chromium-headless-shell", "1194", "141.0.7390.37"),
             "firefox": ("firefox", "1495", "142.0.1"),
@@ -24,12 +24,14 @@ BROWSERS = {"chromium": ("chromium-headless-shell", "1194", "141.0.7390.37"),
 EXPECTED = ({("package-managers", runner, manager, "none")
              for runner in RUNNERS for manager in MANAGER_TOOLS}
             | {("typescript-workspaces", runner, manager, "none")
-               for runner in ("ubuntu-22.04", "windows-2025") for manager in MANAGER_TOOLS}
+               for runner in ("ubuntu-22.04", "windows-2025-vs2026") for manager in MANAGER_TOOLS}
             | {("typescript-workspaces", "macos-15", "npm", "none")}
             | {("react-ui", "ubuntu-22.04", "npm", "chromium"),
-               ("react-ui", "windows-2025", "npm", "chromium"),
+               ("react-ui", "windows-2025-vs2026", "npm", "chromium"),
                ("react-ui", "ubuntu-22.04", "npm", "firefox"),
                ("react-ui", "macos-15", "npm", "webkit")})
+VERIFICATION_PATHS = ("ci/stage_b_expanded_receipts.py", "ci/stage_b_receipts.py",
+                      ".github/workflows/stage-b-practical.yml", ".gitattributes")
 WORKSPACE_CASES = {
     "baseline": "pass", "target-unchanged": "reject", "remove-baseurl-only": "reject",
     "target-patched": "pass", "missing-project-references": "reject",
@@ -38,6 +40,21 @@ WORKSPACE_CASES = {
 }
 UI_VARIANTS = {"baseline", "upgraded-unfixed", "transition-fix-only", "route-fix-only", "both-fixes"}
 MANAGER_CASES = {("prettier", "2.8.8", "3.0.0"), ("zod", "3.25.76", "4.6.7")}
+
+
+def verification_inputs(root, commit):
+    require(isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit), "Expected exact source commit")
+    rows = []
+    for path in VERIFICATION_PATHS:
+        listing = git(root, "ls-tree", "-z", commit, "--", path)
+        require(listing.endswith(b"\0") and listing.count(b"\0") == 1, "Verification source is missing")
+        metadata, raw_path = listing[:-1].split(b"\t", 1)
+        mode, kind, blob = metadata.decode("ascii").split()
+        require(mode in {"100644", "100755"} and kind == "blob" and raw_path.decode() == path,
+                "Verification input must be a regular tracked blob")
+        raw = git(root, "cat-file", "blob", blob)
+        rows.append({"path": path, "gitBlob": blob, "bytes": len(raw), "sha256": sha256(raw)})
+    return sorted(rows, key=lambda row: row["path"])
 
 
 def expected_cases(suite, browser):
@@ -145,8 +162,9 @@ def capture(root, key, report_path, destination):
     report, raw = read_json(report_path)
     require(report_path.resolve().parent == destination.resolve().parent, "Keep report beside receipt")
     inputs = input_manifest(root, commit, suite)
+    verifier_inputs = verification_inputs(root, commit)
     scenarios = validate_report(report, key, inputs)
-    for item in inputs:
+    for item in inputs + verifier_inputs:
         current = (root / item["path"]).read_bytes()
         require(len(current) == item["bytes"] and sha256(current) == item["sha256"], "Inputs changed during execution")
     run_id, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
@@ -159,6 +177,7 @@ def capture(root, key, report_path, destination):
                "runtime": {"node": NODE, "system": platform.system(), "arch": arch,
                            "imageOS": os.environ.get("ImageOS"), "imageVersion": os.environ.get("ImageVersion")},
                "inputs": inputs, "inputManifestSha256": sha256(canonical(inputs)), "scenarioIds": scenarios,
+               "verificationInputs": verifier_inputs, "verificationInputsSha256": sha256(canonical(verifier_inputs)),
                "execution": {"path": report_path.name, "bytes": len(raw), "sha256": sha256(raw)}}
     validate_runtime(receipt, runner)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -169,6 +188,8 @@ def capture(root, key, report_path, destination):
 
 def verify(root, directory, commit, run_id):
     seen, verified, manifests = set(), [], {}
+    verifier_inputs = verification_inputs(root, commit)
+    verifier_digest = sha256(canonical(verifier_inputs))
     for path in sorted(directory.rglob("receipt.json")):
         row, receipt_raw = read_json(path)
         key = tuple(row.get(field) for field in ("suite", "runner", "manager", "browser"))
@@ -180,6 +201,8 @@ def verify(root, directory, commit, run_id):
         require(workflow.get("runId") == run_id and type(workflow.get("attempt")) is int
                 and workflow["attempt"] > 0, "Receipt belongs to another CI run")
         validate_runtime(row, key[1])
+        require(row.get("verificationInputs") == verifier_inputs
+                and row.get("verificationInputsSha256") == verifier_digest, "Verification input binding changed")
         if key[0] not in manifests:
             manifests[key[0]] = input_manifest(root, commit, key[0])
         inputs = manifests[key[0]]
@@ -210,6 +233,7 @@ def verify(root, directory, commit, run_id):
     require(total == 104, "Expected all 104 scenario executions")
     return {"schema": 2, "matrix": "precodex-20", "status": "passed", "sourceCommit": commit, "runId": run_id,
             "requiredLegs": len(EXPECTED), "scenarioExecutions": total, "verifiedLegs": verified,
+            "verificationInputs": verifier_inputs, "verificationInputsSha256": verifier_digest,
             "limitations": ["Synthetic fixtures, not recipient-project or Codex acceptance.",
                             "Firefox and WebKit desktop only; no native Safari or physical-device claim."]}
 
