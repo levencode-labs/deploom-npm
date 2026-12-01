@@ -2,7 +2,7 @@ name: Deploy public cache to Pages
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
+    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/public_data_observations.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
   workflow_run:
     workflows: ['Build public OSV release']
     branches: [main]
@@ -244,6 +244,8 @@ jobs:
       - name: Install the released DepLoom runtime from its hash lock
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+      - name: Confirm observations preserve the installed reader's signature rejection
+        run: python -m unittest discover -s ci -p test_installed_readback_observation.py -v
       - name: Preserve released runtime readback of the complete published corpus and OSV
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --revision "$(git rev-list --first-parent --count HEAD)" --output released-public-data-verification.json
       - id: knowledge-reader
@@ -262,10 +264,14 @@ jobs:
             --signed-candidate build/approved-candidate/installed-candidate.json --output public-data-verification.json
           cp "${{ steps.knowledge-reader.outputs.identity }}" knowledge-reader-identity.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
         with:
           name: installed-public-data-verification
           path: |
             public-data-verification.json
             released-public-data-verification.json
+            public-data-verification-diagnostics.json
+            released-public-data-verification-diagnostics.json
             knowledge-reader-identity.json
           if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,38 @@
+{
+  "automaticRetry": false,
+  "conclusion": "The historical v3 failure did not recur before this local time limit. Its original root cause remains unclassified. The aggregate live readback and subsequent deployed-corpus equality were not completed.",
+  "editions": {
+    "v2": {
+      "committedEditions": 0,
+      "status": "INCOMPLETE"
+    },
+    "v3": {
+      "databaseSha256": "d38fe5c7ef6da575ab75a0799993f99d7ca0a97776c373353ca4854a047f1dcf",
+      "indexSha256": "24d5f8af19c55fe37bb6c49a4649a344ad96adba9bf78ec4a1d2fc89795b7a4d",
+      "records": 1532,
+      "revision": 90,
+      "shards": 240,
+      "signatureSha256": "f649da68b4939640d24fc8868af548036c2033d2c532b13917c13766f466f9bf",
+      "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8",
+      "status": "COMMITTED_SIGNED_EDITION_VERIFIED_OFFLINE"
+    }
+  },
+  "elapsedBudgetSeconds": 1200,
+  "execExitCode": 130,
+  "historicalFailureRun": 46633001685,
+  "kind": "LOCAL_OBSERVED_REPRODUCTION_NOT_ACCEPTANCE",
+  "lastRetainedProgressRequestCount": 200,
+  "osv": {
+    "databaseSha256": "8ee9847eaf8a62be464ae23c2d172f53ff76e7a683b8c6cc9a94220e0b09df0b",
+    "sha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+    "status": "COMMITTED_DATABASE_VERIFIED_OFFLINE",
+    "tag": "osv-1796038397-d847d5e30c66e469"
+  },
+  "schema": 1,
+  "sourceMcp": "0c990137e3b713f944cd7a053f04d0e8470af337",
+  "status": "INCOMPLETE",
+  "stopReason": "TIME_LIMIT",
+  "transportTraceRetention": "Only stdout progress survived forced process interruption; no complete request trace is claimed",
+  "verification": "Offline verification of the committed cache after stopping the one network attempt",
+  "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad"
+}

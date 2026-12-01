@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from installed_knowledge_candidate import check_installed_candidate
+from public_data_observations import ReadbackObservation, run_observed
 
 from deploom_mcp import knowledge_freshness, public_cache, shared_records, shared_records_v2, shared_records_v3
 from deploom_mcp.distribution import resolve_core_dir, release_manifest_path
@@ -23,7 +24,7 @@ from evidence_scopes import annotate_corpus
 from freshness_readback import approved_editions, publication_identity, require_publication_identity
 
 
-def verify(source, scopes, revision, candidate_wheel, *, signed_candidate=None):
+def verify(source, scopes, revision, candidate_wheel, *, signed_candidate=None, observation=None):
     identity = check_installed_candidate(candidate_wheel)
     raw_source = source.read_bytes()
     expected_v2 = hashlib.sha256(raw_source).hexdigest()
@@ -37,6 +38,8 @@ def verify(source, scopes, revision, candidate_wheel, *, signed_candidate=None):
         root = Path(temporary)
         with patch.dict(os.environ, {"DEPLOOM_MCP_RECORDS_DIR": str(root / "records")}):
             health = public_cache.refresh_all(root / "osv")
+        if observation is not None:
+            observation.aggregate(health)
         if (health.get("ok") is not True or health.get("status") != "READY"
                 or set(health.get("sources", {})) != {"osv", "knowledgeV1", "knowledgeV2", "knowledgeV3"}
                 or any(value.get("status") != "READY" for value in health["sources"].values())):
@@ -127,7 +130,6 @@ if __name__ == "__main__":
     parser.add_argument("--candidate-wheel", type=Path, required=True)
     args = parser.parse_args()
     candidate = json.loads(args.signed_candidate.read_bytes()) if args.signed_candidate is not None else None
-    report = json.dumps(verify(args.source, args.scopes, args.revision, args.candidate_wheel, signed_candidate=candidate),
-                        sort_keys=True, indent=2) + "\n"
-    args.output.write_text(report, encoding="utf-8")
-    print(report, end="")
+    observation = ReadbackObservation(public_cache, shared_records, shared_records_v2)
+    run_observed(lambda: verify(args.source, args.scopes, args.revision, args.candidate_wheel,
+                               signed_candidate=candidate, observation=observation), args.output, observation)

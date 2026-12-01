@@ -20,6 +20,8 @@ jobs:
       - run: npm test
       - name: Preserve strict warm-cache gates and bounded transport diagnostics
         run: python -m unittest discover -s ci -p test_public_cache_probe.py -v
+      - name: Retain installed readback failures without changing acceptance or requests
+        run: python -m unittest discover -s ci -p test_public_data_observations.py -v
       - name: Reject source imports, stale release locks and invalid installed-wheel origins
         run: python -m unittest discover -s ci -p test_installed_release_guard.py -v
       - name: Keep data-reader admission separate from published runtime authority
