@@ -1,4 +1,4 @@
-"""Build and qualify pinned Codex 0.165.0 without auth or model execution."""
+"""Build and qualify pinned Codex 0.166.0 without auth or model execution."""
 from __future__ import annotations
 
 import argparse
@@ -84,7 +84,7 @@ def build(output, cache):
         for spec, destination in zip(pins, (package_root, package_root / 'node_modules/@openai/codex-linux-x64')):
             extract(retained_archive(cache, spec), destination, spec)
         package = runner.read_json(package_root / 'package.json')
-        if package['optionalDependencies']['@openai/codex-linux-x64'] != 'npm:@openai/codex@0.165.0-linux-x64':
+        if package['optionalDependencies']['@openai/codex-linux-x64'] != 'npm:@openai/codex@' + pins[1]['version']:
             raise ValueError('Codex wrapper does not bind the retained platform package')
         # A fixed launcher preserves the shipped ESM entrypoint and resource
         # discovery. It never uses npm install, lifecycle scripts or @latest.
