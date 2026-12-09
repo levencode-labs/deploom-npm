@@ -1,0 +1,18 @@
+test_another_well_formed_wheel_digest_is_rejected (test_installed_release_guard.InstalledReleaseGuardTests.test_another_well_formed_wheel_digest_is_rejected) ... ok
+test_candidate_cannot_self_declare_publication_authority (test_installed_release_guard.InstalledReleaseGuardTests.test_candidate_cannot_self_declare_publication_authority) ... ok
+test_exact_origin_is_required_without_an_editable_escape (test_installed_release_guard.InstalledReleaseGuardTests.test_exact_origin_is_required_without_an_editable_escape) ... ok
+test_previous_runtime_and_wrong_source_cannot_satisfy_stage_a (test_installed_release_guard.InstalledReleaseGuardTests.test_previous_runtime_and_wrong_source_cannot_satisfy_stage_a) ... ok
+test_published_stage_a_stays_accepted_with_its_actual_wheel_digest (test_installed_release_guard.InstalledReleaseGuardTests.test_published_stage_a_stays_accepted_with_its_actual_wheel_digest) ... ok
+test_pythonpath_rejects_before_importing_a_runtime (test_installed_release_guard.InstalledReleaseGuardTests.test_pythonpath_rejects_before_importing_a_runtime) ... ok
+test_only_the_exact_completed_main_ci_artifact_is_admitted (test_installed_knowledge_candidate.AcceptedArtifactTests.test_only_the_exact_completed_main_ci_artifact_is_admitted) ... ok
+test_candidate_cannot_enter_the_published_runtime_gate (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_candidate_cannot_enter_the_published_runtime_gate) ... ok
+test_installed_payload_is_bound_to_original_wheel_bytes (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_installed_payload_is_bound_to_original_wheel_bytes) ... ok
+test_missing_or_wrong_wheel_is_rejected_before_runtime_import (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_missing_or_wrong_wheel_is_rejected_before_runtime_import) ... ok
+test_origin_requires_exact_file_uri_and_archive_digest (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_origin_requires_exact_file_uri_and_archive_digest) ... ok
+test_source_pythonpath_is_refused (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_source_pythonpath_is_refused) ... ok
+test_traversal_cannot_become_an_installed_payload (test_installed_knowledge_candidate.InstalledCandidateIdentityTests.test_traversal_cannot_become_an_installed_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK

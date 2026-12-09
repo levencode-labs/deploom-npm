@@ -20,15 +20,28 @@ STAGE_A = {
 }
 
 
+# Admit only independently verified, published hash-pinned assets.
+# Keep historical Stage A intact; a candidate artifact is never an entry.
+PUBLISHED_RELEASES = {
+    STAGE_A["version"]: {
+        **STAGE_A,
+        "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+    },
+}
+
+
 def validate_lock(lock):
-    if not isinstance(lock, dict) or any(lock.get(key) != value for key, value in STAGE_A.items()):
-        raise ValueError("STAGE_A_RELEASE_LOCK_NOT_READY")
+    version = lock.get("version") if isinstance(lock, dict) else None
+    release = PUBLISHED_RELEASES.get(version) if isinstance(version, str) else None
+    if release is None or any(lock.get(key) != value for key, value in release.items()):
+        raise ValueError("PUBLISHED_RELEASE_LOCK_NOT_READY")
+    version = release["version"]
     expected = ("https://github.com/levencode-labs/deploom-mcp/releases/download/"
-                "v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl")
+                f"v{version}/deploom_mcp-{version}-py3-none-any.whl")
     if (lock.get("repository") != "levencode-labs/deploom-mcp"
-            or lock.get("tag") != "v0.2.34" or lock.get("url") != expected
+            or lock.get("tag") != f"v{version}" or lock.get("url") != expected
             or not re.fullmatch(r"[0-9a-f]{64}", str(lock.get("sha256", "")))):
-        raise ValueError("STAGE_A_RELEASE_LOCK_INVALID")
+        raise ValueError("PUBLISHED_RELEASE_LOCK_INVALID")
     return lock
 
 

@@ -10,11 +10,18 @@ from installed_release_guard import STAGE_A, check_installed, validate_lock, ver
 
 
 def lock():
-    return dict(STAGE_A, repository="levencode-labs/deploom-mcp", tag="v0.2.34", sha256="a" * 64,
+    return dict(STAGE_A, repository="levencode-labs/deploom-mcp", tag="v0.2.34",
+                sha256="38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
                 url="https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl")
 
 
 class InstalledReleaseGuardTests(unittest.TestCase):
+    def test_another_well_formed_wheel_digest_is_rejected(self):
+        candidate = lock()
+        candidate["sha256"] = "a" * 64
+        with self.assertRaises(ValueError):
+            validate_lock(candidate)
+
     def test_previous_runtime_and_wrong_source_cannot_satisfy_stage_a(self):
         for key, value in (("version", "0.2.33"), ("commit", "b" * 40),
                            ("coreRevision", "c" * 40), ("tag", "v0.2.33"),
@@ -23,6 +30,22 @@ class InstalledReleaseGuardTests(unittest.TestCase):
             candidate[key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):
                 validate_lock(candidate)
+
+    def test_published_stage_a_stays_accepted_with_its_actual_wheel_digest(self):
+        expected = lock()
+        self.assertEqual(validate_lock(expected), expected)
+        self.assertEqual(STAGE_A, {
+            "version": "0.2.34",
+            "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+            "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+        })
+
+    def test_candidate_cannot_self_declare_publication_authority(self):
+        candidate = lock()
+        candidate.update(version="0.2.35", tag="v0.2.35",
+                         url="https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl")
+        with self.assertRaisesRegex(ValueError, "PUBLISHED_RELEASE_LOCK_NOT_READY"):
+            validate_lock(candidate)
 
     def test_exact_origin_is_required_without_an_editable_escape(self):
         expected = lock()
