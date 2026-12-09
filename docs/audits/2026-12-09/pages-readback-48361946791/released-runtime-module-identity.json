@@ -1,0 +1,22 @@
+{
+  "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+  "modules": {
+    "publicCache": {
+      "wheelPath": "deploom_mcp/public_cache.py",
+      "sha256": "a16436e9e1ff00822616f9cf5a9e6f9b7bc604ae81e02ce7c3caf00149023768",
+      "matchesFailedRuntime": true
+    },
+    "legacy": {
+      "wheelPath": "deploom_mcp/shared_records.py",
+      "sha256": "3a5390c11539e463c7bdb0ccafabbd862d72821803af51dcce358e7892db710a",
+      "matchesFailedRuntime": true
+    },
+    "v2": {
+      "wheelPath": "deploom_mcp/shared_records_v2.py",
+      "sha256": "f7737ef4559e849c2ee6365dd3ace2ed5c0455541d43628ecd00acf3fb424b86",
+      "matchesFailedRuntime": true
+    }
+  },
+  "publishedWheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl",
+  "provenance": "Compared the retained exact published wheel with the three runtime-module SHA-256 values in the original failed readback diagnostics; no additional wheel download."
+}

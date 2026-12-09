@@ -1,0 +1,84 @@
+{
+  "route": "/deploom-npm/v2/shards/5e/8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7.json",
+  "released": [
+    {
+      "declaredRequestHeaders": {
+        "scope": "REQUEST_OBJECT_ONLY"
+      },
+      "errorType": "HTTPError",
+      "etagSha256": null,
+      "failureStage": "open",
+      "finalHost": "levencode-labs.github.io",
+      "headerFingerprints": {
+        "server": {
+          "sha256": "0c8fc906c98ae727c4b084a941314b19acabb389262ebf1bac20618169848e56",
+          "truncated": false
+        },
+        "via": {
+          "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+          "truncated": false
+        },
+        "x-served-by": {
+          "sha256": "15814c5526bfb33bc9d85e32839c482f2fff61d834c39495ad8927311f7e6f1a",
+          "truncated": false
+        }
+      },
+      "headers": {
+        "content-length": "54887",
+        "date": "Wed, 09 Dec 2026 17:40:35 GMT",
+        "x-cache": "MISS",
+        "x-cache-hits": "0"
+      },
+      "headersReceivedAfterMs": 37.205,
+      "httpCode": 503,
+      "outcome": "ERROR",
+      "route": "/deploom-npm/v2/shards/5e/8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7.json",
+      "startedAt": "2026-12-09T17:40:35.382+00:00"
+    }
+  ],
+  "modern": [
+    {
+      "bodySha256": "8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7",
+      "bytes": 3869,
+      "declaredRequestHeaders": {
+        "scope": "REQUEST_OBJECT_ONLY"
+      },
+      "etagSha256": "a65cf50c76b594c9048438948b2d042645341ad43f7140c6c5b6bfbc9bfffc07",
+      "finalHost": "levencode-labs.github.io",
+      "headerFingerprints": {
+        "server": {
+          "sha256": "6d9f67fd6ba9e185005557243cd8cdc6b05775d8d37e6cb90b450d9162d95d37",
+          "truncated": false
+        },
+        "via": {
+          "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+          "truncated": false
+        },
+        "x-github-request-id": {
+          "sha256": "0568b5a05e3ac4fb8fd87d4c0b3818e655f4ffa908a8749886562d2751c3dfa6",
+          "truncated": false
+        },
+        "x-served-by": {
+          "sha256": "adeaf9e77523362a236a64e70bcc229649dc081e5ede51b86233a3cabb8731b7",
+          "truncated": false
+        }
+      },
+      "headers": {
+        "age": "0",
+        "cache-control": "max-age=600",
+        "content-length": "3869",
+        "date": "Wed, 09 Dec 2026 17:40:51 GMT",
+        "expires": "Wed, 09 Dec 2026 17:50:51 GMT",
+        "last-modified": "Wed, 09 Dec 2026 17:39:57 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-cache-hits": "0"
+      },
+      "headersReceivedAfterMs": 62.503,
+      "httpCode": 200,
+      "outcome": "BODY",
+      "route": "/deploom-npm/v2/shards/5e/8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7.json",
+      "startedAt": "2026-12-09T17:40:51.323+00:00"
+    }
+  ]
+}

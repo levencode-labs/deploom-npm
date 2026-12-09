@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "scope": "READ_ONLY_ORIGINAL_RUN_FORENSICS_NO_RERUN_OR_NEW_PUBLIC_SERVICE_PROBE",
+  "run": {
+    "id": 48361946791,
+    "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48361946791",
+    "attempt": 1,
+    "sourceCommit": "1265db33793a34f955787e337ed9f0cd28053721",
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 16313557292,
+    "name": "installed-public-data-verification",
+    "bytes": 157590,
+    "sha256": "83da1330fbd3c7e321da609614260d0b8c2fc6b345fea3b1efa45c23c99726f7",
+    "matchesGitHubArtifactDigest": true,
+    "members": [
+      {
+        "name": "public-data-verification.json",
+        "bytes": 2909,
+        "sha256": "63ab5af8d5e310036fc06cde16b8e1464d19019c0148f737d5d046b2dad33a96"
+      },
+      {
+        "name": "public-data-verification-diagnostics.json",
+        "bytes": 793720,
+        "sha256": "5465af0a31a50a8f36e1caba6457792b8d89769b5bb5e3f03d9dfb65af6f3d39"
+      },
+      {
+        "name": "released-public-data-verification-diagnostics.json",
+        "bytes": 545295,
+        "sha256": "47989878e48381da3587c9851cc2a9daca27965c51d91a8c0e35ef2620ca1fb1"
+      },
+      {
+        "name": "knowledge-reader-identity.json",
+        "bytes": 597,
+        "sha256": "6aac48cc5ce5e1b2f11bfdfd0c4f9e65c394bb1402a70ec6886a12b67d04d7a6"
+      }
+    ]
+  },
+  "timelineUtc": {
+    "pagesDeploymentCreated": "2026-12-09T17:39:56.7930411Z",
+    "pagesDeploymentReportedSuccess": "2026-12-09T17:40:01.1491870Z",
+    "releasedReaderStarted": "2026-12-09T17:40:18.956+00:00",
+    "failedShardRequestStarted": "2026-12-09T17:40:35.382+00:00",
+    "releasedReaderCompleted": "2026-12-09T17:40:35.490+00:00",
+    "modernReaderStarted": "2026-12-09T17:40:45.090+00:00",
+    "sameShardSuccessfulRequestStarted": "2026-12-09T17:40:51.323+00:00",
+    "modernReaderCompleted": "2026-12-09T17:40:54.314+00:00",
+    "shardRequestStartDifferenceSeconds": 15.941
+  },
+  "releasedReader": {
+    "releaseLock": {
+      "repository": "levencode-labs/deploom-mcp",
+      "version": "0.2.34",
+      "tag": "v0.2.34",
+      "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+      "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl",
+      "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad"
+    },
+    "python": "3.13.18",
+    "runtimeModules": {
+      "publicCache": {
+        "wheelPath": "deploom_mcp/public_cache.py",
+        "sha256": "a16436e9e1ff00822616f9cf5a9e6f9b7bc604ae81e02ce7c3caf00149023768",
+        "matchesFailedRuntime": true
+      },
+      "legacy": {
+        "wheelPath": "deploom_mcp/shared_records.py",
+        "sha256": "3a5390c11539e463c7bdb0ccafabbd862d72821803af51dcce358e7892db710a",
+        "matchesFailedRuntime": true
+      },
+      "v2": {
+        "wheelPath": "deploom_mcp/shared_records_v2.py",
+        "sha256": "f7737ef4559e849c2ee6365dd3ace2ed5c0455541d43628ecd00acf3fb424b86",
+        "matchesFailedRuntime": true
+      }
+    },
+    "aggregate": {
+      "ok": false,
+      "sources": {
+        "knowledgeV1": {
+          "status": "READY"
+        },
+        "knowledgeV2": {
+          "reason": "KNOWLEDGE_REFRESH_FAILED",
+          "status": "UNKNOWN"
+        },
+        "knowledgeV3": {
+          "status": "READY"
+        },
+        "osv": {
+          "edition": "osv-1796823239-c7698e84e7355162",
+          "status": "READY"
+        }
+      },
+      "status": "PARTIAL"
+    },
+    "requestCount": 339,
+    "verifierFailures": [],
+    "observedTransportErrors": [
+      {
+        "declaredRequestHeaders": {
+          "scope": "REQUEST_OBJECT_ONLY"
+        },
+        "errorType": "HTTPError",
+        "etagSha256": null,
+        "failureStage": "open",
+        "finalHost": "levencode-labs.github.io",
+        "headerFingerprints": {
+          "server": {
+            "sha256": "0c8fc906c98ae727c4b084a941314b19acabb389262ebf1bac20618169848e56",
+            "truncated": false
+          },
+          "via": {
+            "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+            "truncated": false
+          },
+          "x-served-by": {
+            "sha256": "15814c5526bfb33bc9d85e32839c482f2fff61d834c39495ad8927311f7e6f1a",
+            "truncated": false
+          }
+        },
+        "headers": {
+          "content-length": "54887",
+          "date": "Wed, 09 Dec 2026 17:40:35 GMT",
+          "x-cache": "MISS",
+          "x-cache-hits": "0"
+        },
+        "headersReceivedAfterMs": 37.205,
+        "httpCode": 503,
+        "outcome": "ERROR",
+        "route": "/deploom-npm/v2/shards/5e/8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7.json",
+        "startedAt": "2026-12-09T17:40:35.382+00:00"
+      }
+    ],
+    "diagnosticLoss": {
+      "droppedRequests": 0,
+      "droppedFailures": 0,
+      "observationErrors": 0
+    }
+  },
+  "modernReader": {
+    "identity": {
+      "artifactId": 15336900967,
+      "artifactSha256": "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a",
+      "coreHead": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+      "coreVersion": "0.1.23",
+      "installedArchiveFilesVerified": 314,
+      "mcpHead": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+      "mcpRunId": 46327460279,
+      "mcpVersion": "0.2.35",
+      "runtimeReleaseAccepted": false,
+      "scope": "KNOWLEDGE_DATA_GATE_ONLY",
+      "sourceImportsAllowed": false,
+      "status": "EXACT_QUALIFIED_CI_WHEEL_INSTALLED",
+      "wheelSha256": "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"
+    },
+    "python": "3.13.18",
+    "aggregate": {
+      "ok": true,
+      "sources": {
+        "knowledgeV1": {
+          "status": "READY"
+        },
+        "knowledgeV2": {
+          "status": "READY"
+        },
+        "knowledgeV3": {
+          "status": "READY"
+        },
+        "osv": {
+          "edition": "osv-1796823239-c7698e84e7355162",
+          "status": "READY"
+        }
+      },
+      "status": "READY"
+    },
+    "requestCount": 493,
+    "verifierFailures": [],
+    "sameShard": {
+      "bodySha256": "8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7",
+      "bytes": 3869,
+      "declaredRequestHeaders": {
+        "scope": "REQUEST_OBJECT_ONLY"
+      },
+      "etagSha256": "a65cf50c76b594c9048438948b2d042645341ad43f7140c6c5b6bfbc9bfffc07",
+      "finalHost": "levencode-labs.github.io",
+      "headerFingerprints": {
+        "server": {
+          "sha256": "6d9f67fd6ba9e185005557243cd8cdc6b05775d8d37e6cb90b450d9162d95d37",
+          "truncated": false
+        },
+        "via": {
+          "sha256": "643c8b1d6f0e00f643b2ad001b3f296f9349fe0be7d8e5c552442640718a29a0",
+          "truncated": false
+        },
+        "x-github-request-id": {
+          "sha256": "0568b5a05e3ac4fb8fd87d4c0b3818e655f4ffa908a8749886562d2751c3dfa6",
+          "truncated": false
+        },
+        "x-served-by": {
+          "sha256": "adeaf9e77523362a236a64e70bcc229649dc081e5ede51b86233a3cabb8731b7",
+          "truncated": false
+        }
+      },
+      "headers": {
+        "age": "0",
+        "cache-control": "max-age=600",
+        "content-length": "3869",
+        "date": "Wed, 09 Dec 2026 17:40:51 GMT",
+        "expires": "Wed, 09 Dec 2026 17:50:51 GMT",
+        "last-modified": "Wed, 09 Dec 2026 17:39:57 GMT",
+        "vary": "Accept-Encoding",
+        "x-cache": "MISS",
+        "x-cache-hits": "0"
+      },
+      "headersReceivedAfterMs": 62.503,
+      "httpCode": 200,
+      "outcome": "BODY",
+      "route": "/deploom-npm/v2/shards/5e/8f11eb5ec03635e0d1d06b5a2843b2f5279e9abb53530f0522f148b8baa1fdc7.json",
+      "startedAt": "2026-12-09T17:40:51.323+00:00"
+    },
+    "knowledge": {
+      "evidenceLevels": {
+        "fixture-behavior": 237,
+        "module-load": 124,
+        "source-inspection": 70,
+        "source-pinned-metadata": 1083,
+        "typecheck": 27
+      },
+      "reviewedRecordParity": true,
+      "v1": {
+        "revision": 97,
+        "signatureVerified": true
+      },
+      "v2": {
+        "expiresAt": 1797442683,
+        "freshness": "FRESH",
+        "freshnessSha256": "938432fed59c5a868bea6081d79db44b031ceafc0d526fdede133ec3727361d2",
+        "freshnessSignatureSha256": "b41941906d21d5b62b8260995b0efa614a74eecb38c8d7b67f7c85328c6be345",
+        "indexSha256": "bc93cba0c3fd1e30ac131e7c6d8b5fa62faa5fc81c4a1855f6ffe4a8ec98a4db",
+        "issuedAt": 1796837883,
+        "records": 1541,
+        "revision": 97,
+        "signatureVerified": true,
+        "sourceSha256": "eadfeba85f8629aa99f3adcf600739120ff352f3117d55d8a4ae5d6a40bc36f6"
+      },
+      "v3": {
+        "expiresAt": 1797442683,
+        "freshness": "FRESH",
+        "freshnessSha256": "3768c86fcd9c614a21167402f78308be527676fa2a3b8a5e377b0d98586800a0",
+        "freshnessSignatureSha256": "77c6cc6490e01f4ae1af16f9602f692d7e2c1483d715d60cffe3ca68a48181c3",
+        "indexSha256": "49083a384fb3a3b0e2a46fe81db163a96ecb7b706aad6a7dd370e8ce7c554f16",
+        "issuedAt": 1796837883,
+        "records": 1541,
+        "revision": 97,
+        "signatureVerified": true,
+        "sourceSha256": "5276f93656ecdabe801859b3792dca60864f0fc84c770f31931a77be061179ad"
+      }
+    },
+    "diagnosticLoss": {
+      "droppedRequests": 0,
+      "droppedFailures": 0,
+      "observationErrors": 0
+    }
+  },
+  "matchingSignedIndexInputs": [
+    {
+      "route": "/deploom-npm/v2/index.json",
+      "bytes": 48009,
+      "bodySha256": "bc93cba0c3fd1e30ac131e7c6d8b5fa62faa5fc81c4a1855f6ffe4a8ec98a4db",
+      "releasedStartedAt": "2026-12-09T17:40:32.538+00:00",
+      "modernStartedAt": "2026-12-09T17:40:49.784+00:00",
+      "bodyAndSignatureBytesMatch": true
+    },
+    {
+      "route": "/deploom-npm/v2/index.sig",
+      "bytes": 64,
+      "bodySha256": "c934de0124fb57b0c09716ccd0a26cf8b2aae38b6c456da7d165e55c78ea7041",
+      "releasedStartedAt": "2026-12-09T17:40:32.566+00:00",
+      "modernStartedAt": "2026-12-09T17:40:49.806+00:00",
+      "bodyAndSignatureBytesMatch": true
+    },
+    {
+      "route": "/deploom-npm/v3/index.json",
+      "bytes": 48031,
+      "bodySha256": "49083a384fb3a3b0e2a46fe81db163a96ecb7b706aad6a7dd370e8ce7c554f16",
+      "releasedStartedAt": "2026-12-09T17:40:20.901+00:00",
+      "modernStartedAt": "2026-12-09T17:40:46.683+00:00",
+      "bodyAndSignatureBytesMatch": true
+    },
+    {
+      "route": "/deploom-npm/v3/index.sig",
+      "bytes": 64,
+      "bodySha256": "5c007775ee65a371c5733a977ddbb82e7b9d338c6081ac59c432517c54d439f3",
+      "releasedStartedAt": "2026-12-09T17:40:20.983+00:00",
+      "modernStartedAt": "2026-12-09T17:40:46.721+00:00",
+      "bodyAndSignatureBytesMatch": true
+    }
+  ],
+  "finding": {
+    "causeObserved": "HTTP 503 while opening one fixed v2 shard URL, before its payload could be read or verified.",
+    "readerMechanism": "The exact released shared_records_v2._refresh calls read for each shard before verified_shard, catches OSError/HTTPException and returns False; public refresh reports knowledgeV2 UNKNOWN and the unchanged complete-READY gate fails.",
+    "status": "ORIGINAL_RELEASED_READER_GATE_FAILED; INDEPENDENT_DATA_ONLY_READER_PASSED_LATER",
+    "established": [
+      "The released reader had verified revision-97 v2 and v3 indices before the shard failure.",
+      "Both readers consumed identical v2/v3 index and signature bytes.",
+      "The same shard URL later returned 3869 bytes with its exact content-addressed SHA-256.",
+      "The failed runtime module hashes match the exact already-retained published MCP 0.2.34 wheel."
+    ],
+    "notEstablished": [
+      "Which server, CDN, intermediary or operational event generated the 503.",
+      "Whether the same released reader would pass under a later or otherwise different network observation.",
+      "Acceptance of the new PR86 runtime or a complete release: the successful independent reader explicitly has runtimeReleaseAccepted=false and KNOWLEDGE_DATA_GATE_ONLY scope.",
+      "A common cause with the earlier Windows conditional-ETag failure."
+    ]
+  },
+  "minimalRepeatReview": {
+    "executedByThisInvestigation": false,
+    "candidateJobId": 148519403921,
+    "candidateJobName": "verify-installed",
+    "needs": [
+      "deploy"
+    ],
+    "dependentJobs": [],
+    "publishesOrSignsData": false,
+    "reusesCurrentRunArtifact": "installed-candidate-acceptance",
+    "pinnedIndependentReaderArtifactId": 15336900967,
+    "exactCommitPreservedByJobRerun": "1265db33793a34f955787e337ed9f0cd28053721",
+    "expectedKnowledgeRevision": 97,
+    "newResultsMustRemainSeparateFromAttempt1": true,
+    "avoid": "A whole-workflow rerun rebuilds publication lifetimes using a new date and repeats signing/deployment.",
+    "documentation": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+    "artifactPreservation": {
+      "workflowOverwriteEnabled": false,
+      "pinnedActionDeletesOnlyWhenOverwriteEnabled": true,
+      "remoteOriginalArtifactAvailabilityNotGuaranteedByThisReview": true,
+      "absenceOf409NotGuaranteedByThisReview": true,
+      "originalArtifactRetainedByExactBytesAndDigest": true,
+      "artifactDeletionOrOverwritePerformed": false
+    }
+  },
+  "separateWindowsObservation": {
+    "source": "Parent and npm audit agent original Windows receipt; not independently re-probed by this investigation.",
+    "runId": 48361946476,
+    "coldAt": "2026-12-09T17:39:03.264Z",
+    "warmAt": "2026-12-09T17:39:04.781Z",
+    "relativeToPagesDeployment": "Both precede the recorded Pages deployment creation.",
+    "commonCauseEstablished": false
+  }
+}
