@@ -56,7 +56,7 @@ class InstalledCandidateIdentityTests(unittest.TestCase):
                 guard.verify_payload(wheel, root, pins.MCP_VERSION)
 
     def test_candidate_cannot_enter_the_published_runtime_gate(self):
-        with self.assertRaisesRegex(ValueError, "STAGE_A_RELEASE_LOCK_NOT_READY"):
+        with self.assertRaisesRegex(ValueError, "PUBLISHED_RELEASE_LOCK_NOT_READY"):
             validate_lock({"version": pins.MCP_VERSION, "commit": pins.MCP_HEAD,
                            "coreRevision": pins.CORE_HEAD, "sha256": pins.WHEEL_SHA})
 
