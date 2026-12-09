@@ -1,0 +1,29 @@
+test_import_has_no_git_network_or_signing_side_effects (test_v2_consumer_import.ConsumerImportTests.test_import_has_no_git_network_or_signing_side_effects) ... FAIL
+
+======================================================================
+FAIL: test_import_has_no_git_network_or_signing_side_effects (test_v2_consumer_import.ConsumerImportTests.test_import_has_no_git_network_or_signing_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3341cf80d430/repos/deploom-npm/ci/test_v2_consumer_import.py", line 15, in test_import_has_no_git_network_or_signing_side_effects
+    namespace = runpy.run_path(str(script), run_name="consumer_import_regression")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/3341cf80d430/repos/deploom-npm/ci/test_knowledge_v2_consumer.py", line 20, in <module>
+    trusted_main = subprocess.check_output(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+AssertionError: Import invoked Git
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+FAILED (failures=1)

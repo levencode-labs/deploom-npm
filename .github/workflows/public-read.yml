@@ -21,7 +21,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      - id: readback-python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
       - run: python cache/probe_pages.py
@@ -33,10 +34,14 @@ jobs:
       - name: Verify signed editions, reviewed corpus parity, and aggregate READY
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --output public-data-verification.json
       - id: knowledge-reader
+        # Preserve the independent reader's evidence after a probe or released-reader failure.
+        # The original failed step still keeps the job red.
+        if: ${{ !cancelled() && steps.readback-python.outcome == 'success' }}
         uses: ./.github/actions/setup-knowledge-reader
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Verify signed freshness with the accepted data reader before a runtime rollout
+        if: ${{ !cancelled() && steps.knowledge-reader.outcome == 'success' }}
         run: |
           "${{ steps.knowledge-reader.outputs.python }}" ci/verify_fresh_public_data.py \
             --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json \
