@@ -41,6 +41,8 @@ jobs:
           npm ci --prefix v5 --ignore-scripts --no-audit --no-fund
           node check.cjs
       - uses: ./.github/actions/setup-cache-consumer
+      - name: Keep offline unit-test discovery free of live publisher side effects
+        run: python -m unittest discover -s ci -p test_v2_consumer_import.py -v
       - name: Keep the released strict v2 reader in the compatibility matrix
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
