@@ -1,0 +1,34 @@
+{
+  "baseCommit": "1265db33793a34f955787e337ed9f0cd28053721",
+  "candidateRejectedByPublishedGuard": true,
+  "exactMainArtifactMetadataGate": "PASS (live public GitHub GETs, no token)",
+  "nativeFourTargetGate": "NOT_RUN",
+  "publishedLockVersion": "0.2.34",
+  "runtimeReleaseAccepted": false,
+  "sourceVersion": "0.2.31",
+  "stagedVersion": "0.2.32",
+  "status": "CANDIDATE_STAGING_CHECKS_PASS",
+  "unchangedInputs": [
+    {
+      "bytes": 410,
+      "path": "ci/mcp-release.json",
+      "sha256": "38ba64c73bffcbc5a5246de5baeb63650f90b9fa84f8bb5f2d391337eb6ae3cb"
+    },
+    {
+      "bytes": 6368,
+      "path": "bin/posix-requirements.txt",
+      "sha256": "8d8bc412c46bf89d30af602e9664530f754e4558b7dddfee2600c4732d60accd"
+    },
+    {
+      "bytes": 1067,
+      "path": "package.json",
+      "sha256": "d03fcff582503e842666974263c16a463fe66e1b98fc49d209d98d86e9426a95"
+    },
+    {
+      "bytes": 6163,
+      "path": "ci/installed_release_guard.py",
+      "sha256": "85d761b4b606995308f5597e0ce24728398dc8002fb22e384e57140b813b1740"
+    }
+  ],
+  "unitTests": 13
+}
