@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import importlib.metadata
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -113,12 +114,18 @@ def observed_get(url, limit, etag, observations):
 
 def classify_warm(cold, warm):
     """Describe observed byte/validator relationships; do not guess a CDN cause."""
-    before = {row["route"]: row for row in cold if row.get("outcome") == "BODY"}
+    def resource_identity(row):
+        value = row.get("requestUrlSha256")
+        return value if isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) else None
+
+    before = {identity: row for row in cold if row.get("outcome") == "BODY"
+              and (identity := resource_identity(row)) is not None}
     comparisons = []
     for row in warm:
         if row.get("outcome") != "BODY":
             continue
-        previous = before.get(row["route"])
+        identity = resource_identity(row)
+        previous = before.get(identity)
         if previous is None:
             observation = "NO_COMPARABLE_COLD_BODY"
         elif (row.get("bodySha256"), row.get("bytes")) != (previous.get("bodySha256"), previous.get("bytes")):
@@ -127,7 +134,8 @@ def classify_warm(cold, warm):
             observation = "UNCHANGED_BYTES_NEW_ETAG"
         else:
             observation = "UNCHANGED_BYTES_FULL_RESPONSE"
-        comparisons.append({"route": row["route"], "observation": observation, "cause": "UNCLASSIFIED"})
+        comparisons.append({"route": row["route"], "requestUrlSha256": identity,
+                            "observation": observation, "cause": "UNCLASSIFIED"})
     return comparisons
 
 
@@ -149,6 +157,9 @@ def probe(directory, receipt=None):
         if len(diagnostics) < 12:
             record = {
                 "route": routes.get(url, "osv-release" if url.startswith(RELEASES) else "other"),
+                # Identity of the source GET argument, not an observed wire URL
+                # or a redirected/signed Location. Never retain the raw URL.
+                "requestUrlSha256": hashlib.sha256(url.encode("utf-8")).hexdigest(),
                 "requestEtagSha256Prefix": etag_digest(etag),
                 "startedAt": utc_now(), "transport": [],
             }
