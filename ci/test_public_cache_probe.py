@@ -159,13 +159,48 @@ class CacheProbeDiagnosticTests(unittest.TestCase):
         self.assertNotIn("private", json.dumps(observations))
 
     def test_identical_body_with_changed_etag_is_classified_without_a_cause_claim(self):
-        cold = [{"route": "records-index", "outcome": "BODY", "bytes": 5, "bodySha256": "a" * 64,
+        resource = probe.hashlib.sha256((probe.shared_records.BASE + "cache.json").encode()).hexdigest()
+        cold = [{"route": "records-index", "requestUrlSha256": resource,
+                 "outcome": "BODY", "bytes": 5, "bodySha256": "a" * 64,
                  "returnedEtagSha256Prefix": "old"}]
         warm = [{**cold[0], "returnedEtagSha256Prefix": "new"}]
         self.assertEqual(probe.classify_warm(cold, warm), [{"route": "records-index",
-            "observation": "UNCHANGED_BYTES_NEW_ETAG", "cause": "UNCLASSIFIED"}])
+            "requestUrlSha256": resource, "observation": "UNCHANGED_BYTES_NEW_ETAG", "cause": "UNCLASSIFIED"}])
         warm[0]["bodySha256"] = "b" * 64
         self.assertEqual(probe.classify_warm(cold, warm)[0]["observation"], "CHANGED_BYTES")
+
+    def test_release_manifest_is_not_compared_with_the_blob(self):
+        manifest_url = probe.RELEASES + "example/manifest.json"
+        blob_url = probe.RELEASES + "example/npm.sqlite.gz"
+        manifest = {"route": "osv-release", "requestUrlSha256": probe.hashlib.sha256(manifest_url.encode()).hexdigest(),
+                    "outcome": "BODY", "bytes": 424, "bodySha256": "a" * 64,
+                    "returnedEtagSha256Prefix": "manifest-tag"}
+        blob = {**manifest, "requestUrlSha256": probe.hashlib.sha256(blob_url.encode()).hexdigest(),
+                "bytes": 7416814, "bodySha256": "b" * 64, "returnedEtagSha256Prefix": "blob-tag"}
+        comparison, = probe.classify_warm([manifest, blob], [manifest.copy()])
+        self.assertEqual(comparison["observation"], "UNCHANGED_BYTES_FULL_RESPONSE")
+        self.assertEqual(comparison["route"], "osv-release")
+        self.assertEqual(comparison["requestUrlSha256"], manifest["requestUrlSha256"])
+        self.assertEqual(comparison["cause"], "UNCLASSIFIED")
+
+        changed = {**manifest, "bodySha256": "c" * 64}
+        self.assertEqual(probe.classify_warm([manifest, blob], [changed])[0]["observation"], "CHANGED_BYTES")
+
+    def test_missing_resource_identity_cannot_fall_back_to_the_route(self):
+        row = {"route": "osv-release", "outcome": "BODY", "bytes": 424,
+               "bodySha256": "a" * 64, "returnedEtagSha256Prefix": "same"}
+        for value in (None, "", "not-a-url-fingerprint"):
+            candidate = {**row, "requestUrlSha256": value}
+            with self.subTest(value=value):
+                comparison, = probe.classify_warm([candidate], [candidate.copy()])
+                self.assertEqual(comparison["observation"], "NO_COMPARABLE_COLD_BODY")
+                self.assertEqual(comparison["cause"], "UNCLASSIFIED")
+
+    def test_another_resource_under_the_same_route_has_no_comparable_body(self):
+        cold = {"route": "osv-release", "outcome": "BODY", "bytes": 5, "bodySha256": "a" * 64,
+                "requestUrlSha256": "b" * 64, "returnedEtagSha256Prefix": "same"}
+        warm = {**cold, "requestUrlSha256": "c" * 64}
+        self.assertEqual(probe.classify_warm([cold], [warm])[0]["observation"], "NO_COMPARABLE_COLD_BODY")
 
     def exercise_warm(self, return_body):
         phases = {"osv": 0, "records": 0}
@@ -206,6 +241,17 @@ class CacheProbeDiagnosticTests(unittest.TestCase):
         receipt = self.exercise_warm(False)
         self.assertEqual(receipt["profiles"][0]["status"], "passed")
         self.assertEqual(receipt["profiles"][0]["comparisons"], [])
+
+    def test_resource_fingerprint_is_for_the_input_url_without_exposing_it(self):
+        url = probe.POINTER + "?private=private-token"
+        with patch.object(probe, "POINTER", url):
+            receipt = self.exercise_warm(False)
+        expected = probe.hashlib.sha256(url.encode()).hexdigest()
+        for stage in ("cold", "warm"):
+            self.assertEqual(receipt["profiles"][0][stage][0]["requestUrlSha256"], expected)
+        encoded = json.dumps(receipt)
+        self.assertNotIn(url, encoded)
+        self.assertNotIn("private-token", encoded)
 
     def test_header_values_are_bounded_and_unknown_redirect_hosts_are_not_exposed(self):
         response = types.SimpleNamespace(status=200, headers={"Date": "x" * 300 + "\r\nprivate", "X-Unknown": "private"},
