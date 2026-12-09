@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const child = require('node:child_process');
 const args = process.argv.slice(2);
 if (args.length === 1 && args[0] === '--version') {
-  console.log('codex-cli 0.165.0');
+  console.log('codex-cli 0.166.0');
   process.exit(0);
 }
 if (args[0] !== '--synthetic-action') throw new Error('Synthetic commands only; this is not Codex.');
