@@ -1,0 +1,83 @@
+{
+  "platforms": [
+    {
+      "archiveSha256": "cd908087fd540914d88211f5bcae0ab2718b69f5826d24cbb3ea3bc6e06a42ec",
+      "bytes": 64583052,
+      "id": 16400424506,
+      "identicalToLocalRelocation": true,
+      "mcpFiles": 310,
+      "name": "posix-macos-15",
+      "owners": 9,
+      "relativeScripts": 11,
+      "scriptSha256": {
+        "bin/cffi-gen-src": "c65eef9e05ef478e876450ec6664b9fbd130515cae92e85b3e67f8ddb1371fa2",
+        "bin/cvss_calculator": "7b2151cdd1119fc644bdb88ba4bfa013182b697141c600e0cedb2f9ecc309407",
+        "bin/deploom-install-skill": "77c71e0108053ac245d4b5f5e0f9533ab3a8a722a9d8bbeccf5fc51211945b73",
+        "bin/deploom-mcp": "f7e08561d48c5759c59244d6ff535d64ee74354a400104b1d73a3f80f486f349",
+        "bin/deploom-workspace": "6035163499f6675a42f406b311cd900e54cec7651d365d163741cc203cb685c1",
+        "bin/httpx2": "8329490d0328529a588c7b6dcfb33f202521f62a5a39645c5961528b602c1819",
+        "bin/idna": "bac0468fa7eb99b28d7bfcc71b6647f91597151d6981492ec9e98bf648970a09",
+        "bin/jsonschema": "549c3cbeee8e7508a6177e86058eea734d33e03cca8cebe626222117fc0d957d",
+        "bin/mcp": "ee11be9a5d27ea9f6e3d425e384522355fb844ba8e072b930260eb031ac0080a",
+        "bin/normalizer": "00f24202aa2a4a0cd40530df7f02df4c4c37c6c56655923c03c9c4180502b671",
+        "bin/uvicorn": "cdfa1759fbf840414e34c33fb7db467397846037e48595524393acd0da3b1470"
+      },
+      "target": "darwin-arm64",
+      "verifiedRecords": 11
+    },
+    {
+      "archiveSha256": "610b33a76c2b59855b2e8ff3563870ca3191ca9a460dacd267e485178d0a656f",
+      "bytes": 98615145,
+      "id": 16400176867,
+      "identicalToLocalRelocation": true,
+      "mcpFiles": 310,
+      "name": "posix-ubuntu-24.04-arm",
+      "owners": 9,
+      "relativeScripts": 11,
+      "scriptSha256": {
+        "bin/cffi-gen-src": "c65eef9e05ef478e876450ec6664b9fbd130515cae92e85b3e67f8ddb1371fa2",
+        "bin/cvss_calculator": "7b2151cdd1119fc644bdb88ba4bfa013182b697141c600e0cedb2f9ecc309407",
+        "bin/deploom-install-skill": "77c71e0108053ac245d4b5f5e0f9533ab3a8a722a9d8bbeccf5fc51211945b73",
+        "bin/deploom-mcp": "f7e08561d48c5759c59244d6ff535d64ee74354a400104b1d73a3f80f486f349",
+        "bin/deploom-workspace": "6035163499f6675a42f406b311cd900e54cec7651d365d163741cc203cb685c1",
+        "bin/httpx2": "8329490d0328529a588c7b6dcfb33f202521f62a5a39645c5961528b602c1819",
+        "bin/idna": "bac0468fa7eb99b28d7bfcc71b6647f91597151d6981492ec9e98bf648970a09",
+        "bin/jsonschema": "549c3cbeee8e7508a6177e86058eea734d33e03cca8cebe626222117fc0d957d",
+        "bin/mcp": "ee11be9a5d27ea9f6e3d425e384522355fb844ba8e072b930260eb031ac0080a",
+        "bin/normalizer": "00f24202aa2a4a0cd40530df7f02df4c4c37c6c56655923c03c9c4180502b671",
+        "bin/uvicorn": "cdfa1759fbf840414e34c33fb7db467397846037e48595524393acd0da3b1470"
+      },
+      "target": "linux-arm64",
+      "verifiedRecords": 11
+    },
+    {
+      "archiveSha256": "4773adaf0e033d1ac8ae5a8d57f58de07184162de19935a2ad6b8f09b385dbec",
+      "bytes": 106398274,
+      "id": 16399971961,
+      "identicalToLocalRelocation": true,
+      "mcpFiles": 310,
+      "name": "posix-ubuntu-24.04",
+      "owners": 9,
+      "relativeScripts": 11,
+      "scriptSha256": {
+        "bin/cffi-gen-src": "c65eef9e05ef478e876450ec6664b9fbd130515cae92e85b3e67f8ddb1371fa2",
+        "bin/cvss_calculator": "7b2151cdd1119fc644bdb88ba4bfa013182b697141c600e0cedb2f9ecc309407",
+        "bin/deploom-install-skill": "77c71e0108053ac245d4b5f5e0f9533ab3a8a722a9d8bbeccf5fc51211945b73",
+        "bin/deploom-mcp": "f7e08561d48c5759c59244d6ff535d64ee74354a400104b1d73a3f80f486f349",
+        "bin/deploom-workspace": "6035163499f6675a42f406b311cd900e54cec7651d365d163741cc203cb685c1",
+        "bin/httpx2": "8329490d0328529a588c7b6dcfb33f202521f62a5a39645c5961528b602c1819",
+        "bin/idna": "bac0468fa7eb99b28d7bfcc71b6647f91597151d6981492ec9e98bf648970a09",
+        "bin/jsonschema": "549c3cbeee8e7508a6177e86058eea734d33e03cca8cebe626222117fc0d957d",
+        "bin/mcp": "ee11be9a5d27ea9f6e3d425e384522355fb844ba8e072b930260eb031ac0080a",
+        "bin/normalizer": "00f24202aa2a4a0cd40530df7f02df4c4c37c6c56655923c03c9c4180502b671",
+        "bin/uvicorn": "cdfa1759fbf840414e34c33fb7db467397846037e48595524393acd0da3b1470"
+      },
+      "target": "linux-x64",
+      "verifiedRecords": 11
+    }
+  ],
+  "releaseWheelSha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+  "run": 48533438800,
+  "scope": "PR_PACKAGE_VALIDATION_ONLY",
+  "sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+}

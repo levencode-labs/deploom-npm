@@ -1,0 +1,228 @@
+{
+  "repo": "npm",
+  "sha": "db2008acb2c798b9937903c68f4a493fb92964ae",
+  "event": "pull_request",
+  "observedAt": "2026-12-10 11:30:23 UTC",
+  "runs": [
+    {
+      "id": 48533438809,
+      "name": "Stage A installed release qualification",
+      "state": "skipped",
+      "jobs": [
+        {
+          "name": "installed-stage-a",
+          "id": 149106592354,
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48533438824,
+      "name": "Scan release sources",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "semgrep",
+          "id": 149106491821,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48533439021,
+      "name": "Public data checks",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "renderer-fixture-windows",
+          "id": 149106492943,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "records-admission",
+          "id": 149106493416,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48533438860,
+      "name": "Test the Windows npm archive",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "solver",
+          "id": 149106492082,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "candidate",
+          "id": 149107042418,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "skipped"
+            ],
+            [
+              "Build the development MCP wheel",
+              "skipped"
+            ],
+            [
+              "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+              "skipped"
+            ],
+            [
+              "Record upstream identity for downstream",
+              "skipped"
+            ],
+            [
+              "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16401111973,
+          "name": "windows-public-cache-diagnostics",
+          "size_in_bytes": 3628,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16401111973",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16401111973/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:25:23Z",
+          "expires_at": "2027-03-10T11:14:54Z",
+          "updated_at": "2026-12-10T11:25:23Z",
+          "digest": "sha256:51cab782ce1a9f2abe0167b097b6d698b25d34d8364186fdfe6461ea58ddd0d5",
+          "workflow_run": {
+            "id": 48533438860,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-posix-runtime-entrypoints",
+            "head_sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+          }
+        },
+        {
+          "id": 16399997029,
+          "name": "windows-launcher-ownership",
+          "size_in_bytes": 898,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399997029",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399997029/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:16:56Z",
+          "expires_at": "2027-03-10T11:14:54Z",
+          "updated_at": "2026-12-10T11:16:56Z",
+          "digest": "sha256:1615cc2a570b8bec9bf826d30a00b3bc6ad22221a549788d590ef63100488565",
+          "workflow_run": {
+            "id": 48533438860,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-posix-runtime-entrypoints",
+            "head_sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+          }
+        },
+        {
+          "id": 16399514492,
+          "name": "portable-z3",
+          "size_in_bytes": 21394587,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399514492",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399514492/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:15:47Z",
+          "expires_at": "2026-12-17T11:15:45Z",
+          "updated_at": "2026-12-10T11:15:47Z",
+          "digest": "sha256:6b4438d4ec460fc147b9be6f92379753214ffa8515dcd8c152deb3df6051e144",
+          "workflow_run": {
+            "id": 48533438860,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-posix-runtime-entrypoints",
+            "head_sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48533438800,
+      "name": "Test native Linux and macOS npm archives",
+      "state": "failure",
+      "jobs": [
+        {
+          "name": "package (ubuntu-24.04-arm)",
+          "id": 149106492580,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Verify online bootstrap without curl and apply a real React upgrade",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "package (ubuntu-24.04)",
+          "id": 149106493094,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "package (macos-15)",
+          "id": 149106493133,
+          "conclusion": "cancelled"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16400176867,
+          "name": "posix-ubuntu-24.04-arm",
+          "size_in_bytes": 98644613,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16400176867",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16400176867/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:16:09Z",
+          "expires_at": "2027-03-10T11:14:54Z",
+          "updated_at": "2026-12-10T11:16:09Z",
+          "digest": "sha256:292c10f936a7418b2a0d15f1ca6e3875a72ffcbfd6b68603ffce607964435a0f",
+          "workflow_run": {
+            "id": 48533438800,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-posix-runtime-entrypoints",
+            "head_sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+          }
+        },
+        {
+          "id": 16399971961,
+          "name": "posix-ubuntu-24.04",
+          "size_in_bytes": 106430492,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399971961",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399971961/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:16:37Z",
+          "expires_at": "2027-03-10T11:14:54Z",
+          "updated_at": "2026-12-10T11:16:37Z",
+          "digest": "sha256:52fbac1b4564af88b5a571bcabdb496d71876ba693b23fe19715609da9676c90",
+          "workflow_run": {
+            "id": 48533438800,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-posix-runtime-entrypoints",
+            "head_sha": "db2008acb2c798b9937903c68f4a493fb92964ae"
+          }
+        }
+      ]
+    }
+  ]
+}

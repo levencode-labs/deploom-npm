@@ -1,0 +1,14 @@
+{"egressBoundary": "proxy-observed", "error": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node exit -9: ", "lifecycle": {}, "npmInstallCIContext": true, "probePhase": "previous-setup", "proxyObservedRequests": [], "scope": "NONPUBLISHING_QUALIFICATION", "status": "FAILED"}
+Traceback (most recent call last):
+  File "/workspace/scratch/a9bdcd046eda/work/npm-relocate/qualification/postmerge-cli/installed.py", line 358, in <module>
+    main()
+  File "/workspace/scratch/a9bdcd046eda/work/npm-relocate/qualification/postmerge-cli/installed.py", line 346, in main
+    lifecycle(args.previous, args.candidate, args.candidate_wheel, Path(temp).resolve(), report,
+  File "/workspace/scratch/a9bdcd046eda/work/npm-relocate/qualification/postmerge-cli/installed.py", line 275, in lifecycle
+    configure(old, home, env)
+  File "/workspace/scratch/a9bdcd046eda/work/npm-relocate/qualification/postmerge-cli/installed.py", line 87, in configure
+    return run([NODE, *node_args, package / "bin/deploom.cjs", action, "codex"], env, home, expected)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a9bdcd046eda/work/npm-relocate/qualification/postmerge-cli/installed.py", line 50, in run
+    raise RuntimeError(f"{args[0]} exit {result.returncode}: {(result.stdout + result.stderr)[-2500:]}")
+RuntimeError: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node exit -9: 

@@ -1,0 +1,52 @@
+✔ held arm requires the target package to reject the exact baseline peer (4.116383ms)
+✔ updating a private client config preserves its restrictive permissions (3.810912ms)
+✔ replacement preserves the existing sharing policy with a different process umask (0.723191ms)
+✔ new config and rollback journal are private even in an existing shared parent (1.201794ms)
+✔ new profile directories are private without changing an existing parent (1.466053ms)
+✔ failed atomic replacement retains the original config and removes staging bytes (1.595528ms)
+✔ local status uses the source timestamp and exact seven-day expiry (62.151086ms)
+✔ missing, partial and same-size corrupt editions give no freshness claim (30.915485ms)
+✔ CLI checks the configured directory before setup and leaves the data home untouched (285.884518ms)
+✔ offline diagnostic forwards arguments to the installed version and preserves its error status (253.936422ms)
+✔ missing runtime returns structured local status and creates nothing (128.521806ms)
+✔ diagnostic invokes only the selected installed runtime with isolation and no writes (105.031505ms)
+✔ a common active version is selected even when the invoking CLI is newer (136.628157ms)
+✔ different active versions require an explicit profile without inspecting arbitrary config (89.430341ms)
+✔ old runtime is explicit and human output gives a concrete next step (87.951935ms)
+✔ runtime stderr and malformed output cannot leak credentials (122.380321ms)
+✔ invalid arguments never initialize a runtime (91.602284ms)
+✔ packaged release pins are passed to the installed diagnostic when available (87.964779ms)
+✔ cache-only mode keeps verified local knowledge enabled and preserves explicit host disable (4.440302ms)
+✔ an observed wheel archive digest must match the packaged expected digest (128.133775ms)
+✔ malformed packaged wheel hash is not silently treated as an absent expected pin (95.717962ms)
+▶ POSIX lock checks the observed wheel digest just like the Windows manifest
+  ✔ MATCH (106.835642ms)
+  ✔ MISMATCH (82.308807ms)
+✔ POSIX lock checks the observed wheel digest just like the Windows manifest (189.832588ms)
+▶ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock
+  ✔ reject invalid lock (82.912148ms)
+  ✔ reject invalid lock (82.301926ms)
+  ✔ reject invalid lock (68.261003ms)
+✔ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock (234.078088ms)
+✔ runtime download follows HTTPS redirects and writes exact bytes (15.963305ms)
+✔ installer without curl uses Node and checks the archive before extraction (4.616658ms)
+✔ runtime download refuses a downgrade before requesting the redirect (0.619225ms)
+✔ offline install commands in README.md match the CLI version (2.206861ms)
+✔ offline install commands in README.ru.md match the CLI version (1.858004ms)
+✔ signs both exact indices and rejects unsafe publication statements (1163.327088ms)
+✔ launcher forwards SIGINT, waits for its runtime and removes the lease (203.392236ms)
+✔ launcher forwards SIGTERM, waits for its runtime and removes the lease (148.691255ms)
+✔ launcher force-stops a runtime that ignores a forwarded shutdown signal (5178.738842ms)
+✔ a failed runtime lease registration stops the owned child and removes staging leases (93.682452ms)
+✔ does not load missing, wrongly bound or altered platform packages (7.049842ms)
+✔ relocate pip scripts and RECORD after direct shebangs (383.849733ms)
+✔ relocate pip scripts and RECORD after shell shebangs (380.779379ms)
+✔ reject tampered or redirected entry points before modifying any files (390.131569ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6388.758566

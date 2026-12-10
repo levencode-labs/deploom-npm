@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "fixtureOnly": true,
+  "platform": "win32",
+  "node": "v22.23.5",
+  "sourceCommit": "15f3c839671fe976ee2be3303e1e03362afdf245",
+  "baselineCommit": "b3b65d20ae8fce2d181486699ae38125d2e18a3f",
+  "baselineLauncherSha256": "6f4a98a1225a9b0780e7b89a6e8747cdef9ce4454ec66831faee2eddf2812a7d",
+  "launcherSha256": "45e1b61e76116e4058aa8f2caee6c0f167aaf7c76bdb609e489e10b7f112e0be",
+  "guardSha256": "eaceeff73bfac96c30a8fd7097a1f8cbe05d00d856d96de5db2d2e7a4c63b920",
+  "pythonExecutableSha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+  "cases": [
+    {
+      "id": "legacy-hard-parent-stop",
+      "expected": "worker-and-grandchild-orphans",
+      "observed": {
+        "runtime": {
+          "pid": 8252,
+          "alive": false
+        },
+        "worker": {
+          "pid": 3704,
+          "alive": true
+        },
+        "grandchild": {
+          "pid": 8168,
+          "alive": true
+        }
+      },
+      "runtimeExit": null,
+      "ownedProcessesSurvived": 2,
+      "status": "passed"
+    },
+    {
+      "id": "hard-parent-stop",
+      "expected": "all-owned-stopped",
+      "status": "passed",
+      "observed": {
+        "runtime": {
+          "pid": 7132,
+          "alive": false
+        },
+        "worker": {
+          "pid": 5524,
+          "alive": false
+        },
+        "grandchild": {
+          "pid": 800,
+          "alive": false
+        }
+      },
+      "ownedProcessesStopped": 3,
+      "unrelatedProcessSurvived": true,
+      "deadPidLeaseRetained": true,
+      "stdioRoundtrip": true
+    },
+    {
+      "id": "normal-runtime-exit",
+      "expected": "pass",
+      "ownedProcessesStopped": 3,
+      "leaseRemoved": true,
+      "unrelatedProcessSurvived": true,
+      "stdioRoundtrip": true
+    },
+    {
+      "id": "unrelated-parent-refused",
+      "expected": "pass",
+      "unrelatedProcessSurvived": true
+    }
+  ],
+  "completedAt": "2026-12-10T11:16:53.343Z"
+}
