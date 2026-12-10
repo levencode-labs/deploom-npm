@@ -1,0 +1,202 @@
+{
+  "scriptSha256": "660aea5132efd6cb609a1ff4b0a77cbc4459dbed42bc25e14afd3e0a56ae060f",
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "transport": "isolated local file-only Git, only remote get-url simulated",
+  "result": "PASS",
+  "checked": 32,
+  "cases": [
+    {
+      "component": "core",
+      "case": "dangling origin HEAD preflight",
+      "exitCode": 0,
+      "observed": "PREFLIGHT ONLY"
+    },
+    {
+      "component": "core",
+      "case": "annotated publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "core",
+      "case": "repeat published",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "core",
+      "case": "interrupted by local server rejection",
+      "exitCode": 1,
+      "observed": "pre-receive hook declined"
+    },
+    {
+      "component": "core",
+      "case": "resume check only",
+      "exitCode": 0,
+      "observed": "VERIFIED LOCAL TAG"
+    },
+    {
+      "component": "core",
+      "case": "resume publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "core",
+      "case": "published elsewhere, no local tag",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "core",
+      "case": "mismatched local and remote tag IDs",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "core",
+      "case": "remote lightweight",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "core",
+      "case": "remote wrong commit",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "core",
+      "case": "remote object name mismatch",
+      "exitCode": 1,
+      "observed": "Tag identity mismatch"
+    },
+    {
+      "component": "core",
+      "case": "unexpected local annotation",
+      "exitCode": 1,
+      "observed": "Local tag has a different annotation"
+    },
+    {
+      "component": "core",
+      "case": "local lightweight",
+      "exitCode": 1,
+      "observed": "Expected an annotated tag"
+    },
+    {
+      "component": "core",
+      "case": "other repository URL",
+      "exitCode": 1,
+      "observed": "Unexpected origin"
+    },
+    {
+      "component": "core",
+      "case": "dirty tree",
+      "exitCode": 1,
+      "observed": "Use a clean component checkout"
+    },
+    {
+      "component": "core",
+      "case": "different main tip",
+      "exitCode": 1,
+      "observed": "Main changed"
+    },
+    {
+      "component": "mcp",
+      "case": "dangling origin HEAD preflight",
+      "exitCode": 0,
+      "observed": "PREFLIGHT ONLY"
+    },
+    {
+      "component": "mcp",
+      "case": "annotated publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "mcp",
+      "case": "repeat published",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "mcp",
+      "case": "interrupted by local server rejection",
+      "exitCode": 1,
+      "observed": "pre-receive hook declined"
+    },
+    {
+      "component": "mcp",
+      "case": "resume check only",
+      "exitCode": 0,
+      "observed": "VERIFIED LOCAL TAG"
+    },
+    {
+      "component": "mcp",
+      "case": "resume publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "mcp",
+      "case": "published elsewhere, no local tag",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "mcp",
+      "case": "mismatched local and remote tag IDs",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "mcp",
+      "case": "remote lightweight",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "mcp",
+      "case": "remote wrong commit",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "mcp",
+      "case": "remote object name mismatch",
+      "exitCode": 1,
+      "observed": "Tag identity mismatch"
+    },
+    {
+      "component": "mcp",
+      "case": "unexpected local annotation",
+      "exitCode": 1,
+      "observed": "Local tag has a different annotation"
+    },
+    {
+      "component": "mcp",
+      "case": "local lightweight",
+      "exitCode": 1,
+      "observed": "Expected an annotated tag"
+    },
+    {
+      "component": "mcp",
+      "case": "other repository URL",
+      "exitCode": 1,
+      "observed": "Unexpected origin"
+    },
+    {
+      "component": "mcp",
+      "case": "dirty tree",
+      "exitCode": 1,
+      "observed": "Use a clean component checkout"
+    },
+    {
+      "component": "mcp",
+      "case": "different main tip",
+      "exitCode": 1,
+      "observed": "Main changed"
+    }
+  ]
+}

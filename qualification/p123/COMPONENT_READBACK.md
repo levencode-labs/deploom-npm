@@ -72,32 +72,43 @@ only, Windows checkout CRLF maps to LF solely for the explicit paths in
 
 ## Guarded tag handoff / Создание тегов
 
-Use the ordinary authorized Git identity and clean component clones. The preflight
-fetches main and tags without walking obsolete submodule objects from unrelated
-historical tags. It verifies fetch/push remotes, package, exact current main and
-the gitlink at the intended MCP release commit. Run the component's preflight
-without --push first. The explicit --push form creates an annotated tag and
-pushes only that ref, without force, then verifies the remote tag and target.
-Existing tags are never moved. If a local tag already exists without the
-matching remote, inspect it before any retry. No bump, no commit, no credentials.
+The helper checks the component clone, both origin URLs, current main, version
+and MCP gitlink. It fetches the fully qualified main ref with pruning and
+implicit tag following disabled for that invocation. The tracking ref is
+restored even if the previous fetch deleted it. Existing remote tags must be
+annotated and point directly at the approved commit. The helper resumes an
+interrupted push only for a matching local annotation. No tag is replaced.
 
-Из каталога, в котором рядом расположены три чистых клона. В клоне npm нужны
-файлы PR 197. Первые две команды только проверяют условия. Последние две создают
-и отправляют аннотированные теги, если ревизии и версия по-прежнему совпадают.
-После выхода обоих релизов запустите проверку из начала этого документа.
+Run this block from the parent of the npm, Core and MCP clones. The ZIP runs
+from a unique temporary path. An existing release worktree is never used.
+The first two commands check the components. The explicit --push form rechecks
+the remote and sends just the verified tag. An existing correct remote tag is
+reported as ALREADY PRESENT. Use only the missing component when resuming.
+
+Из папки с клонами выполните блок целиком. Укажите полный SHA проверенного
+коммита npm. При включённом prune скрипт восстанавливает origin/main без
+изменения конфигурации и без очистки других ссылок. Уже отправленный правильный
+тег пропускается. Локальный тег после прерванной отправки можно использовать
+повторно при совпадении объекта, версии и текста аннотации. При расхождении
+скрипт останавливается. Папка deploom-release-check не используется.
 
 ```powershell
-$tagger = (Resolve-Path ./deploom-npm/qualification/p123/tag_wave1.py).Path
-function Invoke-DepLoomTag([string]$component, [switch]$Publish) {
-    Push-Location -ErrorAction Stop "./deploom-$component"
-    try {
-        if ($Publish) { python -B $tagger $component --push }
-        else { python -B $tagger $component }
-        if ($LASTEXITCODE) { throw "Check $component origin, tag and current main" }
-    } finally { Pop-Location }
+& {
+    $ErrorActionPreference = 'Stop'
+    $revision = Read-Host 'Reviewed npm commit (40 hex characters)'
+    if ($revision -notmatch '^[0-9a-fA-F]{40}$') { throw 'Expected a full commit ID' }
+    $bundle = Join-Path $env:TEMP ("deploom-" + [guid]::NewGuid() + ".zip")
+    git -C ./deploom-npm fetch --no-prune --no-prune-tags --no-tags --no-recurse-submodules --refmap= origin $revision
+    if ($LASTEXITCODE) { throw 'Fetch failed' }
+    git -C ./deploom-npm archive --format=zip --output="$bundle" "${revision}:qualification/p123" __main__.py tag_wave1.py read_components.py
+    if ($LASTEXITCODE) { throw 'Archive failed' }
+    foreach ($component in 'core','mcp') {
+        python -I -B $bundle $component --repo "./deploom-$component"
+        if ($LASTEXITCODE) { throw "Preflight failed for $component" }
+    }
+    foreach ($component in 'core','mcp') {
+        python -I -B $bundle $component --repo "./deploom-$component" --push
+        if ($LASTEXITCODE) { throw "Check $component before retrying" }
+    }
 }
-Invoke-DepLoomTag core
-Invoke-DepLoomTag mcp
-Invoke-DepLoomTag core -Publish
-Invoke-DepLoomTag mcp -Publish
 ```
