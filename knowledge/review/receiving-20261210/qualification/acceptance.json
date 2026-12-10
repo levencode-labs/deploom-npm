@@ -1,0 +1,768 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "cohortSha256": "2034a80dc6645c0e87b6009de912229c0398c62b19bcbd15effdb13b4ce06801",
+  "matrixSha256": "204cdd196a566ec9a03839324ad8cf5fbe7165638936bef0ff90bf6a67d06de8",
+  "addendumSha256": "2616de9577aad9f49a09266bf8840d2fccc3f374e9d3789bd147c00d8df4b03e",
+  "workflowIdentities": [
+    [
+      "48510568621",
+      "1",
+      "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44"
+    ]
+  ],
+  "cells": [
+    {
+      "id": "T01-linux",
+      "inputs": {
+        "id": "T01-linux",
+        "case": "T01",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "yarn1",
+        "managerVersion": "1.22.22",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-T01-linux-attempt-1/receipt.json",
+        "sha256": "9a3b3d963c220d38fbf416ca8ec66b7e23d6e0c7aaa5c2ec59c5926b59ae6264",
+        "bytes": 75337
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "T01-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "T01",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "T02-linux",
+      "inputs": {
+        "id": "T02-linux",
+        "case": "T02",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm10react",
+        "managerVersion": "10.14.0",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "PASS_REPAIRED",
+      "receipt": {
+        "path": "receiving-T02-linux-attempt-1/receipt.json",
+        "sha256": "b96c9b1e96202e25af470428cb60def9e49e9f1f84607933893ee8f5db40921a",
+        "bytes": 24094
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "T02-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "T02",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "R01-linux",
+      "inputs": {
+        "id": "R01-linux",
+        "case": "R01",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm9",
+        "managerVersion": "9.15.5",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-R01-linux-attempt-1/receipt.json",
+        "sha256": "47f1f9f559521a404693f38c68f7bb37a693d372690d7cb3aa8fd0755a043ac7",
+        "bytes": 24794
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "R01-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "R01",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "R02-linux",
+      "inputs": {
+        "id": "R02-linux",
+        "case": "R02",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "npm",
+        "managerVersion": "11.21.3",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-R02-linux-attempt-1/receipt.json",
+        "sha256": "c164f8a72e96a1454f4e5a3f85fe068495503f8656baba348a46f2e01999d14d",
+        "bytes": 13647
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "R02-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "R02",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "V01-linux",
+      "inputs": {
+        "id": "V01-linux",
+        "case": "V01",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm10",
+        "managerVersion": "10.12.1",
+        "mode": "node-modules",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      },
+      "status": "PASS_REPAIRED",
+      "receipt": {
+        "path": "receiving-V01-linux-attempt-1/receipt.json",
+        "sha256": "41b886246d4bcb987fe97bdda22c44054af93f9df2ff7b619154aa75c1bd339e",
+        "bytes": 30591
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "V01-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "V01",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "V02-linux",
+      "inputs": {
+        "id": "V02-linux",
+        "case": "V02",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm10react",
+        "managerVersion": "10.14.0",
+        "mode": "node-modules",
+        "browsers": [
+          "chromium"
+        ]
+      },
+      "status": "PASS_REPAIRED",
+      "receipt": {
+        "path": "receiving-V02-linux-attempt-1/receipt.json",
+        "sha256": "b1bd53a15cf489b2a9cc8cd527255e06da1f627bb44cc3b31bcfaa5a061dec4d",
+        "bytes": 25460
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "V02-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "V02",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "E01-linux",
+      "inputs": {
+        "id": "E01-linux",
+        "case": "E01",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "yarn1",
+        "managerVersion": "1.22.22",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-E01-linux-attempt-1/receipt.json",
+        "sha256": "5558c402ef807dd875e4487523eb611e5965c53f879b93751cc5bab0aa7d52de",
+        "bytes": 12939
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "E01-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "E01",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "E02-linux",
+      "inputs": {
+        "id": "E02-linux",
+        "case": "E02",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "npm",
+        "managerVersion": "11.21.3",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-E02-linux-attempt-1/receipt.json",
+        "sha256": "9f0788edace35e27b407df4d72db048623a179221f3754c05a466cb72d47692a",
+        "bytes": 20837
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "E02-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "E02",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "D01-linux",
+      "inputs": {
+        "id": "D01-linux",
+        "case": "D01",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm9",
+        "managerVersion": "9.15.5",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-D01-linux-attempt-1/receipt.json",
+        "sha256": "779fda5a6bd0f7faeeb772f01b8e229075c9cdfe724b98bbe0905dd81e95d1f6",
+        "bytes": 23690
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "D01-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "D01",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "D02-linux",
+      "inputs": {
+        "id": "D02-linux",
+        "case": "D02",
+        "os": "ubuntu-24.04",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "npm",
+        "managerVersion": "11.21.3",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "PASS_REPAIRED",
+      "receipt": {
+        "path": "receiving-D02-linux-attempt-1/receipt.json",
+        "sha256": "228d96a558af7b8feb0edcd513711852083cd08802eedf23f9476d963b499922",
+        "bytes": 20387
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "D02-linux",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "case": "D02",
+      "effectiveRunner": "ubuntu-24.04"
+    },
+    {
+      "id": "R01-win32",
+      "inputs": {
+        "id": "R01-win32",
+        "case": "R01",
+        "os": "windows-2022",
+        "platform": "win32",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "pnpm9",
+        "managerVersion": "9.15.5",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-R01-win32-attempt-1/receipt.json",
+        "sha256": "32a8451f813ab3529d030806f2d36c5afc64d7442e40f8c317dc4eb1939ea3f8",
+        "bytes": 25432
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "windows-2022",
+        "RECEIVING_CELL": "R01-win32",
+        "ImageOS": "win22",
+        "ImageVersion": "20261129.381.1"
+      },
+      "case": "R01",
+      "effectiveRunner": "windows-2022"
+    },
+    {
+      "id": "E01-win32",
+      "inputs": {
+        "id": "E01-win32",
+        "case": "E01",
+        "os": "windows-2022",
+        "platform": "win32",
+        "arch": "x64",
+        "node": "24.22.3",
+        "manager": "yarn1",
+        "managerVersion": "1.22.22",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-E01-win32-attempt-1/receipt.json",
+        "sha256": "82f0a4eff5400841455eebf614d831d35ea8f7354293dba0802917728a3ba6d6",
+        "bytes": 13298
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "windows-2022",
+        "RECEIVING_CELL": "E01-win32",
+        "ImageOS": "win22",
+        "ImageVersion": "20261129.381.1"
+      },
+      "case": "E01",
+      "effectiveRunner": "windows-2022"
+    },
+    {
+      "id": "R01-darwin",
+      "inputs": {
+        "id": "R01-darwin",
+        "case": "R01",
+        "os": "macos-14",
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "24.22.3",
+        "manager": "pnpm9",
+        "managerVersion": "9.15.5",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-R01-darwin-attempt-1/receipt.json",
+        "sha256": "3821432749a268c177d5b5db786677e19ce6ba1bdd57c576ff3f4908eb649a2d",
+        "bytes": 24786
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "macos-15",
+        "RECEIVING_CELL": "R01-darwin",
+        "ImageOS": "macos15",
+        "ImageVersion": "20261130.0572.1"
+      },
+      "case": "R01",
+      "effectiveRunner": "macos-15"
+    },
+    {
+      "id": "E01-darwin",
+      "inputs": {
+        "id": "E01-darwin",
+        "case": "E01",
+        "os": "macos-14",
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "24.22.3",
+        "manager": "yarn1",
+        "managerVersion": "1.22.22",
+        "mode": "node-modules",
+        "browsers": []
+      },
+      "status": "NO_CHANGE",
+      "receipt": {
+        "path": "receiving-E01-darwin-attempt-1/receipt.json",
+        "sha256": "6333c31c8c5b2737a1059eaafe43ac2b1a97f4c3a1166cc5e4d060e2f6b88b8c",
+        "bytes": 12930
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "macos-15",
+        "RECEIVING_CELL": "E01-darwin",
+        "ImageOS": "macos15",
+        "ImageVersion": "20261130.0572.1"
+      },
+      "case": "E01",
+      "effectiveRunner": "macos-15"
+    }
+  ],
+  "managerRows": [
+    {
+      "id": "npm-workspace",
+      "inputs": {
+        "id": "npm-workspace",
+        "case": "E02",
+        "cell": "E02-linux",
+        "kind": "workspace",
+        "manager": "npm",
+        "version": "11.21.3",
+        "mode": "node-modules"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-npm-workspace-attempt-1/receipt.json",
+        "sha256": "7b332fbcbd53ca96c56248739b7bf285c68f8a148c751e66689968c1a41c2170",
+        "bytes": 3604
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "npm-workspace",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "linkedExecution": {
+        "path": "receiving-E02-linux-attempt-1/receipt.json",
+        "sha256": "9f0788edace35e27b407df4d72db048623a179221f3754c05a466cb72d47692a",
+        "bytes": 20837
+      },
+      "linkedExecutionResult": "NO_CHANGE"
+    },
+    {
+      "id": "npm-peer",
+      "inputs": {
+        "id": "npm-peer",
+        "case": "R02",
+        "cell": "R02-linux",
+        "kind": "peer-resolution",
+        "manager": "npm",
+        "version": "11.21.3",
+        "mode": "node-modules"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-npm-peer-attempt-1/receipt.json",
+        "sha256": "b6dd219f0be958aedf7f9d56a56b3946693ca95946bfb481e73b631c9a7c4a5f",
+        "bytes": 3561
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "npm-peer",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "linkedExecution": {
+        "path": "receiving-R02-linux-attempt-1/receipt.json",
+        "sha256": "c164f8a72e96a1454f4e5a3f85fe068495503f8656baba348a46f2e01999d14d",
+        "bytes": 13647
+      },
+      "linkedExecutionResult": "NO_CHANGE"
+    },
+    {
+      "id": "pnpm-workspace",
+      "inputs": {
+        "id": "pnpm-workspace",
+        "case": "T02",
+        "cell": "T02-linux",
+        "kind": "workspace",
+        "manager": "pnpm",
+        "version": "10.14.0",
+        "mode": "node-modules"
+      },
+      "status": "UNSUPPORTED",
+      "receipt": {
+        "path": "receiving-manager-pnpm-workspace-attempt-1/receipt.json",
+        "sha256": "025b08274270e88a4ab3ba3e08378bd82e3b8642d6e507388dc4347e167dd328",
+        "bytes": 6387
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "pnpm-workspace",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "linkedExecution": {
+        "path": "receiving-T02-linux-attempt-1/receipt.json",
+        "sha256": "b96c9b1e96202e25af470428cb60def9e49e9f1f84607933893ee8f5db40921a",
+        "bytes": 24094
+      },
+      "linkedExecutionResult": "PASS_REPAIRED"
+    },
+    {
+      "id": "pnpm-peer",
+      "inputs": {
+        "id": "pnpm-peer",
+        "case": "R01",
+        "cell": "R01-linux",
+        "kind": "peer-resolution",
+        "manager": "pnpm",
+        "version": "9.15.5",
+        "mode": "node-modules"
+      },
+      "status": "UNSUPPORTED",
+      "receipt": {
+        "path": "receiving-manager-pnpm-peer-attempt-1/receipt.json",
+        "sha256": "ce5d8237874927fcec434415912acbb4a518be880eba863f1650ef08cec46c75",
+        "bytes": 3754
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "pnpm-peer",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      },
+      "linkedExecution": {
+        "path": "receiving-R01-linux-attempt-1/receipt.json",
+        "sha256": "47f1f9f559521a404693f38c68f7bb37a693d372690d7cb3aa8fd0755a043ac7",
+        "bytes": 24794
+      },
+      "linkedExecutionResult": "NO_CHANGE"
+    },
+    {
+      "id": "yarn-classic-workspace",
+      "inputs": {
+        "id": "yarn-classic-workspace",
+        "project": "eslint-markdown",
+        "kind": "workspace",
+        "manager": "yarn",
+        "version": "1.22.22",
+        "mode": "classic-node-modules",
+        "os": "ubuntu-24.04"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-yarn-classic-workspace-attempt-1/receipt.json",
+        "sha256": "4e21cdcfeb10d01543261f10f5c8dd322bb2932780b13fc30df748801fb6c64d",
+        "bytes": 13217
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-classic-workspace",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    },
+    {
+      "id": "yarn-classic-peer",
+      "inputs": {
+        "id": "yarn-classic-peer",
+        "project": "react-testing-library",
+        "kind": "peer-resolution",
+        "manager": "yarn",
+        "version": "1.22.22",
+        "mode": "classic-node-modules",
+        "os": "ubuntu-24.04"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-yarn-classic-peer-attempt-1/receipt.json",
+        "sha256": "251aa4dd3a2db269082ef7bc675a5d29540ff5cac68e289b09dceb39ba02b0d9",
+        "bytes": 9012
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-classic-peer",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    },
+    {
+      "id": "yarn-berry-workspace",
+      "inputs": {
+        "id": "yarn-berry-workspace",
+        "project": "eslint-markdown",
+        "kind": "workspace",
+        "manager": "yarn",
+        "version": "4.9.2",
+        "mode": "berry-node-modules",
+        "os": "ubuntu-24.04"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-yarn-berry-workspace-attempt-1/receipt.json",
+        "sha256": "bc8eff6464b6d3e9cb1e13182c2724da3ee1e5f50a1167fcf35e38b4d67b43ef",
+        "bytes": 13705
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-berry-workspace",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    },
+    {
+      "id": "yarn-berry-peer",
+      "inputs": {
+        "id": "yarn-berry-peer",
+        "project": "react-testing-library",
+        "kind": "peer-resolution",
+        "manager": "yarn",
+        "version": "4.9.2",
+        "mode": "berry-node-modules",
+        "os": "ubuntu-24.04"
+      },
+      "status": "PASS",
+      "receipt": {
+        "path": "receiving-manager-yarn-berry-peer-attempt-1/receipt.json",
+        "sha256": "b3723a781da40acad347b993edcc54e564cde8379a64640849d22a183aa9f134",
+        "bytes": 10009
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-berry-peer",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    },
+    {
+      "id": "yarn-pnp-workspace",
+      "inputs": {
+        "id": "yarn-pnp-workspace",
+        "project": "eslint-markdown",
+        "kind": "workspace",
+        "manager": "yarn",
+        "version": "4.9.2",
+        "mode": "pnp",
+        "os": "ubuntu-24.04",
+        "expectation": "Product support must be inspected; unsupported scope must give explicit refusal, never inferred support."
+      },
+      "status": "UNSUPPORTED",
+      "receipt": {
+        "path": "receiving-manager-yarn-pnp-workspace-attempt-1/receipt.json",
+        "sha256": "2c2e039275e20f2a5b4a77f544216eb86d3a1e056cdaa2898bbb08b99ea28d6f",
+        "bytes": 4101
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-pnp-workspace",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    },
+    {
+      "id": "yarn-pnp-peer",
+      "inputs": {
+        "id": "yarn-pnp-peer",
+        "project": "react-testing-library",
+        "kind": "peer-resolution",
+        "manager": "yarn",
+        "version": "4.9.2",
+        "mode": "pnp",
+        "os": "ubuntu-24.04",
+        "expectation": "Product support must be inspected; unsupported scope must give explicit refusal, never inferred support."
+      },
+      "status": "UNSUPPORTED",
+      "receipt": {
+        "path": "receiving-manager-yarn-pnp-peer-attempt-1/receipt.json",
+        "sha256": "7fc9bc19b77d5a110ded5cb3ae5043a8b97301ef60853e03b45c00aa1f7b6d0f",
+        "bytes": 4037
+      },
+      "provenance": {
+        "GITHUB_RUN_ID": "48510568621",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_SHA": "5877f5a99faf985ca9a6cd7ec7e136a9f8cb6e44",
+        "RECEIVING_IMAGE": "ubuntu-24.04",
+        "RECEIVING_CELL": "yarn-pnp-peer",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261129.29.1"
+      }
+    }
+  ]
+}

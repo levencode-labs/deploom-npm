@@ -12,7 +12,7 @@ import tempfile
 from unittest.mock import patch
 
 from installed_release_guard import check_installed
-from check_legacy_knowledge import check_stage_b_queries, check_current_corpus_queries, uses_current_contracts
+from check_legacy_knowledge import check_stage_b_queries, check_current_corpus_queries, uses_current_contracts, check_receiving_queries
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cache"))
@@ -59,6 +59,7 @@ def verify(site, revision, legacy_python, lock):
                 raise ValueError("INSTALLED_READER_REJECTED_SIGNED_CANDIDATE")
             query_check = check_current_corpus_queries if current_contracts else check_stage_b_queries
             cases = query_check(partial(reader.lookup, cache), reader.SCHEMA)
+            receiving = check_receiving_queries(partial(reader.lookup, cache), reader.SCHEMA, rows)
             for damaged_raw, damaged_sig in ((index_raw + b" ", sig), (index_raw, bytes(64))):
                 try:
                     reader.verified_index(damaged_raw, damaged_sig)
@@ -76,7 +77,7 @@ def verify(site, revision, legacy_python, lock):
             editions[f"v{reader.SCHEMA}"] = {
                 "revision": revision, "records": len(rows), "sourceSha256": index["sourceSha256"],
                 "indexSha256": hashlib.sha256(index_raw).hexdigest(), "signatureVerified": True,
-                "stageBLookups": cases, "tamperRejected": True, "wrongDomainRejected": True,
+                "stageBLookups": cases, "receivingProjectLookups": receiving, "tamperRejected": True, "wrongDomainRejected": True,
             }
     environment = dict(os.environ)
     environment.pop("PYTHONPATH", None)

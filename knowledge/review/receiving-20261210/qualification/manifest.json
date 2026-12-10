@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "matrix": "receiving-projects-20261210",
+  "source": {
+    "repository": "levencode-labs/deploom-npm",
+    "commit": "0cd256261bd986fcbdd367cdee5f6ba550b77421",
+    "tree": "4896f89e545edadc7dc5f34ca347dd8dd8b80628"
+  },
+  "qualification": {
+    "workflowRunId": 48510568621,
+    "workflowUrl": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568621",
+    "status": "passed",
+    "requiredLegs": 24,
+    "nativeCells": 14,
+    "managerContexts": 10,
+    "scope": "External receiving-project tests plus witnessed Core manager-profile decisions. No installed product runtime qualification inferred."
+  },
+  "verification": {
+    "inputs": {
+      "fixtures/receiving-project-wave-20261210/collect.py": "3f2050b8148d07f279da09fbb4489aece938f5c2b3ab69257d5bc1799ca118d8",
+      "fixtures/receiving-project-wave-20261210/verify_native.py": "e4246490fe37f9a5898be0fedc7d78460e68c6711a6830b893afc9eca0e976f2",
+      "fixtures/receiving-project-wave-20261210/managers.py": "217942c98deffb95d4c5bc1022d40a59ab9e57f24dec9b6c9f91f88a1848ae3e",
+      "fixtures/receiving-project-wave-20261210/replay.py": "c5a8e4d6f296ec300f4c91e0aaa73d34ad0675a215c81aaf5c24f1a024eb6e98",
+      "fixtures/receiving-project-wave-20261210/browser.cjs": "4dd9e4cc2f0326fc316900bcda30e6f570f3a2f94799294767132fe16b80ae37",
+      "fixtures/receiving-project-wave-20261210/check.cjs": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+      "fixtures/receiving-project-wave-20261210/evidence.json": "317afa356f0a4d5f88128f295ee5d95d919c731d30f6bbd6309bd543ac67198a",
+      "fixtures/receiving-project-wave-20261210/support-contract.json": "2af675d8bfdb2b042e79593af36bd79d4dc3280b8ac8fa2723f3ac5db74a7643",
+      "fixtures/receiving-project-wave-20261210/cohort-v1.json": "2034a80dc6645c0e87b6009de912229c0398c62b19bcbd15effdb13b4ce06801",
+      "fixtures/receiving-project-wave-20261210/matrix-v1.json": "204cdd196a566ec9a03839324ad8cf5fbe7165638936bef0ff90bf6a67d06de8",
+      "fixtures/receiving-project-wave-20261210/infrastructure-addendum-v1.json": "2616de9577aad9f49a09266bf8840d2fccc3f374e9d3789bd147c00d8df4b03e",
+      "fixtures/receiving-project-wave-20261210/tools/package-lock.json": "f8577a8b3f9192258a3d8ccdd7aaeb8243c05270ccc7888b92aa316dcfae58b0",
+      ".github/workflows/receiving-project-wave.yml": "e8b90d43630e81f53dc950ca1f785318dbbfe974edace13d2ad1b171cccb58e1"
+    },
+    "files": {
+      "github-observation.json": "f8b004a68f881acbc8b65ac35981129978ad3ea7a8da7689cbc60a46d99d8311",
+      "artifact-identity.json": "757f83b42eb00bf24b9f8351498541174193badbff7e9efadba9ad5f0c89f2c6",
+      "acceptance.json": "2dd5ebdb75476f74c727e3f9b97502cd21e2ef1881f8b6bb36827d53f3113639"
+    }
+  }
+}

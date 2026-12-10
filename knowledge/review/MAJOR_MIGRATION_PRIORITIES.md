@@ -56,4 +56,4 @@ python cache/major_priorities.py --check
 
 Use the consumer and dependencies pinned by `.github/actions/setup-cache-consumer`. Generation verifies every retained manifest digest, the exact index URL set, source ancestry, all fixture input bytes and record reviews. It performs no network calls or fixture runs. CI rejects stale output. Change `major-priority-policy.json` to adjust the reviewed selection or next investigations; do not edit the generated count or table manually.
 
-Corpus SHA-256: `eadfeba85f8629aa99f3adcf600739120ff352f3117d55d8a4ae5d6a40bc36f6`. Snapshot catalog SHA-256: `799cd8999b47bd0dd9d3e9a4cb3a9b0fab3c280fb977ebbb5531328edde28fb0`.
+Corpus SHA-256: `b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3`. Snapshot catalog SHA-256: `799cd8999b47bd0dd9d3e9a4cb3a9b0fab3c280fb977ebbb5531328edde28fb0`.

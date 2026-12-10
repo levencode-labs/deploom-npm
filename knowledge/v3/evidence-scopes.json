@@ -20925,6 +20925,972 @@
           }
         }
       ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+      "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+      "inputRoots": [
+        "fixtures/receiving-project-wave-20261210"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-project-wave-20261210/README.md",
+          "bytes": 9681,
+          "sha256": "75d88656e88ec5a3c212fe390fc6a94c1f114eb7d3fc53c179530bd1ba1d207c"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquire.py",
+          "bytes": 6017,
+          "sha256": "d5a18de69ab9f4aca987d590181217961af73b717c3ca22cb9bd6d78c863d031"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/eslint-markdown/E02.log",
+          "bytes": 171,
+          "sha256": "f9cdbeee9091d4aad8665ee59bacbf167abe6f05e8878290d165f73e9fd1e957"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/eslint-markdown/baseline.log",
+          "bytes": 169,
+          "sha256": "84ef496210da44b7f5d8aefee9cfae74cab5731d4f75bdacb43438b74a864440"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/eslint-markdown/result.json",
+          "bytes": 2059,
+          "sha256": "56e95e210e46e8b503bea1d8fd9f4e6852957d5c86660d7e6ebce8388a5f33e3"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/react-testing-library/D02.log",
+          "bytes": 168,
+          "sha256": "da8fe14b11c4b555670bec2b1535873bc89e861a34d06ded5c14fedb08e77b79"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/react-testing-library/R02.log",
+          "bytes": 171,
+          "sha256": "231b8e98f00b5b227dcf9dd2fbd647f74230dbf5d56e9206a497127ac9babcf4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/react-testing-library/baseline.log",
+          "bytes": 169,
+          "sha256": "7ef4638078cfe52f7a2cacaacbc01ab69291dd535a231d82cf4195ca2ff4ec4d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/react-testing-library/result.json",
+          "bytes": 3070,
+          "sha256": "210fd944cbafb3a2516743ec3762851a5a60c69e5d34c75c4653bd691747d164"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/ts-essentials/E01.log",
+          "bytes": 342,
+          "sha256": "a262377f60ae21dc604d42579cb97914f1124b89afc23bcfab9020f1b320ac37"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/ts-essentials/T01.log",
+          "bytes": 218,
+          "sha256": "9c056c5d30fac4f459c9ecbed5c83c42d73966ac465eef93625a6250d49c1dfc"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/ts-essentials/result.json",
+          "bytes": 2731,
+          "sha256": "66d8522ba9a9442b310187659d68b4c96aad763121c44654288228914ad7d119"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/T02-repair1.json",
+          "bytes": 1510,
+          "sha256": "dd645a6d320e799b06abdf699da6252a3f5b142b90a20b3bf8b5661383b10bbc"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/T02-repair1.log",
+          "bytes": 4402,
+          "sha256": "137225639fbb797ef38162f428f22689ab8e5828a01122c02d941a061fe84b80"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/T02.log",
+          "bytes": 7581,
+          "sha256": "c4f8ee283574c7d35201941ca1c6ed9e043b5d628910ae4a77c8eb7181c5a571"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/V02-repair1.json",
+          "bytes": 1559,
+          "sha256": "5d3b6498db75631098165531a1440f84600d445a1ac06da70476c26963596ae5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/V02-repair1.log",
+          "bytes": 4570,
+          "sha256": "930611e04408878ea140ef213e7c4fddb0df027f0a3ce7e37ebd16788d075864"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/V02.log",
+          "bytes": 5396,
+          "sha256": "16db18a0da1392b21691928705e392248207f647b1ddbd9a5ba4eccfc41fac35"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vite-plugin-react/result.json",
+          "bytes": 3648,
+          "sha256": "fcf6340a45816f01acdef140344eebad349541dd752801b88872f5c9e24cfc0b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vitesse-lite/V01-repair1.json",
+          "bytes": 1585,
+          "sha256": "f59a859488451cf9d4136203dbeb542bfbad9cfa1c992f7f22cf337b6cb5dfb1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vitesse-lite/V01-repair1.log",
+          "bytes": 1119,
+          "sha256": "bd882563362b12d5efe59f6ab46b9be123f25a4ee03350d8d1213e926850fa04"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vitesse-lite/V01.log",
+          "bytes": 4047,
+          "sha256": "8ac19edadc70f724ba793fb1e126c6f40edd057abcc12b2450a8a00e61dd17e9"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/vitesse-lite/result.json",
+          "bytes": 2234,
+          "sha256": "ef375e0016b34a9b8a48919e0ab693392665aaac13665697fc5f87b54d17c863"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/zustand/D01.log",
+          "bytes": 1136,
+          "sha256": "88a78579cef52fd0901552ce0e89b53e9fb9548bf21083486068d983e7aea277"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/zustand/R01.log",
+          "bytes": 4375,
+          "sha256": "9af44a618eaf1e6c5db0cc05b86afe487a781bc2fabd5626635373e69c89d868"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/acquisition/zustand/result.json",
+          "bytes": 2804,
+          "sha256": "80616e4825a3b032b3d0f85e9e95f538336f5e79d270bd00f7a4be53602d3162"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/baseline-repairs/react-testing-library.patch",
+          "bytes": 624,
+          "sha256": "5d4077b0f4401103c6288076793f1f622d3a3297ea3ed3de716e18a9d2114f6d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/baseline-repairs/zustand.patch",
+          "bytes": 880,
+          "sha256": "9717bb34544519133cee203c987f280cd8c2384412be86d55789134132d2d1df"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/browser-observers/V02.patch",
+          "bytes": 409,
+          "sha256": "88ddf8aee809ed9bbf420c238f38834fedd2e05b1874fc635bedf46d7628e0f4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/browser.cjs",
+          "bytes": 3147,
+          "sha256": "4dd9e4cc2f0326fc316900bcda30e6f570f3a2f94799294767132fe16b80ae37"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+          "bytes": 3215,
+          "sha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/cohort-v1.json",
+          "bytes": 10210,
+          "sha256": "2034a80dc6645c0e87b6009de912229c0398c62b19bcbd15effdb13b4ce06801"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/collect.py",
+          "bytes": 17314,
+          "sha256": "3f2050b8148d07f279da09fbb4489aece938f5c2b3ab69257d5bc1799ca118d8"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/evidence.json",
+          "bytes": 1487,
+          "sha256": "317afa356f0a4d5f88128f295ee5d95d919c731d30f6bbd6309bd543ac67198a"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/extra-probes.cjs",
+          "bytes": 4587,
+          "sha256": "fb1f55d255d92e6965941cf1325c29d17f8440ba1aad3c05aa817dade4a927b9"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/E01-win32-error-excerpt.txt",
+          "bytes": 987,
+          "sha256": "ddaf8a64c214a0d7b84ad2c000daadae2c06cc7b37f324f0214c7f5208f9134b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/E01-win32-error.json",
+          "bytes": 452,
+          "sha256": "41825cf86e569e6aed8e6cba10864a885b82b6985ea1266f50d54cd3d01bb1d1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-D01-linux-attempt-1.zip",
+          "bytes": 6848,
+          "sha256": "4feca5c313f35af34b7aea8d5f3f201db340802546546b763402c6a261393d22"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-D02-linux-attempt-1.zip",
+          "bytes": 733,
+          "sha256": "09bc38f5adde3d728acf7fa98f083cdee303d070fab0eac0804416e750381a6d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-E01-linux-attempt-1.zip",
+          "bytes": 3898,
+          "sha256": "ade32fce74ccdcb0c006ffcc4dd61ffb2127e16c9b37a29dfce0ba5ebde340b4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-E02-linux-attempt-1.zip",
+          "bytes": 733,
+          "sha256": "179d2b3d15c8d7bfdb5f12616fa26cc8a7869820da0668eb79cedc78276b7d45"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-R01-linux-attempt-1.zip",
+          "bytes": 6846,
+          "sha256": "dbc827128a0e882440f9d8489c34ae78c5bb8ba18e15b3383f26c956bcc8c4b1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-R01-win32-attempt-1.zip",
+          "bytes": 839,
+          "sha256": "9f405a8c26eed5bcdfbed188f9344fbcd08b81eea2a06664d0ba64d2768e0e47"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-R02-linux-attempt-1.zip",
+          "bytes": 738,
+          "sha256": "216e84a4cacd2eedee84c0b7dd2c1e5c70c63b6657575c3eccc010f8a45267a3"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-T01-linux-attempt-1.zip",
+          "bytes": 21888,
+          "sha256": "7c753bfb7f31c1a28a1a6dbd0c6ec51674cbff67c357a2d24b60b2d77c8e89b5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-T02-linux-attempt-1.zip",
+          "bytes": 7355,
+          "sha256": "2fc2e0f785949508f1228d388a7a16767f0598705dac3529bca8ddfcc2e2f62e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-V01-linux-attempt-1.zip",
+          "bytes": 16683,
+          "sha256": "1f6233974fabe048b8b5111595eed58af611bed135fdf00591feb84685156930"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-V02-linux-attempt-1.zip",
+          "bytes": 7526,
+          "sha256": "dff97ae5cfec0b051814b24b71dd0dfd14822b9e76857d992955b211d5b07460"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/archives/receiving-wave-summary-attempt-1.zip",
+          "bytes": 4208,
+          "sha256": "06f8c82778882d7845ffad10fac1633a1e3c793d5567804c26ae6bdf8b2e871c"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/artifact-identity.json",
+          "bytes": 4178,
+          "sha256": "e0c0d1e7caf1616e6978d5ed0c86c314d59975f8ebd364acd93fcf09f3f84f30"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48505674807/github-observation.json",
+          "bytes": 64360,
+          "sha256": "1549493df9fb225da466107653d9b91c93a7a58d26eac093feff7fc1bc542ba6"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-D01-linux-attempt-1.zip",
+          "bytes": 7479,
+          "sha256": "b3f643aef42d87de151f71202725c01bcbf8e341d397bfc7c5a91328b74f4d62"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-D02-linux-attempt-1.zip",
+          "bytes": 8615,
+          "sha256": "455ca4436181c9168690227c0270e9afab5a4c020036e1329019cd3977970173"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-E01-darwin-attempt-1.zip",
+          "bytes": 4157,
+          "sha256": "b8db52ba83ce7f36b0dd9ef4998db03e528ef0f49b9b615fee438b368ccd5234"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-E01-linux-attempt-1.zip",
+          "bytes": 4153,
+          "sha256": "6a3e1e01bd832a8f123d98eaa36fc18911a4a703ee1320c6e3bfaf797c616616"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-E01-win32-attempt-1.zip",
+          "bytes": 4181,
+          "sha256": "768909932b714dcd85c914c93fb0eca291029798353aa4ad15729980aa5d4d05"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-E02-linux-attempt-1.zip",
+          "bytes": 21872,
+          "sha256": "930d7213b5539eebf48abe0b825ed453dba7cb2ee33d071984f3b85fabd3c7df"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-R01-darwin-attempt-1.zip",
+          "bytes": 7895,
+          "sha256": "0767f77b2d8626758b958c501fe33d602e0e10b61c8462993390a5cac2222ae1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-R01-linux-attempt-1.zip",
+          "bytes": 7836,
+          "sha256": "636f6f36306137612f06f099c0245ade051baba1e60c79b1169bcabbdb8db8e0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-R01-win32-attempt-1.zip",
+          "bytes": 7881,
+          "sha256": "7f08eee20089758615bad628f5ef0f939dcf3cdea220259218d02d6f52ed4e36"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-R02-linux-attempt-1.zip",
+          "bytes": 6294,
+          "sha256": "47e643171e2fca05ec6693ec9b538cd410347f7b162ae6d9abb93285e533fe2f"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-T01-linux-attempt-1.zip",
+          "bytes": 22171,
+          "sha256": "9f4f9bcb6bcf3c94ddd14a8b41fe683acb1935eaae0966b7a638b2248617194c"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-T02-linux-attempt-1.zip",
+          "bytes": 7690,
+          "sha256": "8d705e609fa99f3d4fca09aa58fbeb49b829d6af2881833fd33df75168449014"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-V01-linux-attempt-1.zip",
+          "bytes": 16931,
+          "sha256": "bd16cd6216475f6f262be6dc03f27b98a3d5fff00d6dac2bbaa3a0fb0a25c8c5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-V02-linux-attempt-1.zip",
+          "bytes": 8816,
+          "sha256": "16dd418bad20a8d7377e3709b0fa749b9ea8744f511437f5d8176d527fdfd676"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/archives/receiving-wave-summary-attempt-1.zip",
+          "bytes": 6378,
+          "sha256": "32a9ea674b37d103700accd46d8f986f2d216ea5e665a41ca1b9fa8b600ec36b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/artifact-identity.json",
+          "bytes": 5235,
+          "sha256": "0b3df1348f784badc0b1b4c334ac382d266fd096cf8b734735d2af48502afc17"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/48507410752/github-observation.json",
+          "bytes": 73233,
+          "sha256": "08583d0c16bb13c73185d4b6ce82c9e5fc4cc41b318bc4be395c3afdb91df855"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/local-attempts.json",
+          "bytes": 45941,
+          "sha256": "b3000f7158da8b30e5119636604ff7aaffac9fb5938a97bee8bdb6b9d55578d5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/history/local-attempts.zip",
+          "bytes": 279565,
+          "sha256": "92261385aeacf03eb840fc212bcb51d5cf39a8d0b8c6ee2efa7d6b604967c7bb"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/infrastructure-addendum-v1.json",
+          "bytes": 1543,
+          "sha256": "2616de9577aad9f49a09266bf8840d2fccc3f374e9d3789bd147c00d8df4b03e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/eslint-markdown/E02/package-lock.json",
+          "bytes": 324895,
+          "sha256": "6890baad98d1d6eeaf6628e47e0ae4fd0ad8413185edc4834ad363a76f150186"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/eslint-markdown/E02/package.json",
+          "bytes": 3003,
+          "sha256": "c43e42afd661b0c92057cb194ce16f5e3eb8ff17e9545251c27f09d2b48689b9"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/eslint-markdown/baseline/package-lock.json",
+          "bytes": 324409,
+          "sha256": "f21c9257e30de36fc906b81c808bc0f9799aab3c3137857fded259c0c6bb28dc"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/eslint-markdown/baseline/package.json",
+          "bytes": 3003,
+          "sha256": "4fc11bb4d5183fba0f3a34e2489825191ae61cfb95e3aedd1bf1266be90863b5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/D02/package-lock.json",
+          "bytes": 678633,
+          "sha256": "3ec4eb6317d71f776549e329f9d930c56918df9982bb95cd8e9e1e04081127e4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/D02/package.json",
+          "bytes": 3372,
+          "sha256": "0acdc6e61d9139d88e808142e0488ef3bbfbbe7115016708ac454d64797127d0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/R02/package-lock.json",
+          "bytes": 694201,
+          "sha256": "6cc4be3755ef2a24a74b58bcf0d9df0df9dc4a4e912f312474d13da373162857"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/R02/package.json",
+          "bytes": 3373,
+          "sha256": "1403cf154b95b44382eba202bd3f59af0924ec8a37dde92d5b00bef2cd549274"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/baseline/package-lock.json",
+          "bytes": 694201,
+          "sha256": "cb21466859b3e91e567508773dbeda8828d814c65df47ddd8b3bfacb4caa014e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/react-testing-library/baseline/package.json",
+          "bytes": 3373,
+          "sha256": "276b65493207aa7fa495ff6c005a852d3558f5c124434df33bd85dbc0131717a"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/E01/package.json",
+          "bytes": 1814,
+          "sha256": "df814ed9cadae894ac18667b3ca405410a015982ced14fbee076a89ecba5a211"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/E01/yarn.lock",
+          "bytes": 160861,
+          "sha256": "3b50ad0af90591f006f7ddc29f5615d7187742d84cd51cf3681485346bf42289"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/T01/package.json",
+          "bytes": 1814,
+          "sha256": "3aaec03e4efbfc30889560b6cb26520fe3db7d45673ef86fcabf40a76fcbedde"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/T01/yarn.lock",
+          "bytes": 158886,
+          "sha256": "760327d4bf673c715e4c5bfb9ea23bc02dc2b899c82169d72b90218bb135f25d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/baseline/package.json",
+          "bytes": 1815,
+          "sha256": "bc00aacc948dbbf30ac18c9d5754211beeb5cb575f7f26a387cbdc1e579cfaaa"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/ts-essentials/baseline/yarn.lock",
+          "bytes": 158887,
+          "sha256": "42b518f3d251213259133e745ee3b173a1601cc41f80f4ff45f452c27aa52b9b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02-repair1/package.json",
+          "bytes": 2962,
+          "sha256": "66d3991bc27f2f9d01ff349e284869090183c99e8251298e6f6d2dddc172cd20"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02-repair1/pnpm-lock.yaml",
+          "bytes": 297361,
+          "sha256": "2c1668cd1eee2350b2b3172ab4a0403b280650049d9f00756cfc484bc7ce1b78"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02-repair1/pnpm-workspace.yaml",
+          "bytes": 361,
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02/package.json",
+          "bytes": 2422,
+          "sha256": "9441c3b9468305f90b8283592eb7e4537b9d5aca26f039558f97d9830ed4e72b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02/pnpm-lock.yaml",
+          "bytes": 296438,
+          "sha256": "0c05e7b0467fdad8a6c4ad3d2b3b9a7a34ed3553897d8f4fd3303a140cb660bf"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/T02/pnpm-workspace.yaml",
+          "bytes": 361,
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02-repair1/package.json",
+          "bytes": 2962,
+          "sha256": "384521d90ffbe322ddd8562b84c1a7ec0cf1f8abc23a7e0db5bdd9fece78c2c3"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02-repair1/pnpm-lock.yaml",
+          "bytes": 300270,
+          "sha256": "0a1bc9efc0e87b782d24c33d9588f18ed14a42d8e1c51aa75a02443fa1b594d2"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02-repair1/pnpm-workspace.yaml",
+          "bytes": 361,
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02/package.json",
+          "bytes": 2422,
+          "sha256": "51d698b117af5fc87023545e7646eb487eff88a00d316547846359d8299d7002"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02/pnpm-lock.yaml",
+          "bytes": 299868,
+          "sha256": "96eef925fca41953e05b42c2dbad0a9323baaafb44243028565b810145b1ffd8"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/V02/pnpm-workspace.yaml",
+          "bytes": 361,
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/baseline/package.json",
+          "bytes": 2423,
+          "sha256": "bfe5cc52f43cee2082cbc1f663b1355708d7bb7baef7b8843a1f441890dc0547"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/baseline/pnpm-lock.yaml",
+          "bytes": 295331,
+          "sha256": "152913fc6f008a2fc4590c55701ea6abd568c7a9b41f81e065bb9138bb2937e7"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vite-plugin-react/baseline/pnpm-workspace.yaml",
+          "bytes": 361,
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01-repair1/package.json",
+          "bytes": 1485,
+          "sha256": "ad1875d6b64f7df5c8bae77b0f17f58f207e2832a892e831f8f89d08ff2a6a45"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01-repair1/pnpm-lock.yaml",
+          "bytes": 220300,
+          "sha256": "5cdf1b2c94b6a39dbb15a7d1b40ec45f872dc09b0ed134cff84f51e9feb32df6"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01-repair1/pnpm-workspace.yaml",
+          "bytes": 836,
+          "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01/package.json",
+          "bytes": 1494,
+          "sha256": "073bb46889ddb3132e1eb1914702637d80da363ac1b8702471dc574cb3ea42a2"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01/pnpm-lock.yaml",
+          "bytes": 225215,
+          "sha256": "2683be83e101261060d542e56175bd7403315c9520d8d24ba44e939a22ba9121"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/V01/pnpm-workspace.yaml",
+          "bytes": 836,
+          "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/baseline/package.json",
+          "bytes": 1518,
+          "sha256": "2081d6c5d8a535bedd0d836a54a1432738cef221190911c7c6685fbc0cfedd59"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/baseline/pnpm-lock.yaml",
+          "bytes": 221174,
+          "sha256": "6556369bf2508e3b375d131d1d4b24d2cbb65931e613c09fc97a8e7006c7f9e0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/vitesse-lite/baseline/pnpm-workspace.yaml",
+          "bytes": 836,
+          "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/D01/package.json",
+          "bytes": 5834,
+          "sha256": "096f03657ac6fe76eec44bed3d80fe16383dc1b19ae785623a3d6dfd6d12a43d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/D01/pnpm-lock.yaml",
+          "bytes": 179010,
+          "sha256": "49650c1ac876f4ba31dbab0345765b97c9a02764d3c3da4366fc960788e8ec5b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/R01/package.json",
+          "bytes": 5835,
+          "sha256": "293db4dbf508199966833a6ba325fa8cc07a59054b008c3cd1428c4ba8f0754f"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/R01/pnpm-lock.yaml",
+          "bytes": 176783,
+          "sha256": "a8f2c79820cbf5f6e040798122d92aa37fccec1b030d1ba79f8b91539dd7e4f0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/baseline/package.json",
+          "bytes": 5827,
+          "sha256": "b09bf78bfcffac4321873978c1e8b0ce6ade25c031252cd7c008a5e3ac267e13"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/inputs/zustand/baseline/pnpm-lock.yaml",
+          "bytes": 176310,
+          "sha256": "0d242affc7873bd8339a0e7a9cc8af558c08ae7d97459b1013da08ca0786fd3f"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/eslint-markdown.txt",
+          "bytes": 1119,
+          "sha256": "e203beec1e9160d048b328e016764c26899892d62756df6f38d417342757089d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/react-testing-library.txt",
+          "bytes": 1087,
+          "sha256": "9680978280d509520d2a7b51e93ffbf7d9ec2b9de4411a6989daba5b659048e0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/ts-essentials.txt",
+          "bytes": 1101,
+          "sha256": "a9de5a1cbabeb4bae66a5724437a66b3465eca81c7845193f4259e61c1402af4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/vite-plugin-react.txt",
+          "bytes": 1103,
+          "sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/vitesse-lite.txt",
+          "bytes": 1075,
+          "sha256": "42ccc89fea49360da73708efaad553c018a4959baa1d7e51e4ff7b721e31b1a2"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/licenses/zustand.txt",
+          "bytes": 1070,
+          "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-peer/acquire.log",
+          "bytes": 888,
+          "sha256": "6760cdc1477edc14ed261a33a58aa07cc0dd6292211f875f2265acbd76b7f278"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-peer/attempt1.json",
+          "bytes": 1140,
+          "sha256": "c669f18a23c380e7387fc35f441f0e8653e9e9ea810362ef09ae6a3a0479c6ce"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-peer/attempt1.log",
+          "bytes": 171,
+          "sha256": "1cf9b3bba59dfc9c169c686ed9b491b2f4d1a2781ca9a78909fd77cc4a794bfd"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-peer/result.json",
+          "bytes": 1654,
+          "sha256": "f5263c4468dfebbf70a089baea210f48d0568915cc0a95ac244c43dac6d69aa8"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-workspace/acquire.log",
+          "bytes": 793,
+          "sha256": "2bfb185dc49f26d4b0718c32171e6ddac632457da3fbd006c03770f6dd5db994"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-workspace/attempt1.json",
+          "bytes": 1148,
+          "sha256": "59d9465553b91f1bf2a5dc5e2b0fb0615effd907296fd8637162f09f7c5a3cd8"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-workspace/attempt1.log",
+          "bytes": 171,
+          "sha256": "6dbf326cf3ed66ece6ba3850752dbbae2a632a511d06404ac2a9ceee7f5616d4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-berry-workspace/result.json",
+          "bytes": 1667,
+          "sha256": "de5f94ee2d44a036f3727e14374792615215b8a720de7c051e90e4e3b8389391"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/acquire.log",
+          "bytes": 6752,
+          "sha256": "69d35db579776062e24069fbd081bbce70159b57fe67fa3b505e6432d0249920"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/attempt1.json",
+          "bytes": 1030,
+          "sha256": "d7fbcc6fef76142f5594fa0f0ea7a764ca0f2c135c944d644f17d8e57f214fe7"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/attempt1.log",
+          "bytes": 6752,
+          "sha256": "69d35db579776062e24069fbd081bbce70159b57fe67fa3b505e6432d0249920"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/attempt2.json",
+          "bytes": 611,
+          "sha256": "a5cc6b97d285ff1f2c584f8270d87fc16ea08ed7a600f86e57a4952f3e590d64"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/attempt2.log",
+          "bytes": 6731,
+          "sha256": "3759b8ccd72686388ccc965f6701cdf922cbf5da873eabcab9c82482173121e4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/result.json",
+          "bytes": 1664,
+          "sha256": "9976d9a47aa72feb7a75fac627fcca5941ee917618f1661a4a7d4da6a3bf375e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-peer/retry.log",
+          "bytes": 6878,
+          "sha256": "304e7d68f1ce9354ac61689ca491ff17d8a6f585f12d8f025ef750b387952a54"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-workspace/acquire.log",
+          "bytes": 2508,
+          "sha256": "af05024760c31306fd13218447210fbb914514d3becab33b1d0061fac877b53a"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-workspace/attempt1.json",
+          "bytes": 1266,
+          "sha256": "0849cb6c69ff4b57286608a9098627cf5768690b425ce50e0326042be7ca59e9"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-workspace/repair1.log",
+          "bytes": 658,
+          "sha256": "e20003e0dc9e33925da70b93926d14043b3b4dd7741bde9647a8de8085d9015b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-classic-workspace/result.json",
+          "bytes": 2100,
+          "sha256": "c186d89cd670efe1614db38f48a359ea8e936ac7250f90f5c702b11bd4f50122"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-pnp-peer/result.json",
+          "bytes": 1350,
+          "sha256": "9ab987223b7ab5b79a16f023af6767d0a3ccb8e0ea1589e713b9cb86772dd3a4"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-acquisition/yarn-pnp-workspace/result.json",
+          "bytes": 1358,
+          "sha256": "b359f6227f8e050428c6c192730883fd93d634d213763cec05101ebe5375701b"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-peer/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-peer/package.json",
+          "bytes": 3426,
+          "sha256": "346339b982c582601a85755235c17345ed73f8c1a097e91bff2950b176cf9552"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-peer/yarn.lock",
+          "bytes": 404320,
+          "sha256": "854732638858c5812a87788e685969e50355bd9b7ebc8b62a6811a24702123fe"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-workspace/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-workspace/package.json",
+          "bytes": 3056,
+          "sha256": "5a4efdcd10b4cec915d4d4f5ba7c523faf5d8f86ed2561e29d170e082e65f468"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-berry-workspace/yarn.lock",
+          "bytes": 224827,
+          "sha256": "eda62656e8b8c1e62b8e489cda347b1c3f79c3bd66150ad19bfb6af130a6e74d"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-peer/package.json",
+          "bytes": 3428,
+          "sha256": "df441cd59169dcea98f73466e170b7a5518dd47230b2bed43262112a77e3fa46"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-peer/yarn.lock",
+          "bytes": 376777,
+          "sha256": "c77f9c16f20144c1d49cdf652b4f3e34b5060bbccd1fe4ad7516d55c8a757579"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/examples/react/package.json",
+          "bytes": 258,
+          "sha256": "c611c291e9df4996ff6310abb122f4087f707252332338468640f32beebeede1"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/examples/typescript/package.json",
+          "bytes": 263,
+          "sha256": "bb4ca7e2e30fd653e1ec440ad83dcafc4d345713c625663b808a9ec7449d355a"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/original/package.json",
+          "bytes": 3058,
+          "sha256": "5fd86b2c37995c305aeacfd9a08da99673fab4f4350a099c7ea88ba2c5eaaeef"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/original/yarn.lock",
+          "bytes": 157068,
+          "sha256": "38678ad49357b474bd4d420a7dee09457a1bbf0eff8b6b3332e4068f5cc369ac"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/package.json",
+          "bytes": 3114,
+          "sha256": "469e6ac72b88b7dbd22ed161f76d1b9d8881bfc4ff39990f99847a55ad340828"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-classic-workspace/yarn.lock",
+          "bytes": 211627,
+          "sha256": "038ec78356f91afef2fe37bb3d8882f54d3d952bab4e1c2fe2912793e258f944"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-pnp-peer/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-pnp-peer/package.json",
+          "bytes": 3426,
+          "sha256": "346339b982c582601a85755235c17345ed73f8c1a097e91bff2950b176cf9552"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-pnp-workspace/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/manager-inputs/yarn-pnp-workspace/package.json",
+          "bytes": 3056,
+          "sha256": "5a4efdcd10b4cec915d4d4f5ba7c523faf5d8f86ed2561e29d170e082e65f468"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/managers.py",
+          "bytes": 20125,
+          "sha256": "217942c98deffb95d4c5bc1022d40a59ab9e57f24dec9b6c9f91f88a1848ae3e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/matrix-v1.json",
+          "bytes": 6728,
+          "sha256": "204cdd196a566ec9a03839324ad8cf5fbe7165638936bef0ff90bf6a67d06de8"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/repairs/D02.patch",
+          "bytes": 274,
+          "sha256": "1608a45c291e8751cf1cccd3c9bb267d1f7b7b6c61d9be2cf92525529a610185"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/repairs/T02.patch",
+          "bytes": 4174,
+          "sha256": "e13cb0d49200b6a2216add97876febd2bb4d3dc766ec4667a27f6cf89ce696c0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/replay.py",
+          "bytes": 12141,
+          "sha256": "c5a8e4d6f296ec300f4c91e0aaa73d34ad0675a215c81aaf5c24f1a024eb6e98"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/support-contract.json",
+          "bytes": 850,
+          "sha256": "2af675d8bfdb2b042e79593af36bd79d4dc3280b8ac8fa2723f3ac5db74a7643"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/test_managers.py",
+          "bytes": 9051,
+          "sha256": "a192da0c6e8d3afc7d1d27dd2f2ededb8521ef4698c7e0fdfced95b8d8c7554f"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/test_receipts.py",
+          "bytes": 6692,
+          "sha256": "efb521ec1765baeae0884151161fa098cbe8aa70ed7f90442186e5a12585b710"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/tools/package-lock.json",
+          "bytes": 50757,
+          "sha256": "f8577a8b3f9192258a3d8ccdd7aaeb8243c05270ccc7888b92aa316dcfae58b0"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/tools/package.json",
+          "bytes": 360,
+          "sha256": "22beba8cc1c929b748c92d17fa0a27f0d52af1e5669b4210184b6310d76beb0e"
+        },
+        {
+          "path": "fixtures/receiving-project-wave-20261210/verify_native.py",
+          "bytes": 5821,
+          "sha256": "e4246490fe37f9a5898be0fedc7d78460e68c6711a6830b893afc9eca0e976f2"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiving-20261210-t01-ts-essentials",
+          "recordSha256": "23c7d408d9a578317334e564836ce4eb5ceea9c86d5c469e9a2c35275ce08488",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['T01', 'typescript', '4.9.5', '5.9.2', 'typecheck'"
+          }
+        },
+        {
+          "id": "receiving-20261210-t02-vite-plugin-react",
+          "recordSha256": "ee4a89e90eb033931ba528cd560ff2f7c66769536df825420f95d19c17bc474a",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['T02', 'typescript', '5.9.2', '6.0.3', 'typecheck'"
+          }
+        },
+        {
+          "id": "receiving-20261210-r01-zustand",
+          "recordSha256": "b74adc9d895ea446a3e283b322610684f3a21d96603904d50fdbe506f6489f1f",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['R01', 'react', '19.1.1', '19.3.1', 'test'"
+          }
+        },
+        {
+          "id": "receiving-20261210-r02-react-testing-library",
+          "recordSha256": "64d6f229e6fe730259a025825e843478f915468af1c98c1556da17add1d97779",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['R02', 'react-dom', '19.0.0', '19.3.1', 'test'"
+          }
+        },
+        {
+          "id": "receiving-20261210-v01-vitesse-lite",
+          "recordSha256": "4dc5a1e2bde654075b29ec8cf4de5886da9a4792639d1e0473b7c262c0c91481",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['V01', 'vite', '6.3.5', '7.1.3', 'test'"
+          }
+        },
+        {
+          "id": "receiving-20261210-v02-vite-plugin-react",
+          "recordSha256": "5b902fe78b7b9b36502eba944c502dd1ba8b3ae47c2043b7e5e7b4712df3ebd4",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['V02', 'vite', '7.0.6', '7.1.3', 'test'"
+          }
+        },
+        {
+          "id": "receiving-20261210-e01-ts-essentials",
+          "recordSha256": "e13cc4d1a7b464cf21bd364d6d1059559870621c12478ecdeb2d1bee67bcf1d9",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['E01', 'eslint', '9.15.0', '9.33.0', 'lint'"
+          }
+        },
+        {
+          "id": "receiving-20261210-e02-eslint-markdown",
+          "recordSha256": "f739fe6109ac1994aaa73bab06a0316dfd9a1aefa8a4f91267e3d3f08cfd5086",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['E02', '@eslint/js', '9.28.0', '9.33.0', 'lint'"
+          }
+        },
+        {
+          "id": "receiving-20261210-d01-zustand",
+          "recordSha256": "aa86caa3bba54eb2fe70422e2424a034a1c26f7ade795f0dbec26fa6f4a7e1c3",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['D01', 'jsdom', '26.1.0', '27.0.0', 'test'"
+          }
+        },
+        {
+          "id": "receiving-20261210-d02-react-testing-library",
+          "recordSha256": "fbd6816332d53ce4e2c7ce4a51f6bbf9710e88672fe5800be6a200f606e7a520",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-project-wave-20261210/check.cjs",
+            "contains": "['D02', '@testing-library/jest-dom', '5.11.6', '6.9.1', 'test'"
+          }
+        }
+      ]
     }
   ]
 }

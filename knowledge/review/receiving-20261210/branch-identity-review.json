@@ -1,0 +1,96 @@
+{
+  "scope": "PREMERGE_BRANCH_REVIEW",
+  "trustedFixtureCommit": "0cd256261bd986fcbdd367cdee5f6ba550b77421",
+  "records": [
+    {
+      "id": "receiving-20261210-t01-ts-essentials",
+      "status": "PASS",
+      "package": "typescript",
+      "transition": {
+        "from": "4.9.5",
+        "to": "5.9.2"
+      }
+    },
+    {
+      "id": "receiving-20261210-t02-vite-plugin-react",
+      "status": "PASS",
+      "package": "typescript",
+      "transition": {
+        "from": "5.9.2",
+        "to": "6.0.3"
+      }
+    },
+    {
+      "id": "receiving-20261210-r01-zustand",
+      "status": "PASS",
+      "package": "react",
+      "transition": {
+        "from": "19.1.1",
+        "to": "19.3.1"
+      }
+    },
+    {
+      "id": "receiving-20261210-r02-react-testing-library",
+      "status": "PASS",
+      "package": "react-dom",
+      "transition": {
+        "from": "19.0.0",
+        "to": "19.3.1"
+      }
+    },
+    {
+      "id": "receiving-20261210-v01-vitesse-lite",
+      "status": "PASS",
+      "package": "vite",
+      "transition": {
+        "from": "6.3.5",
+        "to": "7.1.3"
+      }
+    },
+    {
+      "id": "receiving-20261210-v02-vite-plugin-react",
+      "status": "PASS",
+      "package": "vite",
+      "transition": {
+        "from": "7.0.6",
+        "to": "7.1.3"
+      }
+    },
+    {
+      "id": "receiving-20261210-e01-ts-essentials",
+      "status": "PASS",
+      "package": "eslint",
+      "transition": {
+        "from": "9.15.0",
+        "to": "9.33.0"
+      }
+    },
+    {
+      "id": "receiving-20261210-e02-eslint-markdown",
+      "status": "PASS",
+      "package": "@eslint/js",
+      "transition": {
+        "from": "9.28.0",
+        "to": "9.33.0"
+      }
+    },
+    {
+      "id": "receiving-20261210-d01-zustand",
+      "status": "PASS",
+      "package": "jsdom",
+      "transition": {
+        "from": "26.1.0",
+        "to": "27.0.0"
+      }
+    },
+    {
+      "id": "receiving-20261210-d02-react-testing-library",
+      "status": "PASS",
+      "package": "@testing-library/jest-dom",
+      "transition": {
+        "from": "5.11.6",
+        "to": "6.9.1"
+      }
+    }
+  ]
+}
