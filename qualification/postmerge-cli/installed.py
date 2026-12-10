@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
-KNOWLEDGE_PROBE = __name__ == '__main__' and len(sys.argv) == 3 and sys.argv[1] == 'knowledge'
+KNOWLEDGE_PROBE = __name__ == '__main__' and len(sys.argv) == 3 and sys.argv[1] in {'knowledge', 'private'}
 # The installed knowledge probe runs with -I and has no host staging modules.
 if not KNOWLEDGE_PROBE:
     from stage import (
@@ -108,21 +108,66 @@ def binding(python, home, env, expected):
     return seen
 
 
-async def read_knowledge(launcher):
+async def read_knowledge(launcher, *, package="react-dom", env=None):
     from mcp import ClientSession, StdioServerParameters, stdio_client
 
     async with asyncio.timeout(30), stdio_client(StdioServerParameters(
-            command=str(NODE), args=[str(launcher)], env=dict(os.environ))) as (rx, tx), ClientSession(rx, tx) as session:
+            command=str(NODE), args=[str(launcher)], env=dict(os.environ) if env is None else env)) as (rx, tx), ClientSession(rx, tx) as session:
         await session.initialize()
-        args = {"transitions": [{"package": "react-dom", "from_version": "18.2.0",
+        args = {"transitions": [{"package": package, "from_version": "18.2.0",
                                  "to_version": "18.3.1", "package_manager": "npm"}]}
         result = await session.call_tool("get_shared_migration_knowledge_batch", args)
         if result.is_error:
             raise RuntimeError("knowledge lookup returned a tool error")
         payload = result.structured_content or json.loads(result.content[0].text)
         return {"status": payload["status"], "snapshotSource": payload.get("snapshotSource"),
-                "results": [{k: row.get(k) for k in ("status", "snapshotSource", "matchingCount")}
+                "results": [{k: row.get(k) for k in ("status", "snapshotSource", "snapshotSha256", "matchingCount")}
                             for row in payload.get("results", [])]}
+
+
+async def private_knowledge(launcher):
+    """Exercise operator opt-in through the registered client with a disposable local signer."""
+    import hashlib
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    # Keep the v2 record shape from the reviewed corpus. Only the synthetic
+    # private namespace and its fixture source are used by this isolated probe.
+    records = json.loads((ROOT / "knowledge/v2/records.json").read_bytes())["records"]
+    record, = (row for row in records if row["id"] == "align-react-renderers")
+    package = "@qualification/renderer"
+    source = "https://git.example.invalid/team/knowledge/-/blob/"
+    record["package"] = record["evidence"]["claim"]["package"] = package
+    record["evidence"]["source"] = source + "a" * 40 + "/fixtures/renderer/check.cjs"
+    raw = json.dumps({"schema": 2, "records": [record]}, separators=(",", ":")).encode()
+    key = Ed25519PrivateKey.generate()
+    digest = hashlib.sha256(raw)
+    with TemporaryDirectory(dir=Path.cwd()) as temporary:
+        root = Path(temporary).resolve()
+        (root / "records.json").write_bytes(raw)
+        (root / "records.sig").write_bytes(key.sign(b"DepLoom private migration records v2\x00" + digest.digest()))
+        settings = dict(os.environ, DEPLOOM_MCP_PRIVATE_SCOPES="@qualification",
+                        DEPLOOM_MCP_RECORDS_MIRROR_ONLY="1", DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE="1",
+                        DEPLOOM_MCP_LOCAL_CACHE_ONLY="1", DEPLOOM_MCP_KNOWLEDGE_DISABLED="0",
+                        DEPLOOM_MCP_PRIVATE_KNOWLEDGE_DIR=str(root),
+                        DEPLOOM_MCP_PRIVATE_KNOWLEDGE_SHA256=digest.hexdigest(),
+                        DEPLOOM_MCP_PRIVATE_KNOWLEDGE_PUBLIC_KEY=key.public_key().public_bytes_raw().hex(),
+                        DEPLOOM_MCP_PRIVATE_KNOWLEDGE_SOURCE=source)
+        controls = (
+            ("signed", {}, "found"),
+            ("wrongDigest", {"DEPLOOM_MCP_PRIVATE_KNOWLEDGE_SHA256": "0" * 64}, "private-snapshot-unavailable"),
+            ("withoutOptIn", {"DEPLOOM_MCP_RECORDS_MIRROR_ONLY": "0",
+                              "DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE": "0"}, "skipped-private-scope"),
+        )
+        observed = {}
+        for label, changes, status in controls:
+            response = await read_knowledge(launcher, package=package, env={**settings, **changes})
+            row, = response["results"]
+            accepted = status == "found"
+            same(row, {"status": status, "snapshotSource": "verified-private-local" if accepted else None,
+                       "snapshotSha256": digest.hexdigest() if accepted else None,
+                       "matchingCount": int(accepted)}, "private knowledge " + label)
+            observed[label] = row
+        return observed
 
 
 def modes(package, python, home, env, report):
@@ -146,6 +191,9 @@ def modes(package, python, home, env, report):
                 raise ValueError("empty mirror selected unapproved data")
         checks[mode] = response
     report["installedKnowledgeModes"] = checks
+    report["probePhase"] = "private-knowledge"
+    private = run([python, "-I", "-B", __file__, "private", launcher], env, home)
+    checks["private"] = json.loads(private.stdout)
 
     report["probePhase"] = "corrupt-active-state"
     active = launcher.with_name("active.json")
@@ -190,7 +238,7 @@ def egress_boundary(mode):
             raise ValueError("macOS network sandbox allowed the egress canary")
 
 
-def lifecycle(previous, candidate, candidate_wheel, work, report):
+def lifecycle(previous, candidate, candidate_wheel, work, report, *, published=False):
     calls = []
 
     class Reject(BaseHTTPRequestHandler):
@@ -256,7 +304,7 @@ def lifecycle(previous, candidate, candidate_wheel, work, report):
         steps["updated"] = binding(new_python, home, env, CANDIDATE_MCP)
         identity_path = work / "candidate-identity.json"
         run([new_python, "-I", "-B", Path(__file__).with_name("stage.py"), "installed",
-             candidate_wheel.resolve(), identity_path], env, home)
+             *(["--published"] if published else []), candidate_wheel.resolve(), identity_path], env, home)
         report["candidateRuntime"] = json.loads(identity_path.read_bytes())
         modes(new, new_python, home, env, report)
         report["probePhase"] = "rollback"
@@ -277,12 +325,14 @@ def lifecycle(previous, candidate, candidate_wheel, work, report):
 
 def main():
     if KNOWLEDGE_PROBE:
-        print(json.dumps(asyncio.run(read_knowledge(Path(sys.argv[2])))))
+        probe = private_knowledge if sys.argv[1] == "private" else read_knowledge
+        print(json.dumps(asyncio.run(probe(Path(sys.argv[2])))))
         return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
     parser.add_argument("--candidate-wheel", required=True, type=Path)
+    parser.add_argument("--published", action="store_true", help="Require the published MCP wheel")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--egress", required=True, choices=("linux-loopback-only", "macos-loopback-only", "proxy-observed"))
     args = parser.parse_args()
@@ -293,7 +343,8 @@ def main():
     try:
         egress_boundary(args.egress)
         with TemporaryDirectory(prefix="cli-profile-", dir=work.parent) as temp:
-            lifecycle(args.previous, args.candidate, args.candidate_wheel, Path(temp).resolve(), report)
+            lifecycle(args.previous, args.candidate, args.candidate_wheel, Path(temp).resolve(), report,
+                      published=args.published)
         report["status"] = "PASS"
     except Exception as error:
         report["error"] = str(error)

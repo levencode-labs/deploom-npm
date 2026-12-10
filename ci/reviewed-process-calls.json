@@ -30,9 +30,14 @@
     "sha256": "f617cee356d171ef306d44911f971b3a77b8a8ca00464c4f22a2c056aa24be9a"
   },
   "deploom-core/verification_process_supervisor.py": {
-    "reason": "Executes the authorized argument vector under the process supervisor and constructs result/timeout records.",
+    "reason": "At lines 722, 727 and 730 the supervisor launches the caller-authorized verification command or fixed Linux ownership helpers with shell=False. The caller controls the executable and environment. Explicit /bin/sh -c and Windows cmd /c commands retain shell semantics. Authorization belongs to callers. Lines 740, 853 and 858 only construct result or timeout records.",
     "rule": "dangerous-subprocess-use-tainted-env-args",
-    "sha256": "1f89abe0b6307eddc56cd4e59ade4d73df35332e2441ea8f91afba71198478c6"
+    "sha256": "1f33e4e874619250dc10d6674fb0cf8352786d9e7add84d5433c95550fa11f05"
+  },
+  "deploom-mcp/benchmarks/run_local_agent_comparison.py": {
+    "reason": "At line 274 the local Windows benchmark invokes deploom-install-skill.exe next to the benchmark interpreter with fixed client and project-scope options. The operator-selected absolute fixture path is a separate --project argument. The executable comes from the trusted benchmark environment and no shell is requested.",
+    "rule": "dangerous-subprocess-use-tainted-env-args",
+    "sha256": "d23cd6f0b4030cec60043aa71e7e8a32ebf2f00d4a6f23dfe4fa1bfbe2b3eb96"
   },
   "deploom-mcp/scripts/d1_mcp_value_preflight.py": {
     "reason": "CI-only virtual environment runs the selected wheel and a constant Python check with separate arguments.",

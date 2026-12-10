@@ -1,0 +1,127 @@
+{
+  "reports": {
+    "semgrep.json": {
+      "engine": "1.186.0",
+      "scanned": 2482,
+      "findings": 140,
+      "diagnostics": {
+        "Internal matching error": 58,
+        "Timeout": 3,
+        "PartialParsing": 78
+      },
+      "timeouts": [
+        {
+          "path": "deploom-core/baseline_constraint_verifier.py",
+          "rule": "dangerous-system-call-tainted-env-args"
+        },
+        {
+          "path": "deploom-core/iterative_migration.py",
+          "rule": "dangerous-subprocess-use-tainted-env-args"
+        },
+        {
+          "path": "deploom-core/iterative_migration.py",
+          "rule": "dangerous-system-call-tainted-env-args"
+        }
+      ]
+    },
+    "updated-semgrep.json": {
+      "engine": "1.186.0",
+      "scanned": 2482,
+      "findings": 141,
+      "diagnostics": {
+        "Internal matching error": 58,
+        "Timeout": 2,
+        "PartialParsing": 78
+      },
+      "timeouts": [
+        {
+          "path": "deploom-core/baseline_constraint_verifier.py",
+          "rule": "dangerous-system-call-tainted-env-args"
+        },
+        {
+          "path": "deploom-core/iterative_migration.py",
+          "rule": "dangerous-system-call-tainted-env-args"
+        }
+      ]
+    },
+    "long-semgrep.json": {
+      "engine": "1.186.0",
+      "scanned": 2482,
+      "findings": 141,
+      "diagnostics": {
+        "Internal matching error": 58,
+        "PartialParsing": 78
+      },
+      "timeouts": []
+    },
+    "rescan.json": {
+      "engine": "1.186.0",
+      "scanned": 2,
+      "findings": 4,
+      "diagnostics": {},
+      "timeouts": []
+    }
+  },
+  "timeoutSecondsPerRuleAndFile": 120,
+  "matchSecondsByFile": {
+    "deploom-core/iterative_migration.py": {
+      "dangerous-subprocess-use-tainted-env-args": 0.22500085830688477,
+      "dangerous-system-call-tainted-env-args": 6.902570009231567
+    },
+    "deploom-core/baseline_constraint_verifier.py": {
+      "dangerous-subprocess-use-tainted-env-args": 0.19344186782836914,
+      "dangerous-system-call-tainted-env-args": 2.537574052810669
+    }
+  },
+  "fullVsOriginalExtra": [
+    {
+      "path": "deploom-core/iterative_migration.py",
+      "line": 4580,
+      "rule": "dangerous-subprocess-use-tainted-env-args"
+    }
+  ],
+  "workflowFiles": 28,
+  "affectedRuns": 68,
+  "byCause": [
+    {
+      "warningKind": "Internal matching error",
+      "cause": "PowerShell",
+      "steps": 29,
+      "warnings": 58
+    },
+    {
+      "warningKind": "PartialParsing",
+      "cause": "GitHub expression",
+      "steps": 28,
+      "warnings": 56
+    },
+    {
+      "warningKind": "PartialParsing",
+      "cause": "PowerShell",
+      "steps": 10,
+      "warnings": 20
+    },
+    {
+      "warningKind": "PartialParsing",
+      "cause": "Python block",
+      "steps": 1,
+      "warnings": 2
+    }
+  ],
+  "sourceSha256": {
+    "deploom-core/baseline_constraint_verifier.py": "eba4c5c9b25f710b91fbc51f37be8453ca641d3d58594f111cc237e76e940004",
+    "deploom-core/iterative_migration.py": "404bb94cfd1f65a7175b646728079e24c58edb41bcd893dfcdcfa51472d54fea"
+  },
+  "rulesSha256": {
+    "rules/python/lang/security/audit/dangerous-subprocess-use-tainted-env-args.yaml": "0f3f3f8fafef5b828a15253585e4c6648c46c6fd1cca4b0ae8c70a9399def44d",
+    "rules/python/lang/security/audit/dangerous-system-call-tainted-env-args.yaml": "51a6fb4d788c62a22670956868c7702e286e41da0961cb6cedcbf5d9c5f03dea",
+    "rules/yaml/github-actions/security/curl-eval.yaml": "3c82a821fa5810033e0874dcae1f8b76e82190091e1ddf8585c468456183379b",
+    "rules/yaml/github-actions/security/gha-curl-pipe-shell.yaml": "c87c0c230ef605fb86fe26e8da00d51bbc0a57d12aedeca2bcde7a24a6539fa7"
+  },
+  "reportSha256": {
+    "semgrep.json": "88a18e736826867aaccbd25f75dfa7e1d5edbdfca14bf87a1e44c0ef3e74d583",
+    "updated-semgrep.json": "905d3dc38ee560fc55f5c8213697460d8a26daa3dc0aefa0746eb0aa4899c80d",
+    "long-semgrep.json": "03eb63f60683e0e2b354086c5a1dfedacfcc4e4655f0f1c854b2eb1caa2f9112",
+    "rescan.json": "9d963cd736787bb5f6afecce7dcccea1b1f831d0a95169e67747eddc0cd5c419"
+  }
+}

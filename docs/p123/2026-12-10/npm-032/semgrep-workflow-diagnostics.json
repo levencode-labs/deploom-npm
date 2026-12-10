@@ -1,0 +1,1092 @@
+[
+  {
+    "job": "focused",
+    "step": 6,
+    "run_line": 51,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-core/.github/workflows/ci.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "a166ac36752ed50d155cdd0c90b8cafd7e5e27bba1a2645d73c55362d585959a",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "replay",
+    "step": 5,
+    "run_line": 34,
+    "runner": "windows-latest",
+    "shell": "pwsh",
+    "path": "deploom-core/.github/workflows/windows-workspace-replay.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "8a4a00f2fcdd8b3d93e6657f7ad6d0deae590762d7bb9d37e0c6af7893834f4f",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "replay",
+    "step": 6,
+    "run_line": 52,
+    "runner": "windows-latest",
+    "shell": "pwsh",
+    "path": "deploom-core/.github/workflows/windows-workspace-replay.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "8a4a00f2fcdd8b3d93e6657f7ad6d0deae590762d7bb9d37e0c6af7893834f4f",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native",
+    "step": 4,
+    "run_line": 59,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/audit.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "b9e8971123cc1ed122a966b9a928adba672ef0e6f6135d957da190495279098c",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native",
+    "step": 5,
+    "run_line": 62,
+    "runner": "${{ matrix.os }}",
+    "shell": "python",
+    "path": "deploom-mcp/.github/workflows/audit.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "Python block",
+    "sha256": "b9e8971123cc1ed122a966b9a928adba672ef0e6f6135d957da190495279098c",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "test",
+    "step": 5,
+    "run_line": 32,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "test",
+    "step": 15,
+    "run_line": 93,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "react-workspace",
+    "step": 4,
+    "run_line": 165,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "react-workspace",
+    "step": 5,
+    "run_line": 179,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "react-workspace",
+    "step": 6,
+    "run_line": 182,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "react-workspace",
+    "step": 7,
+    "run_line": 184,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/ci.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "de7d739e895b82f967d8c1cbb4e5802742061fdc3e9dabd6fdc4f7bf123bb8a7",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "deterministic-oracle",
+    "step": 8,
+    "run_line": 53,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/correctness-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "77d469954180e3aca5ab8ffb790aa18fe6c30a48717e34ca7b0a602027d5b687",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "public-breaking-api",
+    "step": 8,
+    "run_line": 112,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/correctness-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "77d469954180e3aca5ab8ffb790aa18fe6c30a48717e34ca7b0a602027d5b687",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "no-paid-models",
+    "step": 8,
+    "run_line": 70,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "no-paid-models",
+    "step": 9,
+    "run_line": 76,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "no-paid-models",
+    "step": 11,
+    "run_line": 85,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "no-paid-models",
+    "step": 12,
+    "run_line": 92,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows-powershell-51-demo",
+    "step": 4,
+    "run_line": 151,
+    "runner": "windows-latest",
+    "shell": "powershell",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows-powershell-51-demo",
+    "step": 5,
+    "run_line": 156,
+    "runner": "windows-latest",
+    "shell": "powershell",
+    "path": "deploom-mcp/.github/workflows/d1-pilot-preflight.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "0d5e99ccb13db33f95e24971c27804f8d71083b365c0f9e2e606586d03330a91",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "qualify",
+    "step": 4,
+    "run_line": 44,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/p03-transitive.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "eb721cd7231eaf2fe84cb1702c31b4159110f205e339d2e98094f2e1a9531084",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "qualify",
+    "step": 6,
+    "run_line": 60,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/p03-transitive.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "eb721cd7231eaf2fe84cb1702c31b4159110f205e339d2e98094f2e1a9531084",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native-profile",
+    "step": 4,
+    "run_line": 51,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/p04-native-managers.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "c08b97b949ce9d67924f1a50e2c1276ed03212fdd4fd9222267bd24a40c60e25",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native-profile",
+    "step": 5,
+    "run_line": 69,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/p04-native-managers.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "c08b97b949ce9d67924f1a50e2c1276ed03212fdd4fd9222267bd24a40c60e25",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native-profile",
+    "step": 6,
+    "run_line": 74,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/p04-native-managers.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "c08b97b949ce9d67924f1a50e2c1276ed03212fdd4fd9222267bd24a40c60e25",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "observations",
+    "step": 5,
+    "run_line": 31,
+    "runner": "windows-2025-vs2026",
+    "shell": "pwsh",
+    "path": "deploom-mcp/.github/workflows/react-watcher-series.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "f00bbd28238f9f5037b0f4f921318c9adbf7c946b2adedd0584b810c794ab342",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "observations",
+    "step": 6,
+    "run_line": 46,
+    "runner": "windows-2025-vs2026",
+    "shell": "default",
+    "path": "deploom-mcp/.github/workflows/react-watcher-series.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "f00bbd28238f9f5037b0f4f921318c9adbf7c946b2adedd0584b810c794ab342",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "verify-candidate",
+    "step": 13,
+    "run_line": 202,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "installer/.github/workflows/cache-pages.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "7a223862e0cfe62bc0de4599297fb89b06451f1a63b42017189326645b425c37",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "verify-installed",
+    "step": 8,
+    "run_line": 272,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "installer/.github/workflows/cache-pages.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "7a223862e0cfe62bc0de4599297fb89b06451f1a63b42017189326645b425c37",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "test",
+    "step": 3,
+    "run_line": 32,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/eslint-typed-recipient.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "75ed6da78d094572fdfc34115b63bf8486f244d853009c80ac872c7215ef9c80",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "test",
+    "step": 4,
+    "run_line": 46,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/eslint-typed-recipient.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "75ed6da78d094572fdfc34115b63bf8486f244d853009c80ac872c7215ef9c80",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "zod",
+    "step": 3,
+    "run_line": 33,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/framework-recipients.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "5ec5430e032d5996e22c81bbbd857c3bdf22f7923694a94f3e661c0d8bec511f",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native",
+    "step": 8,
+    "run_line": 125,
+    "runner": "${{ matrix.runner }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/installed-signed-knowledge.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "4797478d3786288ceddc824250c6fac2f251b991f0f047e549be89e5a423368e",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native",
+    "step": 10,
+    "run_line": 159,
+    "runner": "${{ matrix.runner }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/installed-signed-knowledge.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "4797478d3786288ceddc824250c6fac2f251b991f0f047e549be89e5a423368e",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "signed-candidate",
+    "step": 8,
+    "run_line": 61,
+    "runner": "ubuntu-24.04",
+    "shell": "default",
+    "path": "installer/.github/workflows/knowledge-freshness-candidate.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "304d4e18e2ef18e733e500807394f143e15af3dfe05f01b340b16793dd48df72",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "recipient",
+    "step": 3,
+    "run_line": 31,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/nestjs11-dynamic-module-reference.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "32628891547f87e51c48883705edcf51fed5e58673a5448e1da671d1cd2d2a2e",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "browser",
+    "step": 3,
+    "run_line": 38,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/next-browser-qualification.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "6c31245d6abee8f7588158f9eb4f91c9d966ac9a8174260f0ff2d9660d5e90b6",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "browser",
+    "step": 5,
+    "run_line": 53,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/next-browser-qualification.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "6c31245d6abee8f7588158f9eb4f91c9d966ac9a8174260f0ff2d9660d5e90b6",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "native",
+    "step": 6,
+    "run_line": 111,
+    "runner": "${{ matrix.runner }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/platform-selector.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "ba29f728095a53e5d943c350f7bf9f50d9811dcc30663f18546298d666d8afbe",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows",
+    "step": 5,
+    "run_line": 266,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/postmerge-cli-qualification.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "4c167efd0e86d7befac16b6b0955fa71b063dc2df63a8a8dbeb291b2aa9e6d6d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows",
+    "step": 6,
+    "run_line": 296,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/postmerge-cli-qualification.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "4c167efd0e86d7befac16b6b0955fa71b063dc2df63a8a8dbeb291b2aa9e6d6d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows",
+    "step": 8,
+    "run_line": 303,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/postmerge-cli-qualification.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "4c167efd0e86d7befac16b6b0955fa71b063dc2df63a8a8dbeb291b2aa9e6d6d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "windows",
+    "step": 9,
+    "run_line": 306,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/postmerge-cli-qualification.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "4c167efd0e86d7befac16b6b0955fa71b063dc2df63a8a8dbeb291b2aa9e6d6d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "read",
+    "step": 8,
+    "run_line": 45,
+    "runner": "ubuntu-latest",
+    "shell": "default",
+    "path": "installer/.github/workflows/public-read.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "26382816ae8bbbb5fdc229e595f9a214811d4cd245dfaa4afb3e4a5476c1f78c",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "registry-install",
+    "step": 5,
+    "run_line": 98,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/publish-npm.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "0173b992ee003ca93b6206c8d871810f4c81ff78598212069d72cc003d29375f",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "qualify",
+    "step": 3,
+    "run_line": 32,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/react-coupled-types.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "03d895d6e4b43bccd6080172ee7fbce62d8e02c9696fffd039bb2987ba3ebbe0",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "qualify",
+    "step": 4,
+    "run_line": 47,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/react-coupled-types.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "03d895d6e4b43bccd6080172ee7fbce62d8e02c9696fffd039bb2987ba3ebbe0",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "recipient",
+    "step": 5,
+    "run_line": 83,
+    "runner": "${{ matrix.runner }}",
+    "shell": "bash",
+    "path": "installer/.github/workflows/receiving-project-wave.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "e8b90d43630e81f53dc950ca1f785318dbbfe974edace13d2ad1b171cccb58e1",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "consumer",
+    "step": 4,
+    "run_line": 41,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/registry-rollback.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "9533fcf6154f0b5b4cccf7884990691891e60d03b6af15a3aa161c08edbe46b3",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "recipient",
+    "step": 3,
+    "run_line": 34,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/server-recipients.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "7a6ebc2643846b3ae9ff570bf7d28763d5e0bed19dbad9104f21d54577d20815",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "managers",
+    "step": 5,
+    "run_line": 37,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "managers",
+    "step": 6,
+    "run_line": 39,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "managers",
+    "step": 7,
+    "run_line": 41,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "workspaces",
+    "step": 6,
+    "run_line": 78,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "workspaces",
+    "step": 7,
+    "run_line": 80,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "ui",
+    "step": 7,
+    "run_line": 126,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "ui",
+    "step": 8,
+    "run_line": 129,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "ui",
+    "step": 11,
+    "run_line": 138,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "ui",
+    "step": 12,
+    "run_line": 140,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/stage-b-practical.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "0fcc409548e7371d120d8c2fd93bef81c5f9ab58965e24d1769d3b56dcfe533d",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "recipient",
+    "step": 3,
+    "run_line": 31,
+    "runner": "${{ matrix.os }}",
+    "shell": "pwsh",
+    "path": "installer/.github/workflows/tanstack-router-relative-navigation.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "c77546b75e8f005e36749d985b08eb5979bb73ae9d71f7fe52d607b337e86113",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "fixture",
+    "step": 5,
+    "run_line": 36,
+    "runner": "${{ matrix.os }}",
+    "shell": "default",
+    "path": "installer/.github/workflows/ts6-project-references.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "GitHub expression",
+    "sha256": "bb060b924a46b1f64440a763b907c8bc4625bf26935c5e911a8b53281896875e",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 5,
+    "run_line": 82,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 6,
+    "run_line": 90,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [
+      "Invoke-WebRequest"
+    ],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 10,
+    "run_line": 114,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 13,
+    "run_line": 135,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 15,
+    "run_line": 139,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 16,
+    "run_line": 143,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "Internal matching error",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 17,
+    "run_line": 150,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  },
+  {
+    "job": "candidate",
+    "step": 20,
+    "run_line": 167,
+    "runner": "windows-2025",
+    "shell": "default",
+    "path": "installer/.github/workflows/windows-package.yml",
+    "diagnostic": "PartialParsing",
+    "cause": "PowerShell",
+    "sha256": "7fac3b94bac887fee32c53485a3a361de6bd83639629505d259232ebb4c054ff",
+    "tokens": [],
+    "rules": [
+      "curl-eval",
+      "gha-curl-pipe-shell"
+    ]
+  }
+]

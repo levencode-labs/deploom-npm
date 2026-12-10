@@ -27,6 +27,12 @@ PUBLISHED_RELEASES = {
         **STAGE_A,
         "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
     },
+    "0.2.35": {
+        "version": "0.2.35",
+        "commit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+        "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+        "sha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+    },
 }
 
 
