@@ -1,0 +1,42 @@
+{"crossDomainRejected": true, "equalRevisionRejected": "covered-by-separate-full-parity", "exactRecordParity": true, "installedLegacyWheel": false, "legacyConsumer": "0.2.33", "lookupSemantics": true, "receivingProjectLookups": {"exactQueries": 10, "records": 10, "schema": 2, "unsupportedManagerQueries": 20}, "records": 1551, "schema": 2, "stageBLookups": {"exactQueries": 20, "records": 14, "schema": 2, "unsupportedManagerQueries": 22}}
+{
+  "scope": "SOURCE_PARITY_EPHEMERAL_TEST_KEY_NOT_PUBLISHED",
+  "trustedCommit": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+  "revision": 103,
+  "python": "3.12.16",
+  "node": "v24.22.3",
+  "editions": {
+    "v2": {
+      "records": 1551,
+      "indexSha256": "73790216aeb734d31215f8788f9cf80722aa47b87f8c59133bcec71933937e5c",
+      "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3",
+      "shards": 240
+    },
+    "v3": {
+      "records": 1551,
+      "indexSha256": "974574eb788fb3f1fc37bd58393b83667311038f29bff052c4c1d650b27c8aec",
+      "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0",
+      "shards": 240
+    },
+    "v4": {
+      "records": 1551,
+      "indexSha256": "352b99bbc2605b12a145f1ca49f21ae0d3f71d453d978b5d1621b92bc786179d",
+      "sourceSha256": "0c120090430d013f9a935e0eafb2fe480e9931a3dbcac4c1258f30a5a2bc1173",
+      "shards": 240
+    }
+  },
+  "legacyV2": "PASS",
+  "typedBindings": 17,
+  "exactTypedQueries": "PASS",
+  "lookups": {
+    "exact": 19,
+    "unsupportedManagers": 32,
+    "receiving": 10
+  },
+  "absentRecipient": "UNKNOWN",
+  "crossDomain": "REFUSED",
+  "alteredFreshness": "REFUSED",
+  "expired": "REFUSED",
+  "invalidBindingsRefused": 5,
+  "registryRequests": 0
+}

@@ -1,0 +1,355 @@
+{
+  "findings": {
+    "directUseRisk": "The ten pip wrappers name an absolute temporary interpreter. Direct execution after relocation normally fails and could run a different interpreter if that path exists.",
+    "normalNpmUse": "No direct use of the ten wrappers was found. npm exposes only deploom. Setup runs pip and install_skill.py via the staged or installed Python. Registered clients use Node and bin/python3.13 -I -B -m deploom_mcp. Cache and diagnostics also select Python. The mcp token in codex mcp list is a client argument.",
+    "recordRisk": "The shell wrapper for deploom-workspace finds its sibling Python. Its pip RECORD row still describes the prior generated script. Strict RECORD verification would flag it. The other hashed rows of the nine affected RECORDs match. The same defect exists in 0.2.31.",
+    "reproducibility": "Runtime tar timestamps and sometimes order differ. The six-character stage suffix changes ten shebangs and eleven RECORD hashes. Keep each archive's own digest.",
+    "scope": "Local evidence only. No downloaded code was executed. PASS means the delta was accounted for."
+  },
+  "platforms": {
+    "darwin-arm64": {
+      "changedRecordRows": 11,
+      "identicalMcpFiles": 310,
+      "identicalWorkspaceLauncher": true,
+      "innerPayloadBytesOutsideListedFilesIdentical": true,
+      "main": {
+        "artifact": 16398825896,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "fd2ed42948c14a80265128a0b90035a9233667fe80e9dcdfda4430877b9a41bd",
+        "run": 48530061832,
+        "sha256": "48d2f649ef1cd3ee95a2c9f39932cf240e4c93e4e75ba702c86b22c34f9adf82",
+        "shebang": "#!/Users/runner/work/_temp/archives/stage-qL9bAw/runtime/bin/python3.13",
+        "source": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=FP5cM5KqfJO5rpy2jvItu3bCHoxgKt2d4pNLQxKoHvA",
+          "227"
+        ],
+        "zipDigest": "sha256:5eec136468994da2aa702fca8fccf95c1f5554e823a9de98caec3e0ad3fb8f3a"
+      },
+      "outerFilesChanged": [
+        "package/portable-runtime.tar.gz",
+        "package/posix-offline.json"
+      ],
+      "portableFilesChanged": 19,
+      "portableMemberOrderChanged": false,
+      "portableMtimeChanges": 2629,
+      "pr": {
+        "artifact": 16398421897,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "b02f07b67ab87c85bda121503ef5cf5f30047bbbad07338cccb90adde96881c5",
+        "run": 48528227549,
+        "sha256": "de2eb9794c2804dd43d52b8610556c55d9c10063e1010b9e272630f9195094a5",
+        "shebang": "#!/Users/runner/work/_temp/archives/stage-ALv0Jf/runtime/bin/python3.13",
+        "source": "7b4aca1eef94a041d2b6fbf52c38d473ea9b714a",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=-DhgjE-UYnJIAfB1WOR5wIo7iCx4XQyQ4xgOOWk2pLk",
+          "227"
+        ],
+        "zipDigest": "sha256:59d394af76fe586903dd6cd1fb62ae82d022ac2278c2684bca204be0c17e203c"
+      },
+      "previous": {
+        "matchingHashedRowsInNineRecords": 658,
+        "portableSha256": "7272acd2c4031e256c8a8d46719c02bf9697311d8fc747e121a482e1ee6eaaf8",
+        "sha256": "6d19a9775dd23ab4b46100ef3f1819023cf8693436aed72fea87ca917ef42b2f",
+        "shebang": "#!/Users/runner/work/deploom-npm/deploom-npm/native-build/stage-MHu2w7/runtime/bin/python3.13",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspaceRecorded": [
+          "sha256=7dBvc7VN_Lfi8wBL1qruXT-tm-KpnoaBBkcsA9ruq2o",
+          "249"
+        ]
+      },
+      "recordHashChanges": {
+        "lib/python3.13/site-packages/cffi-2.1.1.dist-info/RECORD": [
+          "bin/cffi-gen-src"
+        ],
+        "lib/python3.13/site-packages/charset_normalizer-3.5.2.dist-info/RECORD": [
+          "bin/normalizer"
+        ],
+        "lib/python3.13/site-packages/cvss-3.6.dist-info/RECORD": [
+          "bin/cvss_calculator"
+        ],
+        "lib/python3.13/site-packages/deploom_mcp-0.2.35.dist-info/RECORD": [
+          "bin/deploom-install-skill",
+          "bin/deploom-mcp",
+          "bin/deploom-workspace"
+        ],
+        "lib/python3.13/site-packages/httpx2-2.16.0.dist-info/RECORD": [
+          "bin/httpx2"
+        ],
+        "lib/python3.13/site-packages/idna-3.20.dist-info/RECORD": [
+          "bin/idna"
+        ],
+        "lib/python3.13/site-packages/jsonschema-4.26.0.dist-info/RECORD": [
+          "bin/jsonschema"
+        ],
+        "lib/python3.13/site-packages/mcp-2.3.0.dist-info/RECORD": [
+          "bin/mcp"
+        ],
+        "lib/python3.13/site-packages/uvicorn-0.54.0.dist-info/RECORD": [
+          "bin/uvicorn"
+        ]
+      },
+      "scriptsChangedOnlyInShebang": [
+        "bin/cffi-gen-src",
+        "bin/cvss_calculator",
+        "bin/deploom-install-skill",
+        "bin/deploom-mcp",
+        "bin/httpx2",
+        "bin/idna",
+        "bin/jsonschema",
+        "bin/mcp",
+        "bin/normalizer",
+        "bin/uvicorn"
+      ],
+      "unchangedModesAndLinks": true
+    },
+    "linux-arm64": {
+      "changedRecordRows": 11,
+      "identicalMcpFiles": 310,
+      "identicalWorkspaceLauncher": true,
+      "innerPayloadBytesOutsideListedFilesIdentical": true,
+      "main": {
+        "artifact": 16398975091,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "28bb646aff5ab720775555c4f5e4da67da322c8513ca42bb93ff8d2f04c60491",
+        "run": 48530061832,
+        "sha256": "c4160eca6ad34f9415d4ea691576ed4faf64bdc880ef1faf709300294272c3dd",
+        "shebang": "#!/home/runner/work/_temp/archives/stage-xA56rX/runtime/bin/python3.13",
+        "source": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=vDv53LzFkzzi38ltsH-Md5L0LoTKPWTj1fO0clsi1n8",
+          "226"
+        ],
+        "zipDigest": "sha256:d22719db89b72ccc29daffafb4ca7be8248d907c29b361ffea951a87e1c79b52"
+      },
+      "outerFilesChanged": [
+        "package/portable-runtime.tar.gz",
+        "package/posix-offline.json"
+      ],
+      "portableFilesChanged": 19,
+      "portableMemberOrderChanged": false,
+      "portableMtimeChanges": 2674,
+      "pr": {
+        "artifact": 16395903080,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "89a870c24af7d572f07378ee9e623ede372e6e1e85df9eb3f608cf903d0e3226",
+        "run": 48528227549,
+        "sha256": "744575eb84c66f8916a3ba7c4b3ac716486f5d28675212006abfaadf4e214307",
+        "shebang": "#!/home/runner/work/_temp/archives/stage-Q2xXAN/runtime/bin/python3.13",
+        "source": "7b4aca1eef94a041d2b6fbf52c38d473ea9b714a",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=pq-iJ1yxP867ubk4R8c1OirkgqQcU06_hjpGK4PESsw",
+          "226"
+        ],
+        "zipDigest": "sha256:37f4ae3a1520b047fe3c4331ac4d40d22297dbfb5b5c551dbcc8a869e54815a4"
+      },
+      "previous": {
+        "matchingHashedRowsInNineRecords": 658,
+        "portableSha256": "96581822761d14d052d7b598a67d86cf92458a02e44b4281e82bd7ba382079a9",
+        "sha256": "db80ff7105a0218386f1d3daee69ee62e15ad307447b791cf65ffc9e541ffc67",
+        "shebang": "#!/home/runner/work/deploom-npm/deploom-npm/native-build/stage-hGBa1X/runtime/bin/python3.13",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspaceRecorded": [
+          "sha256=ODxqvpWLezR6rsvoXP5NkhMmo63FCFY-7lMZ6ew0-J4",
+          "248"
+        ]
+      },
+      "recordHashChanges": {
+        "lib/python3.13/site-packages/cffi-2.1.1.dist-info/RECORD": [
+          "bin/cffi-gen-src"
+        ],
+        "lib/python3.13/site-packages/charset_normalizer-3.5.2.dist-info/RECORD": [
+          "bin/normalizer"
+        ],
+        "lib/python3.13/site-packages/cvss-3.6.dist-info/RECORD": [
+          "bin/cvss_calculator"
+        ],
+        "lib/python3.13/site-packages/deploom_mcp-0.2.35.dist-info/RECORD": [
+          "bin/deploom-install-skill",
+          "bin/deploom-mcp",
+          "bin/deploom-workspace"
+        ],
+        "lib/python3.13/site-packages/httpx2-2.16.0.dist-info/RECORD": [
+          "bin/httpx2"
+        ],
+        "lib/python3.13/site-packages/idna-3.20.dist-info/RECORD": [
+          "bin/idna"
+        ],
+        "lib/python3.13/site-packages/jsonschema-4.26.0.dist-info/RECORD": [
+          "bin/jsonschema"
+        ],
+        "lib/python3.13/site-packages/mcp-2.3.0.dist-info/RECORD": [
+          "bin/mcp"
+        ],
+        "lib/python3.13/site-packages/uvicorn-0.54.0.dist-info/RECORD": [
+          "bin/uvicorn"
+        ]
+      },
+      "scriptsChangedOnlyInShebang": [
+        "bin/cffi-gen-src",
+        "bin/cvss_calculator",
+        "bin/deploom-install-skill",
+        "bin/deploom-mcp",
+        "bin/httpx2",
+        "bin/idna",
+        "bin/jsonschema",
+        "bin/mcp",
+        "bin/normalizer",
+        "bin/uvicorn"
+      ],
+      "unchangedModesAndLinks": true
+    },
+    "linux-x64": {
+      "changedRecordRows": 11,
+      "identicalMcpFiles": 310,
+      "identicalWorkspaceLauncher": true,
+      "innerPayloadBytesOutsideListedFilesIdentical": true,
+      "main": {
+        "artifact": 16396029643,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "15b8e60bd0da0c018e69103afc77015950a74576a90b00fc460e5c9098b15003",
+        "run": 48530061832,
+        "sha256": "fe675a7b886b9f7021a3f35b4dfe17f9a0538de11bdc9edb95641243c0af2b8b",
+        "shebang": "#!/home/runner/work/_temp/archives/stage-8jiJRb/runtime/bin/python3.13",
+        "source": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=EAkhMSmxBIEoV-FW6dNTKZvndo9xeuoCXYYeCdvIPQQ",
+          "226"
+        ],
+        "zipDigest": "sha256:e07973fa7db0d03d74cf969a5cc7a431b5afc4ff542c58bbc337abb0e2d588d1"
+      },
+      "outerFilesChanged": [
+        "package/portable-runtime.tar.gz",
+        "package/posix-offline.json"
+      ],
+      "portableFilesChanged": 19,
+      "portableMemberOrderChanged": true,
+      "portableMtimeChanges": 2674,
+      "pr": {
+        "artifact": 16395018656,
+        "installedClientChecks": 3,
+        "matchingHashedRowsInNineRecords": 682,
+        "portableSha256": "f947395aa692e9f3cc4195e037d9d76b9765c5fe298a89eb47708a4d06c17d19",
+        "run": 48528227549,
+        "sha256": "578ba5fb223d4a1941795f76127e948935532a0efed0b9839bbe81ac1a757ebc",
+        "shebang": "#!/home/runner/work/_temp/archives/stage-Hr1EWm/runtime/bin/python3.13",
+        "source": "7b4aca1eef94a041d2b6fbf52c38d473ea9b714a",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspacePatchChecks": 3,
+        "workspaceRecorded": [
+          "sha256=uRhHYBJz_kDRfwz8DUtRTf7eBCBDC9ForYg_EJ9ZSdg",
+          "226"
+        ],
+        "zipDigest": "sha256:4cb1c8cbde5d82bc2239d2633d7a75234c42cee1944bf7af2c6bcfe1307fea94"
+      },
+      "previous": {
+        "matchingHashedRowsInNineRecords": 658,
+        "portableSha256": "de68d157d9af7591aa06fed92813120213f2a2a9084a56fd7757320f5cf11b86",
+        "sha256": "27baf7093e5fa3ec1683a1bdb8a96153c96f6db8480f32fa45ad7e5ba3c9465e",
+        "shebang": "#!/home/runner/work/deploom-npm/deploom-npm/native-build/stage-n9OUwc/runtime/bin/python3.13",
+        "workspaceActual": [
+          "sha256=YDUWNJn2Z1pC9AazEc2QDlTOx2UdNl0WN0HMIDy2hcE",
+          "86"
+        ],
+        "workspaceOriginalReconstructed": true,
+        "workspaceRecorded": [
+          "sha256=jB8jNKM044i40A3oU28kczkbWbTeCvBuqwqPWo4kB1Y",
+          "248"
+        ]
+      },
+      "recordHashChanges": {
+        "lib/python3.13/site-packages/cffi-2.1.1.dist-info/RECORD": [
+          "bin/cffi-gen-src"
+        ],
+        "lib/python3.13/site-packages/charset_normalizer-3.5.2.dist-info/RECORD": [
+          "bin/normalizer"
+        ],
+        "lib/python3.13/site-packages/cvss-3.6.dist-info/RECORD": [
+          "bin/cvss_calculator"
+        ],
+        "lib/python3.13/site-packages/deploom_mcp-0.2.35.dist-info/RECORD": [
+          "bin/deploom-install-skill",
+          "bin/deploom-mcp",
+          "bin/deploom-workspace"
+        ],
+        "lib/python3.13/site-packages/httpx2-2.16.0.dist-info/RECORD": [
+          "bin/httpx2"
+        ],
+        "lib/python3.13/site-packages/idna-3.20.dist-info/RECORD": [
+          "bin/idna"
+        ],
+        "lib/python3.13/site-packages/jsonschema-4.26.0.dist-info/RECORD": [
+          "bin/jsonschema"
+        ],
+        "lib/python3.13/site-packages/mcp-2.3.0.dist-info/RECORD": [
+          "bin/mcp"
+        ],
+        "lib/python3.13/site-packages/uvicorn-0.54.0.dist-info/RECORD": [
+          "bin/uvicorn"
+        ]
+      },
+      "scriptsChangedOnlyInShebang": [
+        "bin/cffi-gen-src",
+        "bin/cvss_calculator",
+        "bin/deploom-install-skill",
+        "bin/deploom-mcp",
+        "bin/httpx2",
+        "bin/idna",
+        "bin/jsonschema",
+        "bin/mcp",
+        "bin/normalizer",
+        "bin/uvicorn"
+      ],
+      "unchangedModesAndLinks": true
+    }
+  },
+  "scope": "STATIC_LOCAL_ARCHIVE_COMPARISON",
+  "status": "PASS"
+}

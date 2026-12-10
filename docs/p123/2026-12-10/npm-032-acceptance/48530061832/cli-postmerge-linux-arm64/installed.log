@@ -1,0 +1,19 @@
+DepLoom ready for claude. Restart the client to load the Skill.
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/tmpxq59ke_u/data/DepLoom/public/clients/codex/config-hXOwUM"))
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/tmpxq59ke_u/data/DepLoom/public/clients/codex/config-hXOwUM"))
+DepLoom ready for codex. Restart the client to load the Skill.
+DepLoom ready for opencode. Restart the client to load the Skill.
+{"ok":true,"status":"MANIFEST_PATCH_APPLIED","acceptance":"NOT_RUN"}
+{"ok":true,"status":"MANIFEST_PATCH_APPLIED","acceptance":"NOT_RUN"}
+{"ok":true,"status":"MANIFEST_PATCH_APPLIED","acceptance":"NOT_RUN"}
+Registered MCP planned and the installed workspace command applied the manifest patch
+{"client": "claude", "protocol": "2025-11-25", "tools": 17, "routes": ["get_upgrade_plan", "get_goal_plan", "verify_goal_candidate"], "skill": "2.0.33"}
+Registered MCP planned and the installed workspace command applied the manifest patch
+{"client": "codex", "protocol": "2025-11-25", "tools": 17, "routes": ["get_upgrade_plan", "get_goal_plan", "verify_goal_candidate"], "skill": "2.0.33"}
+Registered MCP planned and the installed workspace command applied the manifest patch
+{"client": "opencode", "protocol": "2025-11-25", "tools": 17, "routes": ["get_upgrade_plan", "get_goal_plan", "verify_goal_candidate"], "skill": "2.0.33"}
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("/tmp/tmpxq59ke_u/.codex"))
+[2m2026-12-10T10:57:31.082318Z[0m [31mERROR[0m [2mcodex_app_server[0m[2m:[0m Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+Codex discovered the installed Skill
+OpenCode: deploom connected; installed skill discovered.
+Claude Code discovered the installed Skill

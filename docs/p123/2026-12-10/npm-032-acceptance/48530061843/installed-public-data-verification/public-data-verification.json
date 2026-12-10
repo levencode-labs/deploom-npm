@@ -1,0 +1,89 @@
+{
+  "aggregateRefresh": {
+    "historyRecorded": true,
+    "ok": true,
+    "schemaVersion": 1,
+    "sources": {
+      "knowledgeV1": {
+        "status": "READY"
+      },
+      "knowledgeV2": {
+        "status": "READY"
+      },
+      "knowledgeV3": {
+        "status": "READY"
+      },
+      "osv": {
+        "edition": "osv-1796823239-c7698e84e7355162",
+        "status": "READY"
+      }
+    },
+    "status": "READY"
+  },
+  "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+  "expiredSnapshot": {
+    "reason": "SNAPSHOT_STALE",
+    "status": "UNKNOWN"
+  },
+  "installedRuntime": {
+    "artifactId": 15336900967,
+    "artifactSha256": "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a",
+    "coreHead": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+    "coreVersion": "0.1.23",
+    "installedArchiveFilesVerified": 314,
+    "mcpHead": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+    "mcpRunId": 46327460279,
+    "mcpVersion": "0.2.35",
+    "runtimeReleaseAccepted": false,
+    "scope": "KNOWLEDGE_DATA_GATE_ONLY",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_QUALIFIED_CI_WHEEL_INSTALLED",
+    "wheelSha256": "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"
+  },
+  "knowledge": {
+    "evidenceLevels": {
+      "fixture-behavior": 245,
+      "module-load": 124,
+      "source-inspection": 70,
+      "source-pinned-metadata": 1083,
+      "typecheck": 29
+    },
+    "reviewedRecordParity": true,
+    "v1": {
+      "revision": 103,
+      "signatureVerified": true
+    },
+    "v2": {
+      "expiresAt": 1797505193,
+      "freshness": "FRESH",
+      "freshnessSha256": "a6b7874e4db3d7ae1262fb6b44c956e1075df30e02bc7373181e1cfd693e7ea2",
+      "freshnessSignatureSha256": "584343f235a6484545c389ae342aa3b7eaae66e4e967643a5f42d29deabf445d",
+      "indexSha256": "73790216aeb734d31215f8788f9cf80722aa47b87f8c59133bcec71933937e5c",
+      "issuedAt": 1796900393,
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3"
+    },
+    "v3": {
+      "expiresAt": 1797505193,
+      "freshness": "FRESH",
+      "freshnessSha256": "5dcad3d22be566cd23a82e75c691f6f444c36f5be4ee1aeddbaffbfc7cf23057",
+      "freshnessSignatureSha256": "4f035bc1266be6a6f5bc8af90f56470d013cd40b2205d8d733b635b95d21c46a",
+      "indexSha256": "974574eb788fb3f1fc37bd58393b83667311038f29bff052c4c1d650b27c8aec",
+      "issuedAt": 1796900393,
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0"
+    }
+  },
+  "mcpVersion": "0.2.35",
+  "osv": {
+    "expires": 1797428039,
+    "manifestAndDatabaseVerified": true,
+    "published": 1796823239,
+    "sha256": "c7698e84e7355162f0692cfcbc0102dd14357836f424e35904c32a11a89301b5",
+    "tag": "osv-1796823239-c7698e84e7355162"
+  }
+}

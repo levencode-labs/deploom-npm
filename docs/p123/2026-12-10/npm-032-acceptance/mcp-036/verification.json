@@ -1,0 +1,123 @@
+{
+  "auditRun": 48526769828,
+  "candidate": {
+    "blueprintSchemaSha256": "8f34bcc5005ee39c3d43131643216d6ce0ad5cdb1bc9f2447bcd55537481ae43",
+    "commit": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+    "coreFiles": 164,
+    "coreInventorySha256": "bbfc53fc9ae76486c574d8a4d359cb31777be285e4fadb30696ce1fd410088f8",
+    "coreLegacyVersion": "1.0.0-preview.20",
+    "coreRevision": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+    "coreVersion": "0.1.23",
+    "manifestSha256": "60c1eeafe442d93a90e9b8e698ae954e17fe135c997e3baa222aa6132dee7a08",
+    "mcp": "0.2.36",
+    "sdistInputInventorySha256": "2147fc36b8fac7515d73f8965fc687fad649dd78774fc2451d917ed23c00d6cc",
+    "sdistInputs": 472,
+    "skillBundleSha256": "8d83db8e60c7cb84f4d9a9be4d57054d6383886cfb3aa886fc9eb457435c405c",
+    "skillContract": "2.0.34",
+    "skillContractSha256": "37d24dc808f8be55f177226f793f1039d35b10009feab23aa1b07719d28e39b8",
+    "skillFilesWithoutContract": 13,
+    "tree": "6df2154c4f2f6bf32679687529a289b3cb3ea91f",
+    "typescriptFiles": 4,
+    "typescriptVersion": "6.0.3",
+    "wheelPackageFiles": 319,
+    "wheelPackageInventorySha256": "62a1f1ff6002f640664eba33692f962d0452a48b227c5b3a5e2e2c7b64ba2749",
+    "workspaceSchemaSha256": "055cb0565a2b31e503d269a1ddf8bf0af50aba54f512b6f8cfbeb6b7287b21b8"
+  },
+  "canonicalDelta": {
+    "added": 9,
+    "modified": 26,
+    "removed": 0,
+    "unchanged": 284
+  },
+  "ciArtifact": 16395073782,
+  "ciSourceArchive": {
+    "allFilesInventorySha256": "05157d94fbcc2e789e51af9f53115168e8a6b2f068136c8d2bd9b4108eaf69ac",
+    "bytes": 3446105,
+    "generatedMetadataFiles": 8,
+    "inputs": 472,
+    "regularFiles": 480,
+    "sha256": "409e6d073661c33de156cd0eb4e0ef73d2665a83ff84759a4e9122896e21718f",
+    "testFiles": 144
+  },
+  "ciWheel": {
+    "bytes": 3323012,
+    "entries": 325,
+    "generator": "setuptools (84.2.1)",
+    "metadataFiles": 6,
+    "packageFiles": 319,
+    "rawPackageInventorySha256": "62a1f1ff6002f640664eba33692f962d0452a48b227c5b3a5e2e2c7b64ba2749",
+    "recordHashes": 324,
+    "sha256": "e900817062d512d181696428af18dc7ef59b133d7d69ecc6f67cf7cca786e32e",
+    "sourceLineEndingConversions": []
+  },
+  "dependenciesAndCommandsUnchanged": true,
+  "disclosures": [
+    "Push CI artifacts are candidates. Component release rebuilds tagged assets on a separate runner.",
+    "Stage C uses an ephemeral test signer. No production signature, publication, v4 activation or client Skill reload was tested.",
+    "The prior tagged Windows wheel uses CRLF in four package resources. Source comparison normalizes CRLF there only. Wheel RECORD always uses raw bytes."
+  ],
+  "docsChecked": 11,
+  "firstWaveCompletionAssessed": false,
+  "generatedReleaseManifestMatches": true,
+  "mainAtRead": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+  "mainRun": 48526769731,
+  "pr90PreviousArtifact": 16388850741,
+  "pr90UnpackedWheelAndSourceIdentical": true,
+  "previous": {
+    "blueprintSchemaSha256": "8f34bcc5005ee39c3d43131643216d6ce0ad5cdb1bc9f2447bcd55537481ae43",
+    "commit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+    "coreFiles": 161,
+    "coreInventorySha256": "a772b5a22948d13ace9e21e88d785bd947ba825c20be81242d5b3d9c8bfd917a",
+    "coreLegacyVersion": "1.0.0-preview.20",
+    "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+    "coreVersion": "0.1.23",
+    "manifestSha256": "2c171d5fdc1638c1be6235cfb0b860492029ea22ed9cf449f02cd1464a230d4c",
+    "mcp": "0.2.35",
+    "sdistInputInventorySha256": "52727b8293519a6909413b3a91ffd7b100f81d9cb03cd269a357274226e899c6",
+    "sdistInputs": 459,
+    "skillBundleSha256": "b0b7736e705ce670728e7c1718f961d56f53b4750a420bc5132c4681df10b250",
+    "skillContract": "2.0.33",
+    "skillContractSha256": "5ec891d948003ae5d687350b04058f3edd5628635bd0cb453651498b0da8b7ed",
+    "skillFilesWithoutContract": 13,
+    "tree": "d080fbda92aab008ec931bb56708929f6406eef3",
+    "typescriptFiles": 4,
+    "typescriptVersion": "6.0.3",
+    "wheelPackageFiles": 310,
+    "wheelPackageInventorySha256": "4418ccfeb1e986b5d2f5b1f84a0db8dbf9a1a444564220d71f2c9606698a9901",
+    "workspaceSchemaSha256": "055cb0565a2b31e503d269a1ddf8bf0af50aba54f512b6f8cfbeb6b7287b21b8"
+  },
+  "previousPublishedWheel": {
+    "bytes": 3299064,
+    "entries": 316,
+    "generator": "setuptools (84.2.1)",
+    "metadataFiles": 6,
+    "packageFiles": 310,
+    "rawPackageInventorySha256": "08ecb9e391084f72568ccdaafebaa1cd45ce8eae5ff7c41974fda85bd51fabda",
+    "recordHashes": 315,
+    "sha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+    "sourceLineEndingConversions": [
+      "deploom_mcp/migration_usage.cjs",
+      "deploom_mcp/records-public.hex",
+      "deploom_mcp/records-seed.json",
+      "deploom_mcp/standalone_audit_guard.cjs"
+    ]
+  },
+  "rawPackageDelta": {
+    "added": 9,
+    "modified": 29,
+    "removed": 0,
+    "unchanged": 281
+  },
+  "reactScenariosPass": 2,
+  "releaseSequence": "AFTER_WAVE_ONE",
+  "releaseTagPresentAtRead": false,
+  "repository": "levencode-labs/deploom-mcp",
+  "sourceTreeMatches": [
+    "513132d9063489c1a8bdea68ca2f5ce4d9d3aab7",
+    "4369b4b09c4bf62b356168846695654cfa73d0a5"
+  ],
+  "stageCPass": 7,
+  "status": "CANDIDATE_VERIFIED",
+  "successfulJobs": 13,
+  "successfulWorkflows": 6
+}

@@ -1,0 +1,6 @@
+2026-12-10T11:05:25.1445000Z Traceback (most recent call last):
+2026-12-10T11:05:25.1445804Z   File "D:\a\deploom-npm\deploom-npm\ci\probe_public_cache.py", line 283, in <module>
+2026-12-10T11:05:25.1447256Z   File "D:\a\deploom-npm\deploom-npm\ci\probe_public_cache.py", line 215, in probe
+2026-12-10T11:05:25.1448366Z     raise ValueError("Strict warm-cache gate failed; inspect retained transport and byte identities.")
+2026-12-10T11:05:25.1449547Z ValueError: Strict warm-cache gate failed; inspect retained transport and byte identities.
+2026-12-10T11:05:25.2897049Z ##[error]Process completed with exit code 1.

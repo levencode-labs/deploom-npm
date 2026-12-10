@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "NONPUBLISHING_QUALIFICATION",
+  "source": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+  "run": "48530061832",
+  "platforms": [
+    {
+      "target": "linux-x64",
+      "artifact": 16396029643,
+      "egress": "linux-loopback-only",
+      "sha256": "fe675a7b886b9f7021a3f35b4dfe17f9a0538de11bdc9edb95641243c0af2b8b",
+      "bytes": 106396733,
+      "receiptSha256": "4e6f8bc991cf795acdcc101994a4da1964074d72596e090ebc671ad51e33daf3",
+      "installedFiles": 315,
+      "mcpModulesAndResources": 310
+    },
+    {
+      "target": "linux-arm64",
+      "artifact": 16398975091,
+      "egress": "linux-loopback-only",
+      "sha256": "c4160eca6ad34f9415d4ea691576ed4faf64bdc880ef1faf709300294272c3dd",
+      "bytes": 98614890,
+      "receiptSha256": "4e6f8bc991cf795acdcc101994a4da1964074d72596e090ebc671ad51e33daf3",
+      "installedFiles": 315,
+      "mcpModulesAndResources": 310
+    },
+    {
+      "target": "darwin-arm64",
+      "artifact": 16398825896,
+      "egress": "macos-loopback-only",
+      "sha256": "48d2f649ef1cd3ee95a2c9f39932cf240e4c93e4e75ba702c86b22c34f9adf82",
+      "bytes": 64581747,
+      "receiptSha256": "0a46890de45044fc95b6525fc2e7c4168c02c6375f946311a5304f75adb331c7",
+      "installedFiles": 315,
+      "mcpModulesAndResources": 310
+    },
+    {
+      "target": "win32-x64",
+      "artifact": 16397354961,
+      "egress": "proxy-observed",
+      "sha256": "478b851fece8e6c116fe2e524084bc63657e47baa47c20e33383c24611a596b8",
+      "bytes": 50826383,
+      "receiptSha256": "d3111d2dc1b6e9d49aac2c45fcc5c7daae7ff008f2fa169fe93a2c921eb52a9e",
+      "installedFiles": 315,
+      "mcpModulesAndResources": 310
+    }
+  ]
+}

@@ -1,0 +1,601 @@
+{
+  "repo": "npm",
+  "sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277",
+  "event": "pull_request",
+  "observedAt": "2026-12-10 11:12:31 UTC",
+  "runs": [
+    {
+      "id": 48530205585,
+      "name": "Stage A installed release qualification",
+      "state": "skipped",
+      "jobs": [
+        {
+          "name": "installed-stage-a",
+          "id": 149095431649,
+          "conclusion": "skipped"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48530205587,
+      "name": "Installed signed knowledge freshness candidate",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "signed-candidate",
+          "id": 149095344779,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16398620220,
+          "name": "installed-knowledge-freshness-candidate",
+          "size_in_bytes": 2651,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398620220",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398620220/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:16Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:57:16Z",
+          "digest": "sha256:6ab8b2ab90732b2ece26afca0ababcb0f65322b2a3bd7692281a97587a0f2277",
+          "workflow_run": {
+            "id": 48530205587,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530205766,
+      "name": "Typed knowledge source parity",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "parity",
+          "id": 149095345479,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399300221,
+          "name": "typed-edition-source-parity",
+          "size_in_bytes": 965,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399300221",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399300221/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:14Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:57:14Z",
+          "digest": "sha256:4a2bb41f79f48592a1f1f17677d8371a33aba9f4144fc88efc0fa9ddd4a73f16",
+          "workflow_run": {
+            "id": 48530205766,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530205586,
+      "name": "Public data checks",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "records-admission",
+          "id": 149095344740,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "renderer-fixture-windows",
+          "id": 149095345345,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48530205786,
+      "name": "Scan release sources",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "semgrep",
+          "id": 149095344749,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48530206009,
+      "name": "Native Windows launcher ownership",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "ownership",
+          "id": 149095345158,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399290208,
+          "name": "native-windows-launcher-ownership",
+          "size_in_bytes": 902,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399290208",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399290208/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:21Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:57:21Z",
+          "digest": "sha256:5c8e658e6955c62cff1960be6bc7d657b3cf62cb268f7b09d18c9869a4cc3849",
+          "workflow_run": {
+            "id": 48530206009,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530205588,
+      "name": "Test native Linux and macOS npm archives",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "package (macos-15)",
+          "id": 149095345742,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Verify online bootstrap without curl and apply a real React upgrade",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "package (ubuntu-24.04)",
+          "id": 149095346369,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "package (ubuntu-24.04-arm)",
+          "id": 149095346523,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Verify online bootstrap without curl and apply a real React upgrade",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399530135,
+          "name": "posix-macos-15",
+          "size_in_bytes": 64603467,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399530135",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399530135/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:59Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:57:59Z",
+          "digest": "sha256:a0015dbb89bfa649622cedc987fa9ddd5b10c18360b4c10f0988b8a64f2a62ff",
+          "workflow_run": {
+            "id": 48530205588,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16398680259,
+          "name": "posix-ubuntu-24.04",
+          "size_in_bytes": 106429364,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398680259",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398680259/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:14Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:58:14Z",
+          "digest": "sha256:cda024f95eb8d9ae023a54fcd1bc2fc4a73ece4e858d86e6cd2769db6d8b7246",
+          "workflow_run": {
+            "id": 48530205588,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16398565327,
+          "name": "posix-ubuntu-24.04-arm",
+          "size_in_bytes": 98647385,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398565327",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398565327/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:57Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:57:57Z",
+          "digest": "sha256:244f4457d6555284a904e7a41411be0ca5ceff2070557e891c2efc799e5dd20e",
+          "workflow_run": {
+            "id": 48530205588,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530205541,
+      "name": "Test the Windows npm archive",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "solver",
+          "id": 149095345130,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "candidate",
+          "id": 149095941658,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "skipped"
+            ],
+            [
+              "Build the development MCP wheel",
+              "skipped"
+            ],
+            [
+              "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+              "skipped"
+            ],
+            [
+              "Record upstream identity for downstream",
+              "skipped"
+            ],
+            [
+              "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399430191,
+          "name": "portable-z3",
+          "size_in_bytes": 21394587,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399430191",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399430191/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:20Z",
+          "expires_at": "2026-12-17T10:57:16Z",
+          "updated_at": "2026-12-10T10:57:20Z",
+          "digest": "sha256:6489c02ee2d2c28b0117b4a51ee5366abc4b622930186557e8a3b606a62eedef",
+          "workflow_run": {
+            "id": 48530205541,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16399176299,
+          "name": "windows-public-cache-diagnostics",
+          "size_in_bytes": 3645,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399176299",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399176299/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:06:54Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T11:06:54Z",
+          "digest": "sha256:70d265415c780c06785463d77af683c129604cab469685cedf43806dbfae9ca3",
+          "workflow_run": {
+            "id": 48530205541,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16397554047,
+          "name": "windows-launcher-ownership",
+          "size_in_bytes": 905,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397554047",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397554047/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:41Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:58:41Z",
+          "digest": "sha256:c8b91c5c59b9af9f11e2ddc6400ce1034e7914f956cef58c54a662193b82e6bb",
+          "workflow_run": {
+            "id": 48530205541,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530205652,
+      "name": "Thin offline platform selector",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "derive",
+          "id": 149095346034,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "native (ubuntu-24.04, linux-x64)",
+          "id": 149095821008,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Qualify local cache-only install on Windows with proxy monitoring",
+              "skipped"
+            ],
+            [
+              "Qualify offline install with macOS loopback-only network",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "native (windows-2025, win32-x64)",
+          "id": 149095821049,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Qualify offline install with a loopback-only Linux network namespace",
+              "skipped"
+            ],
+            [
+              "Qualify offline install with macOS loopback-only network",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "native (macos-15, darwin-arm64)",
+          "id": 149095821126,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Qualify local cache-only install on Windows with proxy monitoring",
+              "skipped"
+            ],
+            [
+              "Qualify offline install with a loopback-only Linux network namespace",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "native (ubuntu-24.04-arm, linux-arm64)",
+          "id": 149095821147,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Qualify local cache-only install on Windows with proxy monitoring",
+              "skipped"
+            ],
+            [
+              "Qualify offline install with macOS loopback-only network",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399348573,
+          "name": "platform-selector-receipt-win32-x64",
+          "size_in_bytes": 854,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399348573",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399348573/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:11:37Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T11:11:37Z",
+          "digest": "sha256:4c28bc55dc8a648788d4fa637a91040120b70eb36662db0c34af606a38f8f8d6",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16399015199,
+          "name": "platform-selector-receipt-linux-arm64",
+          "size_in_bytes": 873,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399015199",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399015199/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:59:02Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:59:02Z",
+          "digest": "sha256:cf6b61ad02ca27e7a54669bb9eae18e93f21e78f945e9caeb09aa7fb1033a221",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16398931112,
+          "name": "platform-selector-receipt-darwin-arm64",
+          "size_in_bytes": 852,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398931112",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398931112/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:59:44Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:59:44Z",
+          "digest": "sha256:dad740528b2802e1eaef27f6dc63e047881e6faf78f626e2c5c872618a021026",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16398680101,
+          "name": "platform-selector-linux-arm64",
+          "size_in_bytes": 197194631,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398680101",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398680101/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:06Z",
+          "expires_at": "2026-12-17T10:57:02Z",
+          "updated_at": "2026-12-10T10:57:06Z",
+          "digest": "sha256:8029aabe5a02eaa5378bd287fe22bcecec81a85b713996e92334615c4181d371",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16398193937,
+          "name": "platform-selector-receipt-linux-x64",
+          "size_in_bytes": 858,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398193937",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398193937/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:55Z",
+          "expires_at": "2027-03-10T10:56:22Z",
+          "updated_at": "2026-12-10T10:58:55Z",
+          "digest": "sha256:41a481bbd69efb7543c13c2d0dd868a885e14da6e3bbbeba53005a7f00b804e4",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16396519283,
+          "name": "platform-selector-win32-x64",
+          "size_in_bytes": 100579671,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396519283",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396519283/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:58Z",
+          "expires_at": "2026-12-17T10:56:56Z",
+          "updated_at": "2026-12-10T10:56:58Z",
+          "digest": "sha256:eda1c66414f47121137c05451033de0647c7793348bee897605dd63df37413f3",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16396009428,
+          "name": "platform-selector-linux-x64",
+          "size_in_bytes": 212740873,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396009428",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396009428/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:02Z",
+          "expires_at": "2026-12-17T10:56:59Z",
+          "updated_at": "2026-12-10T10:57:02Z",
+          "digest": "sha256:1878f6ae72e08c0e1f8fea03e5250a790ab9e2412a017177a673c4f7e1ecac6b",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16395459775,
+          "name": "platform-selector-darwin-arm64",
+          "size_in_bytes": 129146541,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395459775",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395459775/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:09Z",
+          "expires_at": "2026-12-17T10:57:06Z",
+          "updated_at": "2026-12-10T10:57:09Z",
+          "digest": "sha256:da52ade2313b0dda46a87a6ea72566a876ecbc371afc8ccb7b8443e5adb6fde4",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        },
+        {
+          "id": 16395009994,
+          "name": "platform-selector-identity",
+          "size_in_bytes": 11249,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395009994",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395009994/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:55Z",
+          "expires_at": "2026-12-17T10:56:54Z",
+          "updated_at": "2026-12-10T10:56:55Z",
+          "digest": "sha256:889c72ac7c09f60f18014b82eafff1e7ed8ee8f4c92f87a01239287931732ea3",
+          "workflow_run": {
+            "id": 48530205652,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "codex/p123-integrated-source",
+            "head_sha": "12befbe63c6c69d25c7bd0f92bec57f3ffc13277"
+          }
+        }
+      ]
+    }
+  ]
+}

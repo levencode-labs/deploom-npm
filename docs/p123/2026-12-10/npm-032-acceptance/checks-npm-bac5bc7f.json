@@ -1,0 +1,671 @@
+{
+  "repo": "npm",
+  "sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8",
+  "event": "push",
+  "observedAt": "2026-12-10 11:13:58 UTC",
+  "runs": [
+    {
+      "id": 48530061773,
+      "name": "Scan release sources",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "semgrep",
+          "id": 149094836509,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48530061797,
+      "name": "Public data checks",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "renderer-fixture-windows",
+          "id": 149094835907,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "records-admission",
+          "id": 149094836290,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 48530061802,
+      "name": "Test native Linux and macOS npm archives",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "package (macos-15)",
+          "id": 149094836193,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Verify online bootstrap without curl and apply a real React upgrade",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "package (ubuntu-24.04-arm)",
+          "id": 149094836580,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Verify online bootstrap without curl and apply a real React upgrade",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "package (ubuntu-24.04)",
+          "id": 149094836854,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399355175,
+          "name": "posix-macos-15",
+          "size_in_bytes": 64602762,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399355175",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399355175/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:18Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:57:18Z",
+          "digest": "sha256:b14301d7a72d4c767720cb4592788adb43938688ab91be541b0756a3e39f9aa4",
+          "workflow_run": {
+            "id": 48530061802,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399250115,
+          "name": "posix-ubuntu-24.04-arm",
+          "size_in_bytes": 98646446,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399250115",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399250115/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:40Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:56:40Z",
+          "digest": "sha256:521868ae59297e9ae43ff0091ed197aa3c296ff21ba12757ef73c2f8b120ebf9",
+          "workflow_run": {
+            "id": 48530061802,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397383692,
+          "name": "posix-ubuntu-24.04",
+          "size_in_bytes": 106425518,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397383692",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397383692/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:15Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:57:15Z",
+          "digest": "sha256:719db38a9fe7738e72686ee816f6a36d003570d1aec5e55585216cbd8ad8c83b",
+          "workflow_run": {
+            "id": 48530061802,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530061843,
+      "name": "Deploy public cache to Pages",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "prepare",
+          "id": 149094836972,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "sign",
+          "id": 149097487039,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "verify-candidate",
+          "id": 149097672994,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "deploy",
+          "id": 149098563106,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "verify-installed",
+          "id": 149098679740,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399461510,
+          "name": "installed-public-data-verification",
+          "size_in_bytes": 184549,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399461510",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399461510/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:03:12Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:03:12Z",
+          "digest": "sha256:594754395f15570ddd490ad99da396d5d0ef3379c5b7170ca4dd222b320df914",
+          "workflow_run": {
+            "id": 48530061843,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399440875,
+          "name": "signed-candidate",
+          "size_in_bytes": 1626248,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399440875",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399440875/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:00:19Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:00:19Z",
+          "digest": "sha256:1b73ebaae8ae4623ba1075b8a07ea8f8c5cf32eb13ff0cb45f0bf1f9f3f7625c",
+          "workflow_run": {
+            "id": 48530061843,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399375159,
+          "name": "validated-site",
+          "size_in_bytes": 1625307,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399375159",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399375159/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:59:58Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:59:58Z",
+          "digest": "sha256:24133116a5bc74c94440354ce57c5ffd58d7d5b16bbcb0b55f07c66431245a81",
+          "workflow_run": {
+            "id": 48530061843,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16398019162,
+          "name": "github-pages",
+          "size_in_bytes": 1051233,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398019162",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398019162/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:00:18Z",
+          "expires_at": "2026-12-11T11:00:17Z",
+          "updated_at": "2026-12-10T11:00:18Z",
+          "digest": "sha256:424b8580ae70051e10840a2feb2496f30c56b3c77af565aa4574ec349185dc19",
+          "workflow_run": {
+            "id": 48530061843,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397344504,
+          "name": "installed-candidate-acceptance",
+          "size_in_bytes": 6294,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397344504",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397344504/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:01:45Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:01:45Z",
+          "digest": "sha256:832848cb1fdb71e36636cf88f1ee12ac36b649be7ad30a2005937c1d4f213707",
+          "workflow_run": {
+            "id": 48530061843,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530061832,
+      "name": "Postmerge CLI offline qualification",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "installed-release",
+          "id": 149094836426,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "registry",
+          "id": 149094836844,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "previous",
+          "id": 149094836875,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "solver",
+          "id": 149094836960,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "candidate-input",
+          "id": 149094836967,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "Native linux-x64",
+          "id": 149095275413,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "Native linux-arm64",
+          "id": 149095275470,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "Native win32-x64",
+          "id": 149095275518,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "Native darwin-arm64",
+          "id": 149095275597,
+          "conclusion": "success",
+          "steps": []
+        },
+        {
+          "name": "acceptance",
+          "id": 149100333505,
+          "conclusion": "success",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399197357,
+          "name": "unified-candidate-acceptance",
+          "size_in_bytes": 2496,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399197357",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399197357/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:05:29Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:05:29Z",
+          "digest": "sha256:acb3d0999582664a9a057397a6f25ea8e10cd724893233c83a9a010bfb8daaff",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399190013,
+          "name": "qualification-portable-z3",
+          "size_in_bytes": 21394587,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399190013",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399190013/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:06Z",
+          "expires_at": "2026-12-17T10:56:03Z",
+          "updated_at": "2026-12-10T10:56:06Z",
+          "digest": "sha256:543511d4e21eb626540a620ea8abc505ad27453c9d10dcde0145b87260f59165",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399105040,
+          "name": "installed-release-evidence",
+          "size_in_bytes": 2122,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399105040",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399105040/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:21Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:56:21Z",
+          "digest": "sha256:2b2314fb63e2a577c45d30896748b37de2e234f3ded22ea87c94e0ed9fef3b40",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16398975091,
+          "name": "cli-postmerge-linux-arm64",
+          "size_in_bytes": 98647224,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398975091",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398975091/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:28Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:58:28Z",
+          "digest": "sha256:d22719db89b72ccc29daffafb4ca7be8248d907c29b361ffea951a87e1c79b52",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16398825896,
+          "name": "cli-postmerge-darwin-arm64",
+          "size_in_bytes": 64603696,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398825896",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16398825896/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:44Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:58:44Z",
+          "digest": "sha256:5eec136468994da2aa702fca8fccf95c1f5554e823a9de98caec3e0ad3fb8f3a",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397543560,
+          "name": "qualification-real-previous",
+          "size_in_bytes": 319987458,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397543560",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397543560/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:12Z",
+          "expires_at": "2026-12-17T10:56:03Z",
+          "updated_at": "2026-12-10T10:56:12Z",
+          "digest": "sha256:a0ad0b13a0889829a3b1f87b3eddfe01e7d15b3c9675dfc08801265c9851cd79",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397528517,
+          "name": "qualification-pinned-mcp",
+          "size_in_bytes": 3272727,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397528517",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397528517/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:55:38Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:55:38Z",
+          "digest": "sha256:0884fa545cb7fe4ae5f230495bfa4636ec907826e778b022aac6e438a1066fed",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397354961,
+          "name": "cli-postmerge-win32-x64",
+          "size_in_bytes": 50775095,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397354961",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397354961/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:04:39Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:04:39Z",
+          "digest": "sha256:4de3ccb698bdf035d857e6fa6316243ccf4110d2f525926af8f41d3d7b8aceba",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16396433961,
+          "name": "qualification-npm-registry",
+          "size_in_bytes": 443,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396433961",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396433961/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:55:45Z",
+          "expires_at": "2026-12-17T10:55:44Z",
+          "updated_at": "2026-12-10T10:55:45Z",
+          "digest": "sha256:be6dfebcd2f28c20a0cec7a02554cb0a92962a0fe21b22b8fa6eb0e2d7051e55",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16396029643,
+          "name": "cli-postmerge-linux-x64",
+          "size_in_bytes": 106431768,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396029643",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396029643/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:58:29Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:58:29Z",
+          "digest": "sha256:e07973fa7db0d03d74cf969a5cc7a431b5afc4ff542c58bbc337abb0e2d588d1",
+          "workflow_run": {
+            "id": 48530061832,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        }
+      ]
+    },
+    {
+      "id": 48530061849,
+      "name": "Test the Windows npm archive",
+      "state": "success",
+      "jobs": [
+        {
+          "name": "candidate",
+          "id": 149101487809,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "skipped"
+            ],
+            [
+              "Build the development MCP wheel",
+              "skipped"
+            ],
+            [
+              "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+              "skipped"
+            ],
+            [
+              "Record upstream identity for downstream",
+              "skipped"
+            ],
+            [
+              "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "skipped"
+            ]
+          ]
+        },
+        {
+          "name": "solver",
+          "id": 149101581442,
+          "conclusion": "success",
+          "steps": [
+            [
+              "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16399212771,
+          "name": "windows-launcher-ownership",
+          "size_in_bytes": 900,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399212771",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399212771/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:07:31Z",
+          "expires_at": "2027-03-10T11:06:37Z",
+          "updated_at": "2026-12-10T11:07:31Z",
+          "digest": "sha256:ba248a6083d6483367f362cc74931f452c1c9cd16376c554d07006f6f6a0d308",
+          "workflow_run": {
+            "id": 48530061849,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16399164184,
+          "name": "windows-public-cache-diagnostics",
+          "size_in_bytes": 3688,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399164184",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16399164184/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:13:40Z",
+          "expires_at": "2027-03-10T11:06:37Z",
+          "updated_at": "2026-12-10T11:13:40Z",
+          "digest": "sha256:c44c595b6c075a00f45830808a3354e2e04619b232202b621784790e3d8c1a90",
+          "workflow_run": {
+            "id": 48530061849,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16397759945,
+          "name": "windows-public-cache-diagnostics",
+          "size_in_bytes": 3016,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397759945",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16397759945/zip",
+          "expired": false,
+          "created_at": "2026-12-10T11:05:26Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T11:05:26Z",
+          "digest": "sha256:00b59b161e5935ad094858018e350605ec5c3dc12c5b02f7e5ba604987afbab7",
+          "workflow_run": {
+            "id": 48530061849,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16396044412,
+          "name": "windows-launcher-ownership",
+          "size_in_bytes": 900,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396044412",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16396044412/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:57:13Z",
+          "expires_at": "2027-03-10T10:55:30Z",
+          "updated_at": "2026-12-10T10:57:13Z",
+          "digest": "sha256:43b889c2d0bc9b08e295ef6a5957b42213917fdb08afabd2317df0108e159037",
+          "workflow_run": {
+            "id": 48530061849,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        },
+        {
+          "id": 16395319825,
+          "name": "portable-z3",
+          "size_in_bytes": 21394587,
+          "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395319825",
+          "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16395319825/zip",
+          "expired": false,
+          "created_at": "2026-12-10T10:56:04Z",
+          "expires_at": "2026-12-17T10:56:01Z",
+          "updated_at": "2026-12-10T10:56:04Z",
+          "digest": "sha256:c99ce0e714a50d534c678fdc7c4eeae76a95a2db7395f34bc6e6bf0d97e618eb",
+          "workflow_run": {
+            "id": 48530061849,
+            "repository_id": 1465619391,
+            "head_repository_id": 1465619391,
+            "head_branch": "main",
+            "head_sha": "bac5bc7f36c09254ed45bb4a39aa0ab621c0adb8"
+          }
+        }
+      ]
+    }
+  ]
+}

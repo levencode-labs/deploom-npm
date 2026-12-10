@@ -1,0 +1,112 @@
+{
+  "scriptSha256": "775d7441f42e8a8a84bee6f8c8e051ccc55c317df87b186408fb13c62ea79e9a",
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "transport": "isolated local file-only Git, only remote get-url simulated",
+  "result": "PASS",
+  "checked": 17,
+  "cases": [
+    {
+      "component": "npm",
+      "case": "dangling origin HEAD preflight",
+      "exitCode": 0,
+      "observed": "PREFLIGHT ONLY"
+    },
+    {
+      "component": "npm",
+      "case": "partial flag refused",
+      "exitCode": 2,
+      "observed": "unrecognized arguments"
+    },
+    {
+      "component": "npm",
+      "case": "annotated publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "npm",
+      "case": "repeat published",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "npm",
+      "case": "interrupted by local server rejection",
+      "exitCode": 1,
+      "observed": "pre-receive hook declined"
+    },
+    {
+      "component": "npm",
+      "case": "resume check only",
+      "exitCode": 0,
+      "observed": "VERIFIED LOCAL TAG"
+    },
+    {
+      "component": "npm",
+      "case": "resume publication",
+      "exitCode": 0,
+      "observed": "TAG VERIFIED"
+    },
+    {
+      "component": "npm",
+      "case": "published elsewhere, no local tag",
+      "exitCode": 0,
+      "observed": "ALREADY PRESENT"
+    },
+    {
+      "component": "npm",
+      "case": "mismatched local and remote tag IDs",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "npm",
+      "case": "remote lightweight",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "npm",
+      "case": "remote wrong commit",
+      "exitCode": 1,
+      "observed": "Tag exists with wrong identity"
+    },
+    {
+      "component": "npm",
+      "case": "remote object name mismatch",
+      "exitCode": 1,
+      "observed": "Tag identity mismatch"
+    },
+    {
+      "component": "npm",
+      "case": "unexpected local annotation",
+      "exitCode": 1,
+      "observed": "Local tag has a different annotation"
+    },
+    {
+      "component": "npm",
+      "case": "local lightweight",
+      "exitCode": 1,
+      "observed": "Expected an annotated tag"
+    },
+    {
+      "component": "npm",
+      "case": "other repository URL",
+      "exitCode": 1,
+      "observed": "Unexpected origin"
+    },
+    {
+      "component": "npm",
+      "case": "dirty tree",
+      "exitCode": 1,
+      "observed": "Use a clean component checkout"
+    },
+    {
+      "component": "npm",
+      "case": "different main tip",
+      "exitCode": 1,
+      "observed": "Main changed"
+    }
+  ]
+}

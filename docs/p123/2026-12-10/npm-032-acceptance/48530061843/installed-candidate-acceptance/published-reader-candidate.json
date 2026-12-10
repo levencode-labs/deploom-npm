@@ -1,0 +1,94 @@
+{
+  "evidenceLevels": {
+    "fixture-behavior": 245,
+    "module-load": 124,
+    "source-inspection": 70,
+    "source-pinned-metadata": 1083,
+    "typecheck": 29
+  },
+  "knowledge": {
+    "v2": {
+      "indexSha256": "73790216aeb734d31215f8788f9cf80722aa47b87f8c59133bcec71933937e5c",
+      "receivingProjectLookups": {
+        "exactQueries": 10,
+        "records": 10,
+        "schema": 2,
+        "unsupportedManagerQueries": 20
+      },
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3",
+      "stageBLookups": {
+        "exactQueries": 20,
+        "records": 14,
+        "schema": 2,
+        "unsupportedManagerQueries": 22
+      },
+      "tamperRejected": true,
+      "wrongDomainRejected": true
+    },
+    "v3": {
+      "indexSha256": "974574eb788fb3f1fc37bd58393b83667311038f29bff052c4c1d650b27c8aec",
+      "receivingProjectLookups": {
+        "exactQueries": 10,
+        "records": 10,
+        "schema": 3,
+        "unsupportedManagerQueries": 20
+      },
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0",
+      "stageBLookups": {
+        "exactQueries": 20,
+        "records": 14,
+        "schema": 3,
+        "unsupportedManagerQueries": 22
+      },
+      "tamperRejected": true,
+      "wrongDomainRejected": true
+    }
+  },
+  "legacyV2": {
+    "crossDomainRejected": true,
+    "equalRevisionRejected": "covered-by-separate-full-parity",
+    "exactRecordParity": true,
+    "installedLegacyWheel": true,
+    "legacyConsumer": "0.2.33",
+    "lookupSemantics": true,
+    "receivingProjectLookups": {
+      "exactQueries": 10,
+      "records": 10,
+      "schema": 2,
+      "unsupportedManagerQueries": 20
+    },
+    "records": 1551,
+    "schema": 2,
+    "stageBLookups": {
+      "exactQueries": 20,
+      "records": 14,
+      "schema": 2,
+      "unsupportedManagerQueries": 22
+    }
+  },
+  "publicNetworkRequests": 0,
+  "runtime": {
+    "coreFilesVerified": 161,
+    "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+    "installedRecordFilesVerified": 318,
+    "mcpCommit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+    "mcpVersion": "0.2.35",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl"
+  },
+  "schema": 1,
+  "state": "SIGNED_CANDIDATE_NOT_YET_DEPLOYED",
+  "v1": {
+    "revision": 103,
+    "signatureVerified": true
+  }
+}

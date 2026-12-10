@@ -1,0 +1,1574 @@
+{
+  "repo": "levencode-labs/deploom-mcp",
+  "event": "push",
+  "commit": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+  "runId": 48526769731,
+  "workflow_runs": [
+    {
+      "id": 48526769736,
+      "name": "Transitive workspace verification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 24,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769736/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769736/logs",
+      "workflow_id": 434948419
+    },
+    {
+      "id": 48526769667,
+      "name": "Typed recipe recipient fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 23,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769667/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769667/logs",
+      "workflow_id": 434846396
+    },
+    {
+      "id": 48526769706,
+      "name": "Native manager workspace profiles",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 29,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769706/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769706/logs",
+      "workflow_id": 434968371
+    },
+    {
+      "id": 48526769828,
+      "name": "audit-native",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 425,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769828/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769828/logs",
+      "workflow_id": 399252829
+    },
+    {
+      "id": 48526769746,
+      "name": "Bounded native Windows React observation series",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 10,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769746/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769746/logs",
+      "workflow_id": 436815753
+    },
+    {
+      "id": 48526769731,
+      "name": "ci",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 484,
+      "jobs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769731/jobs",
+      "logs_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/runs/48526769731/logs",
+      "workflow_id": 394448231
+    }
+  ],
+  "jobs": [
+    {
+      "id": 149083446887,
+      "name": "React workspace wheel smoke (ubuntu-22.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build and install the checked-out wheel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Independent peer conflict, joint plan, native install and SSR",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify the npm workspace campaign with the installed wheel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Search the bounded workspace graph and replay each approved edge",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 149083447459,
+      "name": "Linux amd64 container smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Build and run the container",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 149083447491,
+      "name": "test (windows-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 149083447534,
+      "name": "test (windows-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 149083447570,
+      "name": "macOS arm64 MCP ownership (py3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Identify native platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Source lifecycle tests and proof refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Installed MCP wheel operations outside the checkout",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Retain installed macOS arm64 user-path receipt",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 149083447581,
+      "name": "test (windows-latest, 3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 149083447597,
+      "name": "macOS arm64 MCP ownership (py3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Identify native platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Source lifecycle tests and proof refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Installed MCP wheel operations outside the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Retain installed macOS arm64 user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 149083447622,
+      "name": "macOS arm64 MCP ownership (py3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Identify native platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Source lifecycle tests and proof refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Installed MCP wheel operations outside the checkout",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Retain installed macOS arm64 user-path receipt",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 149083447648,
+      "name": "test (ubuntu-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 149083447688,
+      "name": "React workspace wheel smoke (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build and install the checked-out wheel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Independent peer conflict, joint plan, native install and SSR",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify the npm workspace campaign with the installed wheel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Search the bounded workspace graph and replay each approved edge",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 149083447715,
+      "name": "Pinned public migration evidence and offline replay",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Verify one exact public npm transition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 149083447800,
+      "name": "test (ubuntu-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 149083447921,
+      "name": "test (ubuntu-latest, 3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48526769731,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install package (runtime deps incl. jsonschema)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare pinned TypeScript parser for syntax tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check out the reviewed public knowledge source for revision 67",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Replay all 32 original transitions against the signed historical corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Full test suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Versioned Skill and release resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "stdio smoke (`python -m deploom_mcp`, clean stdout)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Blueprint CLI smoke (network-free fake core)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build sdist and wheel, then smoke outside checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Retain the exact installed candidate wheel and its source archive",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Retain installed Stage C user-path receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Skill installer (portable, into runner temp, verified)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16398310271,
+      "name": "react-workspace-ubuntu-22.04",
+      "size_in_bytes": 84279,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16398310271",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16398310271/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:38:25Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:38:25Z",
+      "digest": "sha256:6e3fbbc03ae9a9f6131c1e74d8c9d4b00eb974bc64f1fb2ac68886c00ba19a61",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16398125746,
+      "name": "stage-c-installed-user-path-ubuntu-latest-py3.14",
+      "size_in_bytes": 9007,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16398125746",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16398125746/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:40:47Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:40:47Z",
+      "digest": "sha256:7787b248c6cadea26aff0de04acf4fa346ce984e5f2dc67dfee1b32c495a73d5",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16397947036,
+      "name": "stage-c-installed-user-path-windows-latest-py3.14",
+      "size_in_bytes": 9052,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397947036",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397947036/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:44:33Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:44:33Z",
+      "digest": "sha256:f2bd4ae72d2d911b3dbfb85c00843a2450837ca05fb2e6873baba3bd4bfafd31",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16397710227,
+      "name": "installed-user-path-macos-arm64-py3.13",
+      "size_in_bytes": 9049,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397710227",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397710227/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:37:18Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:37:18Z",
+      "digest": "sha256:dbe41d18049f5b15c2482e5601dd7ef665a20e513b19ebaa98a9bec001133a6f",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16397671750,
+      "name": "stage-c-installed-user-path-windows-latest-py3.12",
+      "size_in_bytes": 9048,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397671750",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397671750/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:45:50Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:45:50Z",
+      "digest": "sha256:abc3eb74ef0ff0c5a8b66016a06f84f76460a1440ea9a0df7aa70361dfed0cc9",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16397550748,
+      "name": "react-workspace-windows-latest",
+      "size_in_bytes": 84731,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397550748",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397550748/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:39:36Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:39:36Z",
+      "digest": "sha256:ebd5afde7ff68502c4a72b45eb534ee338e7a89d5f565339cfee0a4430ba70dd",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16397281378,
+      "name": "stage-c-installed-user-path-ubuntu-latest-py3.12",
+      "size_in_bytes": 9008,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397281378",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16397281378/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:40:42Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:40:42Z",
+      "digest": "sha256:7f7cb1d70a01335872f2aa6743a9fcd04a0cd43b8a78de2e2c62f1bb65b18c47",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16395368623,
+      "name": "stage-c-installed-user-path-ubuntu-latest-py3.13",
+      "size_in_bytes": 9004,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395368623",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395368623/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:48:32Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:48:32Z",
+      "digest": "sha256:72810d7064e96f95ea9286d26a524abca0cba3ee9e326e1f097e5e48fff5d064",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16395313067,
+      "name": "stage-c-installed-user-path-windows-latest-py3.13",
+      "size_in_bytes": 9051,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395313067",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395313067/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:44:01Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:44:01Z",
+      "digest": "sha256:ac541ed298746a36d88f9487590913afabee2dfa3deed7819d82864579a02330",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    },
+    {
+      "id": 16395073782,
+      "name": "installed-candidate-distributions",
+      "size_in_bytes": 6742263,
+      "url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395073782",
+      "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16395073782/zip",
+      "expired": false,
+      "created_at": "2026-12-10T10:48:31Z",
+      "expires_at": "2027-03-10T10:36:34Z",
+      "updated_at": "2026-12-10T10:48:31Z",
+      "digest": "sha256:39927f21480e8f8e532c8dacc0e6fafba90589876b7490bd90361b9be150bdfb",
+      "workflow_run": {
+        "id": 48526769731,
+        "repository_id": 1431310696,
+        "head_repository_id": 1431310696,
+        "head_branch": "main",
+        "head_sha": "435cd5be866336cc832aaa37163ba20cf8e58fff"
+      }
+    }
+  ]
+}

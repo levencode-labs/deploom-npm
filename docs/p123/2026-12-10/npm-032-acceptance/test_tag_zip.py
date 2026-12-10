@@ -1,0 +1,113 @@
+from pathlib import Path
+import os,sys,tempfile,hashlib,subprocess,shutil,json
+root=Path.cwd()
+helper=(root/sys.argv[1]).resolve()
+hashstart=hashlib.sha256(helper.read_bytes()).hexdigest()
+results=[]
+testroot=Path(tempfile.mkdtemp(prefix='wave1-git-',dir='.')).resolve()
+real=shutil.which('git')
+shim=testroot/'git'
+shim.write_text("""#!/bin/sh
+if [ "$1" = remote ] && [ "$2" = get-url ]; then
+   printf '%s\\n' "$TEST_URL"
+   exit 0
+fi
+exec "$TEST_REAL_GIT" "$@"
+""")
+shim.chmod(0o755)
+env=dict(os.environ,GIT_ALLOW_PROTOCOL='file',GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,TEST_REAL_GIT=real,GIT_AUTHOR_NAME="Tester",GIT_COMMITTER_NAME="Tester",GIT_COMMITTER_EMAIL='tester@example.invalid',GIT_AUTHOR_EMAIL='tester@example.invalid',GIT_TERMINAL_PROMPT='0',PATH=str(testroot)+os.pathsep+os.environ['PATH'])
+def g(repo,*args,check=True):
+ p=subprocess.run([real,*args],cwd=repo,env=env,capture_output=True,text=True)
+ if p.returncode and check:raise RuntimeError((args,p.stderr))
+ return p.stdout.strip()
+def tagoid(where):return g(where,'rev-parse','--verify',ref,check=False)
+def call(case,expected,ok=True,push=True,url=None,flag='--push'):
+ e=dict(env,TEST_URL=url or 'git@github.com:levencode-labs/deploom-'+component+'.git')
+ p=subprocess.run([sys.executable,'-I','-B',helper,'--repo',checkout]+([flag] if push else []),env=e,cwd=testroot,capture_output=True,text=True)
+ assert (p.returncode==0)==ok and expected in p.stdout+p.stderr,(component,case,p.returncode,p.stdout,p.stderr)
+ results.append(dict(component=component,case=case,exitCode=p.returncode,observed=expected))
+def wipe():
+ for repo in [checkout,bare]:
+  if tagoid(repo):g(repo,'update-ref','-d',ref)
+for component,source,sha,tag in [('npm','npm-032',sys.argv[2],'npm-v0.2.32')]:
+ ref='refs/tags/'+tag
+ bare=testroot/(component+'.git')
+ checkout=testroot/('Копия DepLoom '+component)
+ g(testroot,'init','--bare','-b','main',bare)
+ g(bare,'fetch','--no-tags','--depth=1','--no-recurse-submodules',str(root/'work'/source),sha+':refs/heads/main')
+ g(testroot,'clone','--no-local','--no-tags',bare,checkout)
+ for k in ['remote.origin.prune','remote.origin.pruneTags','fetch.prune','fetch.pruneTags','push.followTags']:
+  g(checkout,'config','--local',k,'true')
+ g(checkout,'tag','-a','v-other-local','HEAD','-m','other tag')
+ g(bare,'tag','-a','v-other-remote','HEAD','-m','remote tag')
+ g(checkout,'update-ref','-d','refs/remotes/origin/main')
+ call('dangling origin HEAD preflight','PREFLIGHT ONLY',push=False)
+ assert g(checkout,'rev-parse','origin/HEAD')==sha and not tagoid(bare) and not tagoid(checkout)
+ call('partial flag refused','unrecognized arguments',False,flag='--pu')
+ assert not tagoid(bare) and not tagoid(checkout)
+ g(checkout,'config','--local','remote.origin.mirror','true')
+ g(checkout,'config','--local','remote.origin.push','refs/tags/*:refs/tags/*')
+ g(checkout,'config','--local','core.protectNTFS','true')
+ g(checkout,'config','--local','core.ignorecase','true')
+ before=set(g(bare,'show-ref').splitlines())
+ call('annotated publication','TAG VERIFIED')
+ original=tagoid(bare)
+ assert set(g(bare,'show-ref').splitlines())==before|{original+' '+ref}
+ assert original==tagoid(checkout) and g(bare,'cat-file','-t',ref)=='tag' and g(bare,'rev-parse',ref+'^{}')==sha
+ assert not g(bare,'tag','--list','v-other-local') and not g(checkout,'tag','--list','v-other-remote')
+ call('repeat published','ALREADY PRESENT')
+ assert tagoid(bare)==original
+ wipe()
+ hook=bare/'hooks/pre-receive';hook.write_text('#!/bin/sh\nexit 1\n');hook.chmod(0o755)
+ call('interrupted by local server rejection','pre-receive hook declined',False)
+ waiting=tagoid(checkout)
+ assert waiting and not tagoid(bare)
+ hook.unlink()
+ call('resume check only','VERIFIED LOCAL TAG',push=False)
+ assert not tagoid(bare)
+ call('resume publication','TAG VERIFIED')
+ assert waiting==tagoid(bare)==tagoid(checkout)
+ wipe()
+ g(bare,'tag','-a',tag,sha,'-m','different actor, valid release target')
+ foreign=tagoid(bare)
+ call('published elsewhere, no local tag','ALREADY PRESENT')
+ assert tagoid(bare)==foreign and not tagoid(checkout)
+ g(checkout,'tag','-a',tag,sha,'-m','Release '+tag)
+ call('mismatched local and remote tag IDs','Tag exists with wrong identity',False)
+ assert tagoid(bare)==foreign
+ wipe()
+ g(bare,'tag',tag,sha)
+ call('remote lightweight','Tag exists with wrong identity',False)
+ assert tagoid(bare)==sha and not tagoid(checkout)
+ wipe()
+ other=g(bare,'commit-tree',sha+'^{tree}','-p',sha,'-m','different target')
+ g(bare,'tag','-a',tag,other,'-m','wrong commit')
+ wrong=tagoid(bare)
+ call('remote wrong commit','Tag exists with wrong identity',False)
+ assert tagoid(bare)==wrong and not tagoid(checkout)
+ wipe()
+ g(bare,'tag','-a','v-some-other-tag',sha,'-m','wrong name')
+ g(bare,'update-ref',ref,g(bare,'rev-parse','refs/tags/v-some-other-tag'))
+ call('remote object name mismatch','Tag identity mismatch',False)
+ assert not tagoid(checkout)
+ wipe()
+ g(checkout,'tag','-a',tag,sha,'-m','unrelated annotation')
+ call('unexpected local annotation','Local tag has a different annotation',False)
+ assert not tagoid(bare)
+ wipe()
+ g(checkout,'tag',tag,sha)
+ call('local lightweight','Expected an annotated tag',False)
+ assert not tagoid(bare)
+ wipe()
+ call('other repository URL','Unexpected origin',False,url='git@github.com:demo/other.git')
+ (checkout/'fixture-change').write_text('protect this')
+ call('dirty tree','Use a clean component checkout',False)
+ (checkout/'fixture-change').unlink()
+ g(bare,'update-ref','refs/heads/main',other)
+ call('different main tip','Main changed',False)
+ assert not tagoid(bare) and not tagoid(checkout)
+ assert g(checkout,'tag','--list','v-other-local') and g(bare,'tag','--list','v-other-remote')
+assert hashstart==hashlib.sha256(helper.read_bytes()).hexdigest()
+doc=dict(scriptSha256=hashstart,git=g(testroot,'--version'),python=sys.version.split()[0],transport='isolated local file-only Git, only remote get-url simulated',result='PASS',checked=len(results),cases=results)
+(root/'research/release-032/npm-tag-independent.json').write_text(json.dumps(doc,indent=2)+'\n')
+print(testroot,doc['scriptSha256'],len(results),doc['result'])
