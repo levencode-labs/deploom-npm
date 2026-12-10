@@ -1,0 +1,26 @@
+{
+  "base": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de",
+  "command": [
+    "node",
+    "--test",
+    "test/diagnose-installed.test.cjs"
+  ],
+  "exitCode": 0,
+  "logs": {
+    "tests.log": {
+      "bytes": 1925,
+      "sha256": "9d44ffe9fc726c95b5e7df437dbd21eacd2df98081091affda8b33920e104426"
+    }
+  },
+  "node": "v24.22.3",
+  "observedAt": "2026-12-10T08:27:53.508736+00:00",
+  "schema": 1,
+  "scope": "CLI_DIAGNOSTIC_CONTRACT_TESTS_NOT_RELEASE_ACCEPTANCE",
+  "sourceFiles": {
+    "README.md": "c69336270709b09aa9fed9a6e9dc4759cd808bf2b2553324c9d12c026119dfcb",
+    "bin/deploom.cjs": "4050bc41f815e5b2d19f1fc37aaffa02f6060844a1f0c90d7bbf0eaaf298c2ab",
+    "bin/diagnose.cjs": "5cf2a9a529cd2fa761191d59e9e96fbdbc5bbc373a02fcf43a71fb7af968e61f",
+    "docs/INSTALLED_STATE.md": "9c5dbff49f4fccfcffb0c49e04f8600f2a1571d009466b196c9c92c12e5b254c",
+    "test/diagnose-installed.test.cjs": "76a43845b4d300b0b0d49b79705b963c07b2647c1f3830506158b76b044fceb2"
+  }
+}
