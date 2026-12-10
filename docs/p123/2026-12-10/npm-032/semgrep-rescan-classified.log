@@ -1,0 +1,4 @@
+Audit variable argument list: deploom-core/baseline_constraint_verifier.py:450 dangerous-subprocess-use-audit
+Audit variable argument list: deploom-core/baseline_constraint_verifier.py:757 dangerous-subprocess-use-audit
+Audit variable argument list: deploom-core/iterative_migration.py:4580 dangerous-subprocess-use-audit
+Reviewed: deploom-core/iterative_migration.py:4580 dangerous-subprocess-use-tainted-env-args - CompletedProcess stores captured output from a previous invocation.

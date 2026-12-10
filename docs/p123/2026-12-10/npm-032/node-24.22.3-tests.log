@@ -1,0 +1,48 @@
+✔ updating a private client config preserves its restrictive permissions (3.569956ms)
+✔ replacement preserves the existing sharing policy with a different process umask (0.836976ms)
+✔ new config and rollback journal are private even in an existing shared parent (1.102815ms)
+✔ new profile directories are private without changing an existing parent (0.927041ms)
+✔ failed atomic replacement retains the original config and removes staging bytes (1.240972ms)
+✔ local status uses the source timestamp and exact seven-day expiry (33.833451ms)
+✔ missing, partial and same-size corrupt editions give no freshness claim (8.004099ms)
+✔ CLI checks the configured directory before setup and leaves the data home untouched (171.994525ms)
+✔ offline diagnostic forwards arguments to the installed version and preserves its error status (191.252583ms)
+✔ missing runtime returns structured local status and creates nothing (82.387126ms)
+✔ diagnostic invokes only the selected installed runtime with isolation and no writes (77.09752ms)
+✔ a common active version is selected even when the invoking CLI is newer (79.380601ms)
+✔ different active versions require an explicit profile without inspecting arbitrary config (69.906536ms)
+✔ old runtime is explicit and human output gives a concrete next step (71.091149ms)
+✔ runtime stderr and malformed output cannot leak credentials (68.730342ms)
+✔ invalid arguments never initialize a runtime (83.635754ms)
+✔ packaged release pins are passed to the installed diagnostic when available (90.091145ms)
+✔ cache-only mode keeps verified local knowledge enabled and preserves explicit host disable (1.303726ms)
+✔ an observed wheel archive digest must match the packaged expected digest (69.920428ms)
+✔ malformed packaged wheel hash is not silently treated as an absent expected pin (64.84686ms)
+▶ POSIX lock checks the observed wheel digest just like the Windows manifest
+  ✔ MATCH (55.772041ms)
+  ✔ MISMATCH (69.564829ms)
+✔ POSIX lock checks the observed wheel digest just like the Windows manifest (126.788838ms)
+▶ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock
+  ✔ reject invalid lock (64.218126ms)
+  ✔ reject invalid lock (66.645509ms)
+  ✔ reject invalid lock (60.154943ms)
+✔ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock (191.564157ms)
+✔ runtime download follows HTTPS redirects and writes exact bytes (13.77046ms)
+✔ installer without curl uses Node and checks the archive before extraction (6.976778ms)
+✔ runtime download refuses a downgrade before requesting the redirect (0.847482ms)
+✔ offline install commands in README.md match the CLI version (1.497427ms)
+✔ offline install commands in README.ru.md match the CLI version (0.251727ms)
+✔ signs both exact indices and rejects unsafe publication statements (837.97665ms)
+✔ launcher forwards SIGINT, waits for its runtime and removes the lease (155.756432ms)
+✔ launcher forwards SIGTERM, waits for its runtime and removes the lease (142.31727ms)
+✔ launcher force-stops a runtime that ignores a forwarded shutdown signal (5188.090155ms)
+✔ a failed runtime lease registration stops the owned child and removes staging leases (121.655183ms)
+✔ does not load missing, wrongly bound or altered platform packages (6.076196ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5787.207035

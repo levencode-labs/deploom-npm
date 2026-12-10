@@ -28,6 +28,41 @@ class StagingTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "accepted public postmerge"):
                     stage.verify_artifact_metadata()
 
+    def test_published_qualification_requires_matching_delivery_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "ci").mkdir()
+            (root / "bin").mkdir()
+            windows, posix = root / "ci/mcp-release.json", root / "bin/posix-requirements.txt"
+            lock = {"repository": "levencode-labs/deploom-mcp", "version": stage.MCP_VERSION,
+                    "tag": "v" + stage.MCP_VERSION, "commit": stage.MCP_HEAD, "coreRevision": stage.CORE_HEAD,
+                    "url": stage.RELEASE_URL, "sha256": stage.RELEASE_WHEEL_SHA}
+            line = f"deploom-mcp @ {stage.RELEASE_URL} --hash=sha256:{stage.RELEASE_WHEEL_SHA}\n"
+            windows.write_text(json.dumps(lock))
+            posix.write_text(line)
+            package = root / "package.json"
+            package.write_text(json.dumps({"name": "@levencode/deploom", "version": stage.NPM_VERSION}))
+            stage.verify_published_inputs(root)
+            for changed in (line * 2, line.replace(stage.RELEASE_WHEEL_SHA, stage.WHEEL_SHA),
+                            line.replace(stage.RELEASE_URL, "file:///candidate.whl")):
+                posix.write_text(changed)
+                with self.assertRaisesRegex(ValueError, "POSIX MCP lock"):
+                    stage.verify_published_inputs(root)
+            posix.write_text(line)
+            windows.write_text(json.dumps({**lock, "sha256": stage.WHEEL_SHA}))
+            with self.assertRaisesRegex(ValueError, "Windows MCP lock"):
+                stage.verify_published_inputs(root)
+            windows.write_text(json.dumps(lock))
+            package.write_text(json.dumps({"name": "@levencode/deploom", "version": stage.PREVIOUS}))
+            with self.assertRaisesRegex(ValueError, "source npm identity"):
+                stage.verify_published_inputs(root)
+
+    def test_actions_wheel_cannot_satisfy_published_gate_or_vice_versa(self):
+        for published, other in ((True, stage.WHEEL_SHA), (False, stage.RELEASE_WHEEL_SHA)):
+            with self.subTest(published=published), patch.object(stage, "charge", return_value=other):
+                with self.assertRaisesRegex(ValueError, "wheel name or digest"):
+                    stage.verify_wheel(Path(stage.WHEEL_NAME), published=published)
+
     def test_installed_payload_is_compared_to_archive_even_if_record_is_rewritten(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -123,17 +158,19 @@ class StagingTests(unittest.TestCase):
         script = Path(__file__).with_name('installed.py')
         program = '''import asyncio, runpy, sys
 script = sys.argv[1]
-sys.argv[:] = [script, 'knowledge', 'synthetic-launcher']
+sys.argv[:] = [script, sys.argv[2], 'synthetic-launcher']
 def enter_probe(coroutine):
     coroutine.close()
     return {'probeEntered': True}
 asyncio.run = enter_probe
 runpy.run_path(script, run_name='__main__')
 '''
-        result = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(script)],
-                                capture_output=True, text=True, timeout=20)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), {'probeEntered': True})
+        for mode in ("knowledge", "private"):
+            with self.subTest(mode=mode):
+                result = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(script), mode],
+                                        capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout), {'probeEntered': True})
 
     def test_unbound_zip_and_wheel_cannot_create_staging_directory(self):
         with tempfile.TemporaryDirectory() as temp:

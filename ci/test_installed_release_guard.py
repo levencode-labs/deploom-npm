@@ -63,6 +63,25 @@ class InstalledReleaseGuardTests(unittest.TestCase):
             "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
         })
 
+    def test_published_wave_one_rejects_ci_and_knowledge_wheels_and_unbundled_core(self):
+        published = {
+            "repository": "levencode-labs/deploom-mcp",
+            "version": "0.2.35", "tag": "v0.2.35",
+            "commit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+            "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+            "sha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+            "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl",
+        }
+        self.assertEqual(validate_lock(published), published)
+        for key, value in (
+            ("sha256", "43790abdb6787555f28727f184eee7485030974215038441b8bdb96c30b6d124"),
+            ("sha256", "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"),
+            ("coreRevision", "d9f6e149994c9587fe4c375d9e801008bf93e69d"),
+            ("commit", STAGE_A["commit"]), ("url", lock()["url"]), ("tag", lock()["tag"]),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validate_lock({**published, key: value})
+
     def test_candidate_cannot_self_declare_publication_authority(self):
         candidate = lock()
         candidate.update(version="0.2.35", tag="v0.2.35",

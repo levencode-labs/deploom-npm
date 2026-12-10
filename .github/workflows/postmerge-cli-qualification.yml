@@ -12,6 +12,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  NPM_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
 jobs:
   registry:
     runs-on: ubuntu-24.04
@@ -19,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - name: Establish npm vacancy independently of the MCP artifact
         run: |
@@ -34,25 +37,22 @@ jobs:
 
   candidate-input:
     runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      contents: read
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
-      - name: Verify and retrieve the exact completed postmerge MCP artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Check both release locks and the published MCP wheel
         run: |
           set -euo pipefail
-          python3 qualification/postmerge-cli/stage.py artifact-metadata
+          mkdir "$RUNNER_TEMP/mcp"
+          wheel="deploom_mcp-0.2.35-py3-none-any.whl"
           curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
-            --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/levencode-labs/deploom-mcp/actions/artifacts/16313534399/zip \
-            --output "$RUNNER_TEMP/mcp.zip"
-          python3 qualification/postmerge-cli/stage.py extract "$RUNNER_TEMP/mcp.zip" "$RUNNER_TEMP/mcp"
+            "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/$wheel" \
+            --output "$RUNNER_TEMP/mcp/$wheel"
+          python3 qualification/postmerge-cli/stage.py wheel --published "$RUNNER_TEMP/mcp/$wheel" \
+            | tee "$RUNNER_TEMP/mcp/inputs.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qualification-pinned-mcp
@@ -60,11 +60,74 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  installed-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.NPM_SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the published allowlist and retained test selection
+        run: python3 -B -m unittest discover -s ci -p test_installed_release_guard.py
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: levencode-labs/deploom-core
+          ref: 8c65fc7311062169d1b1e058c5463a39efaed3d9
+          path: build/acceptance-core
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          package-manager-cache: false
+          node-version: '24.18.0'
+      - name: Install current and legacy published wheels under exact hash locks
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+          python -m venv "$RUNNER_TEMP/legacy-reader"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lines = Path('bin/posix-requirements.txt').read_text().splitlines()
+          lines = [line for line in lines if not line.startswith('deploom-mcp @ ')]
+          lines.append('deploom-mcp @ https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.33/deploom_mcp-0.2.33-py3-none-any.whl --hash=sha256:6b500635388342d959b4013947dec99a4fbfaaea53e75aa27f9bbf6ef1404167')
+          Path(os.environ['RUNNER_TEMP'], 'legacy-requirements.txt').write_text('\n'.join(lines) + '\n')
+          PY
+          "$RUNNER_TEMP/legacy-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/legacy-requirements.txt"
+      - name: Select the retained R02 fixture for the verified published installation
+        id: retained-mcp-tests
+        run: |
+          set -euo pipefail
+          commit="$(python ci/retained_mcp_tests.py)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: ${{ steps.retained-mcp-tests.outputs.commit }}
+          path: build/acceptance-mcp
+          persist-credentials: false
+      - name: Run R01 and R02 with installed production modules and retained exact test sources
+        run: python ci/qualify_installed_release.py --core-tests build/acceptance-core --mcp-tests build/acceptance-mcp --output installed-correctness.json
+      - name: Check full corpus, signatures, lifetimes, revision negatives and legacy parity
+        run: python ci/test_knowledge_editions.py --signed-freshness --installed-lock ci/mcp-release.json --legacy-python "$RUNNER_TEMP/legacy-reader/bin/python" > installed-parity.jsonl
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: installed-release-evidence
+          path: |
+            installed-correctness.json
+            installed-parity.jsonl
+          if-no-files-found: error
+          retention-days: 90
+
   acceptance:
-    needs: [registry, candidate-input, previous, solver, posix, windows]
+    needs: [registry, candidate-input, installed-release, previous, solver, posix, windows]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - name: Require every original platform and qualification dependency
         env:
@@ -73,22 +136,45 @@ jobs:
           python3 - <<'PY'
           import json, os
           results = json.loads(os.environ['QUALIFICATION_RESULTS'])
-          if set(results) != {'registry', 'candidate-input', 'previous', 'solver', 'posix', 'windows'} or any(row['result'] != 'success' for row in results.values()):
+          if set(results) != {'registry', 'candidate-input', 'installed-release', 'previous', 'solver', 'posix', 'windows'} or any(row['result'] != 'success' for row in results.values()):
               raise SystemExit('Complete native candidate qualification did not pass')
           PY
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
           pattern: cli-postmerge-*
           path: candidate-inputs
       - name: Bind all installed receipts and archive bytes to one candidate
-        run: python3 qualification/postmerge-cli/aggregate.py candidate-inputs unified-candidate.json
+        run: python3 qualification/postmerge-cli/aggregate.py --published candidate-inputs unified-candidate.json
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: qualification-pinned-mcp
+          path: released-wheel
+      - name: Compare every native payload with the published wheel before scanning
+        run: |
+          set -euo pipefail
+          mkdir archives
+          find candidate-inputs -type f -name '*.tgz' -exec cp {} archives/ \;
+          python3 -B -m unittest discover -s ci -p test_describe_release.py
+          python3 ci/verify_archive_payloads.py archives released-wheel/*.whl | tee native-payloads.json
+          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan"
+      - name: Scan the four packed runtimes for known vulnerabilities and secrets
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          docker run --rm --volume "$RUNNER_TEMP/scan:/scan:ro" --volume "$RUNNER_TEMP/report:/out" --env TRIVY_DISABLE_TELEMETRY=true \
+            aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb fs --scanners vuln,secret --offline-scan --severity HIGH,CRITICAL --list-all-pkgs --format json --output /out/scan-report.json --timeout 20m /scan
+          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan" --report "$RUNNER_TEMP/report/scan-report.json"
+          cp "$RUNNER_TEMP/scan/scan-inventory.json" .
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: unified-candidate-acceptance
-          path: unified-candidate.json
+          path: |
+            unified-candidate.json
+            native-payloads.json
+            scan-inventory.json
           if-no-files-found: error
           retention-days: 90
 
@@ -101,6 +187,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - name: Verify the four real published 0.2.31 archives
         env:
@@ -121,6 +208,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - name: Install the same MinGW/ccache toolchain as Windows archive CI
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ccache g++-mingw-w64-x86-64-posix
@@ -164,6 +252,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -180,7 +269,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/result"
-          python3 qualification/postmerge-cli/stage.py stage \
+          python3 qualification/postmerge-cli/stage.py stage --published \
             "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" \
             "$RUNNER_TEMP/inputs/qualification-npm-registry/npm-registry.json" "$RUNNER_TEMP/stage"
           cp "$RUNNER_TEMP/stage/stage-identity.json" "$RUNNER_TEMP/result/"
@@ -211,7 +300,7 @@ jobs:
             # Preserve GitHub's CI context when sudo drops the inherited environment.
             sudo unshare --net -- bash -c 'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"'               sh "$(id -un)" "$PATH" "$(command -v python3)" "$q" \
               --egress linux-loopback-only --previous "$old" --candidate "$candidate" \
-              --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
+              --published --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
           else
             cat > "$RUNNER_TEMP/qualification.sb" <<'EOF'
           (version 1)
@@ -223,7 +312,7 @@ jobs:
           EOF
             sandbox-exec -f "$RUNNER_TEMP/qualification.sb" "$(command -v python3)" "$q" \
               --egress macos-loopback-only --previous "$old" --candidate "$candidate" \
-              --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
+              --published --candidate-wheel "$RUNNER_TEMP/inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl" --out "$RUNNER_TEMP/result/lifecycle"
           fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -249,6 +338,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ env.NPM_SOURCE }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -269,7 +359,7 @@ jobs:
           New-Item -ItemType Directory -Path $output | Out-Null
           $stage = Join-Path $env:RUNNER_TEMP 'stage'
           $wheel = Join-Path $inputRoot 'qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl'
-          python -B qualification/postmerge-cli/stage.py stage $wheel (Join-Path $inputRoot 'qualification-npm-registry/npm-registry.json') $stage
+          python -B qualification/postmerge-cli/stage.py stage --published $wheel (Join-Path $inputRoot 'qualification-npm-registry/npm-registry.json') $stage
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $identity = Join-Path $stage 'stage-identity.json'
           $wheelHash = (Get-Content -LiteralPath $identity -Raw | ConvertFrom-Json).wheelSha256
@@ -304,7 +394,7 @@ jobs:
       - name: Native real old to candidate to old and mirror/launcher controls
         if: ${{ !cancelled() && steps.clients.outcome == 'success' && needs.previous.result == 'success' }}
         run: |
-          python -B qualification/postmerge-cli/installed.py --previous (Join-Path $env:RUNNER_TEMP 'inputs/qualification-real-previous/levencode-deploom-0.2.31.tgz') --candidate (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') --candidate-wheel (Join-Path $env:RUNNER_TEMP 'inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl') --out (Join-Path $env:RUNNER_TEMP 'result/lifecycle') --egress proxy-observed
+          python -B qualification/postmerge-cli/installed.py --previous (Join-Path $env:RUNNER_TEMP 'inputs/qualification-real-previous/levencode-deploom-0.2.31.tgz') --candidate (Join-Path $env:RUNNER_TEMP 'result/levencode-deploom-0.2.32.tgz') --published --candidate-wheel (Join-Path $env:RUNNER_TEMP 'inputs/qualification-pinned-mcp/deploom_mcp-0.2.35-py3-none-any.whl') --out (Join-Path $env:RUNNER_TEMP 'result/lifecycle') --egress proxy-observed
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
