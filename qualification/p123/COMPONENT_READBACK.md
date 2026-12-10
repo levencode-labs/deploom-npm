@@ -7,6 +7,7 @@ python -B qualification/p123/read_components.py
 python -B qualification/p123/read_components.py --component core
 python -B qualification/p123/read_components.py --component mcp
 python -B qualification/p123/read_components.py --channel historical
+python -B qualification/p123/read_components.py --channel wave2
 ```
 
 **EN.** Default: verify both public wave 1 releases. A single-component run
@@ -112,3 +113,16 @@ reported as ALREADY PRESENT. Use only the missing component when resuming.
     }
 }
 ```
+
+## Wave 2 / Вторая волна
+
+`--channel wave2` checks MCP 0.2.36 at `435cd5be866336cc832aaa37163ba20cf8e58fff`
+and reuses the published Core 0.1.23 at `d9f6e149994c9587fe4c375d9e801008bf93e69d`.
+The MCP manifest pins that same Core and Skill 2.0.34.
+The source pin covers 304 original files. A missing public release returns
+BLOCKED. A passing CI artifact alone cannot provide a release lock.
+
+В режиме `--channel wave2` проверяются MCP 0.2.36 и ранее выпущенный Core
+0.1.23. В этот MCP входит тот же коммит Core, что и в отдельный выпуск,
+и Skill 2.0.34. Проверка охватывает 304 исходных файла. До публикации
+релиза статус остаётся BLOCKED. Для обновления npm нужен хеш опубликованного wheel.

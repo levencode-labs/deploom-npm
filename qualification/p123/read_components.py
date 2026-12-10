@@ -26,6 +26,12 @@ from pathlib import Path
 # Static source anchors, never candidate or inferred publication hashes.
 # See COMPONENT_READBACK.md for the source inventory recipe.
 TARGETS = {
+    "wave2": {
+        "core": ("0.1.23", "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+                 "fa6058652eef35940d6152b63749d902548661da9ae93888dfd8671ed8ff1860"),
+        "mcp": ("0.2.36", "435cd5be866336cc832aaa37163ba20cf8e58fff",
+                "b2801564794a873c117dab9d6c9b59671628a2e0447f38298e3182c6fc37176a"),
+    },
     "wave1": {
         "core": ("0.1.23", "d9f6e149994c9587fe4c375d9e801008bf93e69d",
                  "fa6058652eef35940d6152b63749d902548661da9ae93888dfd8671ed8ff1860"),
@@ -40,6 +46,8 @@ TARGETS = {
     },
 }
 MCP = {
+    "wave2": ("d9f6e149994c9587fe4c375d9e801008bf93e69d",
+              "60c1eeafe442d93a90e9b8e698ae954e17fe135c997e3baa222aa6132dee7a08"),
     "wave1": ("c82cc9ff459960f8e814516ef90a262243df32d6",
               "2c171d5fdc1638c1be6235cfb0b860492029ea22ed9cf449f02cd1464a230d4c"),
     "historical": ("8c65fc7311062169d1b1e058c5463a39efaed3d9",
