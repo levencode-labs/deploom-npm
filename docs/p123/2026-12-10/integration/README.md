@@ -42,3 +42,27 @@ runtime identity. This checks **source projections**, not a published installati
 The first harness attempt used a Python SDK attribute instead of the actual wire alias.
 The original exception is retained with machine path prefixes replaced; the final check
 uses model_dump(by_alias=True). All eight cases passed.
+
+## Delivery after the receiving-project wave
+
+PR 198 retained the original evidence. PR 201 added ten advisory records: 1551
+records across 697 packages and 1535 transitions. Native and manager qualification
+[48510568621](https://github.com/levencode-labs/deploom-npm/actions/runs/48510568621)
+passed 26 jobs including the manifest and collection. All 25 retained ZIPs match
+GitHub digests. See the [coverage map](../../../COVERAGE.md) and its linked jobs.
+
+The [fixture selector](../../../../qualification/p123/retained-fixture/README.md)
+keeps the released 0.2.34 tests pinned while allowing a lifetime-aware retained
+fixture only after the future release is actually installed and approved.
+The current allowlist cannot accept a local candidate.
+
+npm-current-readback.json binds today's public npm 0.2.31 tarball and its SLSA
+provenance to historical native deployment checks. No new package is claimed.
+offline-profile-readback.json uses the real source CLI (745d616) and isolated
+MCP 0.2.36 test wheel from [the second wave](https://github.com/levencode-labs/deploom-mcp/pull/90),
+without a local cache. Two synthetic active profile labels intentionally select
+a different runtime from the invoking CLI and report missing data. The third
+profile binds the same candidate to the *old* CLI lock and must report incompatible
+pins and exit 2. These are diagnostic controls only, not proof of client activation.
+To reproduce under Linux, use the local candidate environment:
+`python -I -B qualification/p123/profile_readback.py ../npm-diagnostics ../playground`.

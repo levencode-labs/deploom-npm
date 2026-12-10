@@ -1,0 +1,21 @@
+{
+  "identicalMethodSha256": {
+    "test_private_scopes_and_disabled_evidence_do_not_look_up": "a69903c554609e24bace44a5c250e1963819d9d361228a3bd42f70743ef1bd04",
+    "test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate": "5567a14aad13f0ac45d2344b55be6dfc03ecb25749fc007ab236df3885124ad8",
+    "test_private_snapshot_failures_preserve_public_knowledge": "67f042ad2bae1a910f3b4b3b3d5c24b74d37028c65588bce74d4a1966b8d62a1",
+    "test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup": "f5aa564752696abdc40318ffa1c39315db82b932bcb89035ae7824b2c3aed14f",
+    "test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode": "f1c4066c9cec3382da7d16da0fa8162c7a69c89d936872710becab040524b232"
+  },
+  "identicalPolicySha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d",
+  "lifetime": {
+    "commit": "2baea63d9a2440067b5462660d9b5f6cda0d5456",
+    "fixtureSha256": "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"
+  },
+  "onlyPublishChange": "if url in (signed.BASE + \"freshness.json\", signed.BASE + \"freshness.sig\"):\n                raise FileNotFoundError(url)",
+  "schema": 1,
+  "stageA": {
+    "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+    "fixtureSha256": "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"
+  },
+  "status": "PASS"
+}

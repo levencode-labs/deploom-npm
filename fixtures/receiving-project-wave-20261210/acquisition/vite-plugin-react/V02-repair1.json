@@ -1,0 +1,41 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10react/bin/pnpm.cjs",
+    "install",
+    "--lockfile-only",
+    "--ignore-scripts",
+    "--strict-peer-dependencies",
+    "--config.registry=https://registry.npmjs.org/"
+  ],
+  "exitCode": 0,
+  "seconds": 40.545,
+  "log": "acquisition/vite-plugin-react/V02-repair1.log",
+  "logSha256": "930611e04408878ea140ef213e7c4fddb0df027f0a3ce7e37ebd16788d075864",
+  "logBytes": 4570,
+  "status": "FROZEN",
+  "reason": "Upstream has a pre-existing held typescript-eslint8.38.0 peer conflict with TS5.9.2. Repair the same recipient tooling to8.40.0 before accepting the target strict install; this is separately declared from the Vite version transition.",
+  "changedDependencies": {
+    "typescript-eslint": "8.40.0"
+  },
+  "inputs": [
+    {
+      "path": "inputs/vite-plugin-react/V02-repair1/package.json",
+      "sourcePath": "package.json",
+      "sha256": "384521d90ffbe322ddd8562b84c1a7ec0cf1f8abc23a7e0db5bdd9fece78c2c3",
+      "bytes": 2962
+    },
+    {
+      "path": "inputs/vite-plugin-react/V02-repair1/pnpm-lock.yaml",
+      "sourcePath": "pnpm-lock.yaml",
+      "sha256": "0a1bc9efc0e87b782d24c33d9588f18ed14a42d8e1c51aa75a02443fa1b594d2",
+      "bytes": 300270
+    },
+    {
+      "path": "inputs/vite-plugin-react/V02-repair1/pnpm-workspace.yaml",
+      "sourcePath": "pnpm-workspace.yaml",
+      "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1",
+      "bytes": 361
+    }
+  ]
+}

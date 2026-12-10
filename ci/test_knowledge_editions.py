@@ -119,6 +119,7 @@ def main():
     args = parser.parse_args()
     installed = None
     freshness_receipt = None
+    receiving = {}
     if args.installed_lock:
         from installed_release_guard import check_installed
         installed = check_installed(args.installed_lock)
@@ -232,6 +233,12 @@ def main():
             query_check = lookup_checks.check_current_corpus_queries if current_contracts else check_stage_b_queries
             current_v3_stage_b = query_check(partial(shared_records_v3.lookup, cache), 3)
 
+            if any(row["id"].startswith("receiving-20261210-") for row in rows):
+                for reader, directory in ((shared_records_v2, scratch / "current-v2-only-client"),
+                                          (shared_records_v3, cache)):
+                    receiving[f"v{reader.SCHEMA}"] = lookup_checks.check_receiving_queries(
+                        partial(reader.lookup, directory), reader.SCHEMA, rows)
+
             # A valid v3 signature still cannot authorize unscoped legacy rows.
             damaged = copy.deepcopy(enriched)
             del damaged[0]["evidenceScope"]
@@ -273,6 +280,7 @@ def main():
         "v2LookupSemantics": "PASS", "equalRevisionReplacement": "REJECTED",
         "stageBLookups": {"legacyV2": "PASS", "currentV2": current_v2_stage_b,
                           "currentV3": current_v3_stage_b},
+        "receivingProjectLookups": receiving,
         "registryRequests": 0, "installedRuntime": installed, "signedFreshness": freshness_receipt}, sort_keys=True))
 
 

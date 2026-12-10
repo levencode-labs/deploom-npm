@@ -1,4 +1,4 @@
-"""Run retained R01/R02 scenarios against the installed published Stage A wheel.
+"""Run retained R01/R02 scenarios against the installed published wheel.
 
 The supplied checkouts provide tests only. All production modules must come from
 the installed wheel, including its bundled Core. No public requests are allowed.
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -17,26 +18,33 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from installed_release_guard import check_installed, STAGE_A
+from installed_release_guard import STAGE_A
+from retained_mcp_tests import POLICY_SHA256, verified_inputs
 
 
-def load_test(name, root, relative, commit):
+def load_test(name, root, relative, commit, expected_sha256):
     path = root / relative
     observed = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     if observed != commit:
         raise ValueError("RETAINED_TEST_SOURCE_COMMIT_MISMATCH")
     raw = subprocess.check_output(["git", "-C", str(root), "show", commit + ":" + relative])
-    if path.read_bytes() != raw:
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != expected_sha256 or path.read_bytes() != raw:
         raise ValueError("RETAINED_TEST_SOURCE_BYTES_CHANGED")
-    spec = importlib.util.spec_from_file_location(name, path)
+    # Use only the checked source. Never consult a cached test .pyc.
+    class RetainedTestLoader(importlib.machinery.SourceFileLoader):
+        def get_code(self, fullname):
+            return self.source_to_code(raw, str(path))
+
+    spec = importlib.util.spec_from_file_location(name, path, loader=RetainedTestLoader(name, str(path)))
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
-    return module, {"commit": commit, "path": relative, "sha256": hashlib.sha256(raw).hexdigest()}
+    return module, {"commit": commit, "path": relative, "sha256": digest}
 
 
 def qualify(lock, core_source, mcp_source):
-    identity = check_installed(lock)
+    identity, fixture_commit, fixture_sha256 = verified_inputs(lock)
     import deploom_mcp
     from deploom_mcp.distribution import resolve_core_dir
     package = Path(deploom_mcp.__file__).resolve().parent
@@ -45,11 +53,15 @@ def qualify(lock, core_source, mcp_source):
     # source checkout nor its src/tests directory is placed on the import path.
     sys.path.insert(0, str(core))
     originals = []
-    security, retained = load_test("release_r01", core_source, "tests/test_online_security_evidence.py", STAGE_A["coreRevision"])
+    security, retained = load_test("release_r01", core_source, "tests/test_online_security_evidence.py",
+                                   STAGE_A["coreRevision"],
+                                   "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257")
     originals.append(retained)
-    fixture, retained = load_test("test_shared_knowledge_batch", mcp_source, "tests/test_shared_knowledge_batch.py", STAGE_A["commit"])
+    fixture, retained = load_test("test_shared_knowledge_batch", mcp_source, "tests/test_shared_knowledge_batch.py",
+                                  fixture_commit, fixture_sha256)
     originals.append(retained)
-    policy, retained = load_test("release_r02", mcp_source, "tests/test_shared_records_private_policy.py", STAGE_A["commit"])
+    policy, retained = load_test("release_r02", mcp_source, "tests/test_shared_records_private_policy.py",
+                                 fixture_commit, POLICY_SHA256)
     originals.append(retained)
     r01 = unittest.defaultTestLoader.loadTestsFromModule(security)
     r02 = unittest.defaultTestLoader.loadTestsFromModule(policy)

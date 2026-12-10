@@ -1,0 +1,102 @@
+{
+  "project": "react-testing-library",
+  "commit": "9fc6a75d74bb8e03a48d3339efde4dd83cd5328b",
+  "baseline": {
+    "source": "audit-generated",
+    "acquisition": {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--strict-peer-deps"
+      ],
+      "exitCode": 0,
+      "seconds": 22.484,
+      "log": "acquisition/react-testing-library/baseline.log",
+      "logSha256": "7ef4638078cfe52f7a2cacaacbc01ab69291dd535a231d82cf4195ca2ff4ec4d",
+      "logBytes": 169
+    },
+    "inputs": [
+      {
+        "path": "inputs/react-testing-library/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "276b65493207aa7fa495ff6c005a852d3558f5c124434df33bd85dbc0131717a",
+        "bytes": 3373
+      },
+      {
+        "path": "inputs/react-testing-library/baseline/package-lock.json",
+        "sourcePath": "package-lock.json",
+        "sha256": "cb21466859b3e91e567508773dbeda8828d814c65df47ddd8b3bfacb4caa014e",
+        "bytes": 694201
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "R02": {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--strict-peer-deps"
+      ],
+      "exitCode": 0,
+      "seconds": 1.071,
+      "log": "acquisition/react-testing-library/R02.log",
+      "logSha256": "231b8e98f00b5b227dcf9dd2fbd647f74230dbf5d56e9206a497127ac9babcf4",
+      "logBytes": 171,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/react-testing-library/R02/package.json",
+          "sourcePath": "package.json",
+          "sha256": "1403cf154b95b44382eba202bd3f59af0924ec8a37dde92d5b00bef2cd549274",
+          "bytes": 3373
+        },
+        {
+          "path": "inputs/react-testing-library/R02/package-lock.json",
+          "sourcePath": "package-lock.json",
+          "sha256": "6cc4be3755ef2a24a74b58bcf0d9df0df9dc4a4e912f312474d13da373162857",
+          "bytes": 694201
+        }
+      ]
+    },
+    "D02": {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--strict-peer-deps"
+      ],
+      "exitCode": 0,
+      "seconds": 1.757,
+      "log": "acquisition/react-testing-library/D02.log",
+      "logSha256": "da8fe14b11c4b555670bec2b1535873bc89e861a34d06ded5c14fedb08e77b79",
+      "logBytes": 168,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/react-testing-library/D02/package.json",
+          "sourcePath": "package.json",
+          "sha256": "0acdc6e61d9139d88e808142e0488ef3bbfbbe7115016708ac454d64797127d0",
+          "bytes": 3372
+        },
+        {
+          "path": "inputs/react-testing-library/D02/package-lock.json",
+          "sourcePath": "package-lock.json",
+          "sha256": "3ec4eb6317d71f776549e329f9d930c56918df9982bb95cd8e9e1e04081127e4",
+          "bytes": 678633
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "project": "vite-plugin-react",
+  "commit": "9e4a94428dae6d39ccc13e0220f2abc7a76aeb5e",
+  "baseline": {
+    "source": "upstream",
+    "inputs": [
+      {
+        "path": "inputs/vite-plugin-react/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "bfe5cc52f43cee2082cbc1f663b1355708d7bb7baef7b8843a1f441890dc0547",
+        "bytes": 2423
+      },
+      {
+        "path": "inputs/vite-plugin-react/baseline/pnpm-lock.yaml",
+        "sourcePath": "pnpm-lock.yaml",
+        "sha256": "152913fc6f008a2fc4590c55701ea6abd568c7a9b41f81e065bb9138bb2937e7",
+        "bytes": 295331
+      },
+      {
+        "path": "inputs/vite-plugin-react/baseline/pnpm-workspace.yaml",
+        "sourcePath": "pnpm-workspace.yaml",
+        "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1",
+        "bytes": 361
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "T02": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10react/bin/pnpm.cjs",
+        "install",
+        "--lockfile-only",
+        "--ignore-scripts",
+        "--strict-peer-dependencies",
+        "--config.registry=https://registry.npmjs.org/"
+      ],
+      "exitCode": 1,
+      "seconds": 84.452,
+      "log": "acquisition/vite-plugin-react/T02.log",
+      "logSha256": "c4f8ee283574c7d35201941ca1c6ed9e043b5d628910ae4a77c8eb7181c5a571",
+      "logBytes": 7581,
+      "status": "BLOCKED",
+      "inputs": [
+        {
+          "path": "inputs/vite-plugin-react/T02/package.json",
+          "sourcePath": "package.json",
+          "sha256": "9441c3b9468305f90b8283592eb7e4537b9d5aca26f039558f97d9830ed4e72b",
+          "bytes": 2422
+        },
+        {
+          "path": "inputs/vite-plugin-react/T02/pnpm-lock.yaml",
+          "sourcePath": "pnpm-lock.yaml",
+          "sha256": "0c05e7b0467fdad8a6c4ad3d2b3b9a7a34ed3553897d8f4fd3303a140cb660bf",
+          "bytes": 296438
+        },
+        {
+          "path": "inputs/vite-plugin-react/T02/pnpm-workspace.yaml",
+          "sourcePath": "pnpm-workspace.yaml",
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1",
+          "bytes": 361
+        }
+      ]
+    },
+    "V02": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10react/bin/pnpm.cjs",
+        "install",
+        "--lockfile-only",
+        "--ignore-scripts",
+        "--strict-peer-dependencies",
+        "--config.registry=https://registry.npmjs.org/"
+      ],
+      "exitCode": 1,
+      "seconds": 24.727,
+      "log": "acquisition/vite-plugin-react/V02.log",
+      "logSha256": "16db18a0da1392b21691928705e392248207f647b1ddbd9a5ba4eccfc41fac35",
+      "logBytes": 5396,
+      "status": "BLOCKED",
+      "inputs": [
+        {
+          "path": "inputs/vite-plugin-react/V02/package.json",
+          "sourcePath": "package.json",
+          "sha256": "51d698b117af5fc87023545e7646eb487eff88a00d316547846359d8299d7002",
+          "bytes": 2422
+        },
+        {
+          "path": "inputs/vite-plugin-react/V02/pnpm-lock.yaml",
+          "sourcePath": "pnpm-lock.yaml",
+          "sha256": "96eef925fca41953e05b42c2dbad0a9323baaafb44243028565b810145b1ffd8",
+          "bytes": 299868
+        },
+        {
+          "path": "inputs/vite-plugin-react/V02/pnpm-workspace.yaml",
+          "sourcePath": "pnpm-workspace.yaml",
+          "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1",
+          "bytes": 361
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,256 @@
+--- input-guard.log ---
+test_another_well_formed_wheel_digest_is_rejected (test_installed_release_guard.InstalledReleaseGuardTests.test_another_well_formed_wheel_digest_is_rejected) ... ok
+test_candidate_cannot_self_declare_publication_authority (test_installed_release_guard.InstalledReleaseGuardTests.test_candidate_cannot_self_declare_publication_authority) ... ok
+test_declared_version_cannot_select_tests_before_published_installation_check (test_installed_release_guard.InstalledReleaseGuardTests.test_declared_version_cannot_select_tests_before_published_installation_check) ... ok
+test_exact_origin_is_required_without_an_editable_escape (test_installed_release_guard.InstalledReleaseGuardTests.test_exact_origin_is_required_without_an_editable_escape) ... ok
+test_previous_runtime_and_wrong_source_cannot_satisfy_stage_a (test_installed_release_guard.InstalledReleaseGuardTests.test_previous_runtime_and_wrong_source_cannot_satisfy_stage_a) ... ok
+test_published_stage_a_stays_accepted_with_its_actual_wheel_digest (test_installed_release_guard.InstalledReleaseGuardTests.test_published_stage_a_stays_accepted_with_its_actual_wheel_digest) ... ok
+test_pythonpath_rejects_before_importing_a_runtime (test_installed_release_guard.InstalledReleaseGuardTests.test_pythonpath_rejects_before_importing_a_runtime) ... ok
+test_retained_fixture_uses_distinct_pins_for_signed_lifetime_readers (test_installed_release_guard.InstalledReleaseGuardTests.test_retained_fixture_uses_distinct_pins_for_signed_lifetime_readers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+--- wrong-source.log ---
+Traceback (most recent call last):
+  File "<checkout>/npm-release/ci/qualify_installed_release.py", line 114, in <module>
+    report = qualify(args.lock, args.core_tests.resolve(), args.mcp_tests.resolve())
+  File "<checkout>/npm-release/ci/qualify_installed_release.py", line 55, in qualify
+    fixture, retained = load_test("test_shared_knowledge_batch", mcp_source, "tests/test_shared_knowledge_batch.py",
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  fixture_commit, fixture_sha256)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/npm-release/ci/qualify_installed_release.py", line 28, in load_test
+    raise ValueError("RETAINED_TEST_SOURCE_COMMIT_MISMATCH")
+ValueError: RETAINED_TEST_SOURCE_COMMIT_MISMATCH
+--- wrong-runtime.log ---
+Traceback (most recent call last):
+  File "<checkout>/npm-release/ci/retained_mcp_tests.py", line 30, in <module>
+    print(verified_inputs(Path("ci/mcp-release.json"))[1])
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/npm-release/ci/retained_mcp_tests.py", line 24, in verified_inputs
+    identity = check_installed(lock)
+  File "<checkout>/npm-release/ci/installed_release_guard.py", line 75, in check_installed
+    raise ValueError("INSTALLED_MCP_VERSION_MISMATCH")
+ValueError: INSTALLED_MCP_VERSION_MISMATCH
+--- stagea-acceptance.log ---
+test_cvss_only_critical_target_is_not_selected_as_safe (release_r01.OnlineSecurityEvidenceTests.test_cvss_only_critical_target_is_not_selected_as_safe) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_explicit_low_and_clean_controls_remain_distinct (release_r01.OnlineSecurityEvidenceTests.test_explicit_low_and_clean_controls_remain_distinct) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_current_enrichment_does_not_clear_unknown_for_partial_rating (release_r01.OnlineSecurityEvidenceTests.test_final_current_enrichment_does_not_clear_unknown_for_partial_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_preserves_package_context_and_incomplete_rating (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_preserves_package_context_and_incomplete_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_malformed_batch_cannot_publish_clean_or_partial_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_batch_cannot_publish_clean_or_partial_cache) ... ok
+test_malformed_or_mismatched_detail_does_not_enter_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_or_mismatched_detail_does_not_enter_cache) ... ok
+test_old_invalid_detail_cache_is_revalidated_before_reuse (release_r01.OnlineSecurityEvidenceTests.test_old_invalid_detail_cache_is_revalidated_before_reuse) ... ok
+test_old_malformed_pair_cache_is_not_reused_as_clean (release_r01.OnlineSecurityEvidenceTests.test_old_malformed_pair_cache_is_not_reused_as_clean) ... ok
+test_package_specific_cvss_uses_the_queried_package (release_r01.OnlineSecurityEvidenceTests.test_package_specific_cvss_uses_the_queried_package) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partial_critical_rating_keeps_positive_finding_and_unknown (release_r01.OnlineSecurityEvidenceTests.test_partial_critical_rating_keeps_positive_finding_and_unknown) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partially_rated_target_cannot_pass_projection_or_fast_goal (release_r01.OnlineSecurityEvidenceTests.test_partially_rated_target_cannot_pass_projection_or_fast_goal) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_current_retains_finding_and_explicit_unknown_diagnostic (release_r01.OnlineSecurityEvidenceTests.test_unrated_current_retains_finding_and_explicit_unknown_diagnostic) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_target_cannot_satisfy_no_critical_or_no_high (release_r01.OnlineSecurityEvidenceTests.test_unrated_target_cannot_satisfy_no_critical_or_no_high) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_cvss_base_vectors_use_their_defined_scoring_system (release_r01.SeverityContractTests.test_cvss_base_vectors_use_their_defined_scoring_system) ... ok
+test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating (release_r01.SeverityContractTests.test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating) ... ok
+test_unknown_invalid_or_numeric_severity_never_proves_a_security_target (release_r01.SeverityContractTests.test_unknown_invalid_or_numeric_severity_never_proves_a_security_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.753s
+
+OK
+test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads) ... ok
+test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers) ... ok
+test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name) ... ok
+test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name) ... ok
+test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name) ... ok
+test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available) ... ok
+test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate) ... ok
+test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup) ... ok
+test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge) ... ok
+test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode) ... ok
+test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.526s
+
+OK
+{"acceptance": {"R01": {"errors": 0, "failures": 0, "skipped": 0, "status": "PASS", "tests": 17}, "R02": {"errors": 0, "failures": 0, "skipped": 0, "status": "PASS", "tests": 11}}, "productionModules": "installed-wheel-only", "publicNetworkRequests": 0, "r01Transport": "isolated-loopback-HTTP", "r02Surfaces": ["single", "batch", "plan"], "runtime": {"coreFilesVerified": 158, "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "installedRecordFilesVerified": 294, "mcpCommit": "0c990137e3b713f944cd7a053f04d0e8470af337", "mcpVersion": "0.2.34", "runtimeOrigin": "installed-published-wheel", "sourceImportsAllowed": false, "status": "EXACT_PUBLISHED_WHEEL_INSTALLED", "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad", "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"}, "schema": 1, "testSources": [{"commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "path": "tests/test_online_security_evidence.py", "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_knowledge_batch.py", "sha256": "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_records_private_policy.py", "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"}]}
+--- Final pinned SourceFileLoader replay ---
+test_cvss_only_critical_target_is_not_selected_as_safe (release_r01.OnlineSecurityEvidenceTests.test_cvss_only_critical_target_is_not_selected_as_safe) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_explicit_low_and_clean_controls_remain_distinct (release_r01.OnlineSecurityEvidenceTests.test_explicit_low_and_clean_controls_remain_distinct) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_current_enrichment_does_not_clear_unknown_for_partial_rating (release_r01.OnlineSecurityEvidenceTests.test_final_current_enrichment_does_not_clear_unknown_for_partial_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_preserves_package_context_and_incomplete_rating (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_preserves_package_context_and_incomplete_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_malformed_batch_cannot_publish_clean_or_partial_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_batch_cannot_publish_clean_or_partial_cache) ... ok
+test_malformed_or_mismatched_detail_does_not_enter_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_or_mismatched_detail_does_not_enter_cache) ... ok
+test_old_invalid_detail_cache_is_revalidated_before_reuse (release_r01.OnlineSecurityEvidenceTests.test_old_invalid_detail_cache_is_revalidated_before_reuse) ... ok
+test_old_malformed_pair_cache_is_not_reused_as_clean (release_r01.OnlineSecurityEvidenceTests.test_old_malformed_pair_cache_is_not_reused_as_clean) ... ok
+test_package_specific_cvss_uses_the_queried_package (release_r01.OnlineSecurityEvidenceTests.test_package_specific_cvss_uses_the_queried_package) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partial_critical_rating_keeps_positive_finding_and_unknown (release_r01.OnlineSecurityEvidenceTests.test_partial_critical_rating_keeps_positive_finding_and_unknown) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partially_rated_target_cannot_pass_projection_or_fast_goal (release_r01.OnlineSecurityEvidenceTests.test_partially_rated_target_cannot_pass_projection_or_fast_goal) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_current_retains_finding_and_explicit_unknown_diagnostic (release_r01.OnlineSecurityEvidenceTests.test_unrated_current_retains_finding_and_explicit_unknown_diagnostic) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_target_cannot_satisfy_no_critical_or_no_high (release_r01.OnlineSecurityEvidenceTests.test_unrated_target_cannot_satisfy_no_critical_or_no_high) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_cvss_base_vectors_use_their_defined_scoring_system (release_r01.SeverityContractTests.test_cvss_base_vectors_use_their_defined_scoring_system) ... ok
+test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating (release_r01.SeverityContractTests.test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating) ... ok
+test_unknown_invalid_or_numeric_severity_never_proves_a_security_target (release_r01.SeverityContractTests.test_unknown_invalid_or_numeric_severity_never_proves_a_security_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.206s
+
+OK
+test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads) ... ok
+test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers) ... ok
+test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name) ... ok
+test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name) ... ok
+test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name) ... ok
+test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available) ... ok
+test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate) ... ok
+test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup) ... ok
+test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge) ... ok
+test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode) ... ok
+test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.584s
+
+OK
+{"acceptance": {"R01": {"errors": 0, "failures": 0, "skipped": 0, "status": "PASS", "tests": 17}, "R02": {"errors": 0, "failures": 0, "skipped": 0, "status": "PASS", "tests": 11}}, "productionModules": "installed-wheel-only", "publicNetworkRequests": 0, "r01Transport": "isolated-loopback-HTTP", "r02Surfaces": ["single", "batch", "plan"], "runtime": {"coreFilesVerified": 158, "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "installedRecordFilesVerified": 294, "mcpCommit": "0c990137e3b713f944cd7a053f04d0e8470af337", "mcpVersion": "0.2.34", "runtimeOrigin": "installed-published-wheel", "sourceImportsAllowed": false, "status": "EXACT_PUBLISHED_WHEEL_INSTALLED", "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad", "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"}, "schema": 1, "testSources": [{"commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "path": "tests/test_online_security_evidence.py", "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_knowledge_batch.py", "sha256": "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_records_private_policy.py", "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"}]}

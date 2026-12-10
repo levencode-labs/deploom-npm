@@ -31,6 +31,20 @@ PRECODEX_CASES = (
 )
 
 
+RECEIVING_CASES = (
+    ('typescript', '4.9.5', '5.9.2', 'receiving-20261210-t01-ts-essentials', ('yarn',)),
+    ('typescript', '5.9.2', '6.0.3', 'receiving-20261210-t02-vite-plugin-react', ('pnpm',)),
+    ('react', '19.1.1', '19.3.1', 'receiving-20261210-r01-zustand', ('pnpm',)),
+    ('react-dom', '19.0.0', '19.3.1', 'receiving-20261210-r02-react-testing-library', ('npm',)),
+    ('vite', '6.3.5', '7.1.3', 'receiving-20261210-v01-vitesse-lite', ('pnpm',)),
+    ('vite', '7.0.6', '7.1.3', 'receiving-20261210-v02-vite-plugin-react', ('pnpm',)),
+    ('eslint', '9.15.0', '9.33.0', 'receiving-20261210-e01-ts-essentials', ('yarn',)),
+    ('@eslint/js', '9.28.0', '9.33.0', 'receiving-20261210-e02-eslint-markdown', ('npm',)),
+    ('jsdom', '26.1.0', '27.0.0', 'receiving-20261210-d01-zustand', ('pnpm',)),
+    ('@testing-library/jest-dom', '5.11.6', '6.9.1', 'receiving-20261210-d02-react-testing-library', ('npm',)),
+)
+
+
 def uses_current_contracts(rows):
     """Keep the historical five-card cohort separate; reject partial new cohorts."""
     observed = {row["id"] for row in rows if row["id"].startswith("precodex-")}
@@ -40,7 +54,7 @@ def uses_current_contracts(rows):
     return True
 
 
-def _check_queries(lookup, schema, cases, counts):
+def _check_queries(lookup, schema, cases, counts, *, typecheck_ids=()):
     """Find exact advisory cards and reject unsupported managers via the real reader."""
     assert schema in (2, 3), schema
     exact_queries = unsupported_queries = 0
@@ -68,13 +82,24 @@ def _check_queries(lookup, schema, cases, counts):
             assert (claim["package"], claim["from"], claim["to"]) == (package, before, after), (query, claim)
             if schema == 3:
                 scope = card["evidenceScope"]
-                assert scope["level"] == "fixture-behavior", (query, scope)
+                expected_level = "typecheck" if identity in typecheck_ids else "fixture-behavior"
+                assert scope["level"] == expected_level, (query, scope)
                 assert (scope["archiveStatus"], scope["projectStatus"]) == ("UNKNOWN", "UNKNOWN"), (query, scope)
                 assert scope["conditionsRequired"] is True, (query, scope)
             exact_queries += 1
     assert (exact_queries, unsupported_queries) == counts
     return {"schema": schema, "records": len(cases), "exactQueries": exact_queries,
             "unsupportedManagerQueries": unsupported_queries}
+
+
+def check_receiving_queries(lookup, schema, rows):
+    """Ten separate recipient contracts. Historical source replays keep their original checks."""
+    observed = {row["id"] for row in rows if row["id"].startswith("receiving-20261210-")}
+    if not observed:
+        return None
+    assert observed == {case[3] for case in RECEIVING_CASES}, ("Incomplete receiving-project cohort", observed)
+    types = {case[3] for case in RECEIVING_CASES if case[0] == "typescript"}
+    return _check_queries(lookup, schema, RECEIVING_CASES, (10, 20), typecheck_ids=types)
 
 
 def check_stage_b_queries(lookup, schema):
@@ -186,6 +211,7 @@ def main():
     with tempfile.TemporaryDirectory() as cache:
         stage_b = check_v2_queries(site, Path(cache), replacement_control=not args.signed_candidate,
                                   current_corpus=args.current_corpus)
+        receiving = check_receiving_queries(partial(shared_records_v2.lookup, Path(cache)), 2, actual)
     try:
         shared_records_v2.verified_index((args.site / "v3/index.json").read_bytes(),
                                          (args.site / "v3/index.sig").read_bytes())
@@ -198,7 +224,7 @@ def main():
                       "lookupSemantics": True,
                       "equalRevisionRejected": "covered-by-separate-full-parity" if args.signed_candidate else True,
                       "installedLegacyWheel": args.installed,
-                      "stageBLookups": stage_b}, sort_keys=True))
+                      "stageBLookups": stage_b, "receivingProjectLookups": receiving}, sort_keys=True))
 
 
 if __name__ == "__main__":

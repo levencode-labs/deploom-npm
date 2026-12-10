@@ -1,0 +1,41 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+    "install",
+    "--ignore-scripts",
+    "--non-interactive",
+    "--network-timeout",
+    "60000"
+  ],
+  "exitCode": 0,
+  "seconds": 390.432,
+  "log": "manager-acquisition/yarn-classic-workspace/acquire.log",
+  "logSha256": "af05024760c31306fd13218447210fbb914514d3becab33b1d0061fac877b53a",
+  "logBytes": 2508,
+  "status": "FROZEN",
+  "matrixRow": {
+    "id": "yarn-classic-workspace",
+    "project": "eslint-markdown",
+    "kind": "workspace",
+    "manager": "yarn",
+    "version": "1.22.22",
+    "mode": "classic-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-classic-workspace/original/package.json",
+      "sourcePath": "package.json",
+      "sha256": "5fd86b2c37995c305aeacfd9a08da99673fab4f4350a099c7ea88ba2c5eaaeef",
+      "bytes": 3058
+    },
+    {
+      "path": "manager-inputs/yarn-classic-workspace/original/yarn.lock",
+      "sourcePath": "yarn.lock",
+      "sha256": "38678ad49357b474bd4d420a7dee09457a1bbf0eff8b6b3332e4068f5cc369ac",
+      "bytes": 157068
+    }
+  ]
+}

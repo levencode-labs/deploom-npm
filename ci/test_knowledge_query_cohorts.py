@@ -36,6 +36,11 @@ class KnowledgeQueryCohortTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             checks.uses_current_contracts(rows[:-1])
 
+    def test_partial_receiving_wave_cannot_look_like_the_historical_corpus(self):
+        self.assertIsNone(checks.check_receiving_queries(None, 3, [{"id": "historical"}]))
+        with self.assertRaisesRegex(AssertionError, "Incomplete receiving-project cohort"):
+            checks.check_receiving_queries(None, 3, [{"id": case[3]} for case in checks.RECEIVING_CASES[:-1]])
+
     def test_missing_record_scope_downgrade_and_unsupported_manager_are_rejected(self):
         def omit(hit, card, manager, supported):
             if card["id"].startswith("precodex-"):

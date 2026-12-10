@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "wave": "2026-12-10-receiving-projects",
+  "frozenAt": "2026-12-10",
+  "deploomSource": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de",
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.21.3",
+    "playwright": "1.54.2"
+  },
+  "selectionBasis": "2026-12-09 audit receiving-context gaps: stronger actual recipient evidence for types/workspaces, React paired peers, Vite/plugin composition, typed flat config and DOM test stack. Existing 30/30 subset remains historical. This wave does not claim metadata-only count reduction merely from repeated package names.",
+  "policy": {
+    "noPaidModels": true,
+    "freezeBeforeRuns": true,
+    "retainEveryCase": true,
+    "noInstallOnlyBehavior": true,
+    "generatedBaselineLocks": "Only upstreams without committed locks (ESLint Markdown, React Testing Library) get an audit-generated frozen baseline, retaining upstream source and pinning the specified direct baseline versions before any tests. Other lock inputs are upstream bytes."
+  },
+  "projects": {
+    "ts-essentials": {
+      "repository": "https://github.com/ts-essentials/ts-essentials",
+      "commit": "e3d03016861c3e9e7cf6b66961fd14f442ab13fe",
+      "manager": "yarn1",
+      "managerVersion": "1.22.22",
+      "lock": "yarn.lock",
+      "upstreamLock": true,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": "42b518f3d251213259133e745ee3b173a1601cc41f80f4ff45f452c27aa52b9b"
+    },
+    "zustand": {
+      "repository": "https://github.com/pmndrs/zustand",
+      "commit": "0ea8be27db13019819fc1c0492e5b672dd7b6f4b",
+      "manager": "pnpm9",
+      "managerVersion": "9.15.5",
+      "lock": "pnpm-lock.yaml",
+      "upstreamLock": true,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": "0d242affc7873bd8339a0e7a9cc8af558c08ae7d97459b1013da08ca0786fd3f"
+    },
+    "react-testing-library": {
+      "repository": "https://github.com/testing-library/react-testing-library",
+      "commit": "9fc6a75d74bb8e03a48d3339efde4dd83cd5328b",
+      "manager": "npm",
+      "managerVersion": "11.21.3",
+      "lock": "package-lock.json",
+      "upstreamLock": false,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": null
+    },
+    "eslint-markdown": {
+      "repository": "https://github.com/eslint/markdown",
+      "commit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+      "manager": "npm",
+      "managerVersion": "11.21.3",
+      "lock": "package-lock.json",
+      "upstreamLock": false,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": null
+    },
+    "vitesse-lite": {
+      "repository": "https://github.com/antfu-collective/vitesse-lite",
+      "commit": "336870f372d69022104b87f12e696ac27d974118",
+      "manager": "pnpm10",
+      "managerVersion": "10.12.1",
+      "lock": "pnpm-lock.yaml",
+      "upstreamLock": true,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": "6556369bf2508e3b375d131d1d4b24d2cbb65931e613c09fc97a8e7006c7f9e0"
+    },
+    "vite-plugin-react": {
+      "repository": "https://github.com/vitejs/vite-plugin-react",
+      "commit": "9e4a94428dae6d39ccc13e0220f2abc7a76aeb5e",
+      "manager": "pnpm10react",
+      "managerVersion": "10.14.0",
+      "lock": "pnpm-lock.yaml",
+      "upstreamLock": true,
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "lockSha256": "152913fc6f008a2fc4590c55701ea6abd568c7a9b41f81e065bb9138bb2937e7"
+    }
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "direction": "typescript-workspaces",
+      "project": "ts-essentials",
+      "changes": {
+        "typescript": [
+          "4.9.5",
+          "5.9.2"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "scripts/sync-ts-version.js"
+        ],
+        [
+          "node",
+          "scripts/update-test-tsconfig.js"
+        ],
+        [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--project",
+          "tsconfig.test.json",
+          "--outDir",
+          "testDist"
+        ],
+        [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "-p",
+          "tsconfig.prod.json",
+          "--outDir",
+          "dist"
+        ]
+      ],
+      "scope": "Upstream complete conditional type tests and emitted library declarations; Yarn Classic"
+    },
+    {
+      "id": "T02",
+      "direction": "typescript-workspaces",
+      "project": "vite-plugin-react",
+      "changes": {
+        "typescript": [
+          "5.9.2",
+          "6.0.3"
+        ]
+      },
+      "checks": [
+        [
+          "MANAGER",
+          "--filter",
+          "@vitejs/react-common",
+          "run",
+          "build"
+        ],
+        [
+          "MANAGER",
+          "--filter",
+          "@vitejs/plugin-react",
+          "run",
+          "build"
+        ],
+        [
+          "MANAGER",
+          "run",
+          "typecheck"
+        ]
+      ],
+      "scope": "Upstream pnpm workspace compiler checks for scripts, playground aliases and plugin source/declarations"
+    },
+    {
+      "id": "R01",
+      "direction": "react-router-testing",
+      "project": "zustand",
+      "changes": {
+        "react": [
+          "19.1.1",
+          "19.3.1"
+        ],
+        "react-dom": [
+          "19.1.1",
+          "19.3.1"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "--maxWorkers=2"
+        ],
+        [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      ],
+      "scope": "Entire upstream Zustand state, effect, subscription and SSR suite, coupled React DOM and held type packages"
+    },
+    {
+      "id": "R02",
+      "direction": "react-router-testing",
+      "project": "react-testing-library",
+      "changes": {
+        "react": [
+          "19.0.0",
+          "19.3.1"
+        ],
+        "react-dom": [
+          "19.0.0",
+          "19.3.1"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "node_modules/jest/bin/jest.js",
+          "--runInBand",
+          "--coverage=false",
+          "--watch=false"
+        ]
+      ],
+      "scope": "Entire upstream rendering, hydrateRoot, cleanup, act and event behavior suite; held matcher stack"
+    },
+    {
+      "id": "V01",
+      "direction": "vite-plugins",
+      "project": "vitesse-lite",
+      "changes": {
+        "vite": [
+          "6.3.5",
+          "7.1.3"
+        ],
+        "@vitejs/plugin-vue": [
+          "5.2.4",
+          "6.0.1"
+        ]
+      },
+      "checks": [
+        [
+          "MANAGER",
+          "run",
+          "build"
+        ]
+      ],
+      "browser": "vitesse-navigation",
+      "scope": "Actual Vitesse production Vue/macros/UnoCSS build and routed name-entry interaction; Chromium Firefox WebKit"
+    },
+    {
+      "id": "V02",
+      "direction": "vite-plugins",
+      "project": "vite-plugin-react",
+      "changes": {
+        "vite": [
+          "7.0.6",
+          "7.1.3"
+        ]
+      },
+      "checks": [
+        [
+          "MANAGER",
+          "--filter",
+          "@vitejs/react-common",
+          "run",
+          "build"
+        ],
+        [
+          "MANAGER",
+          "--filter",
+          "@vitejs/plugin-react",
+          "run",
+          "build"
+        ],
+        [
+          "node",
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "-c",
+          "playground/vitest.config.e2e.ts",
+          "playground/react/__tests__/react.spec.ts",
+          "--maxWorkers=1"
+        ]
+      ],
+      "env": {
+        "VITE_TEST_BUILD": "1"
+      },
+      "scope": "Upstream plugin workspace and React production rendering/state/import-attributes browser assertions, real Chromium"
+    },
+    {
+      "id": "E01",
+      "direction": "eslint-flat-plugins",
+      "project": "ts-essentials",
+      "changes": {
+        "eslint": [
+          "9.15.0",
+          "9.33.0"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "scripts/sync-ts-version.js"
+        ],
+        [
+          "node",
+          "scripts/update-test-tsconfig.js"
+        ],
+        [
+          "node",
+          "node_modules/eslint/bin/eslint.js"
+        ]
+      ],
+      "scope": "Existing flat configuration and expect-type typed rules over actual library/tests, held TypeScript 4.9.5"
+    },
+    {
+      "id": "E02",
+      "direction": "eslint-flat-plugins",
+      "project": "eslint-markdown",
+      "changes": {
+        "eslint": [
+          "9.28.0",
+          "9.33.0"
+        ],
+        "@eslint/js": [
+          "9.28.0",
+          "9.33.0"
+        ]
+      },
+      "checks": [
+        [
+          "MANAGER",
+          "run",
+          "build"
+        ],
+        [
+          "node",
+          "node_modules/mocha/bin/mocha.js",
+          "tests/**/*.test.js",
+          "--timeout",
+          "30000"
+        ],
+        [
+          "node",
+          "node_modules/eslint/bin/eslint.js",
+          "."
+        ],
+        [
+          "node",
+          "node_modules/eslint/bin/eslint.js",
+          "-c",
+          "eslint.config-content.js",
+          "."
+        ]
+      ],
+      "scope": "Official markdown plugin real npm workspace, all rule diagnostics and both flat configuration compositions"
+    },
+    {
+      "id": "D01",
+      "direction": "test-dom-stack",
+      "project": "zustand",
+      "changes": {
+        "jsdom": [
+          "26.1.0",
+          "27.0.0"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "--maxWorkers=2"
+        ]
+      ],
+      "scope": "Full actual React test recipient with jsdom DOM environment and held Vitest 3.2.4"
+    },
+    {
+      "id": "D02",
+      "direction": "test-dom-stack",
+      "project": "react-testing-library",
+      "changes": {
+        "@testing-library/jest-dom": [
+          "5.11.6",
+          "6.9.1"
+        ]
+      },
+      "checks": [
+        [
+          "node",
+          "node_modules/jest/bin/jest.js",
+          "--runInBand",
+          "--coverage=false",
+          "--watch=false"
+        ]
+      ],
+      "scope": "Full actual Jest/RTL test recipient, legacy extend-expect entrypoint and matcher behavior"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "frozenMatrix": "matrix-v1.json",
+  "coreSource": "209c5026c3b029a84677104756659ce985ac341b",
+  "distinction": "Execution of an external pnpm/Yarn project is separate from Core authoritative lockfile proof support. Do not infer the Cartesian product or advertise unsupported authoritative contexts.",
+  "profiles": {
+    "npm": {
+      "authoritativeSupported": true
+    },
+    "yarn-classic-node-modules": {
+      "authoritativeSupported": true
+    },
+    "yarn-berry-node-modules": {
+      "authoritativeSupported": true,
+      "exactMajors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "pnpm": {
+      "authoritativeSupported": false,
+      "reason": "PACKAGE_MANAGER_PNPM_UNSUPPORTED"
+    },
+    "yarn-pnp": {
+      "authoritativeSupported": false,
+      "reason": "PACKAGE_MANAGER_YARN_BERRY_UNSUPPORTED"
+    }
+  }
+}
