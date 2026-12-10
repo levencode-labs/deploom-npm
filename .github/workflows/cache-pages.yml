@@ -2,7 +2,7 @@ name: Deploy public cache to Pages
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/public_data_observations.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
+    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'ci/typed-reader-release.json', 'ci/verify_typed_edition.py', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/public_data_observations.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
   workflow_run:
     workflows: ['Build public OSV release']
     branches: [main]
@@ -21,6 +21,8 @@ jobs:
       digest: ${{ steps.digest.outputs.sha }}
       v2_digest: ${{ steps.digest.outputs.v2_sha }}
       v3_digest: ${{ steps.digest.outputs.v3_sha }}
+      v4_digest: ${{ steps.digest.outputs.v4_sha }}
+      v4_freshness_digest: ${{ steps.digest.outputs.v4_freshness_sha }}
       v2_freshness_digest: ${{ steps.digest.outputs.v2_freshness_sha }}
       v3_freshness_digest: ${{ steps.digest.outputs.v3_freshness_sha }}
     timeout-minutes: 20
@@ -62,6 +64,27 @@ jobs:
           PYTHONPATH: build/consumer-v2/src:cache
         run: |
           python cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json build/site --revision "$(git rev-list --first-parent --count HEAD)" --trusted-commit "$(git rev-parse HEAD)"
+      - name: Never accept a prebuilt typed edition from docs
+        run: test ! -e build/site/v4
+      - id: typed-python
+        if: hashFiles('ci/typed-reader-release.json') != ''
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Build v4 only with the approved installed published reader
+        if: hashFiles('ci/typed-reader-release.json') != ''
+        env:
+          TYPED_PYTHON: ${{ steps.typed-python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          cmp ci/typed-reader-release.json ci/mcp-release.json
+          "$TYPED_PYTHON" -m venv "$RUNNER_TEMP/typed-release"
+          py="$RUNNER_TEMP/typed-release/bin/python"
+          "$py" -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
+          "$py" -c 'from ci.installed_release_guard import check_installed; check_installed("ci/mcp-release.json"); from deploom_mcp import shared_records_v4'
+          "$py" cache/shards_v4.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json knowledge/v4/predicates.json build/site --revision "$(git rev-list --first-parent --count HEAD)" --trusted-commit "$(git rev-parse HEAD)"
+          node cache/knowledge-freshness.cjs prepare build/site/v4/index.json build/site/v4/freshness.json "$(date -u +%s)"
       - name: Prepare independent publication lifetimes for v2 and v3
         run: |
           issued_at="$(date -u +%s)"
@@ -75,6 +98,10 @@ jobs:
           echo "v3_sha=$(sha256sum build/site/v3/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "v2_freshness_sha=$(sha256sum build/site/v2/freshness.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "v3_freshness_sha=$(sha256sum build/site/v3/freshness.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          if test -f ci/typed-reader-release.json; then
+            echo "v4_sha=$(sha256sum build/site/v4/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+            echo "v4_freshness_sha=$(sha256sum build/site/v4/freshness.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: validated-site
@@ -115,6 +142,17 @@ jobs:
         run: |
           echo "$EXPECTED_FRESHNESS_V2  build/site/v2/freshness.json" | sha256sum --check
           echo "$EXPECTED_FRESHNESS_V3  build/site/v3/freshness.json" | sha256sum --check
+      - name: Bind optional v4 to the exact approved index and lifetime
+        env:
+          V4_INDEX: ${{ needs.prepare.outputs.v4_digest }}
+          V4_FRESHNESS: ${{ needs.prepare.outputs.v4_freshness_digest }}
+        run: |
+          if test -f ci/typed-reader-release.json; then
+            echo "$V4_INDEX  build/site/v4/index.json" | sha256sum --check
+            echo "$V4_FRESHNESS  build/site/v4/freshness.json" | sha256sum --check
+          else
+            test ! -e build/site/v4
+          fi
       - name: Sign the validated public snapshot
         env:
           DEPLOOM_RECORDS_SIGNING_KEY: ${{ secrets.DEPLOOM_RECORDS_SIGNING_KEY }}
@@ -122,6 +160,10 @@ jobs:
           node cache/sign-records.cjs build/site/v1/cache.json build/site/v1/cache.sig cache/records-public.hex
           node cache/sign-shards-v2.cjs build/site/v2/index.json build/site/v2/index.sig cache/records-public.hex
           node cache/sign-shards-v3.cjs build/site/v3/index.json build/site/v3/index.sig cache/records-public.hex
+          if test -f ci/typed-reader-release.json; then
+            node cache/sign-shards-v4.cjs build/site/v4/index.json build/site/v4/index.sig cache/records-public.hex
+            node cache/knowledge-freshness.cjs sign build/site/v4/index.json build/site/v4/freshness.json build/site/v4/freshness.sig cache/records-public.hex
+          fi
           for edition in v2 v3; do
             node cache/knowledge-freshness.cjs sign "build/site/$edition/index.json" "build/site/$edition/freshness.json" "build/site/$edition/freshness.sig" cache/records-public.hex
           done
@@ -182,6 +224,9 @@ jobs:
           Path(os.environ['RUNNER_TEMP'], 'legacy-requirements.txt').write_text('\n'.join(lines) + '\n')
           PY
           "$RUNNER_TEMP/legacy-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/legacy-requirements.txt"
+      - name: Require every signed v4 record to match the reviewed corpus on the installed wheel
+        if: hashFiles('ci/typed-reader-release.json') != ''
+        run: python ci/verify_typed_edition.py --site build/signed-candidate --output typed-candidate.json
       - name: Run R01 and R02 with installed production modules and retained exact test sources
         run: python ci/qualify_installed_release.py --core-tests build/acceptance-core --mcp-tests build/acceptance-mcp --output installed-correctness.json
       - name: Preserve complete corpus, 45 lookups, signature and revision negatives on installed wheels
@@ -207,6 +252,7 @@ jobs:
           name: installed-candidate-acceptance
           path: |
             installed-correctness.json
+            typed-candidate.json
             installed-parity.jsonl
             published-reader-candidate.json
             freshness-parity.jsonl
@@ -261,6 +307,9 @@ jobs:
         with:
           name: installed-candidate-acceptance
           path: build/approved-candidate
+      - name: Verify published v4 with the same released wheel and exact candidate signatures
+        if: ${{ !cancelled() && steps.signed-approval.outcome == 'success' && hashFiles('ci/typed-reader-release.json') != '' }}
+        run: python ci/verify_typed_edition.py --approved build/approved-candidate/typed-candidate.json --output typed-public.json
       - name: Read the approved signed editions with the installed client and check OSV expiry
         if: ${{ !cancelled() && steps.signed-approval.outcome == 'success' }}
         run: |
@@ -275,6 +324,7 @@ jobs:
           name: installed-public-data-verification
           path: |
             public-data-verification.json
+            typed-public.json
             released-public-data-verification.json
             public-data-verification-diagnostics.json
             released-public-data-verification-diagnostics.json

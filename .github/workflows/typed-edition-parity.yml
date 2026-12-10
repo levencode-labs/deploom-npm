@@ -1,0 +1,54 @@
+name: Typed knowledge source parity
+on:
+  pull_request:
+    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
+  push:
+    branches: [main]
+    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142
+          path: build/typed-consumer
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: 73e4bcc04ec2a2c3aa85008a94b3a6958a03012d
+          path: build/legacy
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install hash-locked cache verifier and version parser
+        run: |
+          python -m venv "$RUNNER_TEMP/parity"
+          "$RUNNER_TEMP/parity/bin/python" -m pip install --only-binary=:all: --require-hashes -r ci/typed-cache-requirements.txt
+      - name: Check complete v2, v3, v4 corpus, exact pins and refusal controls
+        env:
+          PYTHONPATH: build/typed-consumer/src:cache
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/parity/bin/python" ci/typed_edition_parity.py --legacy-consumer build/legacy 2>&1 | tee parity.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: typed-edition-source-parity
+          path: parity.log
+          retention-days: 90
+          if-no-files-found: error

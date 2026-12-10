@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "bindings": [
+    {
+      "id": "apollo4-react-entrypoints",
+      "scopedRecordSha256": "ce6cad304707d30862cc7de32a3de2e9251de3330bb21af3b5ac1fd30837020e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "apollo-root-bindings",
+            "conditionIndex": 0,
+            "forms": [
+              "MODULE_IMPORT",
+              "DEFAULT_IMPORT",
+              "REQUIRED_DESTRUCTURE",
+              "IMPORTED_MEMBER_ACCESS",
+              "REQUIRED_MEMBER_ACCESS",
+              "IMPORTED_DESTRUCTURE",
+              "DYNAMIC_IMPORT_LITERAL",
+              "REQUIRE_LITERAL"
+            ],
+            "specifiers": [
+              "@apollo/client"
+            ],
+            "symbols": [
+              "ApolloProvider",
+              "useQuery"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sveltekit2-vite-preprocess",
+      "scopedRecordSha256": "83e393ca9f3dad32dbd45292ada2458938d5e07935341d5b78e4cd7302fd2247",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "kit-vite-preprocess",
+            "conditionIndex": 0,
+            "forms": [
+              "MODULE_IMPORT",
+              "DEFAULT_IMPORT",
+              "REQUIRED_DESTRUCTURE",
+              "IMPORTED_MEMBER_ACCESS",
+              "REQUIRED_MEMBER_ACCESS",
+              "IMPORTED_DESTRUCTURE",
+              "DYNAMIC_IMPORT_LITERAL",
+              "REQUIRE_LITERAL"
+            ],
+            "specifiers": [
+              "@sveltejs/kit/vite"
+            ],
+            "symbols": [
+              "vitePreprocess"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "scopedRecordSha256": "567510e3e06fff174a3537bfad7b6391f26a600943758418dd2ac9d401a096fb",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "ts-baseurl",
+            "conditionIndex": 0,
+            "package": "typescript",
+            "key": "compilerOptions.baseUrl",
+            "shape": "DIRECT_OBJECT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "precodex-jest-dom6-real-dom-matchers",
+      "scopedRecordSha256": "7faa78a9a4d01c06181eeee9937e1e10948ded7ffef641952bd0330f56598348",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "legacy-entrypoint",
+            "conditionIndex": 0,
+            "specifiers": [
+              "@testing-library/jest-dom/extend-expect"
+            ],
+            "forms": [
+              "MODULE_IMPORT",
+              "REQUIRE_LITERAL",
+              "DYNAMIC_IMPORT_LITERAL",
+              "IMPORT_EQUALS_REQUIRE"
+            ],
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "jest-runner",
+            "conditionIndex": 1,
+            "package": "jest",
+            "range": "29.7.0",
+            "state": "ANY",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "jest-jsdom",
+            "conditionIndex": 1,
+            "package": "jest-environment-jsdom",
+            "range": "29.7.0",
+            "state": "ANY",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript6-tsup-declaration-base-url",
+      "scopedRecordSha256": "f1e41a454ab83cd2c7c01bc5ab8f1411f996f4b66bf6154a8a97fc95fc88bfbd",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-tsup",
+            "conditionIndex": 0,
+            "package": "tsup",
+            "range": "8.5.0",
+            "state": "HELD",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "pnpm-manager",
+            "conditionIndex": 0,
+            "names": [
+              "pnpm"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stageb-typescript6-composite-workspace",
+      "scopedRecordSha256": "6c1a6d4c6843edce243e186368fb237ce1f4211e8f992f157b1ad90f47ccdc1e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "WORKSPACE",
+            "id": "composite-workspace",
+            "conditionIndex": 0,
+            "mode": "WORKSPACE",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 0,
+            "range": "24.18.0",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stageb-react-dom19-coupled-browser-transition",
+      "scopedRecordSha256": "744ef6861549ab47f8efca2f6ab800bf203bc34f6a8d8d932d1ea9d51bec206d",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-transition-group",
+            "conditionIndex": 0,
+            "package": "react-transition-group",
+            "range": "4.4.5",
+            "state": "HELD",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "BROWSER",
+            "id": "tested-engine",
+            "conditionIndex": 1,
+            "engines": [
+              "chromium",
+              "firefox",
+              "webkit"
+            ],
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 1,
+            "range": "24.18.0",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-npm",
+            "conditionIndex": 1,
+            "names": [
+              "npm"
+            ],
+            "range": "11.16.0",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    }
+  ]
+}
