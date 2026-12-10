@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "NATIVE_PR_BROWSER_RECEIPT_EXTRACT",
+  "repository": "https://github.com/levencode-labs/deploom-playground",
+  "pr": 22,
+  "head": "814d76a25bd3ca76fb4cb22a79040478d93120d0",
+  "tree": "bb1f07f2325730fd60e542eaca05af5d962676e5",
+  "run": 48507108527,
+  "workflow": "Playground regression",
+  "jobs": [
+    {
+      "id": 149015680481,
+      "platform": "windows-latest",
+      "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/48507108527/job/149015680481",
+      "observedAt": "2026-12-10T08:43:09.9419871Z",
+      "browserReport": {
+        "status": "PASS",
+        "reports": 11,
+        "browser": "159.0.8154.6",
+        "playwright": "1.65.1",
+        "browserSelection": "PINNED_PLAYWRIGHT_BROWSER",
+        "checks": [
+          "source-verdict-parity",
+          "independent-dimensions",
+          "reported-times-and-coverage",
+          "generic-source-name",
+          "http-history",
+          "no-import-requests",
+          "no-report-storage",
+          "text-only-rendering",
+          "private-field-omission",
+          "rejected-input-clears-verdict",
+          "en-ru",
+          "mobile",
+          "navigation"
+        ]
+      },
+      "sourceExtracts": [
+        "2026-12-10T08:42:47.0501290Z ℹ tests 117\r",
+        "2026-12-10T08:42:47.0501603Z ℹ pass 117\r",
+        "2026-12-10T08:42:47.0501715Z ℹ fail 0\r",
+        "2026-12-10T08:42:47.0501963Z ℹ skipped 0\r",
+        "2026-12-10T08:43:09.9419871Z {\"status\":\"PASS\",\"reports\":11,\"browser\":\"159.0.8154.6\",\"playwright\":\"1.65.1\",\"browserSelection\":\"PINNED_PLAYWRIGHT_BROWSER\",\"checks\":[\"source-verdict-parity\",\"independent-dimensions\",\"reported-times-and-coverage\",\"generic-source-name\",\"http-history\",\"no-import-requests\",\"no-report-storage\",\"text-only-rendering\",\"private-field-omission\",\"rejected-input-clears-verdict\",\"en-ru\",\"mobile\",\"navigation\"]}\r",
+        "2026-12-10T08:43:09.9922950Z ✔ tests\\diagnostics.cjs (3112.8002ms)\r",
+        "2026-12-10T08:44:31.1221451Z ℹ fail 0\r",
+        "2026-12-10T08:44:31.1223436Z ℹ skipped 0\r"
+      ]
+    },
+    {
+      "id": 149015680890,
+      "platform": "ubuntu-latest",
+      "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/48507108527/job/149015680890",
+      "observedAt": "2026-12-10T08:43:59.4617153Z",
+      "browserReport": {
+        "status": "PASS",
+        "reports": 11,
+        "browser": "159.0.8154.6",
+        "playwright": "1.65.1",
+        "browserSelection": "PINNED_PLAYWRIGHT_BROWSER",
+        "checks": [
+          "source-verdict-parity",
+          "independent-dimensions",
+          "reported-times-and-coverage",
+          "generic-source-name",
+          "http-history",
+          "no-import-requests",
+          "no-report-storage",
+          "text-only-rendering",
+          "private-field-omission",
+          "rejected-input-clears-verdict",
+          "en-ru",
+          "mobile",
+          "navigation"
+        ]
+      },
+      "sourceExtracts": [
+        "2026-12-10T08:43:42.9617833Z ℹ tests 117",
+        "2026-12-10T08:43:42.9618444Z ℹ pass 117",
+        "2026-12-10T08:43:42.9618703Z ℹ fail 0",
+        "2026-12-10T08:43:42.9619279Z ℹ skipped 0",
+        "2026-12-10T08:43:59.4617153Z {\"status\":\"PASS\",\"reports\":11,\"browser\":\"159.0.8154.6\",\"playwright\":\"1.65.1\",\"browserSelection\":\"PINNED_PLAYWRIGHT_BROWSER\",\"checks\":[\"source-verdict-parity\",\"independent-dimensions\",\"reported-times-and-coverage\",\"generic-source-name\",\"http-history\",\"no-import-requests\",\"no-report-storage\",\"text-only-rendering\",\"private-field-omission\",\"rejected-input-clears-verdict\",\"en-ru\",\"mobile\",\"navigation\"]}",
+        "2026-12-10T08:43:59.5104804Z ✔ tests/diagnostics.cjs (3537.578694ms)",
+        "2026-12-10T08:44:51.1831595Z ℹ fail 0",
+        "2026-12-10T08:44:51.1832517Z ℹ skipped 0"
+      ]
+    }
+  ]
+}

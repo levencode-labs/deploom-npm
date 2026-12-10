@@ -1,0 +1,146 @@
+{
+  "scope": "MCP_TOOL_SOURCE_AND_DISPLAY_PROJECTIONS_TEST_KEY_NOT_RELEASE",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "healthy",
+      "source": "READY",
+      "query": "MATCH_FOUND",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "FRESH",
+        "completeness": "COMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 9366
+    },
+    {
+      "case": "miss",
+      "source": "READY",
+      "query": "VERIFIED_NO_MATCH",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "FRESH",
+        "completeness": "COMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 9390
+    },
+    {
+      "case": "outside",
+      "source": "READY",
+      "query": "UNSUPPORTED_SCOPE",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "FRESH",
+        "completeness": "COMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 9278
+    },
+    {
+      "case": "expired",
+      "source": "EXPIRED",
+      "query": "EXPIRED",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "EXPIRED",
+        "completeness": "COMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 8491
+    },
+    {
+      "case": "corrupt",
+      "source": "INTEGRITY_REJECTED",
+      "query": "INTEGRITY_REJECTED",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "FRESH",
+        "completeness": "INCOMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 8222
+    },
+    {
+      "case": "missing",
+      "source": "INTEGRITY_REJECTED",
+      "query": "INTEGRITY_REJECTED",
+      "axes": {
+        "signature": "NOT_OBSERVED",
+        "freshness": "FRESH",
+        "completeness": "NOT_CHECKED",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 7873
+    },
+    {
+      "case": "invalid",
+      "source": "INVALID_SIGNATURE",
+      "query": "INTEGRITY_REJECTED",
+      "axes": {
+        "signature": "INVALID",
+        "freshness": "FRESH",
+        "completeness": "NOT_CHECKED",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": null,
+      "sources": 6,
+      "bytes": 7929
+    },
+    {
+      "case": "partial",
+      "source": "READY",
+      "query": "MATCH_FOUND",
+      "axes": {
+        "signature": "VERIFIED",
+        "freshness": "FRESH",
+        "completeness": "COMPLETE",
+        "scope": "ADVISORY_ONLY",
+        "matching": "NOT_REQUESTED",
+        "signatureScope": "SIGNED_INDEX",
+        "publicationSignature": "VERIFIED"
+      },
+      "failure": {
+        "category": "UNCLASSIFIED",
+        "mechanism": "UNCLASSIFIED",
+        "httpStatus": 618
+      },
+      "sources": 6,
+      "bytes": 10221
+    }
+  ]
+}

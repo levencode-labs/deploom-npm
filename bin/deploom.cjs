@@ -217,7 +217,7 @@ async function main() {
   }
   const clientCommand = ['setup', 'rollback'].includes(command) && ['opencode', 'codex', 'claude'].includes(client);
   if ((!refreshCache && !clientCommand) || process.argv.length !== 4) {
-    throw Error('Usage: deploom <setup|rollback> <opencode|codex|claude>, deploom cache <refresh|status>, deploom diagnose [--json] [--client codex|claude|opencode], or deploom diagnose-coverage <result.json> [options]');
+    throw Error('Usage: deploom <setup|rollback> <opencode|codex|claude>, deploom cache <refresh|status>, deploom diagnose [--json] [--client codex|claude|opencode] [--package name --from-version exact --to-version exact --manager npm|pnpm|yarn], or deploom diagnose-coverage <result.json> [options]');
   }
   if (process.platform === 'win32') {
     if (process.arch !== 'x64') throw Error('Windows x64 is required');

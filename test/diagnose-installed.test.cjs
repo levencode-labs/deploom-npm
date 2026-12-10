@@ -148,6 +148,57 @@ test('invalid arguments never initialize a runtime', t => {
   assert.equal(fs.existsSync(f.data), false);
 });
 
+test('one exact diagnostic query is forwarded as argv with no implicit refresh', t => {
+  const f = fixture(t);
+  const python = f.runtime();
+  const probe = successfulProbe(python, version).replace('return JSON.stringify', `
+    assert.deepEqual(args.slice(-8), ['--package', 'react-dom', '--from-version', '18.2.0',
+      '--to-version', '18.3.1', '--manager', 'npm']);
+    return JSON.stringify`);
+  const result = f.run(['--json', '--package', 'react-dom', '--from-version', '18.2.0',
+    '--to-version', '18.3.1', '--manager', 'npm'], f.harness(probe));
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).readOnly, true);
+});
+
+test('partial diagnostic queries are rejected before selecting any runtime', t => {
+  const f = fixture(t);
+  const result = f.run(['--package', 'react']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /together/);
+  assert.equal(fs.existsSync(f.data), false);
+});
+
+test('human output preserves independent source axes and the original HTTP status', () => {
+  const { humanReadable } = require('../bin/diagnose.cjs');
+  const report = { status: 'PARTIAL', cli: {version}, selection: {version, source:'COMMON_ACTIVE_PROFILE'},
+    runtime: {mcpVersion:'0.2.35', coreVersion:'0.1.23', loadingSource:'INSTALLED_WHEEL',
+      skill:{status:'MATCHES_RELEASE_INVENTORY',contractVersion:'2.0.33'}}, activeProfiles:{}, nextActions:[],
+    sources:{knowledgeV3:{status:'UNKNOWN',freshness:'EXPIRED',revision:99,
+      dimensions:{signature:'VERIFIED',freshness:'EXPIRED',completeness:'COMPLETE',scope:'ADVISORY_ONLY',
+        signatureScope:'SIGNED_INDEX',publicationSignature:'VERIFIED'},
+      issuedAt:1796800000,expiresAt:1797404800,
+      coverage:{packages:7,declaredManagers:['npm','yarn'],evidenceLevels:{behavior:3},
+        nativePlatformCoverage:'NOT_INFERRED',browserCoverage:'NOT_INFERRED',recipientVerification:'REQUIRED'},
+      diagnosis:{explanation:'The authenticated publication window has expired.'},
+      lastRefresh:{status:'UNKNOWN', observations:{events:[{httpStatus:200}],
+        failure:{category:'TRANSPORT_FAILURE',mechanism:'HTTP_ERROR',httpStatus:503}}}}},
+    knowledgeQuery:{diagnosis:{code:'VERIFIED_NO_MATCH',explanation:'The queried edition has no matching record.',
+      nextAction:'Verify the transition on the receiving project.'}}};
+  const text = humanReadable(report);
+  assert.match(text, /Signature VERIFIED; freshness EXPIRED; completeness COMPLETE/);
+  assert.match(text, /HTTP 503/);
+  assert.doesNotMatch(text, /304/);
+  assert.match(text, /VERIFIED_NO_MATCH/);
+  assert.match(text, /client activation NOT_OBSERVED/);
+  assert.match(text, /publication signature VERIFIED/);
+  assert.match(text, /1796800000 Unix seconds/);
+  assert.match(text, /1797404800 Unix seconds/);
+  assert.match(text, /Coverage: 7 packages; declared managers npm, yarn/);
+  assert.match(text, /Native platform coverage NOT_INFERRED; browser coverage NOT_INFERRED/);
+  assert.match(text, /Next: Verify the transition on the receiving project/);
+});
+
 
 test('packaged release pins are passed to the installed diagnostic when available', t => {
   const f = fixture(t);

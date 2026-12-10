@@ -1,0 +1,95 @@
+{
+  "scope": "LOCAL_CANDIDATE_WHEEL_WITH_SOURCE_CLI_AND_SYNTHETIC_PROFILES",
+  "observations": [
+    {
+      "profile": "codex",
+      "exitCode": 1,
+      "status": "UNKNOWN",
+      "runtime": "READY",
+      "reasons": [],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "NOT_SUPPLIED"
+      },
+      "query": "MISSING_DATA",
+      "edition": null,
+      "dimensions": {
+        "completeness": "NOT_CHECKED",
+        "freshness": "NOT_OBSERVED",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "NOT_VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "NOT_OBSERVED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 7485
+      }
+    },
+    {
+      "profile": "claude",
+      "exitCode": 1,
+      "status": "UNKNOWN",
+      "runtime": "READY",
+      "reasons": [],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "NOT_SUPPLIED"
+      },
+      "query": "MISSING_DATA",
+      "edition": null,
+      "dimensions": {
+        "completeness": "NOT_CHECKED",
+        "freshness": "NOT_OBSERVED",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "NOT_VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "NOT_OBSERVED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 7486
+      }
+    },
+    {
+      "profile": "opencode",
+      "exitCode": 2,
+      "status": "INCOMPATIBLE",
+      "runtime": "INCOMPATIBLE",
+      "reasons": [
+        "CLI_MCP_VERSION_MISMATCH",
+        "CLI_MCP_WHEEL_DIGEST_MISMATCH"
+      ],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "MISMATCH",
+        "wheel": "MISMATCH"
+      },
+      "query": "MISSING_DATA",
+      "edition": null,
+      "dimensions": {
+        "completeness": "NOT_CHECKED",
+        "freshness": "NOT_OBSERVED",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "NOT_VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "NOT_OBSERVED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 7899
+      }
+    }
+  ],
+  "wheelSha256": "28f1459869a32c5d44c9683fda61db8bc66d9112b2f0bd75340f7f522a69be47",
+  "core": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+  "skillSha256": "8d83db8e60c7cb84f4d9a9be4d57054d6383886cfb3aa886fc9eb457435c405c",
+  "cli": "0.2.31",
+  "publicV3": null,
+  "clientActivation": "NOT_CHECKED",
+  "cacheMutations": 0,
+  "status": "PASS"
+}
