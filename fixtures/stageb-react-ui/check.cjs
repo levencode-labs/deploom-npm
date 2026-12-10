@@ -90,6 +90,19 @@ async function buildArms() {
 
 const waitLocation = diagnostics.waitLocation;
 
+async function waitForEnteredPanel(page) {
+  const selector = '[data-testid="panel"].phase-enter-done';
+  const panel = page.locator(selector);
+  await panel.waitFor();
+  // The React timer can complete one frame before the CSS transition.
+  await page.waitForFunction(query => {
+    const node = document.querySelector(query);
+    return node && getComputedStyle(node).opacity === '1';
+  }, selector, { timeout: 5000 });
+  assert.equal(await panel.isVisible(), true);
+  assert.equal(await panel.evaluate(node => getComputedStyle(node).opacity), '1');
+}
+
 async function replay(browser, origin, item, viewport, reportDirectory) {
   Object.assign(execution, { step: 'browser-context', variant: item.name, viewport: viewport.name, activeElement: null });
   const { name, ...configuration } = viewport;
@@ -159,9 +172,7 @@ async function replay(browser, origin, item, viewport, reportDirectory) {
       observed.transition = 'removed-findDOMNode-failure-confirmed';
     } else {
       execution.step = 'transition-enter';
-      await page.locator('[data-testid="panel"].phase-enter-done').waitFor();
-      assert.equal(await page.getByTestId('panel').isVisible(), true);
-      assert.equal(await page.getByTestId('panel').evaluate(node => getComputedStyle(node).opacity), '1');
+      await waitForEnteredPanel(page);
       await page.waitForFunction(() => document.activeElement?.textContent === 'Close details');
       const entered = await page.evaluate(() => window.__observations.events.find(event => event.name === 'enter'));
       assert.equal(entered.firstArgument, item.nodeRef ? false : 'element');
@@ -174,7 +185,7 @@ async function replay(browser, origin, item, viewport, reportDirectory) {
       // Replay a second cycle to catch a ref that was replaced or detached after exit.
       execution.step = 'second-transition-open';
       await page.keyboard.press('Enter');
-      await page.locator('[data-testid="panel"].phase-enter-done').waitFor();
+      await waitForEnteredPanel(page);
       await page.waitForFunction(() => document.activeElement?.textContent === 'Close details');
       execution.step = 'screenshot';
       const screenshot = path.posix.join('screenshots', `${item.name}-${viewport.name}.png`);
