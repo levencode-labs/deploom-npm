@@ -2,7 +2,7 @@ name: Deploy public cache to Pages
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/public_data_observations.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
+    paths: ['docs/**', 'cache/**', 'knowledge/v2/**', 'knowledge/v3/**', 'ci/cache-requirements.txt', 'ci/verify_public_data.py', 'ci/verify_fresh_public_data.py', 'ci/public_data_observations.py', 'ci/verify_fresh_signed_candidate.py', 'ci/installed_knowledge_candidate.py', 'ci/knowledge_reader_inputs.py', 'ci/verify_signed_candidate.py', 'ci/qualify_installed_release.py', 'ci/retained_mcp_tests.py', 'ci/test_knowledge_editions.py', '.github/actions/setup-cache-consumer/**', '.github/actions/setup-knowledge-reader/**', '.github/workflows/cache-pages.yml']
   workflow_run:
     workflows: ['Build public OSV release']
     branches: [main]
@@ -152,12 +152,6 @@ jobs:
           ref: 8c65fc7311062169d1b1e058c5463a39efaed3d9
           path: build/acceptance-core
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          repository: levencode-labs/deploom-mcp
-          ref: 0c990137e3b713f944cd7a053f04d0e8470af337
-          path: build/acceptance-mcp
-          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
@@ -182,6 +176,18 @@ jobs:
           Path(os.environ['RUNNER_TEMP'], 'legacy-requirements.txt').write_text('\n'.join(lines) + '\n')
           PY
           "$RUNNER_TEMP/legacy-reader/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/legacy-requirements.txt"
+      - name: Select the retained R02 fixture for the verified published installation
+        id: retained-mcp-tests
+        run: |
+          set -euo pipefail
+          commit="$(python ci/retained_mcp_tests.py)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: ${{ steps.retained-mcp-tests.outputs.commit }}
+          path: build/acceptance-mcp
+          persist-credentials: false
       - name: Run R01 and R02 with installed production modules and retained exact test sources
         run: python ci/qualify_installed_release.py --core-tests build/acceptance-core --mcp-tests build/acceptance-mcp --output installed-correctness.json
       - name: Preserve complete corpus, 45 lookups, signature and revision negatives on installed wheels

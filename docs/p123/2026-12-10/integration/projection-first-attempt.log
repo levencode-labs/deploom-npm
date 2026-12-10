@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<checkout>/qualification/p123/diagnostic_projection.py", line 84, in <module>
+    asyncio.run(main())
+  File "<python>/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<checkout>/qualification/p123/diagnostic_projection.py", line 78, in main
+    cases = [await check(c) for c in ('healthy','miss','outside','expired','corrupt','missing','invalid','partial')]
+             ^^^^^^^^^^^^^^
+  File "<checkout>/qualification/p123/diagnostic_projection.py", line 50, in check
+    report = response.structuredContent
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.12/site-packages/pydantic/main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'CallToolResult' object has no attribute 'structuredContent'. Did you mean: 'structured_content'?

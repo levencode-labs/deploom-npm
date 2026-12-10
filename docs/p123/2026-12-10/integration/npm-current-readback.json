@@ -1,0 +1,312 @@
+{
+  "checkedAt": "2026-12-10T09:14:23.383767+00:00",
+  "historicalEvidence": {
+    "46189422301": {
+      "artifacts": [
+        {
+          "digest": "sha256:3fea70a5969385a46aa951d35704f1597042a35e4fa81add81048246a2e429c0",
+          "expired": false,
+          "expires_at": "2027-02-26T21:01:34Z",
+          "id": 15281500911,
+          "name": "verified-npm",
+          "size_in_bytes": 50680309
+        },
+        {
+          "digest": "sha256:622d9b689d56202f69e55246712147bed044a2a643840d3335ecd7f51d7ab44d",
+          "expired": false,
+          "expires_at": "2027-02-26T21:01:34Z",
+          "id": 15281107856,
+          "name": "posix-macos-15",
+          "size_in_bytes": 64482306
+        },
+        {
+          "digest": "sha256:2ecea96cf3b64f95f92d3fa107c3f46694fe665266f764d016abecbf9a8f4fca",
+          "expired": false,
+          "expires_at": "2027-02-26T21:01:34Z",
+          "id": 15280592911,
+          "name": "posix-ubuntu-24.04",
+          "size_in_bytes": 106289350
+        },
+        {
+          "digest": "sha256:d5230c116153b053a7efe25a3c38f0733bb6da9497efdfd6cba03f0d904cc7fd",
+          "expired": false,
+          "expires_at": "2027-02-26T21:01:34Z",
+          "id": 15280539644,
+          "name": "posix-ubuntu-24.04-arm",
+          "size_in_bytes": 98535559
+        }
+      ],
+      "completedAt": "2026-11-28T21:26:00Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 141116580676,
+          "name": "source-security / semgrep"
+        },
+        {
+          "conclusion": "success",
+          "id": 141116580892,
+          "name": "posix / package (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141116580918,
+          "name": "posix / package (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141116580931,
+          "name": "posix / package (ubuntu-24.04)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141117027544,
+          "name": "build / solver"
+        },
+        {
+          "conclusion": "success",
+          "id": 141117277227,
+          "name": "build / candidate"
+        },
+        {
+          "conclusion": "success",
+          "id": 141119865582,
+          "name": "package-security"
+        },
+        {
+          "conclusion": "success",
+          "id": 141120123021,
+          "name": "publish"
+        },
+        {
+          "conclusion": "success",
+          "id": 141120222165,
+          "name": "registry-install"
+        },
+        {
+          "conclusion": "success",
+          "id": 141122800707,
+          "name": "registry-native (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141122800733,
+          "name": "registry-native (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141122800793,
+          "name": "registry-native (ubuntu-24.04)"
+        },
+        {
+          "conclusion": "success",
+          "id": 141122800838,
+          "name": "registry-rollback / consumer"
+        },
+        {
+          "conclusion": "success",
+          "id": 141123151271,
+          "name": "downstream"
+        },
+        {
+          "conclusion": "skipped",
+          "id": 141123152036,
+          "name": "registry-rollback / offline-evidence"
+        }
+      ],
+      "rollbackLog": "2026-11-28T21:25:31.6949792Z Registry rollback verified: 0.2.30 -> latest (0.2.31) -> 0.2.30",
+      "source": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+      "tag": "npm-v0.2.31",
+      "transientInstallErrors": {
+        "ETARGETCount": 16,
+        "firstObservedTarballLine": "2026-11-28T21:23:30.9385704Z levencode-deploom-0.2.31.tgz",
+        "windowsJob": 141120222165
+      },
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301",
+      "workflow": ".github/workflows/publish-npm.yml"
+    },
+    "46189422450": {
+      "artifacts": [],
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 141116580798,
+          "name": "renderer-fixture-windows"
+        },
+        {
+          "conclusion": "failure",
+          "id": 141116581028,
+          "name": "records-admission"
+        }
+      ],
+      "scope": "Separate historical public-data parity harness failure on tag ancestry, not a publication failure. Original retained; source: ci/release-a/NPM_PUBLICATION.md.",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422450"
+    },
+    "46668519422": {
+      "artifacts": [
+        {
+          "digest": "sha256:0d9709418a1028ddddad1f5388e399a1bb81896925f8fd272b55fbf158e80716",
+          "expired": false,
+          "expires_at": "2027-03-01T14:32:14Z",
+          "id": 15500950401,
+          "name": "exact-stage-a-upstream-evidence",
+          "size_in_bytes": 61636
+        },
+        {
+          "digest": "sha256:f60a1ebc1812a29b8d9a4fc0eaf698ab572fb4732efbd6e0fe244c9e97d5d711",
+          "expired": false,
+          "expires_at": "2027-03-01T14:32:14Z",
+          "id": 15499312108,
+          "name": "historical-release-parity",
+          "size_in_bytes": 614
+        }
+      ],
+      "completedAt": "2026-12-01T14:32:54Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 142716985983,
+          "name": "exact-published-provenance"
+        },
+        {
+          "conclusion": "success",
+          "id": 142716986417,
+          "name": "historical-parity"
+        }
+      ],
+      "source": "60f63a98200137832d4fbd621d066e95332e0be3",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46668519422",
+      "verificationLog": "2026-12-01T14:32:48.9201591Z Verified 4 archive(s), signed upstream contract and npm provenance for npm-v0.2.31",
+      "workflow": ".github/workflows/stage-a-release-readback.yml"
+    }
+  },
+  "limits": [
+    "Registry and immutable GitHub release metadata are a point-in-time observation, not a version reservation.",
+    "No fresh installation, client invocation, rollback or POSIX archive execution. Native installed results are from the original release workflow.",
+    "The original exact provenance workflow verified all four release archives with gh. Today the public registry tarball and SLSA statement were independently checked against that verified archive, not by rerunning gh or refreshing trust roots.",
+    "Historical artifacts expire at their recorded timestamps. No evidence transfers to other versions, commits or modified bytes.",
+    "This is not release acceptance for Core 0.1.23, MCP 0.2.35, npm 0.2.32 or later changes."
+  ],
+  "observedRegistry": {
+    "bytes": 50725106,
+    "distTags": {
+      "observedAt": "2026-12-10T09:12:20.438719+00:00",
+      "status": 200,
+      "url": "https://registry.npmjs.org/-/package/@levencode%2fdeploom/dist-tags",
+      "value": {
+        "latest": "0.2.31",
+        "next": "0.2.21-next.4"
+      }
+    },
+    "files": 2708,
+    "integrity": "sha512-nNLqnwq0TxbQAgp5283pxBJIFpgTsrrQOl7VDEVw4bZwn7w2oR4sGaIrdYTUEvg8NG0gy/P35cbBOUJt4jQNXA==",
+    "name": "@levencode/deploom",
+    "nextVersionCheck": {
+      "observedAt": "2026-12-10T09:12:20.489607+00:00",
+      "status": 404,
+      "url": "https://registry.npmjs.org/@levencode%2fdeploom/0.2.32"
+    },
+    "publishedAt": "2026-11-28T21:23:00.927Z",
+    "registryKeys": "https://registry.npmjs.org/-/npm/v1/keys",
+    "registrySignatureCount": 2,
+    "registrySignatureKeyId": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+    "sha256": "5b5077e02641545de046eacce0a9ef59dfc724a6efc9a6f2d53f72a46ee5cea6",
+    "shasum": "c6ef72e9465e92d3eaf50cb22c80a3adfde9d356",
+    "signatureVerification": "PASS",
+    "tarball": "https://registry.npmjs.org/@levencode/deploom/-/deploom-0.2.31.tgz",
+    "unpackedBytes": 128874824,
+    "url": "https://registry.npmjs.org/@levencode%2fdeploom/0.2.31",
+    "version": "0.2.31"
+  },
+  "provenance": {
+    "canonicalBundleSha256": "6d07ded10f530d5bef49492ea21d5cfffd2aac6bdea1c572673bf710bf3ed2f9",
+    "certificateSha256": "32054c5f9d154e1eecce9bc1e1d13b029a4e3edce75f37f1ec46fbd423881a4b",
+    "checks": [
+      "DSSE signature",
+      "subject sha512",
+      "workflow, repository, tag, commit and invocation",
+      "Fulcio issuer signatures and validity at Rekor integrated time against archived trust root",
+      "Rekor timestamp, inclusion proof and signed checkpoint"
+    ],
+    "historicalTrustedRootSha256": "65ca537f6ed8a47fd0e560c421baa1f6c1efb8b25fc200d8c5c02c0e92eb2b9c",
+    "historicalVerifiedArtifact": 15500950401,
+    "invocation": "https://github.com/levencode-labs/deploom-npm/actions/runs/46189422301/attempts/1",
+    "logIntegratedAt": "2026-11-28T21:14:38+00:00",
+    "matchesHistoricalVerifiedBundle": true,
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "rekorLogIndex": "4165618194",
+    "source": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+    "subject": {
+      "digest": {
+        "sha512": "9cd2ea9f0ab44f16d0020a79dbcde9c41248169813b2bad03a5ed50c4570e1b6709fbc36a11e2c19a22b7584d412f83c346d20cbf3f7e5c6c139426de2340d5c"
+      },
+      "name": "pkg:npm/%40levencode/deploom@0.2.31"
+    },
+    "url": "https://registry.npmjs.org/-/npm/v1/attestations/@levencode%2fdeploom@0.2.31",
+    "workflow": "https://github.com/levencode-labs/deploom-npm/.github/workflows/publish-npm.yml@refs/tags/npm-v0.2.31"
+  },
+  "registryTarRuntime": {
+    "cliVersion": "0.2.31",
+    "coreVersion": "0.1.22",
+    "mcp": {
+      "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+      "repository": "levencode-labs/deploom-mcp",
+      "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+      "tag": "v0.2.34",
+      "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl",
+      "version": "0.2.34"
+    },
+    "mcpFilesMatchingPublishedWheel": 286,
+    "mcpReleaseManifestSha256": "02ee330bb089f5c1947960f99ad3b1fe65cce527eb27ba48df0d989f1030442f",
+    "node": ">=22",
+    "runtimeFilesByteChecked": 2608,
+    "runtimeManifestSha256": "56d2920326180d0330fb06c4de6994ce452209f1a6b153ce428a972a50e3385c",
+    "skill": {
+      "bundleSha256": "2697a2674e28aaf85c9bac9e1dc67a6e6a2d6a62375080f5ff1155e15df28294",
+      "contractVersion": "2.0.33"
+    },
+    "skillContractSha256": "992fc8d248143e2a00aa0e1eadd1dbc83ceba0ef292ff51dd50798c5da7cd5a8",
+    "skillDocumentSha256": "9f2e475ea88671b667ee39cadb86b6f05c15fb5e5c3947c71c56d28726841273"
+  },
+  "release": {
+    "commit": "a000d33d72aa47fd734cc627a30bbf5c76d7a37d",
+    "hostImmutable": true,
+    "matchesHistoricalUpstream": true,
+    "otherPlatformArchivesMetadataOnly": [
+      {
+        "bytes": 106257242,
+        "githubDigest": "sha256:27baf7093e5fa3ec1683a1bdb8a96153c96f6db8480f32fa45ad7e5ba3c9465e",
+        "integrity": "sha512-/fVAwlh+QIIFQ+lgd0nCjJr+OKOIv7NRqhr0fDylg3AtInS7Gu+G2Mv30hIEnDCCAoKykpCae/wqbiM3VWu5HQ==",
+        "platform": "linux-x64",
+        "tarball": "deploom-linux-x64-0.2.31.tgz"
+      },
+      {
+        "bytes": 98505988,
+        "githubDigest": "sha256:db80ff7105a0218386f1d3daee69ee62e15ad307447b791cf65ffc9e541ffc67",
+        "integrity": "sha512-gYdo9GgIf4xTz2QlPQhT+joPKzZGSeS5Wt7cbbsnHOaI5SB44KEpk36GLep9jXyCC25a/jsC4vaCcC2kgDgC+A==",
+        "platform": "linux-arm64",
+        "tarball": "deploom-linux-arm64-0.2.31.tgz"
+      },
+      {
+        "bytes": 64463139,
+        "githubDigest": "sha256:6d19a9775dd23ab4b46100ef3f1819023cf8693436aed72fea87ca917ef42b2f",
+        "integrity": "sha512-G8NXRFuqNEvTNyHc5mzxu5iVp4bdDauzh9VJCxJ3RqcpX73A4i7ZXxTQPUCpEom59CDzkCIIFv9GEb5QvbJ+sA==",
+        "platform": "darwin-arm64",
+        "tarball": "deploom-darwin-arm64-0.2.31.tgz"
+      }
+    ],
+    "primaryPlatform": "win32-x64",
+    "primaryTarMatchesImmutableAssetDigest": true,
+    "releaseId": 461871232,
+    "tag": "npm-v0.2.31",
+    "tagObject": "4b5c0a3c60d8b2766b8428cacc36925f01bc2899",
+    "upstreamSha256": "26fff7798f7a22f20fd0c34695e5803a3e489c947face8a4b940a84e147b63fb",
+    "url": "https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.31"
+  },
+  "schema": 1,
+  "scope": "CURRENT_REGISTRY_BYTES_AND_HISTORICAL_RELEASE_EVIDENCE_ONLY",
+  "status": "PASS"
+}

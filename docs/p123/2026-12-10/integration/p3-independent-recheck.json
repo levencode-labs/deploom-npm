@@ -1,0 +1,86 @@
+{
+  "archiveSha256": "b2d1d5442b6d1f83e778ab940bb8fab765e50ec0d35a5388d3a394aa4f24d214",
+  "baseline": "9c596412fe35712f3bab2f358396cb53b854da66",
+  "candidate": "43bfcae322098044607b460acf573c904c0f40e0",
+  "comparisons": {
+    "batch/fresh-process": {
+      "afterMs": 66.957038,
+      "beforeFullRangeMs": 2.0939910000000026,
+      "beforeMs": 61.505587,
+      "gainPercent": -8.8633,
+      "status": "PASS"
+    },
+    "batch/verification-cache-cold": {
+      "afterMs": 63.372789,
+      "beforeFullRangeMs": 5.845556000000002,
+      "beforeMs": 59.712946,
+      "gainPercent": -6.1291,
+      "status": "PASS"
+    },
+    "batch/warm-repeat": {
+      "afterMs": 25.891162,
+      "beforeFullRangeMs": 3.5205990000000043,
+      "beforeMs": 59.012049,
+      "gainPercent": 56.1256,
+      "status": "PASS"
+    },
+    "small/fresh-process": {
+      "afterMs": 10.293235,
+      "beforeFullRangeMs": 20.927732999999996,
+      "beforeMs": 9.744746,
+      "gainPercent": -5.6286,
+      "status": "PASS"
+    },
+    "small/verification-cache-cold": {
+      "afterMs": 6.851661,
+      "beforeFullRangeMs": 3.693224,
+      "beforeMs": 6.181754,
+      "gainPercent": -10.8368,
+      "status": "PASS"
+    },
+    "small/warm-repeat": {
+      "afterMs": 3.396157,
+      "beforeFullRangeMs": 0.12871100000000002,
+      "beforeMs": 6.100052,
+      "gainPercent": 44.3258,
+      "status": "PASS"
+    },
+    "workspace/fresh-process": {
+      "afterMs": 30.542757,
+      "beforeFullRangeMs": 0.37431500000000284,
+      "beforeMs": 28.559967,
+      "gainPercent": -6.9426,
+      "status": "PASS"
+    },
+    "workspace/verification-cache-cold": {
+      "afterMs": 26.307629,
+      "beforeFullRangeMs": 4.160166999999998,
+      "beforeMs": 24.68338,
+      "gainPercent": -6.5803,
+      "status": "PASS"
+    },
+    "workspace/warm-repeat": {
+      "afterMs": 13.142783,
+      "beforeFullRangeMs": 0.6098649999999992,
+      "beforeMs": 24.96624,
+      "gainPercent": 47.3578,
+      "status": "PASS"
+    }
+  },
+  "corpusRecords": 1541,
+  "databaseSha256": "78e748553755adcb02e99c0d875aa20021fad09ddc37a8bc203d240e3eeb1684",
+  "fixtureIndexSha256": "335eaeaef5f3fff2a65aab58ab130a86a42c0c4a9b4fce48b14179d3d5357291",
+  "inputBytesParity": true,
+  "lifetimeSignature": "VERIFIED_TEST_KEY",
+  "limitations": [
+    "OS page cache uncontrolled",
+    "AST absent from benchmark records",
+    "Fresh process and empty memo were slower within frozen allowances",
+    "Memory probe does not measure RSS or peak retained-cache size"
+  ],
+  "rawMeasurements": 90,
+  "responseHashParity": true,
+  "schema": 1,
+  "scope": "independent arithmetic and artifact-binding check only; no new measurement",
+  "status": "PASS"
+}

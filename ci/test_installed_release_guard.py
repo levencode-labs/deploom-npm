@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from installed_release_guard import STAGE_A, check_installed, validate_lock, verify_direct_url
+from retained_mcp_tests import _fixture_for, verified_inputs
 
 
 def lock():
@@ -16,6 +17,28 @@ def lock():
 
 
 class InstalledReleaseGuardTests(unittest.TestCase):
+    def test_retained_fixture_uses_distinct_pins_for_signed_lifetime_readers(self):
+        self.assertEqual(_fixture_for("0.2.34"), (
+            STAGE_A["commit"], "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"))
+        for version in ("0.2.35", "0.2.36"):
+            self.assertEqual(_fixture_for(version), (
+                "2baea63d9a2440067b5462660d9b5f6cda0d5456",
+                "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"))
+        with self.assertRaisesRegex(ValueError, "UNSUPPORTED_RETAINED_TEST_RUNTIME"):
+            _fixture_for("0.2.33")
+
+    def test_declared_version_cannot_select_tests_before_published_installation_check(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "release.json"
+            for version in ("0.2.34", "0.2.35", "0.2.36"):
+                source.write_text(json.dumps(dict(lock(), version=version, sha256="0" * 64)))
+                with self.assertRaisesRegex(ValueError, "PUBLISHED_RELEASE_LOCK_NOT_READY"):
+                    verified_inputs(source)
+            source.write_text(json.dumps(lock()))
+            with patch.dict(os.environ, {"PYTHONPATH": "/source/checkout"}):
+                with self.assertRaisesRegex(ValueError, "PYTHONPATH_FORBIDDEN"):
+                    verified_inputs(source)
+
     def test_another_well_formed_wheel_digest_is_rejected(self):
         candidate = lock()
         candidate["sha256"] = "a" * 64
@@ -39,6 +62,25 @@ class InstalledReleaseGuardTests(unittest.TestCase):
             "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
             "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
         })
+
+    def test_published_wave_one_rejects_ci_and_knowledge_wheels_and_unbundled_core(self):
+        published = {
+            "repository": "levencode-labs/deploom-mcp",
+            "version": "0.2.35", "tag": "v0.2.35",
+            "commit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+            "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+            "sha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+            "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl",
+        }
+        self.assertEqual(validate_lock(published), published)
+        for key, value in (
+            ("sha256", "43790abdb6787555f28727f184eee7485030974215038441b8bdb96c30b6d124"),
+            ("sha256", "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"),
+            ("coreRevision", "d9f6e149994c9587fe4c375d9e801008bf93e69d"),
+            ("commit", STAGE_A["commit"]), ("url", lock()["url"]), ("tag", lock()["tag"]),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validate_lock({**published, key: value})
 
     def test_candidate_cannot_self_declare_publication_authority(self):
         candidate = lock()

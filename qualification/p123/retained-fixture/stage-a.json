@@ -1,0 +1,56 @@
+{
+  "acceptance": {
+    "R01": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests": 17
+    },
+    "R02": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests": 11
+    }
+  },
+  "productionModules": "installed-wheel-only",
+  "publicNetworkRequests": 0,
+  "r01Transport": "isolated-loopback-HTTP",
+  "r02Surfaces": [
+    "single",
+    "batch",
+    "plan"
+  ],
+  "runtime": {
+    "coreFilesVerified": 158,
+    "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+    "installedRecordFilesVerified": 294,
+    "mcpCommit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+    "mcpVersion": "0.2.34",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"
+  },
+  "schema": 1,
+  "testSources": [
+    {
+      "commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+      "path": "tests/test_online_security_evidence.py",
+      "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"
+    },
+    {
+      "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "path": "tests/test_shared_knowledge_batch.py",
+      "sha256": "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"
+    },
+    {
+      "commit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "path": "tests/test_shared_records_private_policy.py",
+      "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"
+    }
+  ]
+}

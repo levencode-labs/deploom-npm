@@ -1,0 +1,678 @@
+--- retained_check.log ---
+Scope LOCAL_CANDIDATE_RETAINED_TESTS_ONLY
+[{"commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "path": "tests/test_online_security_evidence.py", "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_knowledge_batch.py", "sha256": "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"}, {"commit": "0c990137e3b713f944cd7a053f04d0e8470af337", "path": "tests/test_shared_records_private_policy.py", "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"}]
+test_cvss_only_critical_target_is_not_selected_as_safe (release_r01.OnlineSecurityEvidenceTests.test_cvss_only_critical_target_is_not_selected_as_safe) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_explicit_low_and_clean_controls_remain_distinct (release_r01.OnlineSecurityEvidenceTests.test_explicit_low_and_clean_controls_remain_distinct) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_current_enrichment_does_not_clear_unknown_for_partial_rating (release_r01.OnlineSecurityEvidenceTests.test_final_current_enrichment_does_not_clear_unknown_for_partial_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_preserves_package_context_and_incomplete_rating (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_preserves_package_context_and_incomplete_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_malformed_batch_cannot_publish_clean_or_partial_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_batch_cannot_publish_clean_or_partial_cache) ... ok
+test_malformed_or_mismatched_detail_does_not_enter_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_or_mismatched_detail_does_not_enter_cache) ... ok
+test_old_invalid_detail_cache_is_revalidated_before_reuse (release_r01.OnlineSecurityEvidenceTests.test_old_invalid_detail_cache_is_revalidated_before_reuse) ... ok
+test_old_malformed_pair_cache_is_not_reused_as_clean (release_r01.OnlineSecurityEvidenceTests.test_old_malformed_pair_cache_is_not_reused_as_clean) ... ok
+test_package_specific_cvss_uses_the_queried_package (release_r01.OnlineSecurityEvidenceTests.test_package_specific_cvss_uses_the_queried_package) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partial_critical_rating_keeps_positive_finding_and_unknown (release_r01.OnlineSecurityEvidenceTests.test_partial_critical_rating_keeps_positive_finding_and_unknown) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partially_rated_target_cannot_pass_projection_or_fast_goal (release_r01.OnlineSecurityEvidenceTests.test_partially_rated_target_cannot_pass_projection_or_fast_goal) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_current_retains_finding_and_explicit_unknown_diagnostic (release_r01.OnlineSecurityEvidenceTests.test_unrated_current_retains_finding_and_explicit_unknown_diagnostic) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_target_cannot_satisfy_no_critical_or_no_high (release_r01.OnlineSecurityEvidenceTests.test_unrated_target_cannot_satisfy_no_critical_or_no_high) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_cvss_base_vectors_use_their_defined_scoring_system (release_r01.SeverityContractTests.test_cvss_base_vectors_use_their_defined_scoring_system) ... ok
+test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating (release_r01.SeverityContractTests.test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating) ... ok
+test_unknown_invalid_or_numeric_severity_never_proves_a_security_target (release_r01.SeverityContractTests.test_unknown_invalid_or_numeric_severity_never_proves_a_security_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.221s
+
+OK
+test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads) ... FAIL
+test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers) ... FAIL
+test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name) ... FAIL
+test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name) ... FAIL
+test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name) ... FAIL
+test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available) ... FAIL
+test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate) ... FAIL
+test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup) ... FAIL
+test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge) ... FAIL
+test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode) ... FAIL
+test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up) ... FAIL
+
+======================================================================
+FAIL: test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_records_private_policy.py", line 24, in setUp
+    self.fixture.setUp()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+======================================================================
+FAIL: test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 43, in setUp
+    self._publish()
+    ~~~~~~~~~~~~~^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 95, in _publish
+    self.assertTrue(signed.refresh(self.root, fetch))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in refresh
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                    database=database, domain=domain, schema=schema,
+                    parallel=(fetch is get) if parallel is None else parallel)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 362, in _refresh
+    pair = freshness.fetch_pair(read, required=previous_pair is not None
+                                or index["revision"] >= freshness.MIN_REVISION)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 118, in fetch_pair
+    raw = optional("freshness.json", LIMIT)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/knowledge_freshness.py", line 106, in optional
+    data = read(path, limit)
+  File "<candidate>/release/lib/python3.13/site-packages/deploom_mcp/shared_records_v2.py", line 234, in <lambda>
+    return _refresh(root, lambda path, limit: fetch(base + path, limit)[0], if_due=if_due,
+                                              ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<candidate>/retained-mcp/tests/test_shared_knowledge_batch.py", line 91, in fetch
+    self.assertIn(url, self.resources)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'https://levencode-labs.github.io/deploom-npm/v2/freshness.json' not found in <fixture dictionary omitted>
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.033s
+
+FAILED (failures=11)
+[(17, True), (11, False)] []
+Traceback (most recent call last):
+  File "<candidate>/retained_check.py", line 37, in <module>
+    assert not attempts and all(r[1] for r in results)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+--- lifetime_final.log ---
+Scope LOCAL_CANDIDATE_RETAINED_TESTS_ONLY
+[{"commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "path": "tests/test_online_security_evidence.py", "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"}, {"commit": "2baea63d9a2440067b5462660d9b5f6cda0d5456", "path": "tests/test_shared_knowledge_batch.py", "sha256": "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"}, {"commit": "2baea63d9a2440067b5462660d9b5f6cda0d5456", "path": "tests/test_shared_records_private_policy.py", "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"}]
+test_cvss_only_critical_target_is_not_selected_as_safe (release_r01.OnlineSecurityEvidenceTests.test_cvss_only_critical_target_is_not_selected_as_safe) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_explicit_low_and_clean_controls_remain_distinct (release_r01.OnlineSecurityEvidenceTests.test_explicit_low_and_clean_controls_remain_distinct) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_current_enrichment_does_not_clear_unknown_for_partial_rating (release_r01.OnlineSecurityEvidenceTests.test_final_current_enrichment_does_not_clear_unknown_for_partial_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_preserves_package_context_and_incomplete_rating (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_preserves_package_context_and_incomplete_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_malformed_batch_cannot_publish_clean_or_partial_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_batch_cannot_publish_clean_or_partial_cache) ... ok
+test_malformed_or_mismatched_detail_does_not_enter_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_or_mismatched_detail_does_not_enter_cache) ... ok
+test_old_invalid_detail_cache_is_revalidated_before_reuse (release_r01.OnlineSecurityEvidenceTests.test_old_invalid_detail_cache_is_revalidated_before_reuse) ... ok
+test_old_malformed_pair_cache_is_not_reused_as_clean (release_r01.OnlineSecurityEvidenceTests.test_old_malformed_pair_cache_is_not_reused_as_clean) ... ok
+test_package_specific_cvss_uses_the_queried_package (release_r01.OnlineSecurityEvidenceTests.test_package_specific_cvss_uses_the_queried_package) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partial_critical_rating_keeps_positive_finding_and_unknown (release_r01.OnlineSecurityEvidenceTests.test_partial_critical_rating_keeps_positive_finding_and_unknown) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partially_rated_target_cannot_pass_projection_or_fast_goal (release_r01.OnlineSecurityEvidenceTests.test_partially_rated_target_cannot_pass_projection_or_fast_goal) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_current_retains_finding_and_explicit_unknown_diagnostic (release_r01.OnlineSecurityEvidenceTests.test_unrated_current_retains_finding_and_explicit_unknown_diagnostic) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_target_cannot_satisfy_no_critical_or_no_high (release_r01.OnlineSecurityEvidenceTests.test_unrated_target_cannot_satisfy_no_critical_or_no_high) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_cvss_base_vectors_use_their_defined_scoring_system (release_r01.SeverityContractTests.test_cvss_base_vectors_use_their_defined_scoring_system) ... ok
+test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating (release_r01.SeverityContractTests.test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating) ... ok
+test_unknown_invalid_or_numeric_severity_never_proves_a_security_target (release_r01.SeverityContractTests.test_unknown_invalid_or_numeric_severity_never_proves_a_security_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.384s
+
+OK
+test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads) ... ok
+test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers) ... ok
+test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name) ... ok
+test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name) ... ok
+test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name) ... ok
+test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available) ... ok
+test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate) ... ok
+test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup) ... ok
+test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge) ... ok
+test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode) ... ok
+test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.257s
+
+OK
+[(17, True), (11, True)] []
+--- Final pinned SourceFileLoader replay ---
+Scope LOCAL_CANDIDATE_RETAINED_TESTS_ONLY
+[{"commit": "8c65fc7311062169d1b1e058c5463a39efaed3d9", "path": "tests/test_online_security_evidence.py", "sha256": "ec2121b677df9370fc468cf5e6f5da7a8ff85d85f07ee347ffc3b442a4130257"}, {"commit": "2baea63d9a2440067b5462660d9b5f6cda0d5456", "path": "tests/test_shared_knowledge_batch.py", "sha256": "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"}, {"commit": "2baea63d9a2440067b5462660d9b5f6cda0d5456", "path": "tests/test_shared_records_private_policy.py", "sha256": "8ca60d7e2f3286d2fe3def97b3221eaa75d5df1537ea1c7c42bda8a2f7297c1d"}]
+test_cvss_only_critical_target_is_not_selected_as_safe (release_r01.OnlineSecurityEvidenceTests.test_cvss_only_critical_target_is_not_selected_as_safe) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_explicit_low_and_clean_controls_remain_distinct (release_r01.OnlineSecurityEvidenceTests.test_explicit_low_and_clean_controls_remain_distinct) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_current_enrichment_does_not_clear_unknown_for_partial_rating (release_r01.OnlineSecurityEvidenceTests.test_final_current_enrichment_does_not_clear_unknown_for_partial_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_does_not_erase_existing_unrated_finding_with_registry_zero) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_final_enrichment_preserves_package_context_and_incomplete_rating (release_r01.OnlineSecurityEvidenceTests.test_final_enrichment_preserves_package_context_and_incomplete_rating) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_malformed_batch_cannot_publish_clean_or_partial_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_batch_cannot_publish_clean_or_partial_cache) ... ok
+test_malformed_or_mismatched_detail_does_not_enter_cache (release_r01.OnlineSecurityEvidenceTests.test_malformed_or_mismatched_detail_does_not_enter_cache) ... ok
+test_old_invalid_detail_cache_is_revalidated_before_reuse (release_r01.OnlineSecurityEvidenceTests.test_old_invalid_detail_cache_is_revalidated_before_reuse) ... ok
+test_old_malformed_pair_cache_is_not_reused_as_clean (release_r01.OnlineSecurityEvidenceTests.test_old_malformed_pair_cache_is_not_reused_as_clean) ... ok
+test_package_specific_cvss_uses_the_queried_package (release_r01.OnlineSecurityEvidenceTests.test_package_specific_cvss_uses_the_queried_package) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partial_critical_rating_keeps_positive_finding_and_unknown (release_r01.OnlineSecurityEvidenceTests.test_partial_critical_rating_keeps_positive_finding_and_unknown) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_partially_rated_target_cannot_pass_projection_or_fast_goal (release_r01.OnlineSecurityEvidenceTests.test_partially_rated_target_cannot_pass_projection_or_fast_goal) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_current_retains_finding_and_explicit_unknown_diagnostic (release_r01.OnlineSecurityEvidenceTests.test_unrated_current_retains_finding_and_explicit_unknown_diagnostic) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=U:1; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unrated_target_cannot_satisfy_no_critical_or_no_high (release_r01.OnlineSecurityEvidenceTests.test_unrated_target_cannot_satisfy_no_critical_or_no_high) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[info] fixture: OSV evidence prefetch completed; packages=1; parallelism=1; elapsed=0.0s
+[info] [dependency 1/1] demo: resolving declared and locked versions
+[info] [dependency 1/1] demo: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[info] [dependency 1/1] demo: registry metadata ready; latest=3.0.0; OSV candidates=3 (search space=3)
+[info] [dependency 1/1] demo: done in 0.0s; current=1.0.0; latest=3.0.0; vulnerabilities=C:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_cvss_base_vectors_use_their_defined_scoring_system (release_r01.SeverityContractTests.test_cvss_base_vectors_use_their_defined_scoring_system) ... ok
+test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating (release_r01.SeverityContractTests.test_multiple_ratings_keep_the_worst_and_unknown_is_not_a_low_rating) ... ok
+test_unknown_invalid_or_numeric_severity_never_proves_a_security_target (release_r01.SeverityContractTests.test_unknown_invalid_or_numeric_severity_never_proves_a_security_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.257s
+
+OK
+test_mirror_opt_in_and_disabled_policy_precede_private_reads (release_r02.SingleKnowledgePrivatePolicyTests.test_mirror_opt_in_and_disabled_policy_precede_private_reads) ... ok
+test_operator_signed_private_snapshot_is_used_by_both_readers (release_r02.SingleKnowledgePrivatePolicyTests.test_operator_signed_private_snapshot_is_used_by_both_readers) ... ok
+test_private_no_match_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_no_match_does_not_fall_back_to_public_same_name) ... ok
+test_private_scope_without_snapshot_never_uses_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_scope_without_snapshot_never_uses_public_same_name) ... ok
+test_private_snapshot_failure_does_not_fall_back_to_public_same_name (release_r02.SingleKnowledgePrivatePolicyTests.test_private_snapshot_failure_does_not_fall_back_to_public_same_name) ... ok
+test_public_signed_lookup_and_legacy_bundled_fallback_stay_available (release_r02.SingleKnowledgePrivatePolicyTests.test_public_signed_lookup_and_legacy_bundled_fallback_stay_available) ... ok
+test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate) ... ok
+test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup) ... ok
+test_private_snapshot_failures_preserve_public_knowledge (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge) ... ok
+test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode) ... ok
+test_private_scopes_and_disabled_evidence_do_not_look_up (test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.281s
+
+OK
+[(17, True), (11, True)] []
