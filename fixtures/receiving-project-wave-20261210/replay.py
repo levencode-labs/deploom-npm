@@ -9,15 +9,10 @@ def describe(path,root): return {'path':str(path.relative_to(root)).replace('\\'
 def verify_file(path,expected):
     if digest(path)!=expected: raise ValueError('INPUT_DIGEST_MISMATCH')
 def manager(name):
-    if name=='npm':
-        executable=pathlib.Path(shutil.which('npm') or '')
-        candidates=[executable.resolve(),executable.parent/'node_modules/npm/bin/npm-cli.js']
-        for p in candidates:
-            if p.is_file() and p.name=='npm-cli.js':return ['node',str(p)]
-        raise ValueError('NPM_CLI_NOT_FOUND')
+    if name=='npm':name='npm11'
     root=HERE/'tools/node_modules'/name
     data=json.loads((root/'package.json').read_text());binary=data['bin']
-    if isinstance(binary,dict):binary=binary.get('pnpm') or binary.get('yarn') or next(iter(binary.values()))
+    if isinstance(binary,dict):binary=binary.get('npm') or binary.get('pnpm') or binary.get('yarn') or next(iter(binary.values()))
     return ['node',str(root/binary)]
 def invoke(command,cwd,output,env=None,timeout=600):
     start=time.monotonic()
@@ -31,7 +26,7 @@ def invoke(command,cwd,output,env=None,timeout=600):
 def source_copy(source,sha,target):
     found=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
     if found!=sha: raise ValueError('SOURCE_IDENTITY_MISMATCH')
-    archive=subprocess.check_output(['git','-C',str(source),'archive',sha])
+    archive=subprocess.check_output(['git','-C',str(source),'-c','core.autocrlf=false','archive',sha])
     target.mkdir(parents=True,exist_ok=False)
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:tar.extractall(target,filter='data')
     return hashlib.sha256(archive).hexdigest()
@@ -56,6 +51,16 @@ def phase(case,project,name,source,scratch,output,inputs,repair=None,browsers=()
     folder=scratch/name; logs=output/name;logs.mkdir()
     result={'phase':name,'inputs':inputs,'commands':[],'status':'UNKNOWN'}
     result['sourceArchiveSha256']=source_copy(source,project['commit'],folder);patch_inputs(folder,inputs)
+    prerequisite=HERE/'baseline-repairs'/(case['project']+'.patch')
+    if prerequisite.exists():
+        result['baselinePrerequisitePatch']=describe(prerequisite,HERE)
+        p=invoke(['git','apply','--whitespace=nowarn',str(prerequisite)],folder,logs/'baseline-prerequisite.log');result['commands'].append(p)
+        if p['exitCode']:result['status']='BASELINE_PREREQUISITE_FAILED';return result
+    observer=HERE/'browser-observers'/(case['id']+'.patch')
+    if observer.exists():
+        result['browserObserver']=describe(observer,HERE)
+        p=invoke(['git','apply','--whitespace=nowarn',str(observer)],folder,logs/'observer.log');result['commands'].append(p)
+        if p['exitCode']:result['status']='OBSERVER_FAILED';return result
     if repair:
         result['patch']=describe(repair,HERE)
         p=invoke(['git','apply','--whitespace=nowarn',str(repair)],folder,logs/'patch.log');result['commands'].append(p)
@@ -73,9 +78,16 @@ def phase(case,project,name,source,scratch,output,inputs,repair=None,browsers=()
             result['status']='INSTALLED_IDENTITY_MISMATCH';result['mismatch']={'package':package,'expected':version};return result
     for i,command in enumerate(case['checks']):
         actual=manager(project['manager'])+command[1:] if command[0]=='MANAGER' else command
-        p=invoke(actual,folder,logs/f'check-{i:02d}.log',case.get('env'));result['commands'].append(p)
+        environment=dict(case.get('env',{}))
+        if case['id']=='V02':environment['DEPLOOM_BROWSER_RECEIPT']=str((logs/'chromium.json').resolve())
+        p=invoke(actual,folder,logs/f'check-{i:02d}.log',environment);result['commands'].append(p)
         if p['exitCode']:
             result['status']='CHECK_FAILED';return result
+    if case['id']=='V02':
+        observed=json.loads((logs/'chromium.json').read_text())
+        log=(logs/'check-02.log').read_text(errors='replace')
+        if observed['engine']!='chromium' or not observed['production'] or '3 passed' not in log or '3 skipped' not in log:
+            result['status']='BROWSER_FAILED';return result
     if case.get('browser'):
         for browser in browsers:
             p=invoke(['node',str(HERE/'browser.cjs'),str(folder),browser,str(logs/(browser+'.json'))],folder,logs/(browser+'.log'));result['commands'].append(p)
@@ -89,12 +101,18 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--case',required=True);p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--scratch',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--browsers',default='chromium,firefox,webkit');a=p.parse_args()
     case=next(c for c in COHORT['cases'] if c['id']==a.case);project=COHORT['projects'][case['project']]
     a.output.mkdir(parents=True,exist_ok=False);a.scratch.mkdir(parents=True,exist_ok=False)
-    report={'schema':1,'runnerSha256':digest(HERE/'replay.py'),'toolsLockSha256':digest(HERE/'tools/package-lock.json'),'caseId':a.case,'cohortSha256':digest(HERE/'cohort-v1.json'),'matrixSha256':digest(HERE/'matrix-v1.json'),'repository':project['repository'],'sourceCommit':project['commit'],'platform':platform.system(),'architecture':platform.machine(),'node':subprocess.check_output(['node','--version'],text=True).strip(),'manager':project['manager'],'managerVersion':subprocess.check_output(manager(project['manager'])+['--version'],text=True).strip(),'scope':case['scope'],'requestedBrowsers':a.browsers.split(',') if case.get('browser') else [],'phases':[],'negativeControls':[],'status':'UNKNOWN'}
+    report={'schema':1,'runnerSha256':digest(HERE/'replay.py'),'toolsLockSha256':digest(HERE/'tools/package-lock.json'),'caseId':a.case,'cohortSha256':digest(HERE/'cohort-v1.json'),'matrixSha256':digest(HERE/'matrix-v1.json'),'repository':project['repository'],'sourceCommit':project['commit'],'platform':platform.system(),'architecture':platform.machine(),'node':subprocess.check_output(['node','--version'],text=True).strip(),'manager':project['manager'],'managerVersion':subprocess.check_output(manager(project['manager'])+['--version'],text=True).strip(),'scope':case['scope'],'requestedBrowsers':a.browsers.split(',') if case.get('browser') or a.case=='V02' else [],'phases':[],'negativeControls':[],'status':'UNKNOWN'}
     try:
+        addendum=json.loads((HERE/'infrastructure-addendum-v1.json').read_text())
+        report['addendumSha256']=digest(HERE/'infrastructure-addendum-v1.json')
+        report['sourceTree']=subprocess.check_output(['git','-C',str(a.source),'rev-parse','HEAD^{tree}'],text=True).strip()
+        if report['sourceTree']!=addendum['sourceTrees'][case['project']]:raise ValueError('SOURCE_TREE_MISMATCH')
+        report['provenance']={key:os.environ.get(key) for key in ('GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_SHA','RECEIVING_IMAGE','RECEIVING_CELL','ImageOS','ImageVersion')}
+        report['osRelease']=platform.release()
         if report['node']!='v'+COHORT['toolchain']['node'] or report['managerVersion']!=project['managerVersion']:raise ValueError('TOOLCHAIN_IDENTITY_MISMATCH')
         acquisition=json.loads((HERE/'acquisition'/case['project']/'result.json').read_text())
         # Every row tests the actual evidence boundary: the same lock with a wrong digest must refuse.
-        first=acquisition['baseline']['inputs'][1];path=HERE/first['path']
+        first=next(x for x in acquisition['baseline']['inputs'] if x['sourcePath']==project['lock']);path=HERE/first['path']
         try:verify_file(path,'0'*64)
         except ValueError as e:report['negativeControls'].append({'kind':'wrong-lock-digest','status':'PASS','reason':str(e),'artifactSha256':digest(path)})
         else:raise ValueError('NEGATIVE_CONTROL_ACCEPTED_BAD_DIGEST')
@@ -127,6 +145,6 @@ def main():
     finally:
         report['files']=[describe(path,a.output) for path in sorted(a.output.rglob('*')) if path.is_file()]
         (a.output/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
-        print(json.dumps({k:report[k] for k in ['caseId','status','platform','architecture']}))
+        print(json.dumps({k:report.get(k) for k in ['caseId','status','platform','architecture','error']}))
     return 0 if report['status'] in ['NO_CHANGE','PASS_REPAIRED'] else 1
 if __name__=='__main__':sys.exit(main())

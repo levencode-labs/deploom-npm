@@ -10,6 +10,8 @@ on:
     paths:
       - 'fixtures/receiving-project-wave-20261210/**'
       - '.github/workflows/receiving-project-wave.yml'
+env:
+  PYTHONUTF8: "1"
 permissions:
   contents: read
 jobs:
@@ -28,17 +30,18 @@ jobs:
           root=pathlib.Path('fixtures/receiving-project-wave-20261210')
           cohort=json.loads((root/'cohort-v1.json').read_text())
           matrix=json.loads((root/'matrix-v1.json').read_text())
+          replay=json.loads((root/'infrastructure-addendum-v1.json').read_text())
           rows=[]
           for cell in matrix['rows']:
               case=next(x for x in cohort['cases'] if x['id']==cell['case'])
               project=cohort['projects'][case['project']]
-              rows.append({**cell,'repository':project['repository'].removeprefix('https://github.com/'),'commit':project['commit'],'browsersArg':','.join(cell['browsers'])})
+              rows.append({**cell,'runner':replay['retryRunner'].get(cell['id'],cell['os']),'repository':project['repository'].removeprefix('https://github.com/'),'commit':project['commit'],'browsersArg':','.join(cell['browsers'])})
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               out.write('value='+json.dumps({'include':rows},separators=(',',':'))+'\n')
           PY
   recipient:
     needs: manifest
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -69,6 +72,9 @@ jobs:
       - name: Replay unchanged cohort row and retain every outcome
         working-directory: deploom
         shell: pwsh
+        env:
+          RECEIVING_IMAGE: ${{ matrix.runner }}
+          RECEIVING_CELL: ${{ matrix.id }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           python fixtures/receiving-project-wave-20261210/replay.py --case '${{ matrix.case }}' --source "$env:GITHUB_WORKSPACE/recipient" --scratch "$env:RUNNER_TEMP/receiving-project" --output "$env:RUNNER_TEMP/receiving-receipt" --browsers '${{ matrix.browsersArg }}'

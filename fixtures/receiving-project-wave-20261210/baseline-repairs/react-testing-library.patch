@@ -1,0 +1,22 @@
+--- a/tests/setup-env.js
++++ b/tests/setup-env.js
+@@ -7,3 +7,19 @@
+ // TODO: Revisit once https://github.com/jsdom/jsdom/issues/2448 is resolved
+ // This isn't perfect but good enough.
+ global.MessageChannel = MessageChannel
++
++// The Node MessageChannel polyfill must release its ports after each Jest environment.
++const channels = new Set()
++global.MessageChannel = class TrackedMessageChannel extends MessageChannel {
++  constructor() {
++    super()
++    channels.add(this)
++  }
++}
++afterAll(() => {
++  for (const channel of channels) {
++    channel.port1.close()
++    channel.port2.close()
++  }
++  channels.clear()
++})

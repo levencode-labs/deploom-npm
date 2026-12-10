@@ -20,6 +20,10 @@ def validate(report,root,case,project,cell):
         if not p.is_file() or p.stat().st_size!=item['bytes'] or sha(p)!=item['sha256']:raise ValueError('RECEIPT_CONTENT_MISMATCH')
     if report['status'] in PASS:
         phases=report['phases']
+        prerequisite=HERE/'baseline-repairs'/(case['project']+'.patch')
+        if prerequisite.exists():
+            for phase in [phases[0],phases[-1]]:
+                if phase.get('baselinePrerequisitePatch',{}).get('sha256')!=sha(prerequisite):raise ValueError('BASELINE_PREREQUISITE_MISMATCH')
         if len(phases)<2 or phases[0]['status']!='PASS' or phases[-1]['status']!='PASS':raise ValueError('MISSING_BASELINE_OR_FINAL_PASS')
         if not any(n.get('kind')=='wrong-lock-digest' and n.get('status')=='PASS' for n in report['negativeControls']):raise ValueError('MISSING_NEGATIVE_CONTROL')
         for phase in [phases[0],phases[-1]]:

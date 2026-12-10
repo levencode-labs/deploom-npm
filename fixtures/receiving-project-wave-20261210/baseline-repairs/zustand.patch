@@ -1,0 +1,20 @@
+--- a/src/middleware/devtools.ts
++++ b/src/middleware/devtools.ts
+@@ -168,7 +168,7 @@
+   if (!stack) return undefined
+   const traceLines = stack.split('\n')
+   const apiSetStateLineIndex = traceLines.findIndex((traceLine) =>
+-    traceLine.includes('api.setState'),
++    traceLine.includes('api.setState') || traceLine.includes('apiSetState'),
+   )
+   if (apiSetStateLineIndex < 0) return undefined
+   const callerLine = traceLines[apiSetStateLineIndex + 1]?.trim() || ''
+@@ -204,7 +204,7 @@
+       extractConnectionInformation(store, extensionConnector, options)
+ 
+     let isRecording = true
+-    ;(api.setState as any) = ((state, replace, nameOrAction: Action) => {
++    ;(api.setState as any) = (function apiSetState(state, replace, nameOrAction: Action) {
+       const r = set(state, replace as any)
+       if (!isRecording) return r
+       const action: { type: string } =
