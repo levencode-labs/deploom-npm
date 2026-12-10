@@ -1,0 +1,51 @@
+{
+  "channel": "wave1",
+  "components": [
+    {
+      "commit": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+      "package": "deploom-core",
+      "reason": "RELEASE_HTTP_404",
+      "repository": "levencode-labs/deploom-core",
+      "status": "BLOCKED",
+      "tag": "v0.1.23",
+      "version": "0.1.23"
+    },
+    {
+      "commit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+      "package": "deploom-mcp",
+      "reason": "RELEASE_HTTP_404",
+      "repository": "levencode-labs/deploom-mcp",
+      "status": "BLOCKED",
+      "tag": "v0.2.35",
+      "version": "0.2.35"
+    }
+  ],
+  "observedAt": "2026-12-10T09:57:52.073509+00:00",
+  "schema": 1,
+  "scope": "PUBLIC_COMPONENT_READBACK_ONLY",
+  "status": "BLOCKED",
+  "lsRemote": [
+    {
+      "repo": "core",
+      "requested": [
+        "refs/heads/main",
+        "refs/tags/v0.1.23"
+      ],
+      "exit": 0,
+      "lines": [
+        "d9f6e149994c9587fe4c375d9e801008bf93e69d\trefs/heads/main"
+      ]
+    },
+    {
+      "repo": "mcp",
+      "requested": [
+        "refs/heads/main",
+        "refs/tags/v0.2.35"
+      ],
+      "exit": 0,
+      "lines": [
+        "3cca15d1aa968464182fdd6efa172796eb92e873\trefs/heads/main"
+      ]
+    }
+  ]
+}

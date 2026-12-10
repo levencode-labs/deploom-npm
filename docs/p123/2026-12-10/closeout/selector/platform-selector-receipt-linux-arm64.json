@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "profile": "linux-arm64",
+  "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "runs": {
+    "full": [
+      {
+        "installMs": 1635.1986249999868,
+        "coldSetupMs": 4196.319894999988,
+        "warmSetupMs": 672.4890840000057,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 1636.8083330000047,
+        "coldSetupMs": 4209.461715000003,
+        "warmSetupMs": 667.2694750000119,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 1648.5633300000018,
+        "coldSetupMs": 4221.434364000004,
+        "warmSetupMs": 676.9734989999847,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      }
+    ],
+    "selector": [
+      {
+        "installMs": 1640.6688989999907,
+        "coldSetupMs": 4176.51675899998,
+        "warmSetupMs": 674.2088590000037,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-linux-arm64"
+        ]
+      },
+      {
+        "installMs": 1607.7591170000005,
+        "coldSetupMs": 4203.6341040000025,
+        "warmSetupMs": 677.355179999978,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-linux-arm64"
+        ]
+      },
+      {
+        "installMs": 1688.3744239999885,
+        "coldSetupMs": 4212.091181000005,
+        "warmSetupMs": 659.0336559999912,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-linux-arm64"
+        ]
+      }
+    ]
+  },
+  "medianMs": {
+    "full": {
+      "installMs": 1636.8083330000047,
+      "coldSetupMs": 4209.461715000003,
+      "warmSetupMs": 672.4890840000057
+    },
+    "selector": {
+      "installMs": 1640.6688989999907,
+      "coldSetupMs": 4203.6341040000025,
+      "warmSetupMs": 674.2088590000037
+    }
+  },
+  "loopbackRegistryInstall": {
+    "registryRequests": [
+      "/@levencode/deploom",
+      "/@levencode/deploom",
+      "/@levencode/deploom-darwin-arm64",
+      "/@levencode/deploom-linux-arm64",
+      "/@levencode/deploom-linux-x64",
+      "/@levencode/deploom-win32-x64",
+      "/levencode-deploom-linux-arm64-0.2.32.tgz",
+      "/levencode-deploom-selector-0.2.32.tgz"
+    ],
+    "installedPackages": [
+      "deploom",
+      "deploom-linux-arm64"
+    ],
+    "mcpAndCore": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ]
+  },
+  "proxyAttempts": [],
+  "missingPackage": "REFUSED",
+  "wrongBytes": "REFUSED",
+  "sizesBytes": {
+    "standalone": 98616286,
+    "selector": 8215,
+    "platform": 98577999
+  }
+}

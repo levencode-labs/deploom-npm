@@ -1,0 +1,23 @@
+https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484842/job/149037430360
+Source 4369b4b09c4bf62b356168846695654cfa73d0a5, attempt 1
+Log excerpt; CRLF and trailing spaces normalized, checkout, interpreter and temporary path prefixes removed.
+2026-12-10T09:27:29.9311419Z ERROR: test_real_parent_junction_escape_is_rejected (test_goal_core_integrity.CoreIntegrityTests.test_real_parent_junction_escape_is_rejected)
+2026-12-10T09:27:29.9311997Z ----------------------------------------------------------------------
+2026-12-10T09:27:29.9312307Z Traceback (most recent call last):
+2026-12-10T09:27:29.9312818Z   File "tests\test_goal_core_integrity.py", line 107, in test_real_parent_junction_escape_is_rejected
+2026-12-10T09:27:29.9314379Z     result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', cmd], capture_output=True, timeout=10)
+2026-12-10T09:27:29.9314860Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T09:27:29.9315297Z   File "<python>/Lib/subprocess.py", line 550, in run
+2026-12-10T09:27:29.9315719Z     stdout, stderr = process.communicate(input, timeout=timeout)
+2026-12-10T09:27:29.9316027Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T09:27:29.9316425Z   File "<python>/Lib/subprocess.py", line 1209, in communicate
+2026-12-10T09:27:29.9316845Z     stdout, stderr = self._communicate(input, endtime, timeout)
+2026-12-10T09:27:29.9317137Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T09:27:29.9317533Z   File "<python>/Lib/subprocess.py", line 1630, in _communicate
+2026-12-10T09:27:29.9317930Z     raise TimeoutExpired(self.args, orig_timeout)
+2026-12-10T09:27:29.9319118Z subprocess.TimeoutExpired: Command '['powershell.exe', '-NoProfile', '-Command', "New-Item -ItemType Junction -Path '<temp>\\core\\redirect' -Target '<temp>\\outside' | Out-Null"]' timed out after 10 seconds
+2026-12-10T09:27:29.9319978Z
+2026-12-10T09:27:29.9320154Z ----------------------------------------------------------------------
+2026-12-10T09:27:29.9320428Z Ran 1468 tests in 366.593s
+2026-12-10T09:27:29.9320556Z
+2026-12-10T09:27:29.9320655Z FAILED (errors=1, skipped=23)

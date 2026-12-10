@@ -1,0 +1,14 @@
+https://github.com/levencode-labs/deploom-mcp/actions/runs/48508901409/job/149021775104
+Source head: 7fa5711679245c6f18d8763577e54caf5018e540 (PR #89, prior head)
+Excerpt: checkout prefix removed; normalized CRLF
+2026-12-10T09:07:56.0490567Z FAIL: test_expired_release_redirect_retries_original_resource_once (test_public_cache.PublicCacheTransportTests.test_expired_release_redirect_retries_original_resource_once)
+2026-12-10T09:07:56.0491996Z ----------------------------------------------------------------------
+2026-12-10T09:07:56.0492507Z Traceback (most recent call last):
+2026-12-10T09:07:56.0493449Z   File "tests/test_public_cache.py", line 118, in test_expired_release_redirect_retries_original_resource_once
+2026-12-10T09:07:56.0494457Z     self.assertTrue(0 < retry.kwargs["timeout"] <= first.kwargs["timeout"] <= 45)
+2026-12-10T09:07:56.0495035Z AssertionError: False is not true
+2026-12-10T09:07:56.0495269Z 
+2026-12-10T09:07:56.0495542Z ----------------------------------------------------------------------
+2026-12-10T09:07:56.0495993Z Ran 1466 tests in 346.774s
+2026-12-10T09:07:56.0496183Z 
+2026-12-10T09:07:56.0496351Z FAILED (failures=1, skipped=23)

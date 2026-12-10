@@ -1,0 +1,14 @@
+2026-12-10T09:17:01.7186701Z AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-12-10T09:17:01.7187403Z 
+2026-12-10T09:17:01.7187592Z '0.999597' !== '1'
+2026-12-10T09:17:01.7187824Z 
+2026-12-10T09:17:01.7188213Z     at replay (fixtures\stageb-react-ui\check.cjs:164:14)
+2026-12-10T09:17:01.7188978Z     at async main (fixtures\stageb-react-ui\check.cjs:252:22) {
+2026-12-10T09:17:01.7189533Z   generatedMessage: true,
+2026-12-10T09:17:01.7189869Z   code: 'ERR_ASSERTION',
+2026-12-10T09:17:01.7190171Z   actual: '0.999597',
+2026-12-10T09:17:01.7190502Z   expected: '1',
+2026-12-10T09:17:01.7191173Z   operator: 'strictEqual',
+2026-12-10T09:17:01.7191489Z   diff: 'simple'
+2026-12-10T09:17:01.7191782Z }
+2026-12-10T09:17:01.8894416Z ##[error]Process completed with exit code 1.

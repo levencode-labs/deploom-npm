@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "profile": "darwin-arm64",
+  "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "runs": {
+    "full": [
+      {
+        "installMs": 942.754958000009,
+        "coldSetupMs": 3362.8832919999923,
+        "warmSetupMs": 587.105790999999,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 965.6131250000044,
+        "coldSetupMs": 2946.127083999997,
+        "warmSetupMs": 515.0890829999923,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 969.2368750000071,
+        "coldSetupMs": 2854.3224999999948,
+        "warmSetupMs": 479.1409999999985,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      }
+    ],
+    "selector": [
+      {
+        "installMs": 1100.3697499999987,
+        "coldSetupMs": 3077.323833999998,
+        "warmSetupMs": 612.6330829999915,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-darwin-arm64"
+        ]
+      },
+      {
+        "installMs": 1002.1137909999993,
+        "coldSetupMs": 2999.866124999997,
+        "warmSetupMs": 554.0457500000002,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-darwin-arm64"
+        ]
+      },
+      {
+        "installMs": 1004.2788749999971,
+        "coldSetupMs": 2630.4845829999977,
+        "warmSetupMs": 481.584208000001,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-darwin-arm64"
+        ]
+      }
+    ]
+  },
+  "medianMs": {
+    "full": {
+      "installMs": 965.6131250000044,
+      "coldSetupMs": 2946.127083999997,
+      "warmSetupMs": 515.0890829999923
+    },
+    "selector": {
+      "installMs": 1004.2788749999971,
+      "coldSetupMs": 2999.866124999997,
+      "warmSetupMs": 554.0457500000002
+    }
+  },
+  "loopbackRegistryInstall": {
+    "registryRequests": [
+      "/@levencode/deploom",
+      "/@levencode/deploom",
+      "/@levencode/deploom-darwin-arm64",
+      "/@levencode/deploom-linux-arm64",
+      "/@levencode/deploom-linux-x64",
+      "/@levencode/deploom-win32-x64",
+      "/levencode-deploom-darwin-arm64-0.2.32.tgz",
+      "/levencode-deploom-selector-0.2.32.tgz"
+    ],
+    "installedPackages": [
+      "deploom",
+      "deploom-darwin-arm64"
+    ],
+    "mcpAndCore": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ]
+  },
+  "proxyAttempts": [],
+  "missingPackage": "REFUSED",
+  "wrongBytes": "REFUSED",
+  "sizesBytes": {
+    "standalone": 64581787,
+    "selector": 8215,
+    "platform": 64564404
+  }
+}

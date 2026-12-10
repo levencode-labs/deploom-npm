@@ -1,0 +1,3086 @@
+{
+  "schema": 1,
+  "repository": "levencode-labs/deploom-mcp",
+  "observedAt": "2026-12-10 09:47:45 UTC",
+  "scope": "SOURCE_CHECKS_AND_BOUNDED_PERFORMANCE_ONLY",
+  "notes": [
+    "The run and job identifiers refer to https://github.com/levencode-labs/deploom-mcp/actions/runs/<run>/job/<job>. Null conclusion means not completed when observed.",
+    "Commits appear in first-parent order. An empty run list means no direct workflow was observed at that commit. Full CI, failed workflows and cancellations have job summaries. Log summaries show distinct case names and final unittest totals, not runner directories, request data, private fixture details or raw full logs.",
+    "Cancellation is not a successful gate. A cancelled job with no recorded steps has no observed test execution. Cancelled workflows may include completed jobs or a failed aggregate gate due to a cancellation. GitHub run conclusion remains authoritative.",
+    "A skipped performance workflow is intentional. Only candidate 2 at 43bfcae has a native comparison. Two local timing rejections remain in Git; the native result applies to the pinned inputs and candidate only.",
+    "The temporary host did not support native process-tree ownership. Early local errors also include a wrong MCP environment, missing observation handling, fixture assumptions and compact presentation. Focused retries have explicit scopes and do not replace native CI.",
+    "A green source run does not establish publication, an installed release or universal recipient validation.",
+    "GitHub reported started_at at enqueue time for cancelled macOS jobs. Zero steps and runner_id=0 establish no runner execution, not a passing or failed test.",
+    "For PRs 89/90, jobs lists the latest GitHub run view. GitHub can assign a new job ID in a retry view even for an earlier success. Matching original start time, completion time and runner ID identify carried-forward execution. attempts retains both original outcomes and the jobs that actually executed on retry."
+  ],
+  "rootCausesAndChanges": [
+    {
+      "heads": [
+        "c760cf8",
+        "e2303bb",
+        "5471f61"
+      ],
+      "finding": "Added lexical API_CALL affected exact syntax observations. Keeping alias uncertainty conservatively changed predicates within the mixed fixture; baseUrl itself remains a directly inspectable config fact. Large legacy replay hit the response budget. Windows temporary-path aliases and absent recipients required separate controls.",
+      "addressedBy": [
+        "e2303bb",
+        "9c59641",
+        "7ef4cc1"
+      ]
+    },
+    {
+      "heads": [
+        "43bfcae"
+      ],
+      "finding": "Windows public-v4 fixtures, an unresolved project path and missing condition index on auxiliary unknown observations. A successful performance job did not accept failing native functionality.",
+      "addressedBy": [
+        "7ef4cc1"
+      ]
+    },
+    {
+      "heads": [
+        "efdb837",
+        "7fa5711"
+      ],
+      "finding": "Linux sanitization rejected a literal credential-shaped dummy URL in diagnostics tests; fixed by merging the corrected diagnostics fixtures.",
+      "addressedBy": [
+        "de61974",
+        "b8bf7e8"
+      ]
+    },
+    {
+      "heads": [
+        "7fa5711"
+      ],
+      "finding": "Windows 3.12 retry timeout upper bound failed. The runner clock value was not logged. Coarse-clock rounding was independently reproduced on b8bf7e8 and addressed in wave two, not on this PR.",
+      "job": 149021775104,
+      "detail": "docs/audits/2026-12-10/wave2/timeout-regression.txt",
+      "addressedBy": [
+        "92b657befbbf091b88a6cfb557c2ea730be29cf2"
+      ]
+    },
+    {
+      "heads": [
+        "b8bf7e8"
+      ],
+      "finding": "Partial manager input could contradict a typed predicate or fail condition aggregation. Successful ordinary discovery supplies a named manager. Explicitly missing or blank input must be unknown.",
+      "addressedBy": [
+        "1d66485c5e986335a7630584805fe0b2cd741b11"
+      ]
+    }
+  ],
+  "commits": [
+    {
+      "pr": 87,
+      "sha": "c760cf8f7b3d4c12f48d612b553dde4090315f5e",
+      "runs": [
+        {
+          "id": 48504063073,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504063066,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 48504063109,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504063157,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504063102,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "pr": 87,
+      "sha": "e2303bb412aa232fb07c3a0176c7d8d9f2f865c9",
+      "runs": [
+        {
+          "id": 48504696088,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48504695934,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504695816,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504695772,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48504695788,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "pr": 87,
+      "sha": "5471f61657aad4823a3b9b939f26becec4ac3896",
+      "runs": [
+        {
+          "id": 48504830210,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504830216,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 48504830241,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504830299,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48504830204,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 87,
+      "sha": "9c596412fe35712f3bab2f358396cb53b854da66",
+      "runs": []
+    },
+    {
+      "pr": 87,
+      "sha": "43bfcae322098044607b460acf573c904c0f40e0",
+      "runs": [
+        {
+          "id": 48506546098,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48506545947,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48506545889,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48506545920,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48506545916,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48506546164,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "pr": 87,
+      "sha": "7ef4cc17b97a3822ca888c645cd7521950f0b5c9",
+      "runs": [
+        {
+          "id": 48507498742,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 48507498776,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48507498545,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48507498517,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48507498521,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48507498541,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 89,
+      "sha": "d95e8447b98f28708b32aaa785cea19308ac15ae",
+      "runs": []
+    },
+    {
+      "pr": 89,
+      "sha": "efdb837d8e9a8f8489ce3775558b42ed3cb035d5",
+      "runs": [
+        {
+          "id": 48508200470,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 48508200482,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48508200536,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48508200478,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48508200457,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "pr": 89,
+      "sha": "7fa5711679245c6f18d8763577e54caf5018e540",
+      "runs": [
+        {
+          "id": 48508901625,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48508901433,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 48508901380,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48508901334,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 48508901409,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "pr": 89,
+      "sha": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+      "runs": [
+        {
+          "id": 48509001656,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48509001667,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48509001705,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48509001787,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 48509001686,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 90,
+      "sha": "1d66485c5e986335a7630584805fe0b2cd741b11",
+      "tree": "e6ae5b0e163d92d0da98d453d7a6d493d3dc7bb6",
+      "summary": "fix: preserve unknown manager context in typed predicates and recommendation aggregation",
+      "scope": "Intermediate commit; parent chain checked. CI for draft PR head."
+    },
+    {
+      "pr": 90,
+      "sha": "92b657befbbf091b88a6cfb557c2ea730be29cf2",
+      "tree": "55fea0b3e7c0be43ac82c612e049f2033733d337",
+      "summary": "fix: cap each public cache open at 45 seconds despite clock rounding",
+      "scope": "Intermediate commit; parent chain checked. CI for draft PR head."
+    },
+    {
+      "pr": 90,
+      "sha": "fbbff530f5c3a49a02b8a5864366613cb827e1c0",
+      "tree": "6345936ab0a6697b344531fbbbc096be24e3a2f9",
+      "summary": "build: prepare MCP 0.2.36 with the verified Core transport revision and Skill 2.0.34",
+      "scope": "Intermediate commit; parent chain checked. CI for draft PR head."
+    },
+    {
+      "pr": 90,
+      "sha": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+      "tree": "6df2154c4f2f6bf32679687529a289b3cb3ea91f",
+      "summary": "docs: retain wave two readback, failure traces and reproducible test locks",
+      "runs": [
+        {
+          "id": 48513484994,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484739,
+          "name": "Native manager workspace profiles",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484991,
+          "name": "Transitive workspace verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484712,
+          "name": "Bounded native Windows React observation series",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484740,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484666,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48513484842,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "jobs": {
+    "48504063066": [
+      {
+        "id": 149005320616,
+        "name": "Recipient msw2-http-response",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005320959,
+        "name": "Recipient prettier3-await-format",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005320993,
+        "name": "Recipient jest-dom6-entrypoint",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005320997,
+        "name": "Recipient date-fns3-named-imports",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005321010,
+        "name": "Recipient chalk5-commonjs-loader",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005321025,
+        "name": "Recipient vue-router4-ssr-ready",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005321055,
+        "name": "Recipient vite8-vue-peer",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005321080,
+        "name": "Recipient typescript6-baseurl-alias",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 13,
+        "failedStep": "Run immutable baseline, held and repaired profiles",
+        "failedCases": [],
+        "summary": [
+          "ValueError: wrong applicability: UNKNOWN for typescript6-baseurl-alias"
+        ]
+      },
+      {
+        "id": 149005321106,
+        "name": "Recipient apollo4-react-entrypoints",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005321155,
+        "name": "Recipient jest28-explicit-jsdom",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      }
+    ],
+    "48504063102": [
+      {
+        "id": 149005320463,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005320784,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149005320818,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1431 tests in 222.608s",
+          "FAILED (failures=4, skipped=108)"
+        ]
+      },
+      {
+        "id": 149005320827,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149005320880,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149005320891,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1431 tests in 375.966s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149005320914,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149005320929,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149005320947,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1431 tests in 434.011s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149005320996,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 21,
+        "failedStep": "Replay all 32 original transitions against the signed historical corpus",
+        "failedCases": [
+          "ERROR __main__.RecordedBatchTests.test_revision_67_answers_every_query_with_pinned_detail"
+        ],
+        "summary": [
+          "Ran 1 test in 1.008s",
+          "FAILED (errors=1)"
+        ]
+      },
+      {
+        "id": 149005321011,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1431 tests in 227.323s",
+          "FAILED (failures=4, skipped=108)"
+        ]
+      },
+      {
+        "id": 149005321058,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1431 tests in 376.123s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149005321159,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      }
+    ],
+    "48504696088": [
+      {
+        "id": 149007485083,
+        "name": "real MCP → Core → OSV via HTTP CONNECT proxy",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 0
+      }
+    ],
+    "48504695772": [
+      {
+        "id": 149007482746,
+        "name": "select",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 5
+      },
+      {
+        "id": 149007542005,
+        "name": "native-audit (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 0
+      },
+      {
+        "id": 149007542132,
+        "name": "native-audit (windows-latest)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 11
+      },
+      {
+        "id": 149007996827,
+        "name": "Native audit gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 3,
+        "failedStep": "Run [[ \"$SELECTION\" == success ]]"
+      }
+    ],
+    "48504695788": [
+      {
+        "id": 149007482490,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149007482886,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 227.243s",
+          "FAILED (failures=10, skipped=108)"
+        ]
+      },
+      {
+        "id": 149007482892,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149007482938,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149007482947,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149007482953,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 335.337s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007482967,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149007483014,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 364.911s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007483015,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 21,
+        "failedStep": "Replay all 32 original transitions against the signed historical corpus",
+        "failedCases": [
+          "ERROR __main__.RecordedBatchTests.test_revision_67_answers_every_query_with_pinned_detail"
+        ],
+        "summary": [
+          "Ran 1 test in 1.197s",
+          "FAILED (errors=1)"
+        ]
+      },
+      {
+        "id": 149007483025,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 393.268s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007483042,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149007483274,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 204.530s",
+          "FAILED (failures=10, skipped=108)"
+        ]
+      },
+      {
+        "id": 149007483275,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      }
+    ],
+    "48504830216": [
+      {
+        "id": 149007946648,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149007946997,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 196.767s",
+          "FAILED (failures=10, skipped=108)"
+        ]
+      },
+      {
+        "id": 149007947040,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149007947085,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149007947146,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 385.878s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007947184,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 21,
+        "failedStep": "Replay all 32 original transitions against the signed historical corpus",
+        "failedCases": [
+          "ERROR __main__.RecordedBatchTests.test_revision_67_answers_every_query_with_pinned_detail"
+        ],
+        "summary": [
+          "Ran 1 test in 0.723s",
+          "FAILED (errors=1)"
+        ]
+      },
+      {
+        "id": 149007947287,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149007947300,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149007947312,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149007947314,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 438.764s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007947371,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149007947376,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 299.306s",
+          "FAILED (failures=12, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149007947469,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+          "FAIL test_workspace_impact.WorkspaceImpactTests.test_parser_matches_only_the_selected_owner_and_exact_transition",
+          "FAIL test_workspace_recipes.TypedWorkspaceRecipeTests.test_exact_recipe_catalog_localizes_all_predicate_types"
+        ],
+        "summary": [
+          "Ran 1436 tests in 215.910s",
+          "FAILED (failures=10, skipped=108)"
+        ]
+      }
+    ],
+    "48506546098": [
+      {
+        "id": 149013785301,
+        "name": "frozen-candidate-2",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 18
+      }
+    ],
+    "48506545916": [
+      {
+        "id": 149013785220,
+        "name": "select",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 5
+      },
+      {
+        "id": 149015332212,
+        "name": "native-audit (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149015332430,
+        "name": "native-audit (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149016930421,
+        "name": "Native audit gate",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 3
+      }
+    ],
+    "48506546164": [
+      {
+        "id": 149013785951,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149013786412,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_expired_typed_window_cannot_fall_back_to_timeless_legacy_or_old_pin",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_verified_object_cache.VerifiedObjectMemoTests.test_project_input_changes_are_reobserved_after_warm_validation"
+        ],
+        "summary": [
+          "Ran 1443 tests in 290.796s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149013786429,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149013786437,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149013786506,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149013786553,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149013786559,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149013786566,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_expired_typed_window_cannot_fall_back_to_timeless_legacy_or_old_pin",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_verified_object_cache.VerifiedObjectMemoTests.test_project_input_changes_are_reobserved_after_warm_validation"
+        ],
+        "summary": [
+          "Ran 1443 tests in 334.768s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149013786609,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149013786627,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "ERROR test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_expired_typed_window_cannot_fall_back_to_timeless_legacy_or_old_pin",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+          "FAIL test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_positive_negative_and_explicit_unknown",
+          "FAIL test_verified_object_cache.VerifiedObjectMemoTests.test_project_input_changes_are_reobserved_after_warm_validation"
+        ],
+        "summary": [
+          "Ran 1443 tests in 358.535s",
+          "FAILED (failures=6, errors=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149013786650,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 21
+      },
+      {
+        "id": 149013786672,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149013786712,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      }
+    ],
+    "48507498541": [
+      {
+        "id": 149017001759,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149017002104,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149017002124,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1444 tests in 374.534s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149017002208,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149017002240,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1444 tests in 222.879s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149017002244,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149017002280,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149017002324,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1444 tests in 449.370s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149017002342,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149017002356,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 21,
+        "failedCases": [],
+        "summary": [
+          "Ran 1 test in 1.165s",
+          "Ran 1444 tests in 226.205s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149017002362,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1444 tests in 358.683s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149017002366,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149017002390,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1444 tests in 222.848s",
+          "OK (skipped=108)"
+        ]
+      }
+    ],
+    "48508200482": [
+      {
+        "id": 149019394327,
+        "name": "select",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 5
+      },
+      {
+        "id": 149020486840,
+        "name": "native-audit (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149020486864,
+        "name": "native-audit (windows-latest)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149021852110,
+        "name": "Native audit gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 3,
+        "failedStep": "Run [[ \"$SELECTION\" == success ]]"
+      }
+    ],
+    "48508200478": [
+      {
+        "id": 149019393954,
+        "name": "real MCP → Core → OSV via HTTP CONNECT proxy",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 0
+      }
+    ],
+    "48508200457": [
+      {
+        "id": 149019393456,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149019394004,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149019394015,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149019394027,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149019394107,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1464 tests in 170.107s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149019394134,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149019394160,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149019394292,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149019394320,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1464 tests in 215.092s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149019394329,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149019394380,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149019394457,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149019394528,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 21,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1 test in 0.968s",
+          "Ran 1464 tests in 202.763s",
+          "OK (skipped=108)"
+        ]
+      }
+    ],
+    "48508901380": [
+      {
+        "id": 149021780732,
+        "name": "real MCP → Core → OSV via HTTP CONNECT proxy",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 0
+      }
+    ],
+    "48508901334": [],
+    "48508901409": [
+      {
+        "id": 149021774318,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149021774877,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149021774897,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149021774921,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149021774950,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "assignedSteps": 0
+      },
+      {
+        "id": 149021774969,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1466 tests in 217.576s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149021775049,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1466 tests in 204.517s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149021775061,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149021775070,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149021775091,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149021775104,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 20,
+        "failedStep": "Full test suite",
+        "failedCases": [
+          "FAIL test_public_cache.PublicCacheTransportTests.test_expired_release_redirect_retries_original_resource_once"
+        ],
+        "summary": [
+          "Ran 1466 tests in 346.774s",
+          "FAILED (failures=1, skipped=23)"
+        ]
+      },
+      {
+        "id": 149021775117,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "assignedSteps": 21,
+        "failedStep": "Versioned Skill and release resources",
+        "failedCases": [],
+        "summary": [
+          "Ran 1 test in 0.811s",
+          "Ran 1466 tests in 176.671s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149021775389,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      }
+    ],
+    "48509001686": [
+      {
+        "id": 149040113872,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149040115718,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149040116279,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149040116486,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149040116676,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149040117110,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149040117183,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149040117342,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149040178722,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 21
+      },
+      {
+        "id": 149040188748,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149040189466,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149040196299,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20
+      },
+      {
+        "id": 149040206440,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      }
+    ],
+    "48513484994": [
+      {
+        "id": 149037430511,
+        "name": "real MCP → Core → OSV via HTTP CONNECT proxy",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 8
+      }
+    ],
+    "48513484739": [
+      {
+        "id": 149037428668,
+        "name": "P04 pnpm on ubuntu-22.04",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149037428820,
+        "name": "P04 yarn on ubuntu-22.04",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149037428911,
+        "name": "P04 yarn on windows-latest",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149037429212,
+        "name": "P04 pnpm on windows-latest",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      }
+    ],
+    "48513484991": [
+      {
+        "id": 149037429859,
+        "name": "P03 installed wheel (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149037430387,
+        "name": "P03 installed wheel (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      }
+    ],
+    "48513484712": [
+      {
+        "id": 149037428433,
+        "name": "observations",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      }
+    ],
+    "48513484740": [
+      {
+        "id": 149037429453,
+        "name": "select",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 5
+      },
+      {
+        "id": 149037496185,
+        "name": "native-audit (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149037496327,
+        "name": "native-audit (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149039467463,
+        "name": "Native audit gate",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 3
+      }
+    ],
+    "48513484666": [
+      {
+        "id": 149037428503,
+        "name": "no-paid-models",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 19
+      },
+      {
+        "id": 149037429140,
+        "name": "Full Yellow/P2/installed-wheel stdio/real runtime (Windows PS 5.1)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 11
+      }
+    ],
+    "48513484842": [
+      {
+        "id": 149048613536,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149048614210,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1468 tests in 378.978s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149048616227,
+        "name": "test (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1468 tests in 190.573s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149048617502,
+        "name": "macOS arm64 MCP ownership (py3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149048617797,
+        "name": "test (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1468 tests in 362.929s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149048667884,
+        "name": "test (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1468 tests in 199.025s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149048677064,
+        "name": "test (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 20,
+        "failedCases": [],
+        "summary": [
+          "Ran 1468 tests in 297.863s",
+          "OK (skipped=23)"
+        ]
+      },
+      {
+        "id": 149048687658,
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 12
+      },
+      {
+        "id": 149048689412,
+        "name": "Pinned public migration evidence and offline replay",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149048701537,
+        "name": "Linux amd64 container smoke",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 7
+      },
+      {
+        "id": 149048701977,
+        "name": "test (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 21,
+        "failedCases": [],
+        "summary": [
+          "Ran 1 test in 1.240s",
+          "Ran 1468 tests in 209.516s",
+          "OK (skipped=108)"
+        ]
+      },
+      {
+        "id": 149048703458,
+        "name": "React workspace wheel smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      },
+      {
+        "id": 149048717063,
+        "name": "React workspace wheel smoke (ubuntu-22.04)",
+        "status": "completed",
+        "conclusion": "success",
+        "assignedSteps": 13
+      }
+    ]
+  },
+  "performanceArtifact": {
+    "run": 48506546098,
+    "id": 16385475859,
+    "name": "frozen-verified-knowledge-candidate-2",
+    "bytes": 276089,
+    "sha256": "b2d1d5442b6d1f83e778ab940bb8fab765e50ec0d35a5388d3a394aa4f24d214",
+    "expiresAt": "2027-03-10T08:38:39Z",
+    "verifiedDownloadedArchive": true
+  },
+  "localTestSummaries": [
+    {
+      "run": "initial",
+      "originalSha256": "5f0a3e298e3c7cbf98be86367ec7465b49fe319e4f1b4d13d35d411a1eae9c82",
+      "originalBytes": 26197,
+      "summaries": [
+        "Ran 53 tests in 4.814s",
+        "FAILED (failures=23, errors=9)"
+      ],
+      "errors": [
+        "test_knowledge_quality.KnowledgeQualityTests.test_mixed_public_v3_private_v2_plan_preserves_each_snapshot_schema",
+        "test_knowledge_quality.KnowledgeQualityTests.test_private_evidence_uses_private_digest_and_no_public_fallback",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_bundled_parser_is_used_without_host_settings",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_does_not_attribute_mutated_bindings_or_write_targets",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_export_write_invalidates_repeated_requires_of_the_same_specifier",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_commonjs_members_follow_lexical_bindings",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_denied_directory_keeps_coverage_unknown",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_dynamic_import_and_require_are_unknown",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_file_count_limit_keeps_denominator",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_incremental_cache_reparses_changed_bindings_configs_and_paths",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_incremental_cache_revalidates_live_bytes_before_using_hit",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_incremental_fallback_preserves_full_failure_and_absolute_deadline",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_incremental_partial_output_cap_falls_back_to_full_order",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_literal_import_require_and_config_observations",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_nested_spread_config_is_unknown",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_no_match_is_only_scoped_absence",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_oversized_source_keeps_coverage_incomplete",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_pinned_helper_cannot_promote_changed_source",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_project_source_is_parsed_not_executed",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_require_alias_not_invented_unused",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_reuses_one_bound_directory_per_pass",
+        "test_migration_usage.ActualTypeScriptBoundaryTests.test_unsupported_file_and_parse_errors_remain_unknown",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_scopes_and_disabled_evidence_do_not_look_up",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_batch_uses_existing_matcher_and_keeps_sources_separate",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_failures_preserve_public_knowledge",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_plan_preserves_provenance_and_disables_official_lookup",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_private_snapshot_requires_operator_opt_in_and_respects_disabled_mode",
+        "test_shared_knowledge_batch.SignedBatchKnowledgeTests.test_stdio_startup_keeps_verified_local_knowledge_and_explicit_denial"
+      ]
+    },
+    {
+      "run": "v4",
+      "originalSha256": "66a5b6bc83919d1b60731e9d1300288a4b9116961184e383380be68b53027b60",
+      "originalBytes": 3461,
+      "summaries": [
+        "Ran 75 tests in 3.518s",
+        "FAILED (errors=2)"
+      ],
+      "errors": [
+        "test_knowledge_predicates.SignedTypedKnowledgeTests.test_new_reader_prefers_typed_and_legacy_reader_keeps_original_bytes",
+        "test_knowledge_predicates.SignedTypedKnowledgeTests.test_real_plan_preserves_predicate_result_and_explicit_missing_browser"
+      ]
+    },
+    {
+      "run": "v4-final",
+      "originalSha256": "7c9bb8638691a1970a3fd48a1e7e55715e23360fe8f3f777e6d5f2191bad0334",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 63 tests in 2.820s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "v4-final2",
+      "originalSha256": "76faed64f7db900175c3e9153ab7ec0a41c40eb44fd1ba78fbb3dcc647e33c99",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 63 tests in 2.756s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "v4-review",
+      "originalSha256": "b4d844d52002ee58589029a8b5c1960c84a7eaee324be41c388d7a8cf67fb7e0",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 67 tests in 3.620s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "v4-final3",
+      "originalSha256": "a162af9bfb2063108b7423b2128f6f9e061a22e51079f660c21a7c1555145fa1",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 68 tests in 3.139s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "cache-candidate",
+      "originalSha256": "25320c1ce7bee6d1adad8cf3edfbae01d1d8376a6c341a6d7286a9a1c003014b",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 73 tests in 2.694s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "cache-candidate2",
+      "originalSha256": "e5e331c3923597df072185f7014c671176bde95c90586fefaef02ccfcbb6202a",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 73 tests in 3.300s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "functional-baseline",
+      "originalSha256": "af359aa037ed5eabe22890b017a90f2b2e1c602bf53e330f374ed6c6037830aa",
+      "originalBytes": 855,
+      "summaries": [
+        "Ran 74 tests in 4.082s",
+        "FAILED (errors=1)"
+      ],
+      "errors": [
+        "test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary"
+      ]
+    },
+    {
+      "run": "functional-baseline-final",
+      "originalSha256": "47e223334fc41bbf07ebb42acd81eccabc4a1b8f231efdee822979895a677511",
+      "originalBytes": 854,
+      "summaries": [
+        "Ran 74 tests in 4.341s",
+        "FAILED (errors=1)"
+      ],
+      "errors": [
+        "test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary"
+      ]
+    },
+    {
+      "run": "functional-baseline-final2",
+      "originalSha256": "07e23a6f202afa88f96a90d9b3a88c80c05dd68f2f83e502d146c4b55cfb5204",
+      "originalBytes": 854,
+      "summaries": [
+        "Ran 75 tests in 3.433s",
+        "FAILED (errors=1)"
+      ],
+      "errors": [
+        "test_knowledge_predicates.SignedTypedKnowledgeTests.test_different_predicates_do_not_group_and_unknown_survives_summary"
+      ]
+    },
+    {
+      "run": "functional-baseline-final3",
+      "originalSha256": "ce911b4c4b6ae827fc670fd3ae2f267105ed008ff77f618c6b2781ab911b0c6d",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 75 tests in 3.301s",
+        "OK"
+      ],
+      "errors": []
+    },
+    {
+      "run": "uncertainty",
+      "originalSha256": "c966693d014079091d29dac1f233f546b6889bbb3d659884efdfb7daee8107d3",
+      "originalBytes": 98,
+      "summaries": [
+        "Ran 76 tests in 3.733s",
+        "OK"
+      ],
+      "errors": []
+    }
+  ],
+  "gitEvidence": {
+    "commit": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+    "directory": "docs/evidence/2026-12-10",
+    "format": "path: [bytes,sha256]",
+    "files": {
+      "candidate-1-decision.json": [
+        2442,
+        "cc4d60802225304b12396061cb741d67a0ee3b1166faab2c5763ffd6f89518f6"
+      ],
+      "candidate-1-rejected-memo.py.txt": [
+        1515,
+        "9cfa2d46580b8a26fd390b9f14aff0416df2a4a03ff8111bddc372a7bba341b1"
+      ],
+      "candidate-1-rejected.patch": [
+        3014,
+        "fa895a4b170ab599fbfc4a078dbf8f8fce193aaa1cb8d70e0ad97f563d4f8684"
+      ],
+      "candidate-2-local-decision.json": [
+        5350,
+        "a9948c04ecab789505aef2a329fd9862f7f60c06d42885a448a5a55bad547b54"
+      ],
+      "integration/coverage-164.log": [
+        99,
+        "3dec5d145c44c6f8dc48103b03a376c121182dfde28af3aebb8f9241bd573952"
+      ],
+      "integration/initial-162.log": [
+        99,
+        "3df500296b6a713bd590a9c285e1260b373f67fd329b75b2e8e256bdefc392f8"
+      ],
+      "integration/receipt.json": [
+        3027,
+        "b22e3c329204ae9173f2fa5897508e11b578927c7febf128270bc126de6de2ed"
+      ],
+      "native/README.md": [
+        2848,
+        "53acc0cfc024455a1c4765a70137f39f86cc2848bf474552c9c88f2b2c412488"
+      ],
+      "native/baseline-identity.txt": [
+        82,
+        "1857bfa180b332b717b1e419cf9b82ed9bc77ee2ddb1b586ab194ac2ba761de1"
+      ],
+      "native/candidate-identity.txt": [
+        82,
+        "6be08da189fd4d2eb15b3307ece06a2abae509b1ed4f615bf2766de0f380b4e9"
+      ],
+      "native/dependencies.txt": [
+        704,
+        "6b5204d6d84f8f25de72d82c59b9f781739b792ee79cefbacfd31f5a332743dc"
+      ],
+      "native/fixture-plan.json": [
+        4974,
+        "f6172619a6df63dbf0ea2a29f902f599c8e2523099669b2352e0348607bc0bdb"
+      ],
+      "native/input-sha256.txt": [
+        215,
+        "9670057747103ae220dcfb1ac4703a754db3be64f2320e3fa2c583bd6c292816"
+      ],
+      "native/node.txt": [
+        9,
+        "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+      ],
+      "native/performance-after-native.json": [
+        31657,
+        "7c7fbff503aa948637c94f1ab56d7638872eab31134a8461ac095267218ed235"
+      ],
+      "native/performance-before-native.json": [
+        32828,
+        "d0c7cc344256cfee5c0b16995fe076aba518e1ed4a68d6a70cf714d0b4dfc14f"
+      ],
+      "native/performance-decision-native.json": [
+        5284,
+        "dd06dd50272982eaeff9cdd6b376b69285973397ac867aacc23e1aec0ad61b8a"
+      ],
+      "native/projects/small/package-lock.json": [
+        157,
+        "ef34563d2156af83134c8ad7ffbcd7ed739ee14d992ea0b21d95b166dad0d260"
+      ],
+      "native/projects/small/package.json": [
+        76,
+        "97f0d57e93de2afd77fa0f743d68c8b9b03a6b4d11be67f13302500a22286143"
+      ],
+      "native/projects/workspace/package-lock.json": [
+        447,
+        "4296699b5c8e301844411e18e9b78d51972443cef3e23d66a08084e14d416ede"
+      ],
+      "native/projects/workspace/package.json": [
+        108,
+        "32fa342a1ced2c0eff13965a986c755007c4cbcd6b0488efda261c70e73489d4"
+      ],
+      "native/projects/workspace/packages/app/package.json": [
+        40,
+        "823f58c897d6af042c9555273f91d54b97923dcee820d91029110582b9d95881"
+      ],
+      "native/projects/workspace/packages/shared/package.json": [
+        43,
+        "cd125be1125d677cac76865410a3b0cd03b278fa14c2d83c7c0a0bfc955077f3"
+      ],
+      "native/python.txt": [
+        58,
+        "b8b390f9ea42a77bda334b8a4bf29b404f0928f6d2457bf6a6c3cf70bed72f02"
+      ],
+      "performance-before.json": [
+        33155,
+        "63a2c2a273fdd5677928969f3297d74b8eb7cb5e0c63e2bb5937b200c7fdfa38"
+      ],
+      "performance-candidate-1.json": [
+        31455,
+        "741676f1b8cf8592094fd852a9c7914b728e332952ff9d075d3bedf5db5e610d"
+      ],
+      "performance-candidate-2.json": [
+        31658,
+        "69c58de55370cbc15cc6a1f98f8288cd06c65c74acfa439913b344aaf292f07a"
+      ],
+      "performance-native-trial.md": [
+        2725,
+        "1fec56ab1eb55d329f1005cc246219e7c55f91d77c52adfcd1c813aacb8f62f9"
+      ],
+      "performance-plan.md": [
+        3251,
+        "3b93f1c3cbac55572d33900269c10a3192d1680da3ea578764b2d5df46f63bfe"
+      ]
+    }
+  },
+  "retainedQueueEvents": [
+    {
+      "id": 149021774950,
+      "run_id": 48508901409,
+      "run_attempt": 1,
+      "head_sha": "7fa5711679245c6f18d8763577e54caf5018e540",
+      "name": "macOS arm64 MCP ownership (py3.13)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "labels": [
+        "macos-15"
+      ],
+      "created_at": "2026-12-10T08:53:09Z",
+      "started_at": "2026-12-10T08:53:09Z",
+      "completed_at": "2026-12-10T09:23:45Z",
+      "runner_id": 0,
+      "steps": 0
+    },
+    {
+      "id": 149022113933,
+      "run_id": 48509001686,
+      "run_attempt": 1,
+      "head_sha": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+      "name": "macOS arm64 MCP ownership (py3.14)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "labels": [
+        "macos-15"
+      ],
+      "created_at": "2026-12-10T08:53:45Z",
+      "started_at": "2026-12-10T08:53:45Z",
+      "completed_at": "2026-12-10T09:24:13Z",
+      "runner_id": 0,
+      "steps": 0
+    },
+    {
+      "id": 149037430282,
+      "run_id": 48513484842,
+      "run_attempt": 1,
+      "head_sha": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+      "name": "macOS arm64 MCP ownership (py3.13)",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "labels": [
+        "macos-15"
+      ],
+      "created_at": "2026-12-10T09:20:17Z",
+      "started_at": "2026-12-10T09:20:17Z",
+      "completed_at": "2026-12-10T09:37:57Z",
+      "runner_id": 0,
+      "steps": 0
+    }
+  ],
+  "retries": [
+    {
+      "initialJob": 149022113933,
+      "replacementJob": 149040113872,
+      "operation": "Single-job retry of cancelled macOS 3.14, same PR89 source; other twelve tests preserved.",
+      "replacement": {
+        "id": 149040113872,
+        "run_id": 48509001686,
+        "run_attempt": 2,
+        "head_sha": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+        "name": "macOS arm64 MCP ownership (py3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "macos-15"
+        ],
+        "created_at": "2026-12-10T09:24:49Z",
+        "started_at": "2026-12-10T09:25:09Z",
+        "completed_at": "2026-12-10T09:25:52Z",
+        "runner_id": 1000014458,
+        "steps": 12
+      }
+    },
+    {
+      "initialJob": 149037430360,
+      "original": {
+        "id": 149037430360,
+        "run_id": 48513484842,
+        "run_attempt": 1,
+        "head_sha": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "windows-latest"
+        ],
+        "created_at": "2026-12-10T09:20:17Z",
+        "started_at": "2026-12-10T09:20:19Z",
+        "completed_at": "2026-12-10T09:27:34Z",
+        "runner_id": 1000014440,
+        "steps": 20
+      },
+      "phase": "FIXTURE_SETUP",
+      "trace": [
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484842/job/149037430360",
+        "Source 4369b4b09c4bf62b356168846695654cfa73d0a5, attempt 1",
+        "Log excerpt; CRLF and trailing spaces normalized, checkout, interpreter and temporary path prefixes removed.",
+        "2026-12-10T09:27:29.9311419Z ERROR: test_real_parent_junction_escape_is_rejected (test_goal_core_integrity.CoreIntegrityTests.test_real_parent_junction_escape_is_rejected)",
+        "2026-12-10T09:27:29.9311997Z ----------------------------------------------------------------------",
+        "2026-12-10T09:27:29.9312307Z Traceback (most recent call last):",
+        "2026-12-10T09:27:29.9312818Z   File \"tests\\test_goal_core_integrity.py\", line 107, in test_real_parent_junction_escape_is_rejected",
+        "2026-12-10T09:27:29.9314379Z     result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', cmd], capture_output=True, timeout=10)",
+        "2026-12-10T09:27:29.9314860Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "2026-12-10T09:27:29.9315297Z   File \"<python>/Lib/subprocess.py\", line 550, in run",
+        "2026-12-10T09:27:29.9315719Z     stdout, stderr = process.communicate(input, timeout=timeout)",
+        "2026-12-10T09:27:29.9316027Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "2026-12-10T09:27:29.9316425Z   File \"<python>/Lib/subprocess.py\", line 1209, in communicate",
+        "2026-12-10T09:27:29.9316845Z     stdout, stderr = self._communicate(input, endtime, timeout)",
+        "2026-12-10T09:27:29.9317137Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "2026-12-10T09:27:29.9317533Z   File \"<python>/Lib/subprocess.py\", line 1630, in _communicate",
+        "2026-12-10T09:27:29.9317930Z     raise TimeoutExpired(self.args, orig_timeout)",
+        "2026-12-10T09:27:29.9319118Z subprocess.TimeoutExpired: Command '['powershell.exe', '-NoProfile', '-Command', \"New-Item -ItemType Junction -Path '<temp>\\\\core\\\\redirect' -Target '<temp>\\\\outside' | Out-Null\"]' timed out after 10 seconds",
+        "2026-12-10T09:27:29.9319978Z",
+        "2026-12-10T09:27:29.9320154Z ----------------------------------------------------------------------",
+        "2026-12-10T09:27:29.9320428Z Ran 1468 tests in 366.593s",
+        "2026-12-10T09:27:29.9320556Z",
+        "2026-12-10T09:27:29.9320655Z FAILED (errors=1, skipped=23)"
+      ],
+      "reason": "PowerShell timeout creating the native junction at tests/test_goal_core_integrity.py:107, before verify_core_files was called. Both test and runtime module unchanged relative to 3cca15d. The 10-second limit was retained.",
+      "replacementJob": 149048614210,
+      "replacement": {
+        "id": 149048614210,
+        "name": "test (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-10T09:39:05Z",
+        "started_at": "2026-12-10T09:39:07Z",
+        "completed_at": "2026-12-10T09:47:08Z",
+        "runner_id": 1000014515,
+        "steps": 20
+      },
+      "operation": "GitHub rerun failed jobs, same SHA and unchanged fixture timeout."
+    },
+    {
+      "initialJob": 149037430282,
+      "replacementJob": 149048613536,
+      "operation": "Same rerun failed jobs invocation; no runner had executed the original macOS job.",
+      "replacement": {
+        "id": 149048613536,
+        "name": "macOS arm64 MCP ownership (py3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-10T09:39:05Z",
+        "started_at": "2026-12-10T09:39:08Z",
+        "completed_at": "2026-12-10T09:39:56Z",
+        "runner_id": 1000014514,
+        "steps": 12
+      }
+    }
+  ],
+  "waveTwoReview": {
+    "sourceHead": "fbbff530f5c3a49a02b8a5864366613cb827e1c0",
+    "prHead": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+    "scope": "Nonpublishing local candidate; independent static and controlled checks, not a client reload or release.",
+    "checks": [
+      "All 325 wheel RECORD entries including RECORD self-reference",
+      "164 Core blobs against direct Git tree at d9f6e149994c9587fe4c375d9e801008bf93e69d, staged gitlink, sdist and wheel",
+      "13 Skill files plus contract, full source to sdist to wheel",
+      "131 tracked src/deploom_mcp inputs compared with sdist and wheel",
+      "8 independent manager contexts: ambiguous mode, missing or malformed manager/version, explicit PnP match and explicit mismatches",
+      "Two different rounding plateaus; decreasing deadline and no retry upon expiry. CI clock value unavailable; 467.007 is a separate deterministic reproduction."
+    ],
+    "localCandidateWheelSha256": "28f1459869a32c5d44c9683fda61db8bc66d9112b2f0bd75340f7f522a69be47",
+    "localCandidateSdistSha256": "9f231f45b120b9fa19fcaab1f508c5c721e8526228dd82fd596660c35a09b2ed",
+    "gitEvidence": {
+      "commit": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+      "directory": "docs/audits/2026-12-10/wave2",
+      "format": "path: [bytes,sha256]",
+      "files": {
+        "release-readback.json": [
+          1378,
+          "deb63ffce340005d8d7e1952a001258434bd4b8684d731a186254eb48f935890"
+        ],
+        "user-path.json": [
+          43490,
+          "4807448b5bfad71692cf1743173208ca224f195f1d985f829aad533de4e41d53"
+        ],
+        "focused-tests.txt": [
+          52057,
+          "a9132fecc698ad4384c6b100b3f97f6ab7bba156969be71f5043924b3941d3e1"
+        ],
+        "manager-regression.txt": [
+          4911,
+          "d9d621dca30d0850a022e87fea2781bab7a340cba14e392318614254488bdfab"
+        ],
+        "wheel-smoke-failures.txt": [
+          7129,
+          "ea06fa3e7d8c0fba0232eeb08598eececaa156b97a6b6de6cdfa904f991b73ad"
+        ],
+        "build.lock": [
+          480,
+          "7cf8b5b394d49276c0874ed593cd37204065fdab9aab0142b1b23a9188cc759f"
+        ],
+        "requirements.posix.lock": [
+          6167,
+          "a3328b46b8d7549479ee1f02f4e3761cb0d23309d09b8fb5f7331a1efa88c75e"
+        ],
+        "README.md": [
+          5434,
+          "a963defda946cd77f73ef4d8eff9c152ba0996a3fac17a04615b0a992ec3e9f2"
+        ],
+        "evidence-manifest.json": [
+          1982,
+          "8a2e718a0a7da197be89b9f35766e2d0991d5fff0ae9db0f9b2736011545d454"
+        ],
+        "build.txt": [
+          107159,
+          "600084b5673e60ad8c1e7339d167baf320b7058788173e1af99e90fe560a8eb2"
+        ],
+        "publisher-review.txt": [
+          9340,
+          "efe2369d70848d5245113e9abc607d097b0e91ff8adf1de5e7683d23d788eb0c"
+        ],
+        "modules": [
+          728,
+          "aca973e77daa380bc7a74e27189c9f5313e872b96c8a2ba0c03028013678e348"
+        ],
+        "readback.py": [
+          5377,
+          "f24fc7c945209eec81c19c757d4c822072d56b51fb82740397a608f63bc5046e"
+        ],
+        "timeout-regression.txt": [
+          3865,
+          "7e03913ac32de940d9e4728d36998e2febc5f0c6364535ed7ff886dce3e806a0"
+        ],
+        "local-verification.txt": [
+          9184,
+          "86d9610c1be996f62ec2f53a090270adff21784e3bc7a53f9b26f400101553cb"
+        ]
+      }
+    }
+  },
+  "attempts": {
+    "48509001686": {
+      "first": {
+        "id": 48509001686,
+        "run_attempt": 1,
+        "name": "ci",
+        "head_sha": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-10T08:53:44Z",
+        "updated_at": "2026-12-10T09:24:14Z",
+        "jobs": [
+          {
+            "id": 149022113405,
+            "name": "Linux amd64 container smoke",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:07:13Z",
+            "completed_at": "2026-12-10T09:08:04Z",
+            "runner_id": 1000014286,
+            "steps": 7
+          },
+          {
+            "id": 149022113848,
+            "name": "macOS arm64 MCP ownership (py3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:13:34Z",
+            "completed_at": "2026-12-10T09:14:15Z",
+            "runner_id": 1000014357,
+            "steps": 12
+          },
+          {
+            "id": 149022113878,
+            "name": "Pinned public migration evidence and offline replay",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:07:32Z",
+            "completed_at": "2026-12-10T09:07:44Z",
+            "runner_id": 1000014291,
+            "steps": 7
+          },
+          {
+            "id": 149022113915,
+            "name": "macOS arm64 MCP ownership (py3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:06:43Z",
+            "completed_at": "2026-12-10T09:07:26Z",
+            "runner_id": 1000014281,
+            "steps": 12
+          },
+          {
+            "id": 149022113933,
+            "name": "macOS arm64 MCP ownership (py3.14)",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T08:53:45Z",
+            "completed_at": "2026-12-10T09:24:13Z",
+            "runner_id": 0,
+            "steps": 0
+          },
+          {
+            "id": 149022113938,
+            "name": "test (windows-latest, 3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:09:40Z",
+            "completed_at": "2026-12-10T09:17:38Z",
+            "runner_id": 1000014321,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1466 tests in 376.993s",
+              "OK (skipped=23)"
+            ]
+          },
+          {
+            "id": 149022113939,
+            "name": "test (windows-latest, 3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:08:23Z",
+            "completed_at": "2026-12-10T09:15:21Z",
+            "runner_id": 1000014303,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1466 tests in 320.750s",
+              "OK (skipped=23)"
+            ]
+          },
+          {
+            "id": 149022113944,
+            "name": "React workspace wheel smoke (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:10:49Z",
+            "completed_at": "2026-12-10T09:13:51Z",
+            "runner_id": 1000014335,
+            "steps": 13
+          },
+          {
+            "id": 149022113967,
+            "name": "test (ubuntu-latest, 3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:08:34Z",
+            "completed_at": "2026-12-10T09:18:03Z",
+            "runner_id": 1000014308,
+            "steps": 21,
+            "failedCases": [],
+            "summary": [
+              "Ran 1 test in 1.149s",
+              "Ran 1466 tests in 186.330s",
+              "OK (skipped=108)"
+            ]
+          },
+          {
+            "id": 149022113977,
+            "name": "React workspace wheel smoke (ubuntu-22.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T08:58:54Z",
+            "completed_at": "2026-12-10T09:00:09Z",
+            "runner_id": 1000014234,
+            "steps": 13
+          },
+          {
+            "id": 149022113997,
+            "name": "test (windows-latest, 3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:09:31Z",
+            "completed_at": "2026-12-10T09:17:46Z",
+            "runner_id": 1000014319,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1466 tests in 366.379s",
+              "OK (skipped=23)"
+            ]
+          },
+          {
+            "id": 149022114060,
+            "name": "test (ubuntu-latest, 3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:09:54Z",
+            "completed_at": "2026-12-10T09:14:39Z",
+            "runner_id": 1000014324,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1466 tests in 233.351s",
+              "OK (skipped=108)"
+            ]
+          },
+          {
+            "id": 149022114128,
+            "name": "test (ubuntu-latest, 3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T08:53:45Z",
+            "started_at": "2026-12-10T09:10:19Z",
+            "completed_at": "2026-12-10T09:13:57Z",
+            "runner_id": 1000014331,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1466 tests in 175.158s",
+              "OK (skipped=108)"
+            ]
+          }
+        ]
+      },
+      "second": {
+        "jobMappings": [
+          {
+            "viewJob": 149040113872,
+            "attemptOneJob": 149022113933,
+            "sameRunnerAndExecutionTimes": false
+          },
+          {
+            "viewJob": 149040115718,
+            "attemptOneJob": 149022113878,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040116279,
+            "attemptOneJob": 149022114128,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040116486,
+            "attemptOneJob": 149022113939,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040116676,
+            "attemptOneJob": 149022113915,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040117110,
+            "attemptOneJob": 149022113938,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040117183,
+            "attemptOneJob": 149022113977,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040117342,
+            "attemptOneJob": 149022113848,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040178722,
+            "attemptOneJob": 149022113967,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040188748,
+            "attemptOneJob": 149022114060,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040189466,
+            "attemptOneJob": 149022113944,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040196299,
+            "attemptOneJob": 149022113997,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149040206440,
+            "attemptOneJob": 149022113405,
+            "sameRunnerAndExecutionTimes": true
+          }
+        ],
+        "executedJobs": [
+          {
+            "id": 149040113872,
+            "name": "macOS arm64 MCP ownership (py3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:24:49Z",
+            "started_at": "2026-12-10T09:25:09Z",
+            "completed_at": "2026-12-10T09:25:52Z",
+            "runner_id": 1000014458,
+            "steps": 12
+          }
+        ],
+        "source": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+        "conclusion": "success"
+      }
+    },
+    "48513484842": {
+      "first": {
+        "id": 48513484842,
+        "run_attempt": 1,
+        "name": "ci",
+        "head_sha": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-10T09:20:16Z",
+        "updated_at": "2026-12-10T09:37:58Z",
+        "jobs": [
+          {
+            "id": 149037429573,
+            "name": "React workspace wheel smoke (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:23:31Z",
+            "runner_id": 1000014435,
+            "steps": 13
+          },
+          {
+            "id": 149037429853,
+            "name": "Linux amd64 container smoke",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:21:16Z",
+            "runner_id": 1000014437,
+            "steps": 7
+          },
+          {
+            "id": 149037429961,
+            "name": "test (ubuntu-latest, 3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:24:24Z",
+            "runner_id": 1000014438,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1468 tests in 199.025s",
+              "OK (skipped=108)"
+            ]
+          },
+          {
+            "id": 149037430022,
+            "name": "macOS arm64 MCP ownership (py3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:32:34Z",
+            "completed_at": "2026-12-10T09:33:08Z",
+            "runner_id": 1000014488,
+            "steps": 12
+          },
+          {
+            "id": 149037430052,
+            "name": "macOS arm64 MCP ownership (py3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:21:19Z",
+            "completed_at": "2026-12-10T09:21:53Z",
+            "runner_id": 1000014445,
+            "steps": 12
+          },
+          {
+            "id": 149037430069,
+            "name": "React workspace wheel smoke (ubuntu-22.04)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:21:32Z",
+            "completed_at": "2026-12-10T09:23:20Z",
+            "runner_id": 1000014449,
+            "steps": 13
+          },
+          {
+            "id": 149037430114,
+            "name": "test (windows-latest, 3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:27:59Z",
+            "runner_id": 1000014439,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1468 tests in 362.929s",
+              "OK (skipped=23)"
+            ]
+          },
+          {
+            "id": 149037430181,
+            "name": "test (ubuntu-latest, 3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:24Z",
+            "completed_at": "2026-12-10T09:30:57Z",
+            "runner_id": 1000014442,
+            "steps": 21,
+            "failedCases": [],
+            "summary": [
+              "Ran 1 test in 1.240s",
+              "Ran 1468 tests in 209.516s",
+              "OK (skipped=108)"
+            ]
+          },
+          {
+            "id": 149037430251,
+            "name": "Pinned public migration evidence and offline replay",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:22:12Z",
+            "completed_at": "2026-12-10T09:22:30Z",
+            "runner_id": 1000014451,
+            "steps": 7
+          },
+          {
+            "id": 149037430265,
+            "name": "test (windows-latest, 3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:26:42Z",
+            "runner_id": 1000014441,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1468 tests in 297.863s",
+              "OK (skipped=23)"
+            ]
+          },
+          {
+            "id": 149037430282,
+            "name": "macOS arm64 MCP ownership (py3.13)",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:17Z",
+            "completed_at": "2026-12-10T09:37:57Z",
+            "runner_id": 0,
+            "steps": 0
+          },
+          {
+            "id": 149037430360,
+            "name": "test (windows-latest, 3.12)",
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:20:19Z",
+            "completed_at": "2026-12-10T09:27:34Z",
+            "runner_id": 1000014440,
+            "steps": 20,
+            "failedCases": [
+              "ERROR test_goal_core_integrity.CoreIntegrityTests.test_real_parent_junction_escape_is_rejected"
+            ],
+            "summary": [
+              "Ran 1468 tests in 366.593s",
+              "FAILED (errors=1, skipped=23)"
+            ]
+          },
+          {
+            "id": 149037430475,
+            "name": "test (ubuntu-latest, 3.14)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:20:17Z",
+            "started_at": "2026-12-10T09:22:26Z",
+            "completed_at": "2026-12-10T09:26:23Z",
+            "runner_id": 1000014452,
+            "steps": 20,
+            "failedCases": [],
+            "summary": [
+              "Ran 1468 tests in 190.573s",
+              "OK (skipped=108)"
+            ]
+          }
+        ]
+      },
+      "second": {
+        "jobMappings": [
+          {
+            "viewJob": 149048613536,
+            "attemptOneJob": 149037430282,
+            "sameRunnerAndExecutionTimes": false
+          },
+          {
+            "viewJob": 149048614210,
+            "attemptOneJob": 149037430360,
+            "sameRunnerAndExecutionTimes": false
+          },
+          {
+            "viewJob": 149048616227,
+            "attemptOneJob": 149037430475,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048617502,
+            "attemptOneJob": 149037430022,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048617797,
+            "attemptOneJob": 149037430114,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048667884,
+            "attemptOneJob": 149037429961,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048677064,
+            "attemptOneJob": 149037430265,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048687658,
+            "attemptOneJob": 149037430052,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048689412,
+            "attemptOneJob": 149037430251,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048701537,
+            "attemptOneJob": 149037429853,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048701977,
+            "attemptOneJob": 149037430181,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048703458,
+            "attemptOneJob": 149037429573,
+            "sameRunnerAndExecutionTimes": true
+          },
+          {
+            "viewJob": 149048717063,
+            "attemptOneJob": 149037430069,
+            "sameRunnerAndExecutionTimes": true
+          }
+        ],
+        "executedJobs": [
+          {
+            "id": 149048613536,
+            "name": "macOS arm64 MCP ownership (py3.13)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:39:05Z",
+            "started_at": "2026-12-10T09:39:08Z",
+            "completed_at": "2026-12-10T09:39:56Z",
+            "runner_id": 1000014514,
+            "steps": 12
+          },
+          {
+            "id": 149048614210,
+            "name": "test (windows-latest, 3.12)",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2026-12-10T09:39:05Z",
+            "started_at": "2026-12-10T09:39:07Z",
+            "completed_at": "2026-12-10T09:47:08Z",
+            "runner_id": 1000014515,
+            "steps": 20
+          }
+        ],
+        "source": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+        "conclusion": "success"
+      }
+    }
+  },
+  "finalSourceGates": [
+    {
+      "pr": 87,
+      "head": "7ef4cc17b97a3822ca888c645cd7521950f0b5c9",
+      "ci": 48507498541,
+      "passedCiJobs": 13,
+      "observedWorkflows": 6,
+      "passedWorkflows": 5,
+      "skippedWorkflows": [
+        "verified-knowledge-performance"
+      ]
+    },
+    {
+      "pr": 89,
+      "head": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+      "ci": 48509001686,
+      "passedCiJobs": 13,
+      "observedWorkflows": 5,
+      "passedWorkflows": 4,
+      "skippedWorkflows": [
+        "verified-knowledge-performance"
+      ]
+    },
+    {
+      "pr": 90,
+      "head": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+      "ci": 48513484842,
+      "passedCiJobs": 13,
+      "observedWorkflows": 7,
+      "passedWorkflows": 7,
+      "skippedWorkflows": []
+    }
+  ]
+}

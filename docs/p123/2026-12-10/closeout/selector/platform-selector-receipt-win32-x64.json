@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "profile": "win32-x64",
+  "host": "Windows-2025Server-10.0.26100-SP0",
+  "runs": {
+    "full": [
+      {
+        "installMs": 73197.06330000002,
+        "coldSetupMs": 7222.4441999999835,
+        "warmSetupMs": 1078.9039000000002,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 68451.1417,
+        "coldSetupMs": 7365.332099999932,
+        "warmSetupMs": 1078.0857999999398,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      },
+      {
+        "installMs": 101002.50260000007,
+        "coldSetupMs": 17435.338000000003,
+        "warmSetupMs": 1080.8346000000029,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom"
+        ]
+      }
+    ],
+    "selector": [
+      {
+        "installMs": 86088.00379999996,
+        "coldSetupMs": 7243.372899999997,
+        "warmSetupMs": 1127.098100000012,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-win32-x64"
+        ]
+      },
+      {
+        "installMs": 70252.8428,
+        "coldSetupMs": 7349.695099999963,
+        "warmSetupMs": 1104.440699999941,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-win32-x64"
+        ]
+      },
+      {
+        "installMs": 70644.28689999999,
+        "coldSetupMs": 6112.395400000082,
+        "warmSetupMs": 1104.1035999999167,
+        "mcpAndCore": [
+          "0.2.35",
+          "c82cc9ff459960f8e814516ef90a262243df32d6"
+        ],
+        "installedPackages": [
+          "deploom",
+          "deploom-win32-x64"
+        ]
+      }
+    ]
+  },
+  "medianMs": {
+    "full": {
+      "installMs": 73197.06330000002,
+      "coldSetupMs": 7365.332099999932,
+      "warmSetupMs": 1078.9039000000002
+    },
+    "selector": {
+      "installMs": 70644.28689999999,
+      "coldSetupMs": 7243.372899999997,
+      "warmSetupMs": 1104.440699999941
+    }
+  },
+  "loopbackRegistryInstall": {
+    "registryRequests": [
+      "/@levencode/deploom",
+      "/@levencode/deploom",
+      "/@levencode/deploom-darwin-arm64",
+      "/@levencode/deploom-linux-arm64",
+      "/@levencode/deploom-linux-x64",
+      "/@levencode/deploom-win32-x64",
+      "/levencode-deploom-win32-x64-0.2.32.tgz",
+      "/levencode-deploom-selector-0.2.32.tgz"
+    ],
+    "installedPackages": [
+      "deploom",
+      "deploom-win32-x64"
+    ],
+    "mcpAndCore": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ]
+  },
+  "proxyAttempts": [],
+  "missingPackage": "REFUSED",
+  "wrongBytes": "REFUSED",
+  "sizesBytes": {
+    "standalone": 50825529,
+    "selector": 8215,
+    "platform": 49753804
+  }
+}

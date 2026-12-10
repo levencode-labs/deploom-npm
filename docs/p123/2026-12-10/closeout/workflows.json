@@ -1,0 +1,805 @@
+{
+  "observed": "2026-12-10 09:58:29 UTC",
+  "notes": "Selected push runs for main; pull_request runs for candidate heads. Secondary activities, non-release gates, historical heads and unsuccessful results retained separately. A skipped run gives no release credit.",
+  "sources": [
+    {
+      "repository": "levencode-labs/deploom-core",
+      "source": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+      "runs": [
+        {
+          "id": 48508985671,
+          "name": "headless-core-ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/48508985671"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-playground",
+      "source": "2ae2d046a76c1927727374d3df5ac85235be9529",
+      "runs": [
+        {
+          "id": 48507726398,
+          "name": "Playground regression",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/48507726398"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-mcp",
+      "source": "3cca15d1aa968464182fdd6efa172796eb92e873",
+      "runs": [
+        {
+          "id": 48365381592,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48365381592"
+        },
+        {
+          "id": 48365381545,
+          "name": "Native manager workspace profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48365381545"
+        },
+        {
+          "id": 48365381560,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48365381560"
+        },
+        {
+          "id": 48365381379,
+          "name": "Transitive workspace verification",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48365381379"
+        },
+        {
+          "id": 48365381411,
+          "name": "Bounded native Windows React observation series",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48365381411"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de",
+      "runs": [
+        {
+          "id": 48374082975,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48374082975"
+        },
+        {
+          "id": 48374082683,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48374082683"
+        },
+        {
+          "id": 48374083260,
+          "name": "Deploy public cache to Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48374083260"
+        },
+        {
+          "id": 48374082914,
+          "name": "Postmerge CLI offline qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48374082914"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-mcp",
+      "source": "7ef4cc17b97a3822ca888c645cd7521950f0b5c9",
+      "runs": [
+        {
+          "id": 48507498742,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498742"
+        },
+        {
+          "id": 48507498776,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498776"
+        },
+        {
+          "id": 48507498545,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498545"
+        },
+        {
+          "id": 48507498517,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498517"
+        },
+        {
+          "id": 48507498521,
+          "name": "Typed recipe recipient fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498521"
+        },
+        {
+          "id": 48507498541,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48507498541"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-mcp",
+      "source": "de619748b88e14840f5e9eb8e3321178a64e03a2",
+      "runs": [
+        {
+          "id": 48508852657,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48508852657"
+        },
+        {
+          "id": 48508852675,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48508852675"
+        },
+        {
+          "id": 48508852618,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48508852618"
+        },
+        {
+          "id": 48508852617,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48508852617"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-mcp",
+      "source": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+      "runs": [
+        {
+          "id": 48509001656,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48509001656"
+        },
+        {
+          "id": 48509001667,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48509001667"
+        },
+        {
+          "id": 48509001705,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48509001705"
+        },
+        {
+          "id": 48509001787,
+          "name": "verified-knowledge-performance",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48509001787"
+        },
+        {
+          "id": 48509001686,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48509001686"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-mcp",
+      "source": "4369b4b09c4bf62b356168846695654cfa73d0a5",
+      "runs": [
+        {
+          "id": 48513484994,
+          "name": "proxy-osv-live",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484994"
+        },
+        {
+          "id": 48513484739,
+          "name": "Native manager workspace profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484739"
+        },
+        {
+          "id": 48513484991,
+          "name": "Transitive workspace verification",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484991"
+        },
+        {
+          "id": 48513484712,
+          "name": "Bounded native Windows React observation series",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484712"
+        },
+        {
+          "id": 48513484740,
+          "name": "audit-native",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484740"
+        },
+        {
+          "id": 48513484666,
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484666"
+        },
+        {
+          "id": 48513484842,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/48513484842"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "0cd256261bd986fcbdd367cdee5f6ba550b77421",
+      "runs": [
+        {
+          "id": 48510568618,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568618"
+        },
+        {
+          "id": 48510568720,
+          "name": "Migration fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568720"
+        },
+        {
+          "id": 48510568606,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568606"
+        },
+        {
+          "id": 48510568621,
+          "name": "Frozen real receiving-project wave",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568621"
+        },
+        {
+          "id": 48510568747,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568747"
+        },
+        {
+          "id": 48510568607,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568607"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "0e9f1dc20704ad520e1ea2e7c1197927a68d57cc",
+      "runs": [
+        {
+          "id": 48512589286,
+          "name": "Frozen real receiving-project wave",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512589286"
+        },
+        {
+          "id": 48512589087,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512589087"
+        },
+        {
+          "id": 48512589273,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512589273"
+        },
+        {
+          "id": 48512589408,
+          "name": "Migration fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512589408"
+        },
+        {
+          "id": 48512589335,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512589335"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "c3992997df29460cc26bf5f9db3c49f388c65c32",
+      "runs": [
+        {
+          "id": 48512994216,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994216"
+        },
+        {
+          "id": 48512994113,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994113"
+        },
+        {
+          "id": 48512994050,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994050"
+        },
+        {
+          "id": 48512994173,
+          "name": "Installed signed knowledge freshness candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994173"
+        },
+        {
+          "id": 48512994055,
+          "name": "Verify immutable Stage A release readback",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994055"
+        },
+        {
+          "id": 48512994028,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994028"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "b9ac7e31a43020f80e0181b224e05a2685d68e9b",
+      "runs": [
+        {
+          "id": 48514772051,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772051"
+        },
+        {
+          "id": 48514772029,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772029"
+        },
+        {
+          "id": 48514772161,
+          "name": "Deploy public cache to Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772161"
+        },
+        {
+          "id": 48514772099,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772099"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "f3cc35d33184d0025f12a952f317ac75e725672a",
+      "runs": [
+        {
+          "id": 48515219926,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515219926"
+        },
+        {
+          "id": 48515219188,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515219188"
+        },
+        {
+          "id": 48515220002,
+          "name": "Installed signed knowledge freshness candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515220002"
+        },
+        {
+          "id": 48515219385,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515219385"
+        },
+        {
+          "id": 48515219260,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515219260"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "745d616f04a53f01962a8aa0739211792cd99e52",
+      "runs": [
+        {
+          "id": 48507305526,
+          "name": "Test native Linux and macOS npm archives",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305526"
+        },
+        {
+          "id": 48507305314,
+          "name": "Native Windows launcher ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305314"
+        },
+        {
+          "id": 48507305341,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305341"
+        },
+        {
+          "id": 48507305419,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305419"
+        },
+        {
+          "id": 48507305489,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305489"
+        },
+        {
+          "id": 48507305363,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305363"
+        },
+        {
+          "id": 48507305590,
+          "name": "Thin offline platform selector",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48507305590"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "ea8a712bad83a8abdaac30682be3e62f79090684",
+      "runs": [
+        {
+          "id": 48514344162,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344162"
+        },
+        {
+          "id": 48514344121,
+          "name": "Verify immutable Stage A release readback",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344121"
+        },
+        {
+          "id": 48514344154,
+          "name": "Typed knowledge source parity",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344154"
+        },
+        {
+          "id": 48514344397,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344397"
+        },
+        {
+          "id": 48514344222,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344222"
+        },
+        {
+          "id": 48514344347,
+          "name": "Installed signed knowledge freshness candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344347"
+        },
+        {
+          "id": 48514344266,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514344266"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "3cf577976d58416af83463b8c1aa91f1d0ea70c7",
+      "runs": [
+        {
+          "id": 48515662882,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515662882"
+        },
+        {
+          "id": 48515663282,
+          "name": "Native Windows launcher ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663282"
+        },
+        {
+          "id": 48515664179,
+          "name": "Typed knowledge source parity",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515664179"
+        },
+        {
+          "id": 48515663824,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663824"
+        },
+        {
+          "id": 48515663018,
+          "name": "Installed signed knowledge freshness candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663018"
+        },
+        {
+          "id": 48515663476,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663476"
+        },
+        {
+          "id": 48515663238,
+          "name": "Test the Windows npm archive",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663238"
+        },
+        {
+          "id": 48515663055,
+          "name": "Thin offline platform selector",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663055"
+        },
+        {
+          "id": 48515663191,
+          "name": "Test native Linux and macOS npm archives",
+          "status": "queued",
+          "conclusion": null,
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48515663191"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "6dd2558b431ce57d1f52820e271bc0e5f62d8f3c",
+      "runs": [
+        {
+          "id": 48517511664,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517511664"
+        },
+        {
+          "id": 48517512244,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517512244"
+        },
+        {
+          "id": 48517511493,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517511493"
+        },
+        {
+          "id": 48517512499,
+          "name": "Migration fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517512499"
+        },
+        {
+          "id": 48517512331,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517512331"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "2281ef1c99993d207f2c49a94c51ee66041d5c4c",
+      "runs": [
+        {
+          "id": 48517804895,
+          "name": "Stage A installed release qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517804895"
+        },
+        {
+          "id": 48517805115,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517805115"
+        },
+        {
+          "id": 48517805346,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517805346"
+        },
+        {
+          "id": 48517805091,
+          "name": "Migration fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517805091"
+        },
+        {
+          "id": 48517804980,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48517804980"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "1567bddca2877ffd421f65b8917d979f7b0a2fc2",
+      "runs": [
+        {
+          "id": 48516848974,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48516848974"
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "66e9b91ab2cec7f65169857e997d4d4f0eda0c17",
+      "runs": [
+        {
+          "id": 48519461954,
+          "name": "Scan release sources",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519461954"
+        },
+        {
+          "id": 48519461966,
+          "name": "Public data checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519461966"
+        },
+        {
+          "id": 48519462024,
+          "name": "Migration fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519462024"
+        },
+        {
+          "id": 48519462027,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519462027"
+        }
+      ]
+    }
+  ]
+}
