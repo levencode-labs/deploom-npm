@@ -1,0 +1,71 @@
+{
+  "project": "eslint-markdown",
+  "commit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "baseline": {
+    "source": "audit-generated",
+    "acquisition": {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--strict-peer-deps"
+      ],
+      "exitCode": 0,
+      "seconds": 17.921,
+      "log": "acquisition/eslint-markdown/baseline.log",
+      "logSha256": "84ef496210da44b7f5d8aefee9cfae74cab5731d4f75bdacb43438b74a864440",
+      "logBytes": 169
+    },
+    "inputs": [
+      {
+        "path": "inputs/eslint-markdown/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "4fc11bb4d5183fba0f3a34e2489825191ae61cfb95e3aedd1bf1266be90863b5",
+        "bytes": 3003
+      },
+      {
+        "path": "inputs/eslint-markdown/baseline/package-lock.json",
+        "sourcePath": "package-lock.json",
+        "sha256": "f21c9257e30de36fc906b81c808bc0f9799aab3c3137857fded259c0c6bb28dc",
+        "bytes": 324409
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "E02": {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--strict-peer-deps"
+      ],
+      "exitCode": 0,
+      "seconds": 0.673,
+      "log": "acquisition/eslint-markdown/E02.log",
+      "logSha256": "f9cdbeee9091d4aad8665ee59bacbf167abe6f05e8878290d165f73e9fd1e957",
+      "logBytes": 171,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/eslint-markdown/E02/package.json",
+          "sourcePath": "package.json",
+          "sha256": "c43e42afd661b0c92057cb194ce16f5e3eb8ff17e9545251c27f09d2b48689b9",
+          "bytes": 3003
+        },
+        {
+          "path": "inputs/eslint-markdown/E02/package-lock.json",
+          "sourcePath": "package-lock.json",
+          "sha256": "6890baad98d1d6eeaf6628e47e0ae4fd0ad8413185edc4834ad363a76f150186",
+          "bytes": 324895
+        }
+      ]
+    }
+  }
+}

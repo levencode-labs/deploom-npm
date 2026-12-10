@@ -1,0 +1,62 @@
+Scope: all 43 workspace projects
+packages/plugin-react-oxc                |  WARN  deprecated rolldown-vite@7.0.12
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 4, reused 0, downloaded 0, added 0
+.../playground/class-components          |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+Progress: resolved 10, reused 0, downloaded 0, added 0
+.../playground/decorators                |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+packages/plugin-react-swc/playground/hmr |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../plugin-react-swc/playground/emotion  |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+packages/plugin-react-swc/playground/mdx |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+Progress: resolved 18, reused 0, downloaded 0, added 0
+Progress: resolved 19, reused 0, downloaded 0, added 0
+.../playground/emotion-plugin            |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../plugin-react-swc/playground/react-18 |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../playground/shadow-export             |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../playground/base-path                 |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../playground/styled-components         |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../plugin-react-swc/playground/ts-lib   |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+.../plugin-react-swc/playground/worker   |  WARN  Installing a dependency from a non-existent directory: /workspace/scratch/a9bdcd046eda/research/wave-locks/vite-plugin-react/V02/packages/plugin-react-swc/dist
+Progress: resolved 30, reused 0, downloaded 0, added 0
+Progress: resolved 31, reused 0, downloaded 0, added 0
+packages/plugin-rsc                      |  WARN  deprecated react-server-dom-webpack@19.1.1
+Progress: resolved 53, reused 0, downloaded 0, added 0
+Progress: resolved 54, reused 0, downloaded 0, added 0
+Progress: resolved 65, reused 0, downloaded 0, added 0
+Progress: resolved 66, reused 0, downloaded 0, added 0
+ WARN  deprecated eslint@9.32.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+Progress: resolved 80, reused 0, downloaded 0, added 0
+Progress: resolved 81, reused 0, downloaded 0, added 0
+Progress: resolved 242, reused 0, downloaded 0, added 0
+Progress: resolved 477, reused 0, downloaded 0, added 0
+Progress: resolved 774, reused 0, downloaded 0, added 0
+Progress: resolved 872, reused 0, downloaded 0, added 0
+Progress: resolved 873, reused 0, downloaded 0, added 0
+Progress: resolved 877, reused 0, downloaded 0, added 0
+Progress: resolved 878, reused 0, downloaded 0, added 0
+ WARN  4 deprecated subdependencies found: @ungap/structured-clone@1.2.0, glob@10.4.5, node-domexception@1.0.0, tar@7.4.3
+Progress: resolved 880, reused 0, downloaded 0, added 0, done
+ ERR_PNPM_PEER_DEP_ISSUES  Unmet peer dependencies
+
+.
+├─┬ @typescript-eslint/utils 8.38.0
+│ ├── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+│ └─┬ @typescript-eslint/typescript-estree 8.38.0
+│   ├── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+│   ├─┬ @typescript-eslint/tsconfig-utils 8.38.0
+│   │ └── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+│   └─┬ @typescript-eslint/project-service 8.38.0
+│     └── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+└─┬ typescript-eslint 8.38.0
+  ├── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+  ├─┬ @typescript-eslint/parser 8.38.0
+  │ └── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+  └─┬ @typescript-eslint/eslint-plugin 8.38.0
+    ├── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+    └─┬ @typescript-eslint/type-utils 8.38.0
+      └── ✕ unmet peer typescript@">=4.8.4 <5.9.0": found 5.9.2
+hint: To disable failing on peer dependency issues, add the following to pnpm-workspace.yaml in your project root:
+
+  strictPeerDependencies: false
+
+

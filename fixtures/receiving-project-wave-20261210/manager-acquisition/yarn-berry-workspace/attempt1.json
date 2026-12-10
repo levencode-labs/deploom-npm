@@ -1,0 +1,37 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn4/bin/yarn.js",
+    "install"
+  ],
+  "exitCode": 1,
+  "seconds": 0.333,
+  "log": "manager-acquisition/yarn-berry-workspace/attempt1.log",
+  "logSha256": "6dbf326cf3ed66ece6ba3850752dbbae2a632a511d06404ac2a9ceee7f5616d4",
+  "logBytes": 171,
+  "status": "BLOCKED",
+  "matrixRow": {
+    "id": "yarn-berry-workspace",
+    "project": "eslint-markdown",
+    "kind": "workspace",
+    "manager": "yarn",
+    "version": "4.9.2",
+    "mode": "berry-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-berry-workspace/package.json",
+      "sourcePath": "package.json",
+      "sha256": "5a4efdcd10b4cec915d4d4f5ba7c523faf5d8f86ed2561e29d170e082e65f468",
+      "bytes": 3056
+    },
+    {
+      "path": "manager-inputs/yarn-berry-workspace/.yarnrc.yml",
+      "sourcePath": ".yarnrc.yml",
+      "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1",
+      "bytes": 94
+    }
+  ]
+}

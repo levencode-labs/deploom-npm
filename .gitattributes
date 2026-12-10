@@ -4,3 +4,6 @@ fixtures/stageb-*/** text=auto eol=lf
 ci/stage_b*receipts.py text eol=lf
 .github/workflows/stage-b-practical.yml text eol=lf
 .gitattributes text eol=lf
+
+# Preserve exact input and receipt bytes on every native receiving-project runner.
+fixtures/receiving-project-wave-20261210/** -text

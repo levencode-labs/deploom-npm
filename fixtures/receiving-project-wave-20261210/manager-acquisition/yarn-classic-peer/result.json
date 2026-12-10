@@ -1,0 +1,51 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+    "install",
+    "--ignore-scripts",
+    "--non-interactive",
+    "--network-timeout",
+    "60000",
+    "--registry",
+    "https://registry.npmjs.org",
+    "--network-concurrency",
+    "32"
+  ],
+  "exitCode": 0,
+  "seconds": 167.138,
+  "log": "manager-acquisition/yarn-classic-peer/retry.log",
+  "logSha256": "304e7d68f1ce9354ac61689ca491ff17d8a6f585f12d8f025ef750b387952a54",
+  "logBytes": 6878,
+  "status": "FROZEN",
+  "matrixRow": {
+    "id": "yarn-classic-peer",
+    "project": "react-testing-library",
+    "kind": "peer-resolution",
+    "manager": "yarn",
+    "version": "1.22.22",
+    "mode": "classic-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "9fc6a75d74bb8e03a48d3339efde4dd83cd5328b",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-classic-peer/package.json",
+      "sourcePath": "package.json",
+      "sha256": "df441cd59169dcea98f73466e170b7a5518dd47230b2bed43262112a77e3fa46",
+      "bytes": 3428
+    },
+    {
+      "path": "manager-inputs/yarn-classic-peer/yarn.lock",
+      "sourcePath": "yarn.lock",
+      "sha256": "c77f9c16f20144c1d49cdf652b4f3e34b5060bbccd1fe4ad7516d55c8a757579",
+      "bytes": 376777
+    }
+  ],
+  "interruptedAttempt": "attempt2.json",
+  "previousAttempt": {
+    "receipt": "attempt1.json",
+    "log": "attempt1.log",
+    "reason": "Input acquisition exceeded 600 seconds fetching packages, repeat using the canonical public registry and higher fetch concurrency; immutable replay remains unchanged. No replay gate changed."
+  }
+}

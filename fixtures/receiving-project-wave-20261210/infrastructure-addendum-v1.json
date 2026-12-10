@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "originalMatrixSha256": "204cdd196a566ec9a03839324ad8cf5fbe7165638936bef0ff90bf6a67d06de8",
+  "originalRun": 48505674807,
+  "originalHead": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+  "reason": "Both original macos-14 jobs were cancelled before allocation with zero steps. Retain as UNKNOWN. Retry on macos-15, unchanged Darwin ARM64, cases, Node, manager, locks and assertions. The original image is not qualified by the follow-up.",
+  "originalUnallocatedJobs": [
+    {
+      "cell": "E01-darwin",
+      "job": 149011059339,
+      "status": "CANCELLED_BEFORE_EXECUTION"
+    },
+    {
+      "cell": "R01-darwin",
+      "job": 149011067283,
+      "status": "CANCELLED_BEFORE_EXECUTION"
+    }
+  ],
+  "retryRunner": {
+    "R01-darwin": "macos-15",
+    "E01-darwin": "macos-15"
+  },
+  "sourceTrees": {
+    "ts-essentials": "d4d17096c218255331e667b5f666fc9c66576509",
+    "zustand": "675dfd895848533c6a984399f45fb8a43067e204",
+    "react-testing-library": "1cc4a3f172f7dbc6e0508e13528b2d372426f67a",
+    "eslint-markdown": "a3c6b9a8d668e16fa37979e43b7a2630507891eb",
+    "vitesse-lite": "450ea1257bfe0049e2dda471c0472a16bb0f7f41",
+    "vite-plugin-react": "6f36b9d4d67944c5ce670bde068e0b54d4a2f023"
+  },
+  "otherCorrections": [
+    "Use npm 11.21.3 from the integrity-pinned tools lock instead of the hosted Node bundle npm 11.19.1.",
+    "Use UTF-8 and Git blob bytes on Windows; no CRLF conversion of frozen inputs.",
+    "Record the Chromium version inside the upstream V02 connection without modifying an assertion."
+  ]
+}

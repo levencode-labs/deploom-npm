@@ -1,0 +1,42 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10/bin/pnpm.cjs",
+    "install",
+    "--lockfile-only",
+    "--ignore-scripts",
+    "--strict-peer-dependencies",
+    "--config.registry=https://registry.npmjs.org/"
+  ],
+  "exitCode": 0,
+  "seconds": 17.874,
+  "log": "acquisition/vitesse-lite/V01-repair1.log",
+  "logSha256": "bd882563362b12d5efe59f6ab46b9be123f25a4ee03350d8d1213e926850fa04",
+  "logBytes": 1119,
+  "status": "FROZEN",
+  "reason": "Upstream combines root @vue-macros/volar3 beta (vue-tsc2.2.10) with held unplugin-vue-macros2.14.5 requiring volar0.30.15/vue-tsc2.1.10. Align the existing macro tooling to its stable2.x companion, retaining Vue3.5.16 and the selected Vite7/plugin-vue6 pair.",
+  "changedDependencies": {
+    "@vue-macros/volar": "0.30.15",
+    "vue-tsc": "2.1.10"
+  },
+  "inputs": [
+    {
+      "path": "inputs/vitesse-lite/V01-repair1/package.json",
+      "sourcePath": "package.json",
+      "sha256": "ad1875d6b64f7df5c8bae77b0f17f58f207e2832a892e831f8f89d08ff2a6a45",
+      "bytes": 1485
+    },
+    {
+      "path": "inputs/vitesse-lite/V01-repair1/pnpm-lock.yaml",
+      "sourcePath": "pnpm-lock.yaml",
+      "sha256": "5cdf1b2c94b6a39dbb15a7d1b40ec45f872dc09b0ed134cff84f51e9feb32df6",
+      "bytes": 220300
+    },
+    {
+      "path": "inputs/vitesse-lite/V01-repair1/pnpm-workspace.yaml",
+      "sourcePath": "pnpm-workspace.yaml",
+      "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35",
+      "bytes": 836
+    }
+  ]
+}
