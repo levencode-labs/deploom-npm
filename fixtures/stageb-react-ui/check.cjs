@@ -94,7 +94,7 @@ async function waitForEnteredPanel(page) {
   const selector = '[data-testid="panel"].phase-enter-done';
   const panel = page.locator(selector);
   await panel.waitFor();
-  // The React timer can complete one frame before the CSS transition.
+  // CSS may finish one frame after React.
   await page.waitForFunction(query => {
     const node = document.querySelector(query);
     return node && getComputedStyle(node).opacity === '1';
