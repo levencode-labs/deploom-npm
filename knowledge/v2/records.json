@@ -71269,6 +71269,522 @@
           "outcome": "passed"
         }
       }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-t01-ts-essentials",
+      "kind": "playbook",
+      "package": "typescript",
+      "fromMajor": 4,
+      "toMajor": 5,
+      "packageManagers": [
+        "yarn"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "4.9.5",
+          "to": "5.9.2"
+        }
+      ],
+      "title": "Keep ts-essentials conditional tests and declaration output aligned",
+      "summary": "The published ts-essentials 10.1.1 source passed its version-aware conditional type suite and emitted public declarations on both compiler versions without changing library source. An additional solution graph rebuilt those same declarations incrementally.",
+      "conditions": [
+        "The project uses ts-essentials-style compiler-dependent type tests, scripts/sync-ts-version.js and scripts/update-test-tsconfig.js.",
+        "eslint-plugin-expect-type 0.4.3 and the TypeScript ESLint parser 8.15.0 remain held.",
+        "Tested context: https://github.com/ts-essentials/ts-essentials at e3d03016861c3e9e7cf6b66961fd14f442ab13fe.",
+        "Node 24.22.3; yarn 1.22.22; node_modules and the exact reviewed lock. Other receiving projects require independent checks."
+      ],
+      "actions": [
+        "Change the selected TypeScript compiler and preserve the project scripts that derive test exclusions from its version.",
+        "Build tsconfig.prod.json and inspect the published dist/index.d.ts entry. If adding references, make rootDir and the build-info location explicit."
+      ],
+      "verification": [
+        "Compile tsconfig.test.json and tsconfig.prod.json using the installed compiler.",
+        "Compare the reference build declaration digest with the production declaration, then repeat the incremental build and check the cache was reused."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-t01-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "typescript",
+          "from": "4.9.5",
+          "to": "5.9.2",
+          "check": "typecheck",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-t02-vite-plugin-react",
+      "kind": "playbook",
+      "package": "typescript",
+      "fromMajor": 5,
+      "toMajor": 6,
+      "packageManagers": [
+        "pnpm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "5.9.2",
+          "to": "6.0.3"
+        }
+      ],
+      "title": "Migrate the Vite React plugin workspace to TypeScript 6",
+      "summary": "This workspace exposed a pre-existing parser peer conflict, then TypeScript 6 diagnostics for Node10 resolution, implicit Node declarations, baseUrl and newly strict null checks. Updating the coupled tooling, config and nullable access points preserved the original three compiler checks.",
+      "conditions": [
+        "The workspace uses scripts/tsconfig.json with Node resolution, playground/tsconfig.json with a ~utils paths alias and packages/plugin-react/tsconfig.json.",
+        "Vite 7.0.6 and @types/node 22.17.0 are held. The tested repair permits aligning the typescript-eslint family from 8.38.0 to 8.59.0.",
+        "Tested context: https://github.com/vitejs/vite-plugin-react at 9e4a94428dae6d39ccc13e0220f2abc7a76aeb5e.",
+        "Node 24.22.3; pnpm 10.14.0; node_modules and the exact reviewed lock. Other receiving projects require independent checks.",
+        "The external pnpm project execution does not establish DepLoom authoritative pnpm Baseline support."
+      ],
+      "actions": [
+        "Resolve the TypeScript peer range of the parser family together, including the workspace overrides. Do not silently change a held parser.",
+        "Use Node16 module and resolution for scripts, explicitly include node types where read and remove baseUrl only after checking that the paths target is relative.",
+        "Guard missing elements, console targets and server URLs in the playground helpers. Keep the existing assertions and strict compiler checks."
+      ],
+      "verification": [
+        "Run the plugin build and all three tsc projects: scripts, playground and packages/plugin-react.",
+        "Verify the exported plugin loads from its declared package entry and emits dist/index.d.ts."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-t02-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "typescript",
+          "from": "5.9.2",
+          "to": "6.0.3",
+          "check": "typecheck",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-r01-zustand",
+      "kind": "playbook",
+      "package": "react",
+      "fromMajor": 19,
+      "toMajor": 19,
+      "packageManagers": [
+        "pnpm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "19.1.1",
+          "to": "19.3.1"
+        }
+      ],
+      "title": "Check paired React upgrades against Zustand subscriptions and SSR",
+      "summary": "Zustand 5.0.8 passed its complete upstream Vitest workload and no-emit typecheck with React and React DOM advanced together. A separate Node 24 stack-frame naming prerequisite was required even before the upgrade.",
+      "conditions": [
+        "Both React and React DOM may move from 19.1.1 to 19.3.1; @types/react 19.1.10 and @types/react-dom 19.1.7 remain held.",
+        "This is the recorded Zustand source with the shared baseline patch naming apiSetState in src/middleware/devtools.ts; it does not prove an unpatched baseline.",
+        "Tested context: https://github.com/pmndrs/zustand at 0ea8be27db13019819fc1c0492e5b672dd7b6f4b.",
+        "Node 24.22.3; pnpm 9.15.5; node_modules and the exact reviewed lock. Other receiving projects require independent checks.",
+        "The external pnpm project execution does not establish DepLoom authoritative pnpm Baseline support."
+      ],
+      "actions": [
+        "Establish the original devtools action-name assertion on the selected Node version before attributing a failure to React.",
+        "Keep React and its renderer aligned and retain the installed type packages, Vitest 3.2.4 and jsdom 26.1.0 for this comparison."
+      ],
+      "verification": [
+        "Run the full Vitest suite, including subscription, hydration, effects and SSR tests, followed by tsc --noEmit.",
+        "Compare all 188 passing tests and the two pre-existing upstream skips on both sides."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-r01-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "react",
+          "from": "19.1.1",
+          "to": "19.3.1",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-r02-react-testing-library",
+      "kind": "playbook",
+      "package": "react-dom",
+      "fromMajor": 19,
+      "toMajor": 19,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "19.0.0",
+          "to": "19.3.1"
+        }
+      ],
+      "title": "Preserve RTL hydration and cleanup while upgrading React DOM",
+      "summary": "The React Testing Library 16.3.0 suite passed after moving React DOM and its React provider together. Unclosed scheduler MessagePorts originally prevented Jest from exiting even when all assertions passed; the same test-environment cleanup was applied on both sides.",
+      "conditions": [
+        "React and React DOM are both selected at 19.0.0 and may advance together to 19.3.1.",
+        "The audit-generated npm lock retains @testing-library/dom 10.4.2 and jest-dom 5.11.6. tests/setup-env.js closes MessageChannel ports after the environment finishes.",
+        "Tested context: https://github.com/testing-library/react-testing-library at 9fc6a75d74bb8e03a48d3339efde4dd83cd5328b.",
+        "Node 24.22.3; npm 11.21.3; node_modules and the exact reviewed lock. Other receiving projects require independent checks."
+      ],
+      "actions": [
+        "Check the provider resolved by the renderer and the baseline process exit before changing React DOM.",
+        "Retain the root API, hydration and cleanup assertions. Close owned test ports in teardown rather than terminating the test runner early."
+      ],
+      "verification": [
+        "Use strict npm ci on the frozen lock and rerun Jest in band.",
+        "Check 15 suites, 247 passing tests, three upstream skips, 11 snapshots and a clean exit."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-r02-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "react-dom",
+          "from": "19.0.0",
+          "to": "19.3.1",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-v01-vitesse-lite",
+      "kind": "playbook",
+      "package": "vite",
+      "fromMajor": 6,
+      "toMajor": 7,
+      "packageManagers": [
+        "pnpm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "6.3.5",
+          "to": "7.1.3"
+        }
+      ],
+      "title": "Qualify Vite 7 with Vue macros and production navigation",
+      "summary": "Vitesse Lite built and handled real routed interactions in Chromium, Firefox and WebKit after selecting Vite and plugin-vue together. The initial strict resolver exposed an inherited Vue Macros/Volar mismatch. Browser behavior here does not establish vue-tsc compatibility.",
+      "conditions": [
+        "The project uses the recorded Vitesse Lite Vue macros and UnoCSS composition, Vue 3.5.16 held, and permits @vitejs/plugin-vue 5.2.4 to 6.0.1 alongside Vite.",
+        "The tested dependency repair aligns @vue-macros/volar 0.30.15 and vue-tsc 2.1.10 with the existing macro plugin. External font access is a build prerequisite.",
+        "Tested context: https://github.com/antfu-collective/vitesse-lite at 336870f372d69022104b87f12e696ac27d974118.",
+        "Node 24.22.3; pnpm 10.12.1; node_modules and the exact reviewed lock. Other receiving projects require independent checks.",
+        "The external pnpm project execution does not establish DepLoom authoritative pnpm Baseline support."
+      ],
+      "actions": [
+        "Check the actual plugin peer graph, including overrides. Update the Vite override with the declared version and explicitly review the coupled tooling repair.",
+        "Separate a production build network failure from route or bundle failures. Inspect CSS and lazy chunks in dist/assets."
+      ],
+      "verification": [
+        "Build the production app and serve the actual generated output.",
+        "Exercise disabled empty input, Go, Back and Enter with Unicode and reserved route characters in Chromium, Firefox and WebKit; reject page errors."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-v01-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "vite",
+          "from": "6.3.5",
+          "to": "7.1.3",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-v02-vite-plugin-react",
+      "kind": "playbook",
+      "package": "vite",
+      "fromMajor": 7,
+      "toMajor": 7,
+      "packageManagers": [
+        "pnpm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "7.0.6",
+          "to": "7.1.3"
+        }
+      ],
+      "title": "Verify the React plugin production playground after a Vite update",
+      "summary": "The upstream React playground rendered and updated state in Chromium on both Vite versions. Its earlier strict peer failure concerned TypeScript 5.9.2 and the inherited parser family; it is not evidence that the Vite patch itself broke the plugin.",
+      "conditions": [
+        "The pnpm workspace builds @vitejs/plugin-react 5.0.0 and holds TypeScript 5.9.2 and Vitest 3.2.4.",
+        "The accepted lock aligns typescript-eslint and its internal packages at 8.40.0. The scope is the production React playground, not HMR.",
+        "Tested context: https://github.com/vitejs/vite-plugin-react at 9e4a94428dae6d39ccc13e0220f2abc7a76aeb5e.",
+        "Node 24.22.3; pnpm 10.14.0; node_modules and the exact reviewed lock. Other receiving projects require independent checks.",
+        "The external pnpm project execution does not establish DepLoom authoritative pnpm Baseline support."
+      ],
+      "actions": [
+        "Review the existing parser peer range before changing Vite. Preserve the plugin source and build its package entry and declarations.",
+        "Run playground/react/__tests__/react.spec.ts with VITE_TEST_BUILD=1 against the actual Chromium connection."
+      ],
+      "verification": [
+        "Verify the heading, incrementing state button and import-attributes output. Three serving-only tests remain upstream skips.",
+        "Check the browser identity and generated plugin declarations; rerun development HMR separately if it matters to the receiving project."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-v02-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "vite",
+          "from": "7.0.6",
+          "to": "7.1.3",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-e01-ts-essentials",
+      "kind": "playbook",
+      "package": "eslint",
+      "fromMajor": 9,
+      "toMajor": 9,
+      "packageManagers": [
+        "yarn"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "9.15.0",
+          "to": "9.33.0"
+        }
+      ],
+      "title": "Keep expect-type diagnostics scoped to display tests under flat ESLint",
+      "summary": "The ts-essentials flat config continued to lint its TypeScript display tests with the same project-service parser configuration on both ESLint versions. No rule removal or source rewrite was required.",
+      "conditions": [
+        "The existing flat config applies eslint-plugin-expect-type 0.4.3 to test/**/*.display.ts.",
+        "TypeScript 4.9.5 and @typescript-eslint/parser 8.15.0 are held, with projectService enabled.",
+        "Tested context: https://github.com/ts-essentials/ts-essentials at e3d03016861c3e9e7cf6b66961fd14f442ab13fe.",
+        "Node 24.22.3; yarn 1.22.22; node_modules and the exact reviewed lock. Other receiving projects require independent checks."
+      ],
+      "actions": [
+        "Synchronize the TypeScript-dependent test configuration before comparing ESLint results.",
+        "Keep files globs and tsconfigRootDir intact; compare the effective configuration of a matching display test with an unmatched source file."
+      ],
+      "verification": [
+        "Run ESLint from the project root using its installed binary.",
+        "Check test/xor.display.ts has projectService and expect-type rules and lib/index.ts remains outside that configuration."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-e01-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "eslint",
+          "from": "9.15.0",
+          "to": "9.33.0",
+          "check": "lint",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-e02-eslint-markdown",
+      "kind": "playbook",
+      "package": "@eslint/js",
+      "fromMajor": 9,
+      "toMajor": 9,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "9.28.0",
+          "to": "9.33.0"
+        }
+      ],
+      "title": "Keep flat Markdown rule diagnostics stable with @eslint/js",
+      "summary": "The official Markdown plugin workspace passed its build and 716 rule tests with ESLint and @eslint/js advanced together. Both flat config compositions retained zero errors; the existing three content-config warnings were preserved.",
+      "conditions": [
+        "The project composes the official ESLint Markdown plugin and the two upstream flat configs in a workspace.",
+        "ESLint and @eslint/js can both move from 9.28.0 to 9.33.0, with TypeScript 5.9.3 held and the audit-generated npm lock.",
+        "Tested context: https://github.com/eslint/markdown at 187804b24f837cd5183d7bdec857455a37bcf80a.",
+        "Node 24.22.3; npm 11.21.3; node_modules and the exact reviewed lock. Other receiving projects require independent checks."
+      ],
+      "actions": [
+        "Update the paired ESLint packages and rebuild the plugin before checking its own rules.",
+        "Preserve the Markdown plugin registration and ignore boundaries for examples, tests/fixtures and dist."
+      ],
+      "verification": [
+        "Run all 716 upstream Mocha rule checks, then eslint . and eslint -c eslint.config-content.js .",
+        "Compare diagnostic locations and counts. Inspect effective ignore behavior and verify the actual source remains included."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-e02-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "@eslint/js",
+          "from": "9.28.0",
+          "to": "9.33.0",
+          "check": "lint",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-d01-zustand",
+      "kind": "playbook",
+      "package": "jsdom",
+      "fromMajor": 26,
+      "toMajor": 27,
+      "packageManagers": [
+        "pnpm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "26.1.0",
+          "to": "27.0.0"
+        }
+      ],
+      "title": "Check jsdom 27 against the existing Zustand React test environment",
+      "summary": "The real Zustand test suite retained its DOM, state and SSR behavior with jsdom 27.0.0 and held Vitest and React versions. The original devtools stack-name issue affected the baseline and was repaired identically in both phases.",
+      "conditions": [
+        "React and React DOM 19.1.1, Vitest 3.2.4 and @testing-library/jest-dom 6.7.0 are held.",
+        "The recorded source includes the same apiSetState stack-name prerequisite on both sides. The jsdom 27.0.0 package declares Node >=20; the observed runtime is Node 24.22.3.",
+        "Tested context: https://github.com/pmndrs/zustand at 0ea8be27db13019819fc1c0492e5b672dd7b6f4b.",
+        "Node 24.22.3; pnpm 9.15.5; node_modules and the exact reviewed lock. Other receiving projects require independent checks.",
+        "The external pnpm project execution does not establish DepLoom authoritative pnpm Baseline support."
+      ],
+      "actions": [
+        "Inspect the exact jsdom engine declaration and confirm the actual test runner runtime before changing the lock.",
+        "Keep the real DOM environment and matcher setup. Compare baseline action names separately from DOM behavior."
+      ],
+      "verification": [
+        "Run the complete Vitest suite and compare 188 passing tests plus the same two upstream skips.",
+        "Typecheck the SSR tests that use toHaveTextContent and toBeInTheDocument with the held matcher declarations."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-d01-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "jsdom",
+          "from": "26.1.0",
+          "to": "27.0.0",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "id": "receiving-20261210-d02-react-testing-library",
+      "kind": "breaking-change",
+      "package": "@testing-library/jest-dom",
+      "fromMajor": 5,
+      "toMajor": 6,
+      "packageManagers": [
+        "npm"
+      ],
+      "verifiedTransitions": [
+        {
+          "from": "5.11.6",
+          "to": "6.9.1"
+        }
+      ],
+      "title": "Replace the removed jest-dom extend-expect setup entry",
+      "summary": "The React Testing Library Jest setup imported @testing-library/jest-dom/extend-expect. All 15 suites failed to load at jest-dom 6.9.1 until that setup import was changed to the package root. The repaired suite retained the original assertions and snapshots.",
+      "conditions": [
+        "The Jest environment uses global expect and imports @testing-library/jest-dom/extend-expect from tests/setup-env.js.",
+        "React and React DOM 19.0.0 are held. The shared baseline teardown closes scheduler MessagePorts on Node 24. This case verifies runtime matchers, not ambient Jest type availability.",
+        "Tested context: https://github.com/testing-library/react-testing-library at 9fc6a75d74bb8e03a48d3339efde4dd83cd5328b.",
+        "Node 24.22.3; npm 11.21.3; node_modules and the exact reviewed lock. Other receiving projects require independent checks."
+      ],
+      "actions": [
+        "Change only the legacy setup import to @testing-library/jest-dom for this global-expect environment.",
+        "Check whether the project relies on transitive @types/jest or a different runner entry before updating its type configuration."
+      ],
+      "verification": [
+        "Reproduce the missing extend-expect entry with the original setup before verifying the repair.",
+        "Run Jest in band and confirm all 15 suites, 247 passing tests, three upstream skips, 11 snapshots and clean exit."
+      ],
+      "negativeControls": [
+        {
+          "name": "reject-unreviewed-d02-lock",
+          "expected": "reject",
+          "fixtureAssertion": "assert.throws(() => matchLock(lock, '0'.repeat(64)), /INPUT_DIGEST_MISMATCH/)"
+        }
+      ],
+      "evidence": {
+        "source": "https://github.com/levencode-labs/deploom-npm/blob/0cd256261bd986fcbdd367cdee5f6ba550b77421/fixtures/receiving-project-wave-20261210/check.cjs",
+        "fixtureSha256": "b36ae3b36a6ed995dc893a171fbe8995667dddb01bd2c6b21569407a2025c09b",
+        "claim": {
+          "package": "@testing-library/jest-dom",
+          "from": "5.11.6",
+          "to": "6.9.1",
+          "check": "test",
+          "outcome": "passed"
+        }
+      }
     }
   ]
 }

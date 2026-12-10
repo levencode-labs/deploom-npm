@@ -1,0 +1,41 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10react/bin/pnpm.cjs",
+    "install",
+    "--lockfile-only",
+    "--ignore-scripts",
+    "--strict-peer-dependencies",
+    "--config.registry=https://registry.npmjs.org/"
+  ],
+  "exitCode": 0,
+  "seconds": 35.715,
+  "log": "acquisition/vite-plugin-react/T02-repair1.log",
+  "logSha256": "137225639fbb797ef38162f428f22689ab8e5828a01122c02d941a061fe84b80",
+  "logBytes": 4402,
+  "status": "FROZEN",
+  "reason": "Original held typescript-eslint 8.38.0 rejects TS6.0.3 (<5.9). Upgrade the coupled lint tooling and pin its internal packages consistently; preserve original strict resolution failure.",
+  "changedDependencies": {
+    "typescript-eslint": "8.59.0"
+  },
+  "inputs": [
+    {
+      "path": "inputs/vite-plugin-react/T02-repair1/package.json",
+      "sourcePath": "package.json",
+      "sha256": "66d3991bc27f2f9d01ff349e284869090183c99e8251298e6f6d2dddc172cd20",
+      "bytes": 2962
+    },
+    {
+      "path": "inputs/vite-plugin-react/T02-repair1/pnpm-lock.yaml",
+      "sourcePath": "pnpm-lock.yaml",
+      "sha256": "2c1668cd1eee2350b2b3172ab4a0403b280650049d9f00756cfc484bc7ce1b78",
+      "bytes": 297361
+    },
+    {
+      "path": "inputs/vite-plugin-react/T02-repair1/pnpm-workspace.yaml",
+      "sourcePath": "pnpm-workspace.yaml",
+      "sha256": "90b719b59d5abe03113e6e7992d2f26f2c37bd7f69c14c9a8db4f92f2d64f2c1",
+      "bytes": 361
+    }
+  ]
+}

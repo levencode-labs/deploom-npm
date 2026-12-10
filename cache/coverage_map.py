@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
 import stage_b_receipts
 import precodex_knowledge_receipts
+import receiving_wave_receipts
 
 DEFINITIONS = {
     "records": "Distinct validated record IDs in one logical corpus. v2 and v3 are representations, never summed.",
@@ -266,6 +267,8 @@ def qualification_coverage(root, bundle, rows):
     require(tree == manifest["source"]["tree"], "Qualification source tree differs")
     matrix = manifest.get("matrix", "historical-stageb-10")
     require(manifest["qualification"]["status"] == "passed", "Qualification did not pass")
+    if matrix == receiving_wave_receipts.MATRIX:
+        return receiving_wave_receipts.verify(root, folder, manifest, rows)
     if matrix == "historical-stageb-10":
         module = stage_b_receipts
     elif matrix == "precodex-20":
@@ -395,6 +398,39 @@ def local_snapshot(directory, prepared):
             db.close()
 
 
+def receiving_delta(rows, evidence):
+    """One source cohort, compared with the same edition minus exactly these reviewed records."""
+    wave = [value for value in evidence if value["matrix"] == receiving_wave_receipts.MATRIX]
+    if not wave:
+        return None
+    require(len(wave) == 1, "Duplicate receiving-project qualification")
+    item = wave[0]
+    ids = {record for obs in item["observations"] for record in obs["recordIds"]}
+    require(len(ids) == 10, "Receiving-project coverage claims differ")
+    previous = [row for row in rows if row["id"] not in ids]
+    def describe(items):
+        fields = metrics(items)
+        levels = defaultdict(set)
+        for row in items:
+            levels[row["package"]].add(row["evidenceScope"]["level"])
+        strong = {name for name, values in levels.items() if values & {"fixture-behavior", "typecheck"}}
+        metadata = {name for name, values in levels.items() if values == {"source-pinned-metadata"}}
+        values = {key: fields[key] for key in ("records", "packages", "exactTransitions", "distinctRecommendations")}
+        values.update(strongEvidencePackages=len(strong), metadataOnlyPackages=len(metadata))
+        values.update({key: value["records"] for key, value in fields["evidenceLevels"].items()})
+        values.update({key: value["records"] for key, value in fields["packageManagers"].items()})
+        return values, strong, metadata
+    before, old_strong, old_metadata = describe(previous)
+    after, new_strong, new_metadata = describe(rows)
+    native = [obs for obs in item["observations"] if obs["suite"] == "real-receiving-project"]
+    native_states = {obs["case"].split("-")[0]: obs["status"] for obs in native if obs["platform"] == "Linux"}
+    return {"matrix": item["matrix"], "reference": "same-corpus-excluding-this-cohort",
+            "before": before, "after": after, "delta": {k: after[k] - before[k] for k in before},
+            "newStrongPackages": sorted(new_strong - old_strong), "leftMetadataOnly": sorted(old_metadata - new_metadata),
+            "scenarios": native_states, "nativeCells": len(native), "managerContexts": len(item["observations"]) - len(native),
+            "historicalPrioritySample": "30/30 (unchanged scope)"}
+
+
 def build(root=ROOT, *, published=None, local=None):
     root = Path(root)
     config_raw = bounded(root / "knowledge/coverage-inputs.json")
@@ -426,11 +462,12 @@ def build(root=ROOT, *, published=None, local=None):
                 "recordsWithoutPlatformEvidence": len(rows) - len(set().union(*platforms.values())),
                 "recordsWithoutBrowserEvidence": len(rows) - len(set().union(*browsers.values())),
                 "projectStatus": "UNKNOWN", "advisoryOnly": True}
+    prepared["receivingProjectWave"] = receiving_delta(rows, evidence)
     sources = json.loads(ledger)["sources"]
     inputs = [{"path": name, "sha256": digest(bounded(root / name))} for name in (
         "knowledge/v2/records.json", "knowledge/v3/evidence-scopes.json", "knowledge/coverage-inputs.json",
         "cache/coverage_map.py", "cache/coverage_identity.py", "cache/evidence_scopes.py", "ci/stage_b_receipts.py",
-        "ci/precodex_knowledge_receipts.py",
+        "ci/precodex_knowledge_receipts.py", "ci/receiving_wave_receipts.py",
         ".github/actions/setup-cache-consumer/action.yml", "ci/cache-requirements.txt")]
     expanded_verifier = root / "ci/stage_b_expanded_receipts.py"
     if expanded_verifier.is_file():
@@ -473,6 +510,44 @@ def markdown(value, *, russian=False):
              ("Объединённые записи", "Merged records", "mergedRecords"), ("Пакеты", "Packages", "packages"),
              ("Точные переходы", "Exact transitions", "exactTransitions")]
     for ru, en, key in names: lines.append(f"| {ru if russian else en} | {data[key]} |")
+    wave = prepared.get("receivingProjectWave")
+    if wave:
+        lines += ["", "## " + ("Проекты-получатели: отдельная волна 10 декабря 2026" if russian else
+                                "Receiving projects: separate 10 December 2026 wave"), "",
+                  ("Сравнение одной редакции до и после добавления десяти проверенных карточек из шести публичных проектов. "
+                   "Историческая выборка 30/30 остаётся отдельной. Сильные доказательства — behavior или typecheck."
+                   if russian else "One edition with and without ten reviewed cards from six public projects. "
+                   "The historical 30/30 sample remains separate. Strong evidence means behavior or typecheck."), "",
+                  "| " + ("Метрика | До | После | Изменение" if russian else "Metric | Before | After | Change") + " |",
+                  "| --- | ---: | ---: | ---: |"]
+        labels = {"records": ("Записи", "Records"), "packages": ("Пакеты", "Packages"),
+                  "exactTransitions": ("Точные переходы", "Exact transitions"),
+                  "distinctRecommendations": ("Различные рекомендации", "Distinct recommendations"),
+                  "strongEvidencePackages": ("Пакеты с сильными доказательствами", "Packages with strong evidence"),
+                  "metadataOnlyPackages": ("Только метаданные", "Metadata-only packages")}
+        for name, delta in wave["delta"].items():
+            label = labels.get(name, (name, name))[0 if russian else 1]
+            lines.append(f"| {label} | {wave['before'][name]} | {wave['after'][name]} | {delta:+d} |")
+        lines += ["", ("Пакет `@eslint/js` получил подтверждение поведения. Шесть переходов прошли без исправления миграционного кода, "
+                       "четыре — после явно зафиксированных изменений. Условия для исходного проекта и его тестовой среды входят в карточки."
+                       if russian else "`@eslint/js` gained behavior evidence. Six transitions required no migration edits; "
+                       "four passed with recorded repairs. The cards state the baseline and test-environment prerequisites."), "",
+                  "| " + ("Проверка | Система | Менеджер | Результат | Браузеры или граница поддержки" if russian else
+                           "Check | Platform | Manager | Result | Browsers or support boundary") + " |",
+                  "| --- | --- | --- | --- | --- |"]
+        wave_evidence = next(x for x in value["qualificationEvidence"] if x["matrix"] == wave["matrix"])
+        for obs in wave_evidence["observations"]:
+            url = wave_evidence["workflowUrl"] + "/job/" + str(obs["jobId"])
+            context = ", ".join(b["name"] + " " + b["version"] for b in obs.get("browsers", [])) or obs.get("refusalCode") or obs["mode"]
+            if obs.get("linkedExecutionResult"):
+                context += "; " + ("проект: " if russian else "project: ") + obs["linkedExecutionResult"]
+            lines.append(f"| [{obs['case']}]({url}) | {obs['platform']} {obs['arch']} | {obs['manager']} {obs['version']} | {obs['status']} | {context} |")
+        lines += ["", ("Все строки используют Node 24.22.3. Строки менеджеров проверяют выбранные профили отдельно. "
+                       "Внешний проект pnpm выполнен, но Core отклоняет авторитетный Baseline для pnpm и Yarn PnP. "
+                       "Для PnP проверен только отказ до установки. macOS 14 не получила runner; подтверждена macOS 15 ARM64."
+                       if russian else "All rows use Node 24.22.3. Manager rows check selected profiles separately. "
+                       "The external pnpm project executed, but Core refuses authoritative Baseline for pnpm and Yarn PnP. "
+                       "PnP only exercised pre-install refusal. macOS 14 had no allocated runner; macOS 15 ARM64 was tested.")]
     for key, ru, en in (("evidenceLevels", "Уровни доказательств", "Evidence levels"),
                         ("packageManagers", "Менеджеры пакетов", "Package managers")):
         lines += ["", "## " + (ru if russian else en), "", "| " + ("Уровень / менеджер | Записи | Рекомендации" if russian else

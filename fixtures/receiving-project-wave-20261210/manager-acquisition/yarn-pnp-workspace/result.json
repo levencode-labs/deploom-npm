@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN_REFUSAL_PROFILE",
+  "exitCode": null,
+  "reason": "Unsupported Core PnP context is tested before install; no install or runtime coverage claimed.",
+  "matrixRow": {
+    "id": "yarn-pnp-workspace",
+    "project": "eslint-markdown",
+    "kind": "workspace",
+    "manager": "yarn",
+    "version": "4.9.2",
+    "mode": "pnp",
+    "os": "ubuntu-24.04",
+    "expectation": "Product support must be inspected; unsupported scope must give explicit refusal, never inferred support."
+  },
+  "sourceCommit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-pnp-workspace/package.json",
+      "sourcePath": "package.json",
+      "sha256": "5a4efdcd10b4cec915d4d4f5ba7c523faf5d8f86ed2561e29d170e082e65f468",
+      "bytes": 3056
+    },
+    {
+      "path": "manager-inputs/yarn-pnp-workspace/.yarnrc.yml",
+      "sourcePath": ".yarnrc.yml",
+      "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210",
+      "bytes": 85
+    },
+    {
+      "path": "manager-inputs/yarn-berry-workspace/yarn.lock",
+      "sourcePath": "yarn.lock",
+      "sha256": "eda62656e8b8c1e62b8e489cda347b1c3f79c3bd66150ad19bfb6af130a6e74d",
+      "bytes": 224827
+    }
+  ],
+  "lockScope": "Same source and manifest, Berry lock reused only to exercise Core PnP authoritative refusal before installation."
+}

@@ -130,7 +130,7 @@ def main():
     print(json.dumps({'scope':'SOURCE_PARITY_EPHEMERAL_TEST_KEY_NOT_PUBLISHED', 'trustedCommit':trusted,
         'revision':revision, 'python':platform.python_version(), 'node':subprocess.check_output(['node','--version'],text=True).strip(),
         'editions':out,'legacyV2':'PASS','typedBindings':len(json.loads(rules)['bindings']),
-        'exactTypedQueries':'PASS','absentRecipient':'UNKNOWN','crossDomain':'REFUSED','alteredFreshness':'REFUSED',
+        'exactTypedQueries':'PASS','lookups':approval['lookups'],'absentRecipient':'UNKNOWN','crossDomain':'REFUSED','alteredFreshness':'REFUSED',
         'expired':'REFUSED','invalidBindingsRefused':5,'registryRequests':0},indent=2))
 
 

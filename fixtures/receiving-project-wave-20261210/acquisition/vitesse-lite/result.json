@@ -1,0 +1,67 @@
+{
+  "project": "vitesse-lite",
+  "commit": "336870f372d69022104b87f12e696ac27d974118",
+  "baseline": {
+    "source": "upstream",
+    "inputs": [
+      {
+        "path": "inputs/vitesse-lite/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "2081d6c5d8a535bedd0d836a54a1432738cef221190911c7c6685fbc0cfedd59",
+        "bytes": 1518
+      },
+      {
+        "path": "inputs/vitesse-lite/baseline/pnpm-lock.yaml",
+        "sourcePath": "pnpm-lock.yaml",
+        "sha256": "6556369bf2508e3b375d131d1d4b24d2cbb65931e613c09fc97a8e7006c7f9e0",
+        "bytes": 221174
+      },
+      {
+        "path": "inputs/vitesse-lite/baseline/pnpm-workspace.yaml",
+        "sourcePath": "pnpm-workspace.yaml",
+        "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35",
+        "bytes": 836
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "V01": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm10/bin/pnpm.cjs",
+        "install",
+        "--lockfile-only",
+        "--ignore-scripts",
+        "--strict-peer-dependencies",
+        "--config.registry=https://registry.npmjs.org/"
+      ],
+      "exitCode": 1,
+      "seconds": 79.844,
+      "log": "acquisition/vitesse-lite/V01.log",
+      "logSha256": "8ac19edadc70f724ba793fb1e126c6f40edd057abcc12b2450a8a00e61dd17e9",
+      "logBytes": 4047,
+      "status": "BLOCKED",
+      "inputs": [
+        {
+          "path": "inputs/vitesse-lite/V01/package.json",
+          "sourcePath": "package.json",
+          "sha256": "073bb46889ddb3132e1eb1914702637d80da363ac1b8702471dc574cb3ea42a2",
+          "bytes": 1494
+        },
+        {
+          "path": "inputs/vitesse-lite/V01/pnpm-lock.yaml",
+          "sourcePath": "pnpm-lock.yaml",
+          "sha256": "2683be83e101261060d542e56175bd7403315c9520d8d24ba44e939a22ba9121",
+          "bytes": 225215
+        },
+        {
+          "path": "inputs/vitesse-lite/V01/pnpm-workspace.yaml",
+          "sourcePath": "pnpm-workspace.yaml",
+          "sha256": "d474217ef5743a54344c8ef7970d3c6558d13aebd014a083d394eeb126fe4a35",
+          "bytes": 836
+        }
+      ]
+    }
+  }
+}

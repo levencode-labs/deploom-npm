@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "cohort": "cohort-v1.json",
+  "frozenBeforeRuns": true,
+  "failFast": false,
+  "rows": [
+    {
+      "id": "T01-linux",
+      "case": "T01",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "yarn1",
+      "managerVersion": "1.22.22",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "T02-linux",
+      "case": "T02",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm10react",
+      "managerVersion": "10.14.0",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "R01-linux",
+      "case": "R01",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm9",
+      "managerVersion": "9.15.5",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "R02-linux",
+      "case": "R02",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "npm",
+      "managerVersion": "11.21.3",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "V01-linux",
+      "case": "V01",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm10",
+      "managerVersion": "10.12.1",
+      "mode": "node-modules",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    {
+      "id": "V02-linux",
+      "case": "V02",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm10react",
+      "managerVersion": "10.14.0",
+      "mode": "node-modules",
+      "browsers": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "E01-linux",
+      "case": "E01",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "yarn1",
+      "managerVersion": "1.22.22",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "E02-linux",
+      "case": "E02",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "npm",
+      "managerVersion": "11.21.3",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "D01-linux",
+      "case": "D01",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm9",
+      "managerVersion": "9.15.5",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "D02-linux",
+      "case": "D02",
+      "os": "ubuntu-24.04",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "npm",
+      "managerVersion": "11.21.3",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "R01-win32",
+      "case": "R01",
+      "os": "windows-2022",
+      "platform": "win32",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "pnpm9",
+      "managerVersion": "9.15.5",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "E01-win32",
+      "case": "E01",
+      "os": "windows-2022",
+      "platform": "win32",
+      "arch": "x64",
+      "node": "24.22.3",
+      "manager": "yarn1",
+      "managerVersion": "1.22.22",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "R01-darwin",
+      "case": "R01",
+      "os": "macos-14",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "24.22.3",
+      "manager": "pnpm9",
+      "managerVersion": "9.15.5",
+      "mode": "node-modules",
+      "browsers": []
+    },
+    {
+      "id": "E01-darwin",
+      "case": "E01",
+      "os": "macos-14",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "24.22.3",
+      "manager": "yarn1",
+      "managerVersion": "1.22.22",
+      "mode": "node-modules",
+      "browsers": []
+    }
+  ],
+  "managerRows": [
+    {
+      "id": "npm-workspace",
+      "case": "E02",
+      "cell": "E02-linux",
+      "kind": "workspace",
+      "manager": "npm",
+      "version": "11.21.3",
+      "mode": "node-modules"
+    },
+    {
+      "id": "npm-peer",
+      "case": "R02",
+      "cell": "R02-linux",
+      "kind": "peer-resolution",
+      "manager": "npm",
+      "version": "11.21.3",
+      "mode": "node-modules"
+    },
+    {
+      "id": "pnpm-workspace",
+      "case": "T02",
+      "cell": "T02-linux",
+      "kind": "workspace",
+      "manager": "pnpm",
+      "version": "10.14.0",
+      "mode": "node-modules"
+    },
+    {
+      "id": "pnpm-peer",
+      "case": "R01",
+      "cell": "R01-linux",
+      "kind": "peer-resolution",
+      "manager": "pnpm",
+      "version": "9.15.5",
+      "mode": "node-modules"
+    },
+    {
+      "id": "yarn-classic-workspace",
+      "project": "eslint-markdown",
+      "kind": "workspace",
+      "manager": "yarn",
+      "version": "1.22.22",
+      "mode": "classic-node-modules",
+      "os": "ubuntu-24.04"
+    },
+    {
+      "id": "yarn-classic-peer",
+      "project": "react-testing-library",
+      "kind": "peer-resolution",
+      "manager": "yarn",
+      "version": "1.22.22",
+      "mode": "classic-node-modules",
+      "os": "ubuntu-24.04"
+    },
+    {
+      "id": "yarn-berry-workspace",
+      "project": "eslint-markdown",
+      "kind": "workspace",
+      "manager": "yarn",
+      "version": "4.9.2",
+      "mode": "berry-node-modules",
+      "os": "ubuntu-24.04"
+    },
+    {
+      "id": "yarn-berry-peer",
+      "project": "react-testing-library",
+      "kind": "peer-resolution",
+      "manager": "yarn",
+      "version": "4.9.2",
+      "mode": "berry-node-modules",
+      "os": "ubuntu-24.04"
+    },
+    {
+      "id": "yarn-pnp-workspace",
+      "project": "eslint-markdown",
+      "kind": "workspace",
+      "manager": "yarn",
+      "version": "4.9.2",
+      "mode": "pnp",
+      "os": "ubuntu-24.04",
+      "expectation": "Product support must be inspected; unsupported scope must give explicit refusal, never inferred support."
+    },
+    {
+      "id": "yarn-pnp-peer",
+      "project": "react-testing-library",
+      "kind": "peer-resolution",
+      "manager": "yarn",
+      "version": "4.9.2",
+      "mode": "pnp",
+      "os": "ubuntu-24.04",
+      "expectation": "Product support must be inspected; unsupported scope must give explicit refusal, never inferred support."
+    }
+  ],
+  "productRuntimeMatrix": "Separate unchanged P1-A/P2-A gate: Windows x64, Linux x64, Linux ARM64, macOS ARM64. Knowledge cells do not qualify installed product runtime.",
+  "outcomes": [
+    "PASS",
+    "NO_CHANGE",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN",
+    "UNSUPPORTED"
+  ]
+}

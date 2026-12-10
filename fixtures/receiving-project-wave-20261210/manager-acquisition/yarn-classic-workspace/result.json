@@ -1,0 +1,58 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+    "install",
+    "--ignore-scripts",
+    "--non-interactive",
+    "--network-timeout",
+    "60000"
+  ],
+  "exitCode": 0,
+  "seconds": 138.132,
+  "log": "manager-acquisition/yarn-classic-workspace/repair1.log",
+  "logSha256": "e20003e0dc9e33925da70b93926d14043b3b4dd7741bde9647a8de8085d9015b",
+  "logBytes": 658,
+  "matrixRow": {
+    "id": "yarn-classic-workspace",
+    "project": "eslint-markdown",
+    "kind": "workspace",
+    "manager": "yarn",
+    "version": "1.22.22",
+    "mode": "classic-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "status": "FROZEN",
+  "previousAttempt": {
+    "receipt": "attempt1.json",
+    "log": "acquire.log",
+    "reason": "Classic skips anonymous workspace versions; the transitive @types/minimatch 6 stub also breaks declaration compilation with TS2688. Supply versions for both original private examples and select the real 5.1.2 definitions. No checks removed."
+  },
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-classic-workspace/package.json",
+      "sourcePath": "package.json",
+      "sha256": "469e6ac72b88b7dbd22ed161f76d1b9d8881bfc4ff39990f99847a55ad340828",
+      "bytes": 3114
+    },
+    {
+      "path": "manager-inputs/yarn-classic-workspace/yarn.lock",
+      "sourcePath": "yarn.lock",
+      "sha256": "038ec78356f91afef2fe37bb3d8882f54d3d952bab4e1c2fe2912793e258f944",
+      "bytes": 211627
+    },
+    {
+      "path": "manager-inputs/yarn-classic-workspace/examples/typescript/package.json",
+      "sourcePath": "examples/typescript/package.json",
+      "sha256": "bb4ca7e2e30fd653e1ec440ad83dcafc4d345713c625663b808a9ec7449d355a",
+      "bytes": 263
+    },
+    {
+      "path": "manager-inputs/yarn-classic-workspace/examples/react/package.json",
+      "sourcePath": "examples/react/package.json",
+      "sha256": "c611c291e9df4996ff6310abb122f4087f707252332338468640f32beebeede1",
+      "bytes": 258
+    }
+  ]
+}

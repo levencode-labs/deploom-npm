@@ -1,0 +1,1742 @@
+{
+  "api": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/runs/48505674807",
+  "run": {
+    "id": 48505674807,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+    "event": "pull_request",
+    "path": ".github/workflows/receiving-project-wave.yml",
+    "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807",
+    "created_at": "2026-12-10T08:33:09Z",
+    "updated_at": "2026-12-10T08:41:11Z",
+    "repository": {
+      "full_name": "levencode-labs/deploom-npm"
+    }
+  },
+  "jobs": {
+    "total_count": 16,
+    "jobs": [
+      {
+        "name": "manifest",
+        "id": 149010803210,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000013973",
+        "started_at": "2026-12-10T08:33:32Z",
+        "completed_at": "2026-12-10T08:33:37Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149010803210",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:33:33Z",
+            "completed_at": "2026-12-10T08:33:34Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:33:34Z",
+            "completed_at": "2026-12-10T08:33:35Z"
+          },
+          {
+            "name": "Run python - <<'PY'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:33:35Z",
+            "completed_at": "2026-12-10T08:33:35Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-10T08:33:35Z",
+            "completed_at": "2026-12-10T08:33:35Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:33:35Z",
+            "completed_at": "2026-12-10T08:33:35Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (V01-linux, V01, ubuntu-24.04, linux, x64, 24.22.3, pnpm10, 10.12.1, node-modules, chro...",
+        "id": 149011059290,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000013978",
+        "started_at": "2026-12-10T08:34:08Z",
+        "completed_at": "2026-12-10T08:35:41Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059290",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:34:09Z",
+            "completed_at": "2026-12-10T08:34:10Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:34:10Z",
+            "completed_at": "2026-12-10T08:34:12Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:34:12Z",
+            "completed_at": "2026-12-10T08:34:13Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:34:13Z",
+            "completed_at": "2026-12-10T08:34:13Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:34:13Z",
+            "completed_at": "2026-12-10T08:34:15Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-10T08:34:15Z",
+            "completed_at": "2026-12-10T08:34:58Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:34:58Z",
+            "completed_at": "2026-12-10T08:35:37Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:35:37Z",
+            "completed_at": "2026-12-10T08:35:38Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-10T08:35:38Z",
+            "completed_at": "2026-12-10T08:35:39Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:35:39Z",
+            "completed_at": "2026-12-10T08:35:39Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:35:39Z",
+            "completed_at": "2026-12-10T08:35:39Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:35:39Z",
+            "completed_at": "2026-12-10T08:35:39Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (E01-darwin, E01, macos-14, darwin, arm64, 24.22.3, yarn1, 1.22.22, node-modules, ts-es...",
+        "id": 149011059339,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "cancelled",
+        "labels": [
+          "macos-14"
+        ],
+        "runner_name": "",
+        "started_at": "2026-12-10T08:33:37Z",
+        "completed_at": "2026-12-10T08:34:11Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059339",
+        "steps": []
+      },
+      {
+        "name": "recipient (R02-linux, R02, ubuntu-24.04, linux, x64, 24.22.3, npm, 11.21.3, node-modules, testing...",
+        "id": 149011059401,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000013990",
+        "started_at": "2026-12-10T08:35:04Z",
+        "completed_at": "2026-12-10T08:35:27Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059401",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:35:05Z",
+            "completed_at": "2026-12-10T08:35:08Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:35:08Z",
+            "completed_at": "2026-12-10T08:35:12Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:35:12Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:35:13Z",
+            "completed_at": "2026-12-10T08:35:17Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:35:17Z",
+            "completed_at": "2026-12-10T08:35:19Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:35:19Z",
+            "completed_at": "2026-12-10T08:35:19Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:35:19Z",
+            "completed_at": "2026-12-10T08:35:22Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:35:22Z",
+            "completed_at": "2026-12-10T08:35:24Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:35:24Z",
+            "completed_at": "2026-12-10T08:35:24Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:35:24Z",
+            "completed_at": "2026-12-10T08:35:24Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:35:24Z",
+            "completed_at": "2026-12-10T08:35:24Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:35:24Z",
+            "completed_at": "2026-12-10T08:35:24Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (D01-linux, D01, ubuntu-24.04, linux, x64, 24.22.3, pnpm9, 9.15.5, node-modules, pmndrs...",
+        "id": 149011059434,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000013989",
+        "started_at": "2026-12-10T08:34:56Z",
+        "completed_at": "2026-12-10T08:35:16Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059434",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:34:56Z",
+            "completed_at": "2026-12-10T08:34:58Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:34:58Z",
+            "completed_at": "2026-12-10T08:35:00Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:35:00Z",
+            "completed_at": "2026-12-10T08:35:01Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:35:01Z",
+            "completed_at": "2026-12-10T08:35:01Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:35:01Z",
+            "completed_at": "2026-12-10T08:35:03Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:35:03Z",
+            "completed_at": "2026-12-10T08:35:03Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:35:03Z",
+            "completed_at": "2026-12-10T08:35:11Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:35:11Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:35:13Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:35:13Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:35:13Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:35:13Z",
+            "completed_at": "2026-12-10T08:35:13Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (R01-linux, R01, ubuntu-24.04, linux, x64, 24.22.3, pnpm9, 9.15.5, node-modules, pmndrs...",
+        "id": 149011059510,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014021",
+        "started_at": "2026-12-10T08:38:12Z",
+        "completed_at": "2026-12-10T08:38:38Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059510",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:38:12Z",
+            "completed_at": "2026-12-10T08:38:14Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:38:14Z",
+            "completed_at": "2026-12-10T08:38:18Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:38:18Z",
+            "completed_at": "2026-12-10T08:38:19Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:38:19Z",
+            "completed_at": "2026-12-10T08:38:22Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:38:22Z",
+            "completed_at": "2026-12-10T08:38:25Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:38:25Z",
+            "completed_at": "2026-12-10T08:38:25Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:38:25Z",
+            "completed_at": "2026-12-10T08:38:36Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:38:36Z",
+            "completed_at": "2026-12-10T08:38:37Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:38:37Z",
+            "completed_at": "2026-12-10T08:38:37Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:38:37Z",
+            "completed_at": "2026-12-10T08:38:37Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:38:37Z",
+            "completed_at": "2026-12-10T08:38:37Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:38:37Z",
+            "completed_at": "2026-12-10T08:38:37Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (D02-linux, D02, ubuntu-24.04, linux, x64, 24.22.3, npm, 11.21.3, node-modules, testing...",
+        "id": 149011059518,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014011",
+        "started_at": "2026-12-10T08:37:21Z",
+        "completed_at": "2026-12-10T08:37:36Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059518",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:37:22Z",
+            "completed_at": "2026-12-10T08:37:23Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:37:23Z",
+            "completed_at": "2026-12-10T08:37:25Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:37:25Z",
+            "completed_at": "2026-12-10T08:37:25Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:37:25Z",
+            "completed_at": "2026-12-10T08:37:26Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:37:26Z",
+            "completed_at": "2026-12-10T08:37:29Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:37:29Z",
+            "completed_at": "2026-12-10T08:37:29Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:37:29Z",
+            "completed_at": "2026-12-10T08:37:33Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:37:33Z",
+            "completed_at": "2026-12-10T08:37:34Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:37:34Z",
+            "completed_at": "2026-12-10T08:37:34Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:37:34Z",
+            "completed_at": "2026-12-10T08:37:34Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:37:34Z",
+            "completed_at": "2026-12-10T08:37:34Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:37:34Z",
+            "completed_at": "2026-12-10T08:37:34Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (E01-linux, E01, ubuntu-24.04, linux, x64, 24.22.3, yarn1, 1.22.22, node-modules, ts-es...",
+        "id": 149011059521,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014018",
+        "started_at": "2026-12-10T08:38:06Z",
+        "completed_at": "2026-12-10T08:38:49Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059521",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:38:07Z",
+            "completed_at": "2026-12-10T08:38:08Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:38:08Z",
+            "completed_at": "2026-12-10T08:38:10Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:38:10Z",
+            "completed_at": "2026-12-10T08:38:11Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:38:11Z",
+            "completed_at": "2026-12-10T08:38:12Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:38:12Z",
+            "completed_at": "2026-12-10T08:38:16Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:38:16Z",
+            "completed_at": "2026-12-10T08:38:16Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:38:16Z",
+            "completed_at": "2026-12-10T08:38:43Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:38:43Z",
+            "completed_at": "2026-12-10T08:38:45Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-10T08:38:45Z",
+            "completed_at": "2026-12-10T08:38:45Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:38:45Z",
+            "completed_at": "2026-12-10T08:38:45Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:38:45Z",
+            "completed_at": "2026-12-10T08:38:45Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:38:45Z",
+            "completed_at": "2026-12-10T08:38:45Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (E01-win32, E01, windows-2022, win32, x64, 24.22.3, yarn1, 1.22.22, node-modules, ts-es...",
+        "id": 149011059548,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_name": "GitHub Actions 1000013995",
+        "started_at": "2026-12-10T08:35:43Z",
+        "completed_at": "2026-12-10T08:36:19Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059548",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:35:44Z",
+            "completed_at": "2026-12-10T08:35:45Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:35:45Z",
+            "completed_at": "2026-12-10T08:35:53Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:35:53Z",
+            "completed_at": "2026-12-10T08:35:57Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:35:57Z",
+            "completed_at": "2026-12-10T08:36:05Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:36:05Z",
+            "completed_at": "2026-12-10T08:36:11Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:36:11Z",
+            "completed_at": "2026-12-10T08:36:11Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:36:11Z",
+            "completed_at": "2026-12-10T08:36:13Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:36:13Z",
+            "completed_at": "2026-12-10T08:36:13Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:36:13Z",
+            "completed_at": "2026-12-10T08:36:13Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:36:13Z",
+            "completed_at": "2026-12-10T08:36:15Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:36:15Z",
+            "completed_at": "2026-12-10T08:36:17Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:36:17Z",
+            "completed_at": "2026-12-10T08:36:17Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (E02-linux, E02, ubuntu-24.04, linux, x64, 24.22.3, npm, 11.21.3, node-modules, eslint/...",
+        "id": 149011059611,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014004",
+        "started_at": "2026-12-10T08:36:59Z",
+        "completed_at": "2026-12-10T08:37:23Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059611",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:36:59Z",
+            "completed_at": "2026-12-10T08:37:02Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:37:02Z",
+            "completed_at": "2026-12-10T08:37:07Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:37:07Z",
+            "completed_at": "2026-12-10T08:37:07Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:37:07Z",
+            "completed_at": "2026-12-10T08:37:12Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:37:12Z",
+            "completed_at": "2026-12-10T08:37:15Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:37:15Z",
+            "completed_at": "2026-12-10T08:37:15Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:37:15Z",
+            "completed_at": "2026-12-10T08:37:20Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:37:20Z",
+            "completed_at": "2026-12-10T08:37:21Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:37:21Z",
+            "completed_at": "2026-12-10T08:37:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:37:21Z",
+            "completed_at": "2026-12-10T08:37:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:37:21Z",
+            "completed_at": "2026-12-10T08:37:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:37:21Z",
+            "completed_at": "2026-12-10T08:37:21Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (T02-linux, T02, ubuntu-24.04, linux, x64, 24.22.3, pnpm10react, 10.14.0, node-modules,...",
+        "id": 149011059622,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014030",
+        "started_at": "2026-12-10T08:38:56Z",
+        "completed_at": "2026-12-10T08:39:38Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059622",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:38:57Z",
+            "completed_at": "2026-12-10T08:39:00Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:39:00Z",
+            "completed_at": "2026-12-10T08:39:06Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:39:06Z",
+            "completed_at": "2026-12-10T08:39:07Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:39:07Z",
+            "completed_at": "2026-12-10T08:39:11Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:39:11Z",
+            "completed_at": "2026-12-10T08:39:14Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:39:14Z",
+            "completed_at": "2026-12-10T08:39:14Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:39:14Z",
+            "completed_at": "2026-12-10T08:39:32Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:39:32Z",
+            "completed_at": "2026-12-10T08:39:34Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:39:34Z",
+            "completed_at": "2026-12-10T08:39:34Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:39:34Z",
+            "completed_at": "2026-12-10T08:39:35Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:39:35Z",
+            "completed_at": "2026-12-10T08:39:35Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:39:35Z",
+            "completed_at": "2026-12-10T08:39:35Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (V02-linux, V02, ubuntu-24.04, linux, x64, 24.22.3, pnpm10react, 10.14.0, node-modules,...",
+        "id": 149011059710,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014019",
+        "started_at": "2026-12-10T08:38:10Z",
+        "completed_at": "2026-12-10T08:39:33Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011059710",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:38:11Z",
+            "completed_at": "2026-12-10T08:38:13Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:38:13Z",
+            "completed_at": "2026-12-10T08:38:19Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:38:19Z",
+            "completed_at": "2026-12-10T08:38:20Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:38:20Z",
+            "completed_at": "2026-12-10T08:38:25Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:38:25Z",
+            "completed_at": "2026-12-10T08:38:28Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-10T08:38:28Z",
+            "completed_at": "2026-12-10T08:39:07Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:39:07Z",
+            "completed_at": "2026-12-10T08:39:27Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:39:27Z",
+            "completed_at": "2026-12-10T08:39:29Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-10T08:39:29Z",
+            "completed_at": "2026-12-10T08:39:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:39:29Z",
+            "completed_at": "2026-12-10T08:39:29Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:39:29Z",
+            "completed_at": "2026-12-10T08:39:30Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:39:30Z",
+            "completed_at": "2026-12-10T08:39:30Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (T01-linux, T01, ubuntu-24.04, linux, x64, 24.22.3, yarn1, 1.22.22, node-modules, ts-es...",
+        "id": 149011060144,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014031",
+        "started_at": "2026-12-10T08:39:00Z",
+        "completed_at": "2026-12-10T08:39:43Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011060144",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:39:01Z",
+            "completed_at": "2026-12-10T08:39:03Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:39:03Z",
+            "completed_at": "2026-12-10T08:39:09Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:39:09Z",
+            "completed_at": "2026-12-10T08:39:09Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:39:09Z",
+            "completed_at": "2026-12-10T08:39:14Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:39:14Z",
+            "completed_at": "2026-12-10T08:39:17Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:39:17Z",
+            "completed_at": "2026-12-10T08:39:17Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:39:17Z",
+            "completed_at": "2026-12-10T08:39:37Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:39:37Z",
+            "completed_at": "2026-12-10T08:39:39Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-10T08:39:39Z",
+            "completed_at": "2026-12-10T08:39:39Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:39:39Z",
+            "completed_at": "2026-12-10T08:39:40Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:39:40Z",
+            "completed_at": "2026-12-10T08:39:40Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:39:40Z",
+            "completed_at": "2026-12-10T08:39:40Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (R01-win32, R01, windows-2022, win32, x64, 24.22.3, pnpm9, 9.15.5, node-modules, pmndrs...",
+        "id": 149011060691,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_name": "GitHub Actions 1000013997",
+        "started_at": "2026-12-10T08:35:49Z",
+        "completed_at": "2026-12-10T08:36:27Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011060691",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:35:50Z",
+            "completed_at": "2026-12-10T08:35:51Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:35:51Z",
+            "completed_at": "2026-12-10T08:35:59Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:35:59Z",
+            "completed_at": "2026-12-10T08:36:04Z"
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:36:04Z",
+            "completed_at": "2026-12-10T08:36:08Z"
+          },
+          {
+            "name": "Install exact harness tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:36:08Z",
+            "completed_at": "2026-12-10T08:36:17Z"
+          },
+          {
+            "name": "Install declared native browsers",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-10T08:36:17Z",
+            "completed_at": "2026-12-10T08:36:17Z"
+          },
+          {
+            "name": "Replay unchanged cohort row and retain every outcome",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7,
+            "started_at": "2026-12-10T08:36:17Z",
+            "completed_at": "2026-12-10T08:36:21Z"
+          },
+          {
+            "name": "Preserve original logs locks patches and result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:36:21Z",
+            "completed_at": "2026-12-10T08:36:22Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-10T08:36:22Z",
+            "completed_at": "2026-12-10T08:36:22Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-10T08:36:22Z",
+            "completed_at": "2026-12-10T08:36:24Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-10T08:36:24Z",
+            "completed_at": "2026-12-10T08:36:26Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-10T08:36:26Z",
+            "completed_at": "2026-12-10T08:36:26Z"
+          }
+        ]
+      },
+      {
+        "name": "recipient (R01-darwin, R01, macos-14, darwin, arm64, 24.22.3, pnpm9, 9.15.5, node-modules, pmndrs...",
+        "id": 149011067283,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "cancelled",
+        "labels": [
+          "macos-14"
+        ],
+        "runner_name": "",
+        "started_at": "2026-12-10T08:33:38Z",
+        "completed_at": "2026-12-10T08:34:12Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149011067283",
+        "steps": []
+      },
+      {
+        "name": "aggregate",
+        "id": 149014358441,
+        "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a",
+        "run_attempt": 1,
+        "run_id": 48505674807,
+        "status": "completed",
+        "conclusion": "failure",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_name": "GitHub Actions 1000014047",
+        "started_at": "2026-12-10T08:41:00Z",
+        "completed_at": "2026-12-10T08:41:10Z",
+        "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48505674807/job/149014358441",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:41:01Z",
+            "completed_at": "2026-12-10T08:41:03Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:41:03Z",
+            "completed_at": "2026-12-10T08:41:05Z"
+          },
+          {
+            "name": "Run actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:41:05Z",
+            "completed_at": "2026-12-10T08:41:06Z"
+          },
+          {
+            "name": "Validate every originally declared cell",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 4,
+            "started_at": "2026-12-10T08:41:06Z",
+            "completed_at": "2026-12-10T08:41:06Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:41:06Z",
+            "completed_at": "2026-12-10T08:41:08Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-10T08:41:08Z",
+            "completed_at": "2026-12-10T08:41:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-10T08:41:08Z",
+            "completed_at": "2026-12-10T08:41:08Z"
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "total_count": 12,
+    "artifacts": [
+      {
+        "id": 16385365341,
+        "name": "receiving-D02-linux-attempt-1",
+        "size_in_bytes": 733,
+        "digest": "sha256:09bc38f5adde3d728acf7fa98f083cdee303d070fab0eac0804416e750381a6d",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:37:34Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16385240068,
+        "name": "receiving-R01-win32-attempt-1",
+        "size_in_bytes": 839,
+        "digest": "sha256:9f405a8c26eed5bcdfbed188f9344fbcd08b81eea2a06664d0ba64d2768e0e47",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:36:22Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384970009,
+        "name": "receiving-V01-linux-attempt-1",
+        "size_in_bytes": 16683,
+        "digest": "sha256:1f6233974fabe048b8b5111595eed58af611bed135fdf00591feb84685156930",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:35:38Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384925979,
+        "name": "receiving-wave-summary-attempt-1",
+        "size_in_bytes": 4208,
+        "digest": "sha256:06f8c82778882d7845ffad10fac1633a1e3c793d5567804c26ae6bdf8b2e871c",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:41:07Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384840428,
+        "name": "receiving-E02-linux-attempt-1",
+        "size_in_bytes": 733,
+        "digest": "sha256:179d2b3d15c8d7bfdb5f12616fa26cc8a7869820da0668eb79cedc78276b7d45",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:37:21Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384790736,
+        "name": "receiving-T01-linux-attempt-1",
+        "size_in_bytes": 21888,
+        "digest": "sha256:7c753bfb7f31c1a28a1a6dbd0c6ec51674cbff67c357a2d24b60b2d77c8e89b5",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:39:39Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384655751,
+        "name": "receiving-V02-linux-attempt-1",
+        "size_in_bytes": 7526,
+        "digest": "sha256:dff97ae5cfec0b051814b24b71dd0dfd14822b9e76857d992955b211d5b07460",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:39:29Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16384191352,
+        "name": "receiving-E01-linux-attempt-1",
+        "size_in_bytes": 3898,
+        "digest": "sha256:ade32fce74ccdcb0c006ffcc4dd61ffb2127e16c9b37a29dfce0ba5ebde340b4",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:38:44Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16383956199,
+        "name": "receiving-R02-linux-attempt-1",
+        "size_in_bytes": 738,
+        "digest": "sha256:216e84a4cacd2eedee84c0b7dd2c1e5c70c63b6657575c3eccc010f8a45267a3",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:35:24Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16383826864,
+        "name": "receiving-R01-linux-attempt-1",
+        "size_in_bytes": 6846,
+        "digest": "sha256:dbc827128a0e882440f9d8489c34ae78c5bb8ba18e15b3383f26c956bcc8c4b1",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:38:37Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16383492043,
+        "name": "receiving-T02-linux-attempt-1",
+        "size_in_bytes": 7355,
+        "digest": "sha256:2fc2e0f785949508f1228d388a7a16767f0598705dac3529bca8ddfcc2e2f62e",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:39:34Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      },
+      {
+        "id": 16383026379,
+        "name": "receiving-D01-linux-attempt-1",
+        "size_in_bytes": 6848,
+        "digest": "sha256:4feca5c313f35af34b7aea8d5f3f201db340802546546b763402c6a261393d22",
+        "workflow_run": {
+          "id": 48505674807,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "codex/knowledge-wave-20261210",
+          "head_sha": "9088df9ac3cc3e4a1dbab6ed1c98e07cf7e3e41a"
+        },
+        "created_at": "2026-12-10T08:35:13Z",
+        "expires_at": "2027-03-10T08:33:09Z"
+      }
+    ]
+  }
+}

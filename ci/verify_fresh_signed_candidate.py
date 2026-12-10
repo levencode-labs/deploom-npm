@@ -12,7 +12,7 @@ import tempfile
 from unittest.mock import patch
 
 from installed_knowledge_candidate import check_installed_candidate
-from check_legacy_knowledge import check_stage_b_queries, check_current_corpus_queries, uses_current_contracts
+from check_legacy_knowledge import check_stage_b_queries, check_current_corpus_queries, uses_current_contracts, check_receiving_queries
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cache"))
@@ -63,6 +63,7 @@ def verify(site, revision, legacy_python, candidate_wheel):
                 raise ValueError("INSTALLED_READER_REJECTED_SIGNED_CANDIDATE")
             query_check = check_current_corpus_queries if current_contracts else check_stage_b_queries
             cases = query_check(partial(reader.lookup, cache), reader.SCHEMA)
+            receiving = check_receiving_queries(partial(reader.lookup, cache), reader.SCHEMA, rows)
             time_fields = {key: statement[key] for key in ("issuedAt", "expiresAt")}
             for instant, expected_status in ((statement["issuedAt"] - 1, "NOT_YET_VALID"),
                                              (statement["issuedAt"], "FRESH"),
@@ -90,7 +91,7 @@ def verify(site, revision, legacy_python, candidate_wheel):
                 raise ValueError("SIGNED_CANDIDATE_WRONG_SIGNATURE_DOMAIN_ACCEPTED")
             editions[f"v{reader.SCHEMA}"] = {
                 "revision": revision, "records": len(rows), "sourceSha256": index["sourceSha256"],
-                "signatureVerified": True, "stageBLookups": cases, "tamperRejected": True,
+                "signatureVerified": True, "stageBLookups": cases, "receivingProjectLookups": receiving, "tamperRejected": True,
                 "wrongDomainRejected": True, "freshnessBoundariesVerified": True, **publication,
             }
         if any(editions["v2"][key] != editions["v3"][key] for key in ("issuedAt", "expiresAt")):

@@ -17,6 +17,36 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_bindings(root, rows, reader):
+    positive = negative = 0
+    receiving = [r for r in rows if r['id'].startswith('receiving-20261210-')]
+    require(len(receiving) == 10 and all('applicability' in r for r in receiving),
+            'Incomplete typed receiving-project bindings')
+    for row in rows:
+        if 'applicability' not in row:
+            continue
+        transition = row['verifiedTransitions'][0]
+        for manager in ('npm', 'pnpm', 'yarn'):
+            result = reader.lookup(root, row['package'], transition['from'], transition['to'], manager=manager)
+            require(result is not None and result['ok'] and result['snapshotSchema'] == 4
+                    and result['snapshotSource'] == 'verified-pages'
+                    and result['authority'] == 'ADVISORY_ONLY' and not result['recipes'],
+                    'Unverified typed query')
+            matches = [card for card in result['knowledge'] if card['id'] == row['id']]
+            if manager not in row['packageManagers']:
+                require(not matches, 'Unreviewed manager received typed card')
+                negative += 1
+                continue
+            require(len(matches) == 1 and result['status'] == 'found', 'Missing exact typed card')
+            card = matches[0]
+            require(card['predicateContract'] == row['applicability']
+                    and card['matchStrength'] == 'verified-exact-transition'
+                    and card['requiresProjectVerification'] is True
+                    and card['evidenceScope'] == row['evidenceScope'], 'Typed card context differs')
+            positive += 1
+    return {'exact': positive, 'unsupportedManagers': negative, 'receiving': len(receiving)}
+
+
 def verify(root, expected, revision, site=None):
     from deploom_mcp import shared_records_v2 as v2, shared_records_v4 as v4
     from deploom_mcp import cache_status, knowledge_freshness
@@ -49,7 +79,8 @@ def verify(root, expected, revision, site=None):
         require(ordered(rows) == ordered(json.loads(expected)['records']), 'Signed record or evidence mismatch')
         statement, statement_sig = knowledge_freshness.stored_pair(db)
         require(v4.read_freshness(db, index, raw)['freshness'] == 'FRESH', 'Expired during readback')
-    return {'revision': revision, 'schema': 4, 'records': len(rows),
+    lookups = check_bindings(root, rows, v4)
+    return {'lookups': lookups, 'revision': revision, 'schema': 4, 'records': len(rows),
             'typed': sum('applicability' in r for r in rows),
             'sourceSha256': index['sourceSha256'], 'indexSha256': sha256(raw).hexdigest(),
             'indexSignatureSha256': sha256(signature).hexdigest(), 'freshnessSha256': sha256(statement).hexdigest(),

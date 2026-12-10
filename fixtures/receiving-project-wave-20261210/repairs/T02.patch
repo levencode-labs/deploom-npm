@@ -1,0 +1,122 @@
+--- a/scripts/tsconfig.json
++++ b/scripts/tsconfig.json
+@@ -2,9 +2,10 @@
+   "$schema": "https://json.schemastore.org/tsconfig",
+   "include": ["."],
+   "compilerOptions": {
+-    "module": "CommonJS",
++    "module": "Node16",
+     "target": "ES2020",
+-    "moduleResolution": "Node",
++    "types": ["node"],
++    "moduleResolution": "Node16",
+     "noEmit": true,
+     "strict": true,
+     "esModuleInterop": true,
+--- a/playground/tsconfig.json
++++ b/playground/tsconfig.json
+@@ -5,7 +5,6 @@
+     "target": "ES2023",
+     "module": "preserve",
+     "outDir": "dist",
+-    "baseUrl": ".",
+     "allowJs": true,
+     "esModuleInterop": true,
+     "resolveJsonModule": true,
+--- a/packages/plugin-react/tsconfig.json
++++ b/packages/plugin-react/tsconfig.json
+@@ -3,6 +3,7 @@
+   "compilerOptions": {
+     "outDir": "dist",
+     "target": "es2023",
++    "types": ["node"],
+     "module": "preserve",
+     "moduleResolution": "bundler",
+     "strict": true,
+--- a/playground/test-utils.ts
++++ b/playground/test-utils.ts
+@@ -39,7 +39,9 @@
+ 
+ async function toEl(el: string | ElementHandle): Promise<ElementHandle> {
+   if (typeof el === 'string') {
+-    return await page.$(el)
++    const element = await page.$(el)
++    if (!element) throw new Error(`Missing expected element: ${el}`)
++    return element
+   }
+   return el
+ }
+@@ -117,14 +119,14 @@
+   target?: string | RegExp | Array<string | RegExp>,
+   expectOrder = true,
+ ): Promise<string[]> {
+-  let resolve: () => void
+-  let reject: (reason: any) => void
++  let resolve!: () => void
++  let reject!: (reason: any) => void
+   const promise = new Promise<void>((_resolve, _reject) => {
+     resolve = _resolve
+     reject = _reject
+   })
+ 
+-  const logs = []
++  const logs: string[] = []
+ 
+   try {
+     const isMatch = (matcher: string | RegExp) => (text: string) =>
+@@ -139,6 +141,7 @@
+         const remainingTargets = [...target]
+         processMsg = (text: string) => {
+           const nextTarget = remainingTargets.shift()
++          if (nextTarget === undefined) throw new Error('Unexpected console message after all targets')
+           expect(text).toMatch(nextTarget)
+           return remainingTargets.length === 0
+         }
+--- a/playground/react-emotion/__tests__/react.spec.ts
++++ b/playground/react-emotion/__tests__/react.spec.ts
+@@ -32,12 +32,16 @@
+ test('should update button style', async () => {
+   function getButtonBorderStyle() {
+     return page.evaluate(() => {
+-      return window.getComputedStyle(document.querySelector('button')).border
++      const button = document.querySelector('button')
++      if (!button) throw new Error('Expected button')
++      return window.getComputedStyle(button).border
+     })
+   }
+ 
+   await page.evaluate(() => {
+-    return document.querySelector('button').style
++    const button = document.querySelector('button')
++    if (!button) throw new Error('Expected button')
++    return button.style
+   })
+ 
+   expect(await getButtonBorderStyle()).toMatch('2px solid rgb(0, 0, 0)')
+--- a/playground/vitestSetup.ts
++++ b/playground/vitestSetup.ts
+@@ -83,7 +83,7 @@
+   const suite = s as RunnerTestFile
+ 
+   testPath = suite.filepath!
+-  testName = slash(testPath).match(/playground\/([\w-]+)\//)?.[1]
++  testName = slash(testPath).match(/playground\/([\w-]+)\//)?.[1] ?? ''
+   testDir = dirname(testPath)
+   if (testName) {
+     testDir = path.resolve(workspaceRoot, 'playground-temp', testName)
+@@ -232,6 +232,7 @@
+     process.env.VITE_INLINE = 'inline-serve'
+     const config = await loadConfig({ command: 'serve', mode: 'development' })
+     viteServer = server = await (await createServer(config)).listen()
++    if (!server.resolvedUrls) throw new Error('Server did not resolve URLs')
+     viteTestUrl = stripTrailingSlashIfNeeded(
+       server.resolvedUrls.local[0],
+       server.config.base,
+@@ -278,6 +279,7 @@
+     const previewServer = await preview(previewConfig)
+     // prevent preview change NODE_ENV
+     process.env.NODE_ENV = _nodeEnv
++    if (!previewServer.resolvedUrls) throw new Error('Preview did not resolve URLs')
+     viteTestUrl = stripTrailingSlashIfNeeded(
+       previewServer.resolvedUrls.local[0],
+       previewServer.config.base,
