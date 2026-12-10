@@ -1,0 +1,37 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn4/bin/yarn.js",
+    "install"
+  ],
+  "exitCode": 1,
+  "seconds": 0.338,
+  "log": "manager-acquisition/yarn-berry-peer/attempt1.log",
+  "logSha256": "1cf9b3bba59dfc9c169c686ed9b491b2f4d1a2781ca9a78909fd77cc4a794bfd",
+  "logBytes": 171,
+  "status": "BLOCKED",
+  "matrixRow": {
+    "id": "yarn-berry-peer",
+    "project": "react-testing-library",
+    "kind": "peer-resolution",
+    "manager": "yarn",
+    "version": "4.9.2",
+    "mode": "berry-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "9fc6a75d74bb8e03a48d3339efde4dd83cd5328b",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-berry-peer/package.json",
+      "sourcePath": "package.json",
+      "sha256": "346339b982c582601a85755235c17345ed73f8c1a097e91bff2950b176cf9552",
+      "bytes": 3426
+    },
+    {
+      "path": "manager-inputs/yarn-berry-peer/.yarnrc.yml",
+      "sourcePath": ".yarnrc.yml",
+      "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1",
+      "bytes": 94
+    }
+  ]
+}

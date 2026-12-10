@@ -1,0 +1,51 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn4/bin/yarn.js",
+    "install"
+  ],
+  "exitCode": 0,
+  "seconds": 120.283,
+  "log": "manager-acquisition/yarn-berry-workspace/acquire.log",
+  "logSha256": "2bfb185dc49f26d4b0718c32171e6ddac632457da3fbd006c03770f6dd5db994",
+  "logBytes": 793,
+  "status": "FROZEN",
+  "matrixRow": {
+    "id": "yarn-berry-workspace",
+    "project": "eslint-markdown",
+    "kind": "workspace",
+    "manager": "yarn",
+    "version": "4.9.2",
+    "mode": "berry-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "187804b24f837cd5183d7bdec857455a37bcf80a",
+  "acquisitionEnvironment": {
+    "YARN_ENABLE_IMMUTABLE_INSTALLS": "false"
+  },
+  "previousAttempt": {
+    "receipt": "attempt1.json",
+    "log": "attempt1.log",
+    "reason": "Acquisition explicitly creates a first lock. CI enabled immutable installs by default; replay always remains immutable."
+  },
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-berry-workspace/package.json",
+      "sourcePath": "package.json",
+      "sha256": "5a4efdcd10b4cec915d4d4f5ba7c523faf5d8f86ed2561e29d170e082e65f468",
+      "bytes": 3056
+    },
+    {
+      "path": "manager-inputs/yarn-berry-workspace/yarn.lock",
+      "sourcePath": "yarn.lock",
+      "sha256": "eda62656e8b8c1e62b8e489cda347b1c3f79c3bd66150ad19bfb6af130a6e74d",
+      "bytes": 224827
+    },
+    {
+      "path": "manager-inputs/yarn-berry-workspace/.yarnrc.yml",
+      "sourcePath": ".yarnrc.yml",
+      "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1",
+      "bytes": 94
+    }
+  ]
+}

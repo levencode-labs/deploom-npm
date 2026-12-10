@@ -1,0 +1,1272 @@
+{
+  "schema": 1,
+  "source": "Linux x64 local research; no native GitHub runner or published-runtime authority inferred. Preserve initial outcomes separately. Supplemental probes are scoped to existing local working copies.",
+  "cases": {
+    "cases/D01-attempt1": "BASELINE_BLOCKED",
+    "cases/D01-attempt2": "NO_CHANGE",
+    "cases/D02-attempt1": "BASELINE_BLOCKED",
+    "cases/D02-attempt2": "FAIL",
+    "cases/D02-attempt3": "PASS_REPAIRED",
+    "cases/E01-attempt1": "NO_CHANGE",
+    "cases/E02-attempt1": "NO_CHANGE",
+    "cases/R01-attempt1": "BASELINE_BLOCKED",
+    "cases/R01-attempt2": "NO_CHANGE",
+    "cases/R02-attempt1": "BASELINE_BLOCKED",
+    "cases/R02-attempt2": "NO_CHANGE",
+    "cases/T01-attempt1": "NO_CHANGE",
+    "cases/T02-attempt1": "UNKNOWN_EXECUTOR_TIMEOUT",
+    "cases/T02-attempt2": "FAIL",
+    "cases/T02-attempt3": "FAIL",
+    "cases/T02-attempt4": "FAIL",
+    "cases/T02-attempt5": "PASS_REPAIRED",
+    "cases/V01-attempt1": "BASELINE_BLOCKED",
+    "cases/V02-attempt1": "PASS_REPAIRED",
+    "cases/V02-attempt2": "PASS_REPAIRED"
+  },
+  "managers": {
+    "manager-review-local-01/npm-peer": "PASS",
+    "manager-review-local-01/npm-workspace": "PASS",
+    "manager-review-local-01/pnpm-peer": "UNSUPPORTED",
+    "manager-review-local-01/pnpm-workspace": "UNSUPPORTED",
+    "manager-review-local-01/yarn-berry-peer": "PASS",
+    "manager-review-local-01/yarn-berry-workspace": "FAIL",
+    "manager-review-local-01/yarn-classic-peer": "BLOCKED",
+    "manager-review-local-01/yarn-classic-workspace": "FAIL",
+    "manager-review-local-01/yarn-pnp-peer": "UNSUPPORTED",
+    "manager-review-local-01/yarn-pnp-workspace": "UNSUPPORTED",
+    "manager-review-local-02/yarn-berry-peer": "PASS",
+    "manager-review-local-02/yarn-berry-workspace": "PASS",
+    "manager-review-local-03/npm-peer": "PASS",
+    "manager-review-local-03/npm-workspace": "PASS",
+    "manager-review-local-03/pnpm-peer": "UNSUPPORTED",
+    "manager-review-local-03/pnpm-workspace": "UNSUPPORTED",
+    "manager-review-local-03/yarn-berry-peer": "PASS",
+    "manager-review-local-03/yarn-berry-workspace": "PASS",
+    "manager-review-local-03/yarn-classic-peer": "PASS",
+    "manager-review-local-03/yarn-classic-workspace": "PASS",
+    "manager-review-local-03/yarn-pnp-peer": "UNSUPPORTED",
+    "manager-review-local-03/yarn-pnp-workspace": "UNSUPPORTED"
+  },
+  "members": [
+    {
+      "path": "cases/D01-attempt1/baseline/check-00.log",
+      "bytes": 12515,
+      "sha256": "4c967309b114fd60e86ab3eee4d0edc94848003b0654f1c9b68d1a0657132b7a"
+    },
+    {
+      "path": "cases/D01-attempt1/baseline/install.log",
+      "bytes": 4962,
+      "sha256": "c5ece2f5eb787acb4d9b069dd57638ee9848f9245d62e1e9ffa006d21102a50d"
+    },
+    {
+      "path": "cases/D01-attempt1/receipt.json",
+      "bytes": 10930,
+      "sha256": "1f8c2c4a00a864f8c9a1e0e15ec0189f6a6915b7993a216dc277016f3d9b833d"
+    },
+    {
+      "path": "cases/D01-attempt2/baseline/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D01-attempt2/baseline/check-00.log",
+      "bytes": 993,
+      "sha256": "fc1d468ba0b182a58857b4270de11aaa01444d70d8c11a56d3963b0bdcb3aede"
+    },
+    {
+      "path": "cases/D01-attempt2/baseline/install.log",
+      "bytes": 1328,
+      "sha256": "b60d2562a170b241dacc27446a24506a96d60bee8c1b40a59a009ccb3ce4cd3c"
+    },
+    {
+      "path": "cases/D01-attempt2/extra/baseline.json",
+      "bytes": 450,
+      "sha256": "77805de82edf0f214faa343184644d7b1edcda596c412bebd0d31735ed18c1b2"
+    },
+    {
+      "path": "cases/D01-attempt2/extra/baseline.log",
+      "bytes": 460,
+      "sha256": "9fb2f09f6944c2ac288cfe647006c0e2c3bc62b0b810198f1855405629bb8049"
+    },
+    {
+      "path": "cases/D01-attempt2/extra/target.json",
+      "bytes": 450,
+      "sha256": "828415be4f24bba05fb6da54017f2b30f19bb433d297ee2461bbbcfd95c7ed54"
+    },
+    {
+      "path": "cases/D01-attempt2/extra/target.log",
+      "bytes": 460,
+      "sha256": "0e5a4a8a3923a8caf6d18dfc6da0484c5cff46eddbad84c0f6646075a8d34c72"
+    },
+    {
+      "path": "cases/D01-attempt2/receipt.json",
+      "bytes": 23218,
+      "sha256": "cbd6525ab36a9ec8e553873f27692c02e127abb397b621f0c55c80c32998ef83"
+    },
+    {
+      "path": "cases/D01-attempt2/target/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D01-attempt2/target/check-00.log",
+      "bytes": 991,
+      "sha256": "f6df7f3714bc5286f80ba3d4497fdf7a50be3343d4c51cfa23bb84e8372a6354"
+    },
+    {
+      "path": "cases/D01-attempt2/target/install.log",
+      "bytes": 1513,
+      "sha256": "bc634cd385976bb6b072e1ba8a82e100af94716c597575aaecbfe01aa9d6a5b4"
+    },
+    {
+      "path": "cases/D02-attempt1/baseline/check-00.log",
+      "bytes": 885,
+      "sha256": "78daddd407a5bfb81a3beb26b0ebfbc575a2134ca3cf4f574c9423a077c21303"
+    },
+    {
+      "path": "cases/D02-attempt1/baseline/install.log",
+      "bytes": 4967,
+      "sha256": "ab94416a1fa3927dd8a2e11e6e4ab515d606cc0269add826cfaf9b3b276cebb4"
+    },
+    {
+      "path": "cases/D02-attempt1/receipt.json",
+      "bytes": 5859,
+      "sha256": "36b7e1e29f2ea6f2b05924862a5f74b519021070b15a3bd4cde6ca348da9305c"
+    },
+    {
+      "path": "cases/D02-attempt2/baseline/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt2/baseline/check-00.log",
+      "bytes": 630,
+      "sha256": "9e8d439839da8f596770ddf85073aef2ed62693f80fc5ce6a8287464cd4b52c8"
+    },
+    {
+      "path": "cases/D02-attempt2/baseline/install.log",
+      "bytes": 4967,
+      "sha256": "4ce465b9cb02e338113532d52711dea3bd6ea7d0c042d929c122cbd789702c85"
+    },
+    {
+      "path": "cases/D02-attempt2/receipt.json",
+      "bytes": 12955,
+      "sha256": "fd554bacb0576dd250d561d9cfb8d19fcf85aa9d914b29f1ebef0e833f0b1764"
+    },
+    {
+      "path": "cases/D02-attempt2/target/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt2/target/check-00.log",
+      "bytes": 7927,
+      "sha256": "80f47029872b4ea172e80120cb1df755fd55a394b9358178aa77d2aa9946cc10"
+    },
+    {
+      "path": "cases/D02-attempt2/target/install.log",
+      "bytes": 4861,
+      "sha256": "2865fba63664bc8f357fddf17e8c07d1f197c93b03678a3552c2308b5561c136"
+    },
+    {
+      "path": "cases/D02-attempt3/baseline/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt3/baseline/check-00.log",
+      "bytes": 630,
+      "sha256": "ba6d11c706ad4fa42b4742f34e9fbc4a93e5e13ccd561f6cdfed0b5efa3c7ec3"
+    },
+    {
+      "path": "cases/D02-attempt3/baseline/install.log",
+      "bytes": 4967,
+      "sha256": "95ae53aae756a0ba51b1599d1c8f4eeda2c5acc012cbd08eeb4096487bb70938"
+    },
+    {
+      "path": "cases/D02-attempt3/receipt.json",
+      "bytes": 19812,
+      "sha256": "31182570e97c14e6dbaa592a1211fefbd3bb3c4e81100d474eb1b239c262ecd4"
+    },
+    {
+      "path": "cases/D02-attempt3/repaired/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt3/repaired/check-00.log",
+      "bytes": 630,
+      "sha256": "6bedb237da763220543b0472ebe1ac15db6fbd55ce14c19d816e2ade5c4d3c6f"
+    },
+    {
+      "path": "cases/D02-attempt3/repaired/install.log",
+      "bytes": 4860,
+      "sha256": "0f18121f25c27c775a44f9be1ad046e391e7819966c3e4846fb671ae74c30ac8"
+    },
+    {
+      "path": "cases/D02-attempt3/repaired/patch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt3/target/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/D02-attempt3/target/check-00.log",
+      "bytes": 7927,
+      "sha256": "893b1def32f426f97b2950d647ff5df0c905494d41b8f6450090b6bb18fec3c6"
+    },
+    {
+      "path": "cases/D02-attempt3/target/install.log",
+      "bytes": 4860,
+      "sha256": "0f18121f25c27c775a44f9be1ad046e391e7819966c3e4846fb671ae74c30ac8"
+    },
+    {
+      "path": "cases/E01-attempt1/baseline/check-00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/baseline/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/baseline/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/baseline/install.log",
+      "bytes": 192,
+      "sha256": "f87e3a6a65885c7b34595a511de3326b889dca8dd64ab0b6e5c7b43d8ed8fdf4"
+    },
+    {
+      "path": "cases/E01-attempt1/extra/baseline.json",
+      "bytes": 450,
+      "sha256": "587fdca07a29ea2859ff58071b284b5c99f141c246d154c5510129e1218cd663"
+    },
+    {
+      "path": "cases/E01-attempt1/extra/baseline.log",
+      "bytes": 197,
+      "sha256": "a434f63339086389e21d82d93020100c39d50f8551e06dec5df2fe1a36e6a270"
+    },
+    {
+      "path": "cases/E01-attempt1/extra/target.json",
+      "bytes": 450,
+      "sha256": "af9996265e7ff90deffc0abe208ee49a2d9f173c2cb810ad1d678cd5aaa6fd7d"
+    },
+    {
+      "path": "cases/E01-attempt1/extra/target.log",
+      "bytes": 197,
+      "sha256": "a434f63339086389e21d82d93020100c39d50f8551e06dec5df2fe1a36e6a270"
+    },
+    {
+      "path": "cases/E01-attempt1/receipt.json",
+      "bytes": 12264,
+      "sha256": "552489cf7ae1ef6dcc923effb2d671f1c1a14dc39f10e36421df98624af98d26"
+    },
+    {
+      "path": "cases/E01-attempt1/target/check-00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/target/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/target/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E01-attempt1/target/install.log",
+      "bytes": 192,
+      "sha256": "faf1b48d51883128656923068c8151bef0510374d2e64be6009d7fc7509f561a"
+    },
+    {
+      "path": "cases/E02-attempt1/baseline/check-00.log",
+      "bytes": 1811,
+      "sha256": "658bd023f616988372a9041425b80d0fb7fafdf1b9b29a27df4b596f8d8f8a52"
+    },
+    {
+      "path": "cases/E02-attempt1/baseline/check-01.log",
+      "bytes": 39015,
+      "sha256": "f2f1024ed27d4ee7b9c68b7ed12bf8842cb4dbe2fd133ad5a92571a32560cf74"
+    },
+    {
+      "path": "cases/E02-attempt1/baseline/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E02-attempt1/baseline/check-03.log",
+      "bytes": 487,
+      "sha256": "28aed1d462ad278762fba5c00c315520217cedf996ee52fdd49af40b935faf9c"
+    },
+    {
+      "path": "cases/E02-attempt1/baseline/install.log",
+      "bytes": 1110,
+      "sha256": "725b9aaec6f57fa79b810875970f98884e13518ede92c4712b000775b435da79"
+    },
+    {
+      "path": "cases/E02-attempt1/extra/baseline.json",
+      "bytes": 450,
+      "sha256": "ae73111928ff36d2b63d49a7cf1feeccdd26aa75b2e61de6dcb68d46bb424cba"
+    },
+    {
+      "path": "cases/E02-attempt1/extra/baseline.log",
+      "bytes": 313,
+      "sha256": "35d857e98e165258b624d0dd3837b2c23ca0872352bcd89840169048a9f13dd7"
+    },
+    {
+      "path": "cases/E02-attempt1/extra/target.json",
+      "bytes": 450,
+      "sha256": "b8ad7c34c55f39131b58e933ce83cdab8c92a76a14d8c1457b2a54ac95b4a1cf"
+    },
+    {
+      "path": "cases/E02-attempt1/extra/target.log",
+      "bytes": 313,
+      "sha256": "35d857e98e165258b624d0dd3837b2c23ca0872352bcd89840169048a9f13dd7"
+    },
+    {
+      "path": "cases/E02-attempt1/receipt.json",
+      "bytes": 20029,
+      "sha256": "9bc0a1c0d656703dc4da5c71e5507fd1eb6c7108d8acf32ae60b180e5d06c59d"
+    },
+    {
+      "path": "cases/E02-attempt1/target/check-00.log",
+      "bytes": 1811,
+      "sha256": "fc60a05dee2b62b54d0cecaa9058c818b03bcc5332e30ba07f91081062168580"
+    },
+    {
+      "path": "cases/E02-attempt1/target/check-01.log",
+      "bytes": 39015,
+      "sha256": "21c9756bba6397e48bfb552e6540ff3d0dc2cef550e27410500312a58f33aa64"
+    },
+    {
+      "path": "cases/E02-attempt1/target/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/E02-attempt1/target/check-03.log",
+      "bytes": 485,
+      "sha256": "e73dc7cf3b729ff6e94191604e7fa6747f4f33e46320b8474a084705d875b156"
+    },
+    {
+      "path": "cases/E02-attempt1/target/install.log",
+      "bytes": 1109,
+      "sha256": "3a1f7ed69196fb3b428ef07f86f074160a1d0dc217e3b94e9fd5db779d0d3538"
+    },
+    {
+      "path": "cases/R01-attempt1/baseline/check-00.log",
+      "bytes": 12515,
+      "sha256": "cdf97dcd5b01d3481a9e2840363b19b05b5481bff3811ff580489f25d9dad621"
+    },
+    {
+      "path": "cases/R01-attempt1/baseline/install.log",
+      "bytes": 5024,
+      "sha256": "8c84dacd955a98a15618da1b8904ef2c020df71fa424fbf80221e9a4fc2fd868"
+    },
+    {
+      "path": "cases/R01-attempt1/receipt.json",
+      "bytes": 10957,
+      "sha256": "a23cc8bf83a64a2ed2e7d9095a75ee30a37a5999c5c8fb94f6380ee5013ffbc3"
+    },
+    {
+      "path": "cases/R01-attempt2/baseline/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R01-attempt2/baseline/check-00.log",
+      "bytes": 991,
+      "sha256": "3518d41e90a1687d773292c2c8e6012d45138aeb6f3c2d5f4dc7a57d02c08a8a"
+    },
+    {
+      "path": "cases/R01-attempt2/baseline/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R01-attempt2/baseline/install.log",
+      "bytes": 1328,
+      "sha256": "42b88c1ea507acba2d6b127a1913ed11caf11ce92da49dd980748a633751b5be"
+    },
+    {
+      "path": "cases/R01-attempt2/receipt.json",
+      "bytes": 24323,
+      "sha256": "babc80e93d259c22f0b3ac1bdc566f30455b4e07f53dc1306315ba67b388ee77"
+    },
+    {
+      "path": "cases/R01-attempt2/target/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R01-attempt2/target/check-00.log",
+      "bytes": 989,
+      "sha256": "0defd121e60d70329f4a5e5c849fb30b027e151d5df083f5d3f8ffa6596199f2"
+    },
+    {
+      "path": "cases/R01-attempt2/target/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R01-attempt2/target/install.log",
+      "bytes": 1390,
+      "sha256": "b68b4988c83afa9c4320ccbee1b2a6f8953bf9637aa238849a688fb884c94ea0"
+    },
+    {
+      "path": "cases/R02-attempt1/baseline/check-00.log",
+      "bytes": 885,
+      "sha256": "eee6a082d89d6024243f61b2e5692363d6c20bc706e804a25da8d1db5a3efa00"
+    },
+    {
+      "path": "cases/R02-attempt1/baseline/install.log",
+      "bytes": 4967,
+      "sha256": "d093279600754a0f76640cc43de155c354efacba9ba3bb61dc66c57fcee27ea1"
+    },
+    {
+      "path": "cases/R02-attempt1/receipt.json",
+      "bytes": 5867,
+      "sha256": "cec051d29a539bd9df635d851a37bccb69d7d76c0fe8f46708131ee85f453bae"
+    },
+    {
+      "path": "cases/R02-attempt2/baseline/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R02-attempt2/baseline/check-00.log",
+      "bytes": 630,
+      "sha256": "6b3a57630f6ce9137274fb34634e1c5548bec67b8c32cb9233790f81480c458b"
+    },
+    {
+      "path": "cases/R02-attempt2/baseline/install.log",
+      "bytes": 4967,
+      "sha256": "4bf098a793ba9ecd0cc8e5fe8acf4f1ffd76ee74798c5254f44422b880367fb5"
+    },
+    {
+      "path": "cases/R02-attempt2/receipt.json",
+      "bytes": 13112,
+      "sha256": "491e87578a0542b0c3cb5de5e3107a17ca9d36994ff2d7db8b5db584504fa6ed"
+    },
+    {
+      "path": "cases/R02-attempt2/target/baseline-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/R02-attempt2/target/check-00.log",
+      "bytes": 630,
+      "sha256": "d861eab6815b7f8a28c6f7f67f67a4383e45afc50457b7aaf6430b563edcbd5a"
+    },
+    {
+      "path": "cases/R02-attempt2/target/install.log",
+      "bytes": 4967,
+      "sha256": "95ae53aae756a0ba51b1599d1c8f4eeda2c5acc012cbd08eeb4096487bb70938"
+    },
+    {
+      "path": "cases/T01-attempt1/baseline/check-00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/baseline/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/baseline/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/baseline/check-03.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/baseline/install.log",
+      "bytes": 192,
+      "sha256": "9258bb0702342e8d2eaa49846b45f7cad4e4885fd96651ef1f9daeff316feb52"
+    },
+    {
+      "path": "cases/T01-attempt1/extra/baseline.json",
+      "bytes": 451,
+      "sha256": "e63d04f8108d80302b2390aec5dcb884d5217b35306add86ec510dc09604b69a"
+    },
+    {
+      "path": "cases/T01-attempt1/extra/baseline.log",
+      "bytes": 1858,
+      "sha256": "953d6d7f8615997eb8341695fd9bbb63aa7f4b13c752e0d196f06bf27e04610e"
+    },
+    {
+      "path": "cases/T01-attempt1/extra/target.json",
+      "bytes": 451,
+      "sha256": "76da56abc25fd274f3b14be46907c9121b1503d778ea915a5a98999f93afe101"
+    },
+    {
+      "path": "cases/T01-attempt1/extra/target.log",
+      "bytes": 1856,
+      "sha256": "c72faff1425490461e943fd05edb727de8d1251098db2e93797ee652665a2172"
+    },
+    {
+      "path": "cases/T01-attempt1/receipt.json",
+      "bytes": 74665,
+      "sha256": "8466bcd1c01429ad745a3b95ea3cacc56f7040572cd1dee43f1bcd262184d446"
+    },
+    {
+      "path": "cases/T01-attempt1/target/check-00.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/target/check-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/target/check-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/target/check-03.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T01-attempt1/target/install.log",
+      "bytes": 192,
+      "sha256": "ff2efe621e8b2e021269cb8c44e068792f84455e39fd434a2de300542683c646"
+    },
+    {
+      "path": "cases/T02-attempt1/infrastructure-error.json",
+      "bytes": 357,
+      "sha256": "d203f7931526c31aba9c806764cc6ec6679fec48e0d00523e01843b39a688a16"
+    },
+    {
+      "path": "cases/T02-attempt2/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt2/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "6e10fce8cd8f23369d2f574dbd42d85034bad73388c4d968535ea2e16812bd81"
+    },
+    {
+      "path": "cases/T02-attempt2/baseline/check-02.log",
+      "bytes": 195,
+      "sha256": "173cac5a502ef2763b8d8dcbf27cb9c4ffd1d9c6c3f92fbac2b6b7bf4fa8c308"
+    },
+    {
+      "path": "cases/T02-attempt2/baseline/install.log",
+      "bytes": 788,
+      "sha256": "6ae36465cfadfb820054dbcfafa684165fd48949639e40c222d83ffd747b8383"
+    },
+    {
+      "path": "cases/T02-attempt2/receipt.json",
+      "bytes": 22696,
+      "sha256": "6b2c584c7c5ae2109331f6ba606f48ed921eee0db5f500ad2eac0bfbda21ecc2"
+    },
+    {
+      "path": "cases/T02-attempt2/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt2/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "e376aeaa2d75937bc0e8960bbd2f971722a630a45b7e1638cbef1f0f2b80bec0"
+    },
+    {
+      "path": "cases/T02-attempt2/repaired/check-02.log",
+      "bytes": 510,
+      "sha256": "696ccec4655838252292a12482d9f72015cdf35b0f0b827a1466d1ea5530d245"
+    },
+    {
+      "path": "cases/T02-attempt2/repaired/install.log",
+      "bytes": 1031,
+      "sha256": "b094d9ece2715afa86da05ac3ff2c77888d479619a99036762474588c821e32a"
+    },
+    {
+      "path": "cases/T02-attempt3/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt3/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "9548ae82093696f74dbe81f58cc3b9a8745d4d243a7e5ab2a054b9fbc6e33591"
+    },
+    {
+      "path": "cases/T02-attempt3/baseline/check-02.log",
+      "bytes": 195,
+      "sha256": "7d8a1d678a17cf37eb3a98c0d46999299e2d7b21adf68814b592e7a7a80c90e3"
+    },
+    {
+      "path": "cases/T02-attempt3/baseline/install.log",
+      "bytes": 846,
+      "sha256": "5ddb9df0e3947ecc0fb7c0dd03e7a76978bc4b35492559e3dd998f0aa21957e3"
+    },
+    {
+      "path": "cases/T02-attempt3/original.patch",
+      "bytes": 647,
+      "sha256": "c86555cd6c48a95d9c3391481f8ae94f29921225da4bf3920fe67db30f96e2ee"
+    },
+    {
+      "path": "cases/T02-attempt3/receipt.json",
+      "bytes": 23510,
+      "sha256": "0be868a46c8be1e1dfbe9a928ce2efe1952d22e567d2cf0072346ea11c4f115c"
+    },
+    {
+      "path": "cases/T02-attempt3/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt3/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "c14b79f6f4c76a0b9ec248be69fd127ad7adec7fac8acf8e9c0e5684860ac710"
+    },
+    {
+      "path": "cases/T02-attempt3/repaired/check-02.log",
+      "bytes": 455,
+      "sha256": "af657aa39e3e500717997c7346db71790f09d13924ec15b0f705a7231414a3ec"
+    },
+    {
+      "path": "cases/T02-attempt3/repaired/install.log",
+      "bytes": 788,
+      "sha256": "b04d67601f1abac026f3a8c0e395780a4d159ef78ea9be2c4ffbad42373b194d"
+    },
+    {
+      "path": "cases/T02-attempt3/repaired/patch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T02-attempt4/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt4/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "296740049e5d9d55ef46b338d2881507f270e1b65abaa735882bb646ee9a109e"
+    },
+    {
+      "path": "cases/T02-attempt4/baseline/check-02.log",
+      "bytes": 195,
+      "sha256": "c6e7773d4d68b9a681e75207bcbcee32a471d6d4d8c3bde87b501f135c36c7f9"
+    },
+    {
+      "path": "cases/T02-attempt4/baseline/install.log",
+      "bytes": 788,
+      "sha256": "acb25311fa25d6c181d84cc48f574e8327a78d6dc4a22e0d3babdc848b466046"
+    },
+    {
+      "path": "cases/T02-attempt4/original.patch",
+      "bytes": 952,
+      "sha256": "4514528d7ac86dcda72f7be8459879d35eec86f692f254ef87b1cf41be66bdd2"
+    },
+    {
+      "path": "cases/T02-attempt4/receipt.json",
+      "bytes": 23510,
+      "sha256": "6adea8d8fd70e277d447cbe7a275b2d0d26e65b491a9f4b99f91a8b3ffe36fe0"
+    },
+    {
+      "path": "cases/T02-attempt4/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt4/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "251897d0d3057636ef1134eb1825d331d596b9daae0d2ded7323fa9407a9c071"
+    },
+    {
+      "path": "cases/T02-attempt4/repaired/check-02.log",
+      "bytes": 1679,
+      "sha256": "188055392d88d135b85667d4c6db1f8a3516afb7f1a46c8178e04d916ece841a"
+    },
+    {
+      "path": "cases/T02-attempt4/repaired/install.log",
+      "bytes": 788,
+      "sha256": "ee3889931e80a59df460bab1ea7fa0fd054608dcb22c4b8a9331d8ac129f908c"
+    },
+    {
+      "path": "cases/T02-attempt4/repaired/patch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/T02-attempt5/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt5/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "cc944a41f8fcbbd120e6c6c2bd64b6e6ffe0456fe424b2c8e3d5be81e326458d"
+    },
+    {
+      "path": "cases/T02-attempt5/baseline/check-02.log",
+      "bytes": 195,
+      "sha256": "f5635d7a31aa3525052c2af533995dbb9b1ff2e3f5dad80c3bb57eeca6f61b5a"
+    },
+    {
+      "path": "cases/T02-attempt5/baseline/install.log",
+      "bytes": 788,
+      "sha256": "6ae36465cfadfb820054dbcfafa684165fd48949639e40c222d83ffd747b8383"
+    },
+    {
+      "path": "cases/T02-attempt5/extra/baseline.json",
+      "bytes": 450,
+      "sha256": "2aa3b7ddf3d66192e4cde6fa06253e9d53af7584858d631d09bafb12bfd4d677"
+    },
+    {
+      "path": "cases/T02-attempt5/extra/baseline.log",
+      "bytes": 692,
+      "sha256": "be79ad49f227f8eef8c982a4eec7e0dda238b19adcd4da28ca03b63c71bfae11"
+    },
+    {
+      "path": "cases/T02-attempt5/extra/repaired.json",
+      "bytes": 450,
+      "sha256": "d9ef6526db92ec8d0c728b796ea45f7993652e29ad88bece1e88dacea0c61989"
+    },
+    {
+      "path": "cases/T02-attempt5/extra/repaired.log",
+      "bytes": 692,
+      "sha256": "be79ad49f227f8eef8c982a4eec7e0dda238b19adcd4da28ca03b63c71bfae11"
+    },
+    {
+      "path": "cases/T02-attempt5/receipt.json",
+      "bytes": 23632,
+      "sha256": "c0ea8295990f947ad9773a37d77f0290d090ebfbc3b1cad4051405c659de77df"
+    },
+    {
+      "path": "cases/T02-attempt5/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/T02-attempt5/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "98657b1483551aaa0c08b62c4450c92a33a5444a92d4acac144f9beadf7eaec1"
+    },
+    {
+      "path": "cases/T02-attempt5/repaired/check-02.log",
+      "bytes": 195,
+      "sha256": "d851d101175ea9f3333f5bd691b5107547d42578b79aa808c6c0e3f713aaba2e"
+    },
+    {
+      "path": "cases/T02-attempt5/repaired/install.log",
+      "bytes": 788,
+      "sha256": "0d5f74a3c2f810736256bd1052839922e303325be8cdbe2032472a413ace07be"
+    },
+    {
+      "path": "cases/T02-attempt5/repaired/patch.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/V01-attempt1/baseline/check-00.log",
+      "bytes": 1332,
+      "sha256": "f8109fc4ce1c9bf4a1cf56064b7e32f10a3c61fa33955adfcd2d92233bed3c35"
+    },
+    {
+      "path": "cases/V01-attempt1/baseline/install.log",
+      "bytes": 5440,
+      "sha256": "d39ef0f479f886cddfeaf006469a37aa85b19c6995fa3eeeeed730c1d76599ac"
+    },
+    {
+      "path": "cases/V01-attempt1/receipt.json",
+      "bytes": 8432,
+      "sha256": "c3dea2a34ff79284f0123d6c3341eea254aee915223e50aefaba5839cdbb2403"
+    },
+    {
+      "path": "cases/V02-attempt1/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/V02-attempt1/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "d606aa8d4b81d7c2d6b128bbe843d8beff6d61829b8d569d912ca363dbd2dd73"
+    },
+    {
+      "path": "cases/V02-attempt1/baseline/check-02.log",
+      "bytes": 295,
+      "sha256": "b755b8771be0cd429c21b701578f896fe8c90304c16fecdf820467d4e43b4436"
+    },
+    {
+      "path": "cases/V02-attempt1/baseline/install.log",
+      "bytes": 6254,
+      "sha256": "88318c09d8a7dbb59ed9c27ba1b2758407c52698d31d462321cd6eeede609af0"
+    },
+    {
+      "path": "cases/V02-attempt1/receipt.json",
+      "bytes": 22794,
+      "sha256": "9d892b4c38cdcbf34b8d84ee2f40dfb3e6f3765b2fdfc5187827eef60f41f4a0"
+    },
+    {
+      "path": "cases/V02-attempt1/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/V02-attempt1/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "e21f5d9345aa0342077760b8dbe78f27bdf3f75c429db3284ef5bf50654ae663"
+    },
+    {
+      "path": "cases/V02-attempt1/repaired/check-02.log",
+      "bytes": 295,
+      "sha256": "5ebd5267434e22d3fd0ecfcd1b782070c9419b95de0c2ca800d8d9b1aff8abcb"
+    },
+    {
+      "path": "cases/V02-attempt1/repaired/install.log",
+      "bytes": 909,
+      "sha256": "5dbd90818e7f11a2113a3ea35f9afa7e7bb62bd7de27c2ce0e7d83cbca20ecd6"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/check-01.log",
+      "bytes": 582,
+      "sha256": "a5e8ff8ed18c646a219ece4c178ce724b62ace391ef70d3c24542b40ea4656cb"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/check-02.log",
+      "bytes": 296,
+      "sha256": "192670bfdc80f54bd72151016f90cd3586a842c75c59671cf5800d55ceb86738"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/chromium.json",
+      "bytes": 113,
+      "sha256": "15bb0cfa8311309b29c209b27da7c75cdf52e07e3d3cc65591f2cfc233e03e8b"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/install.log",
+      "bytes": 788,
+      "sha256": "22c9fd550ed5514d35ce536056e46fa7f080084c4d7593aabe8f0340c5887557"
+    },
+    {
+      "path": "cases/V02-attempt2/baseline/observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cases/V02-attempt2/receipt.json",
+      "bytes": 25381,
+      "sha256": "c62990f387d1844c2955474169203982ffb1a11a83a5b1acd7e91bbbf85d3675"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/check-00.log",
+      "bytes": 51,
+      "sha256": "7cb81f9b25c3ee9a05bfea712df4e25a58673be518e3bea3f28ceb940178cba3"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/check-01.log",
+      "bytes": 582,
+      "sha256": "59d2fd5f42b07d2d341f9736c9ac3e3b4637847990416cd51da75ec114280aa7"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/check-02.log",
+      "bytes": 297,
+      "sha256": "32caf506658b9df635f9d3f81ab717808a13124f614e84514e21a68c805f70b7"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/chromium.json",
+      "bytes": 113,
+      "sha256": "15bb0cfa8311309b29c209b27da7c75cdf52e07e3d3cc65591f2cfc233e03e8b"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/install.log",
+      "bytes": 788,
+      "sha256": "2fd8031317da3ca74f44864274c722ad96d708121ab24c4d96f1912b14dd0a28"
+    },
+    {
+      "path": "cases/V02-attempt2/repaired/observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "diagnostics/rtl-open-handle-diagnostic.log",
+      "bytes": 13398,
+      "sha256": "22e08aca90d8caa3616f5485720fac83c2307b3ba8b4d730c926bf38128bdf4e"
+    },
+    {
+      "path": "diagnostics/rtl-open-handle-diagnostic.log.json",
+      "bytes": 294,
+      "sha256": "5f7d02d0d9a151d69b9e792bffdf47bde1e5b4da982d245e78c1b244699df4f8"
+    },
+    {
+      "path": "diagnostics/zustand-stack-diagnostic.log",
+      "bytes": 13266,
+      "sha256": "00be9fc47112431a227069e060a6dd7ba5746f1c5a388c4c6d8b6de46327936d"
+    },
+    {
+      "path": "manager-review-local-01/npm-peer/receipt.json",
+      "bytes": 3482,
+      "sha256": "1d828f722b45ab0a20a073d0dc6b8c171b67b56ba3dcd07c196955bf59a0e02b"
+    },
+    {
+      "path": "manager-review-local-01/npm-workspace/receipt.json",
+      "bytes": 3520,
+      "sha256": "4153eb790297e6ac2ce0c874742825d24e2c049be419d3ecaae59e5488a4aed2"
+    },
+    {
+      "path": "manager-review-local-01/pnpm-peer/receipt.json",
+      "bytes": 3674,
+      "sha256": "27a5312e8bc64125c1761b75d250c29a705ae201192308566f31df32918cd461"
+    },
+    {
+      "path": "manager-review-local-01/pnpm-workspace/receipt.json",
+      "bytes": 6302,
+      "sha256": "d9634a6a08cee68e48ca9ae903e3219af79c967c6256dd37f9e59b59f769115d"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-peer/logs/install.log",
+      "bytes": 452,
+      "sha256": "1d147f6e422b9b2d1f049046f070acd3182de2d98118e3b91ccb50341e8db71c"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-peer/logs/jest.log",
+      "bytes": 630,
+      "sha256": "24ad9cd5206d3e100acf95b28a336ef8bd05d0784d211888b1c2c99a13a7f9ff"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-peer/logs/prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-peer/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-peer/receipt.json",
+      "bytes": 9192,
+      "sha256": "ed9749cf4d1d1d9b51c94d5a93c36040b268702fef10ee16a1aedf9b47d5eca2"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/exploratory-react.log",
+      "bytes": 225,
+      "sha256": "fcf0a6911ebbfe67c6932dabb17bd5a4228d42d96bb6b6333e111f3b31620a59"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/logs/build.log",
+      "bytes": 1500,
+      "sha256": "523d16416cc55ff9d04e2f216a5ad717b3f13f1def367d84e601945ed3b33651"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/logs/install.log",
+      "bytes": 451,
+      "sha256": "9e50c3263cd24e251b2001e535a080721c753bf0aa32c702026cd65badb7ef82"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/logs/workspace-typescript.log",
+      "bytes": 521,
+      "sha256": "6ceb324d852cfd5ecfbb19404449df8b6ecbf4209253ca56700f06741da6e085"
+    },
+    {
+      "path": "manager-review-local-01/yarn-berry-workspace/receipt.json",
+      "bytes": 10841,
+      "sha256": "1a4e0ae160c5caf722a12c837390435d3b1d19ac9d5d4dcc0355499ebc0b0fd4"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-peer/receipt.json",
+      "bytes": 670,
+      "sha256": "83915edf9b1222c516020d226f3dc727da90065e4d5fa94bdcb590fc3feb1f93"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-workspace/exploratory-react.log",
+      "bytes": 481,
+      "sha256": "d00f0a88d5b46a54e218ea2ce8fc1017a5582ffbe1aff8981a1fa5744e61687f"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-workspace/logs/build.log",
+      "bytes": 3243,
+      "sha256": "bd7432b8b0ebe05d78926e125e25afc62de0f5910cb4f657daab43759cb015ba"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-workspace/logs/install.log",
+      "bytes": 875,
+      "sha256": "01888b154d63b17ed636b2274c755516bba51ab5db5e08097d37ca192665a5e2"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-workspace/logs/version.log",
+      "bytes": 8,
+      "sha256": "84f7e5842635f748545ad7ca26b31b147aeba83c9cc4a8652c9852b2b8f8b0c1"
+    },
+    {
+      "path": "manager-review-local-01/yarn-classic-workspace/receipt.json",
+      "bytes": 10551,
+      "sha256": "596ff3c07b493daec881aa634aae32e794a3c47364713783b281295194fceb81"
+    },
+    {
+      "path": "manager-review-local-01/yarn-pnp-peer/receipt.json",
+      "bytes": 3953,
+      "sha256": "3a959089904aab20c4cc7cddd3b2ec3e1a832a6fd49833f7bbd5be31f2006715"
+    },
+    {
+      "path": "manager-review-local-01/yarn-pnp-workspace/receipt.json",
+      "bytes": 4012,
+      "sha256": "7d8f54bfeb4166ce69f6aaa29c1e3cc9258144db372c6af90af998f2e80329fd"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/logs/install.log",
+      "bytes": 452,
+      "sha256": "01356413af5afe661abeafe0ef5198751ae66b0686539f0daef1a47d876273a0"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/logs/jest.log",
+      "bytes": 629,
+      "sha256": "846069923b51b5adfbfc3674c96a3bbc199416af67858ad764207d2f634496f4"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/logs/peer-requirements.log",
+      "bytes": 12899,
+      "sha256": "fa70f8cb2bb46c15ee6bf9305042a66bd818b0c2e361f95b6ae6be3d6d5e6a2a"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/logs/prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-peer/receipt.json",
+      "bytes": 9857,
+      "sha256": "877869e2823a55362276018ccf23ebb31ae9b1e581f2785e9b62441c52d534dd"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/build.log",
+      "bytes": 1500,
+      "sha256": "a62242edde1514fe679fdc9927f614a419bb69fd64fb3952eb6ba493392bde20"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/install.log",
+      "bytes": 451,
+      "sha256": "cc4743a7860916016e18b7beb235291eace50b83f40cdd6c6e9e06383a330264"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/mocha.log",
+      "bytes": 39015,
+      "sha256": "25dc0646542be0a87431ee58f8caec78adaa389ee30fda8ad8e49e79f912efb4"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/peer-requirements.log",
+      "bytes": 9148,
+      "sha256": "f292525f3c77bbd09e83beb3f6fd1e09279e2ff2a3d7b9bb156308eee74d0d98"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/workspace-react.log",
+      "bytes": 225,
+      "sha256": "1d1ee51f64af9bd5426339f745471afcb7ac162d8418ee9e480776dc71a3651b"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/logs/workspace-typescript.log",
+      "bytes": 521,
+      "sha256": "4e2e9fd3bf4254e1e87b3e2c084e0c2858015778c3651590005c65e81d2ef093"
+    },
+    {
+      "path": "manager-review-local-02/yarn-berry-workspace/receipt.json",
+      "bytes": 13549,
+      "sha256": "89e73490689fe01cbb0209ac9ba4eba04c21544b09017c2ab82af0ab45288ba5"
+    },
+    {
+      "path": "manager-review-local-03/npm-peer/receipt.json",
+      "bytes": 3482,
+      "sha256": "4ac239fd52faebe73f7b7f96e2d021941ca2a456a0b2fc3a0491ead0d5888dd3"
+    },
+    {
+      "path": "manager-review-local-03/npm-workspace/receipt.json",
+      "bytes": 3520,
+      "sha256": "09ff74176ae7893db7816d5e8b61a8ea87c253896f32befb75f572c908aee5fb"
+    },
+    {
+      "path": "manager-review-local-03/pnpm-peer/receipt.json",
+      "bytes": 3674,
+      "sha256": "890f9bd1dcfcb3c502a598cdeba1e54bf07626a9331273adddb9f28bcd237645"
+    },
+    {
+      "path": "manager-review-local-03/pnpm-workspace/receipt.json",
+      "bytes": 6302,
+      "sha256": "20a316ee4f27a146bd640fdafc4e068bcf79e3d6e450b156af519530dd0cf350"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/logs/install.log",
+      "bytes": 452,
+      "sha256": "3e3619a3b410839e3eebc565957cd88d113a4ded4b418546c241abc87836977a"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/logs/jest.log",
+      "bytes": 630,
+      "sha256": "d5fc7036faee99bf818122e6239f91ffff86f1c536be468638ec6bfc1ea2481d"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/logs/peer-requirements.log",
+      "bytes": 12899,
+      "sha256": "fa70f8cb2bb46c15ee6bf9305042a66bd818b0c2e361f95b6ae6be3d6d5e6a2a"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/logs/prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-peer/receipt.json",
+      "bytes": 9856,
+      "sha256": "09cc52559ea4b5ab133bfc7f197510b02f9540e284ca46881c01ba54197b2e16"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/build.log",
+      "bytes": 1500,
+      "sha256": "35e1f3ec6d0824125c8f1b180139105c075d77aeeffcd109dc40e7c0b3286347"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/install.log",
+      "bytes": 464,
+      "sha256": "11899af54d08104726a1e372921ea6d35b0df6bee0aff455fa5ae323998bb93a"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/mocha.log",
+      "bytes": 39015,
+      "sha256": "f59339755b1fcaa07bc758dcfeba3fed523150ec04ca40e0f84dd55e90b8a9ad"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/peer-requirements.log",
+      "bytes": 9148,
+      "sha256": "f292525f3c77bbd09e83beb3f6fd1e09279e2ff2a3d7b9bb156308eee74d0d98"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/version.log",
+      "bytes": 6,
+      "sha256": "ddf635171a1ddc50c62a1ef7a89fae47012ef45b073afaa3395f7eaa5ea1a807"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/workspace-react.log",
+      "bytes": 225,
+      "sha256": "55306cb4d8eab650741b0d34bb9bf7f1eccf5f7b461f59080a78395dc8382d80"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/logs/workspace-typescript.log",
+      "bytes": 521,
+      "sha256": "8a0df55b10c81bf3ea564b1f62e67712e030fa72764e10bf647b17d040ea905f"
+    },
+    {
+      "path": "manager-review-local-03/yarn-berry-workspace/receipt.json",
+      "bytes": 13551,
+      "sha256": "8357e0314d89e3a7939aa39385aa1b609bb45701276981ccf4021acfcc5a1634"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-peer/logs/install.log",
+      "bytes": 225,
+      "sha256": "acf87dbbc8ce249162ff4ec833c793df2e1d2307661211af2615cba3474a5202"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-peer/logs/jest.log",
+      "bytes": 630,
+      "sha256": "89c66b36db4b6b57a72f280e33d172ab68a1d70ab34eceb020cd8105782f18be"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-peer/logs/prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-peer/logs/version.log",
+      "bytes": 8,
+      "sha256": "84f7e5842635f748545ad7ca26b31b147aeba83c9cc4a8652c9852b2b8f8b0c1"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-peer/receipt.json",
+      "bytes": 8926,
+      "sha256": "594617f89e528d8f3d38c662db505de3a90ae7805cc001039dd9bdc447938acf"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/build.log",
+      "bytes": 3989,
+      "sha256": "043d61b1a4286a20d351ef47e5379895640a99ad9f4c20d78e38cc9a6e5efc91"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/install.log",
+      "bytes": 225,
+      "sha256": "9301e58623555ea18dcfdb1418371c1d478011da2cf04cfe8597f81eb7693333"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/mocha.log",
+      "bytes": 39023,
+      "sha256": "38318ac87d51aa9f1dde576d841325fc0dad616eeafbf8e635e34794f0a9698b"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/version.log",
+      "bytes": 8,
+      "sha256": "84f7e5842635f748545ad7ca26b31b147aeba83c9cc4a8652c9852b2b8f8b0c1"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/workspace-react.log",
+      "bytes": 879,
+      "sha256": "9c39cf4dcd1f1ba3fff1075c970b85c2c9b6a7438768ed5906b6970d4906fb37"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/logs/workspace-typescript.log",
+      "bytes": 1180,
+      "sha256": "1fa1b8e968356194f4b6d77c7fabb384236a3ccfbf5aed12a71919160b5166a8"
+    },
+    {
+      "path": "manager-review-local-03/yarn-classic-workspace/receipt.json",
+      "bytes": 13127,
+      "sha256": "bc500b91f513221a320ec243224fd2b8025b9a889c021833d4acfe9d54bb7b06"
+    },
+    {
+      "path": "manager-review-local-03/yarn-pnp-peer/receipt.json",
+      "bytes": 3953,
+      "sha256": "687661efb30b5d0f999dab88e58bab003762ac791bb6c4f0b4632d22a9cf20c4"
+    },
+    {
+      "path": "manager-review-local-03/yarn-pnp-workspace/receipt.json",
+      "bytes": 4012,
+      "sha256": "7f67a7504c03caabdcb018d2c4ddca9072c09642ef7c9aea7c6bc26ba4a4154b"
+    }
+  ],
+  "archive": {
+    "path": "local-attempts.zip",
+    "bytes": 279565,
+    "sha256": "92261385aeacf03eb840fc212bcb51d5cf39a8d0b8c6ee2efa7d6b604967c7bb"
+  }
+}

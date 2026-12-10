@@ -1,0 +1,35 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+    "install",
+    "--ignore-scripts",
+    "--non-interactive",
+    "--network-timeout",
+    "60000"
+  ],
+  "exitCode": 124,
+  "seconds": 600.15,
+  "log": "manager-acquisition/yarn-classic-peer/acquire.log",
+  "logSha256": "69d35db579776062e24069fbd081bbce70159b57fe67fa3b505e6432d0249920",
+  "logBytes": 6752,
+  "status": "BLOCKED",
+  "matrixRow": {
+    "id": "yarn-classic-peer",
+    "project": "react-testing-library",
+    "kind": "peer-resolution",
+    "manager": "yarn",
+    "version": "1.22.22",
+    "mode": "classic-node-modules",
+    "os": "ubuntu-24.04"
+  },
+  "sourceCommit": "9fc6a75d74bb8e03a48d3339efde4dd83cd5328b",
+  "inputs": [
+    {
+      "path": "manager-inputs/yarn-classic-peer/package.json",
+      "sourcePath": "package.json",
+      "sha256": "df441cd59169dcea98f73466e170b7a5518dd47230b2bed43262112a77e3fa46",
+      "bytes": 3428
+    }
+  ]
+}

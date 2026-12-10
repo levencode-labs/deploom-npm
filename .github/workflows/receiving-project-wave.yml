@@ -19,10 +19,16 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.matrix.outputs.value }}
+      managers: ${{ steps.matrix.outputs.managers }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Recheck retained receipts and rejection controls offline
+        run: |
+          python fixtures/receiving-project-wave-20261210/test_receipts.py
+          python fixtures/receiving-project-wave-20261210/test_managers.py
+          node fixtures/receiving-project-wave-20261210/check.cjs
       - id: matrix
         run: |
           python - <<'PY'
@@ -36,7 +42,13 @@ jobs:
               case=next(x for x in cohort['cases'] if x['id']==cell['case'])
               project=cohort['projects'][case['project']]
               rows.append({**cell,'runner':replay['retryRunner'].get(cell['id'],cell['os']),'repository':project['repository'].removeprefix('https://github.com/'),'commit':project['commit'],'browsersArg':','.join(cell['browsers'])})
+          managers=[]
+          for row in matrix['managerRows']:
+              project_name=row.get('project') or next(x['project'] for x in cohort['cases'] if x['id']==row['case'])
+              project=cohort['projects'][project_name]
+              managers.append({'id':row['id'],'repository':project['repository'].removeprefix('https://github.com/'),'commit':project['commit']})
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('managers='+json.dumps({'include':managers},separators=(',',':'))+'\n')
               out.write('value='+json.dumps({'include':rows},separators=(',',':'))+'\n')
           PY
   recipient:
@@ -86,9 +98,57 @@ jobs:
           path: ${{ runner.temp }}/receiving-receipt/
           if-no-files-found: warn
           retention-days: 90
+  manager:
+    needs: manifest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.manifest.outputs.managers) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: deploom
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.commit }}
+          path: recipient
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          repository: levencode-labs/deploom-core
+          ref: 209c5026c3b029a84677104756659ce985ac341b
+          path: core
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install integrity-pinned manager tools
+        working-directory: deploom/fixtures/receiving-project-wave-20261210/tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check authoritative support and replay the pinned manager context
+        working-directory: deploom
+        env:
+          RECEIVING_IMAGE: ubuntu-24.04
+          RECEIVING_CELL: ${{ matrix.id }}
+        run: |
+          python fixtures/receiving-project-wave-20261210/managers.py --row "$RECEIVING_CELL" \
+            --source "$GITHUB_WORKSPACE/recipient" --core "$GITHUB_WORKSPACE/core" \
+            --scratch "$RUNNER_TEMP/manager-copy" --output "$RUNNER_TEMP/manager-receipt"
+      - name: Preserve success, refusal and original failure evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: receiving-manager-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manager-receipt/
+          if-no-files-found: error
+          retention-days: 90
   aggregate:
     if: always()
-    needs: [manifest, recipient]
+    needs: [manifest, recipient, manager]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
