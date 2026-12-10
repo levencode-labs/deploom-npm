@@ -1,0 +1,86 @@
+{
+  "project": "ts-essentials",
+  "commit": "e3d03016861c3e9e7cf6b66961fd14f442ab13fe",
+  "baseline": {
+    "source": "upstream",
+    "inputs": [
+      {
+        "path": "inputs/ts-essentials/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "bc00aacc948dbbf30ac18c9d5754211beeb5cb575f7f26a387cbdc1e579cfaaa",
+        "bytes": 1815
+      },
+      {
+        "path": "inputs/ts-essentials/baseline/yarn.lock",
+        "sourcePath": "yarn.lock",
+        "sha256": "42b518f3d251213259133e745ee3b173a1601cc41f80f4ff45f452c27aa52b9b",
+        "bytes": 158887
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "T01": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+        "install",
+        "--ignore-scripts",
+        "--non-interactive",
+        "--network-timeout",
+        "60000"
+      ],
+      "exitCode": 0,
+      "seconds": 187.176,
+      "log": "acquisition/ts-essentials/T01.log",
+      "logSha256": "9c056c5d30fac4f459c9ecbed5c83c42d73966ac465eef93625a6250d49c1dfc",
+      "logBytes": 218,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/ts-essentials/T01/package.json",
+          "sourcePath": "package.json",
+          "sha256": "3aaec03e4efbfc30889560b6cb26520fe3db7d45673ef86fcabf40a76fcbedde",
+          "bytes": 1814
+        },
+        {
+          "path": "inputs/ts-essentials/T01/yarn.lock",
+          "sourcePath": "yarn.lock",
+          "sha256": "760327d4bf673c715e4c5bfb9ea23bc02dc2b899c82169d72b90218bb135f25d",
+          "bytes": 158886
+        }
+      ]
+    },
+    "E01": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/yarn1/bin/yarn.js",
+        "install",
+        "--ignore-scripts",
+        "--non-interactive",
+        "--network-timeout",
+        "60000"
+      ],
+      "exitCode": 0,
+      "seconds": 47.719,
+      "log": "acquisition/ts-essentials/E01.log",
+      "logSha256": "a262377f60ae21dc604d42579cb97914f1124b89afc23bcfab9020f1b320ac37",
+      "logBytes": 342,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/ts-essentials/E01/package.json",
+          "sourcePath": "package.json",
+          "sha256": "df814ed9cadae894ac18667b3ca405410a015982ced14fbee076a89ecba5a211",
+          "bytes": 1814
+        },
+        {
+          "path": "inputs/ts-essentials/E01/yarn.lock",
+          "sourcePath": "yarn.lock",
+          "sha256": "3b50ad0af90591f006f7ddc29f5615d7187742d84cd51cf3681485346bf42289",
+          "bytes": 160861
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+name: Frozen real receiving-project wave
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'fixtures/receiving-project-wave-20261210/**'
+      - '.github/workflows/receiving-project-wave.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fixtures/receiving-project-wave-20261210/**'
+      - '.github/workflows/receiving-project-wave.yml'
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          root=pathlib.Path('fixtures/receiving-project-wave-20261210')
+          cohort=json.loads((root/'cohort-v1.json').read_text())
+          matrix=json.loads((root/'matrix-v1.json').read_text())
+          rows=[]
+          for cell in matrix['rows']:
+              case=next(x for x in cohort['cases'] if x['id']==cell['case'])
+              project=cohort['projects'][case['project']]
+              rows.append({**cell,'repository':project['repository'].removeprefix('https://github.com/'),'commit':project['commit'],'browsersArg':','.join(cell['browsers'])})
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('value='+json.dumps({'include':rows},separators=(',',':'))+'\n')
+          PY
+  recipient:
+    needs: manifest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.manifest.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: deploom
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.commit }}
+          path: recipient
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install exact harness tools
+        working-directory: deploom/fixtures/receiving-project-wave-20261210/tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install declared native browsers
+        if: matrix.browsersArg != ''
+        working-directory: deploom/fixtures/receiving-project-wave-20261210/tools
+        shell: bash
+        run: node node_modules/playwright/cli.js install --with-deps ${{ join(matrix.browsers, ' ') }}
+      - name: Replay unchanged cohort row and retain every outcome
+        working-directory: deploom
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python fixtures/receiving-project-wave-20261210/replay.py --case '${{ matrix.case }}' --source "$env:GITHUB_WORKSPACE/recipient" --scratch "$env:RUNNER_TEMP/receiving-project" --output "$env:RUNNER_TEMP/receiving-receipt" --browsers '${{ matrix.browsersArg }}'
+      - name: Preserve original logs locks patches and result
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: receiving-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receiving-receipt/
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    if: always()
+    needs: [manifest, recipient]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: receiving-*
+          path: receiving-artifacts
+      - name: Validate every originally declared cell
+        run: python fixtures/receiving-project-wave-20261210/collect.py receiving-artifacts receiving-summary
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: receiving-wave-summary-attempt-${{ github.run_attempt }}
+          path: receiving-summary/
+          if-no-files-found: error
+          retention-days: 90

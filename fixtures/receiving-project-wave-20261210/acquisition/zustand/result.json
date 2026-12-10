@@ -1,0 +1,86 @@
+{
+  "project": "zustand",
+  "commit": "0ea8be27db13019819fc1c0492e5b672dd7b6f4b",
+  "baseline": {
+    "source": "upstream",
+    "inputs": [
+      {
+        "path": "inputs/zustand/baseline/package.json",
+        "sourcePath": "package.json",
+        "sha256": "b09bf78bfcffac4321873978c1e8b0ce6ade25c031252cd7c008a5e3ac267e13",
+        "bytes": 5827
+      },
+      {
+        "path": "inputs/zustand/baseline/pnpm-lock.yaml",
+        "sourcePath": "pnpm-lock.yaml",
+        "sha256": "0d242affc7873bd8339a0e7a9cc8af558c08ae7d97459b1013da08ca0786fd3f",
+        "bytes": 176310
+      }
+    ],
+    "status": "FROZEN"
+  },
+  "targets": {
+    "R01": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm9/bin/pnpm.cjs",
+        "install",
+        "--lockfile-only",
+        "--ignore-scripts",
+        "--strict-peer-dependencies",
+        "--config.registry=https://registry.npmjs.org/"
+      ],
+      "exitCode": 0,
+      "seconds": 103.601,
+      "log": "acquisition/zustand/R01.log",
+      "logSha256": "9af44a618eaf1e6c5db0cc05b86afe487a781bc2fabd5626635373e69c89d868",
+      "logBytes": 4375,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/zustand/R01/package.json",
+          "sourcePath": "package.json",
+          "sha256": "293db4dbf508199966833a6ba325fa8cc07a59054b008c3cd1428c4ba8f0754f",
+          "bytes": 5835
+        },
+        {
+          "path": "inputs/zustand/R01/pnpm-lock.yaml",
+          "sourcePath": "pnpm-lock.yaml",
+          "sha256": "a8f2c79820cbf5f6e040798122d92aa37fccec1b030d1ba79f8b91539dd7e4f0",
+          "bytes": 176783
+        }
+      ]
+    },
+    "D01": {
+      "command": [
+        "node",
+        "/workspace/scratch/a9bdcd046eda/work/npm-knowledge/fixtures/receiving-project-wave-20261210/tools/node_modules/pnpm9/bin/pnpm.cjs",
+        "install",
+        "--lockfile-only",
+        "--ignore-scripts",
+        "--strict-peer-dependencies",
+        "--config.registry=https://registry.npmjs.org/"
+      ],
+      "exitCode": 0,
+      "seconds": 20.55,
+      "log": "acquisition/zustand/D01.log",
+      "logSha256": "88a78579cef52fd0901552ce0e89b53e9fb9548bf21083486068d983e7aea277",
+      "logBytes": 1136,
+      "status": "FROZEN",
+      "inputs": [
+        {
+          "path": "inputs/zustand/D01/package.json",
+          "sourcePath": "package.json",
+          "sha256": "096f03657ac6fe76eec44bed3d80fe16383dc1b19ae785623a3d6dfd6d12a43d",
+          "bytes": 5834
+        },
+        {
+          "path": "inputs/zustand/D01/pnpm-lock.yaml",
+          "sourcePath": "pnpm-lock.yaml",
+          "sha256": "49650c1ac876f4ba31dbab0345765b97c9a02764d3c3da4366fc960788e8ec5b",
+          "bytes": 179010
+        }
+      ]
+    }
+  }
+}
