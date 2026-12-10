@@ -175,17 +175,28 @@ test('human output preserves independent source axes and the original HTTP statu
     runtime: {mcpVersion:'0.2.35', coreVersion:'0.1.23', loadingSource:'INSTALLED_WHEEL',
       skill:{status:'MATCHES_RELEASE_INVENTORY',contractVersion:'2.0.33'}}, activeProfiles:{}, nextActions:[],
     sources:{knowledgeV3:{status:'UNKNOWN',freshness:'EXPIRED',revision:99,
-      dimensions:{signature:'VERIFIED',freshness:'EXPIRED',completeness:'COMPLETE',scope:'ADVISORY_ONLY'},
+      dimensions:{signature:'VERIFIED',freshness:'EXPIRED',completeness:'COMPLETE',scope:'ADVISORY_ONLY',
+        signatureScope:'SIGNED_INDEX',publicationSignature:'VERIFIED'},
+      issuedAt:1796800000,expiresAt:1797404800,
+      coverage:{packages:7,declaredManagers:['npm','yarn'],evidenceLevels:{behavior:3},
+        nativePlatformCoverage:'NOT_INFERRED',browserCoverage:'NOT_INFERRED',recipientVerification:'REQUIRED'},
       diagnosis:{explanation:'The authenticated publication window has expired.'},
       lastRefresh:{status:'UNKNOWN', observations:{events:[{httpStatus:200}],
         failure:{category:'TRANSPORT_FAILURE',mechanism:'HTTP_ERROR',httpStatus:503}}}}},
-    knowledgeQuery:{diagnosis:{code:'VERIFIED_NO_MATCH',explanation:'The queried edition has no matching record.'}}};
+    knowledgeQuery:{diagnosis:{code:'VERIFIED_NO_MATCH',explanation:'The queried edition has no matching record.',
+      nextAction:'Verify the transition on the receiving project.'}}};
   const text = humanReadable(report);
   assert.match(text, /Signature VERIFIED; freshness EXPIRED; completeness COMPLETE/);
   assert.match(text, /HTTP 503/);
   assert.doesNotMatch(text, /304/);
   assert.match(text, /VERIFIED_NO_MATCH/);
   assert.match(text, /client activation NOT_OBSERVED/);
+  assert.match(text, /publication signature VERIFIED/);
+  assert.match(text, /1796800000 Unix seconds/);
+  assert.match(text, /1797404800 Unix seconds/);
+  assert.match(text, /Coverage: 7 packages; declared managers npm, yarn/);
+  assert.match(text, /Native platform coverage NOT_INFERRED; browser coverage NOT_INFERRED/);
+  assert.match(text, /Next: Verify the transition on the receiving project/);
 });
 
 

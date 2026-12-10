@@ -150,6 +150,11 @@ function installedState({ pkg, base, args, env = process.env }) {
 }
 
 function humanReadable(report) {
+  const timestamp = value => {
+    if (typeof value !== 'number') return String(value);
+    const date = new Date(value * 1000);
+    return Number.isFinite(date.getTime()) ? `${date.toISOString()} (${value} Unix seconds)` : 'NOT_OBSERVED';
+  };
   const r = report.runtime;
   const lines = [`DepLoom installed state: ${report.status}`,
     `CLI ${report.cli.version}; selected runtime ${report.selection.version || 'unknown'} (${report.selection.source})`,
@@ -157,18 +162,34 @@ function humanReadable(report) {
   lines.push(`Install origin: ${r.installOrigin?.kind || 'UNKNOWN'} (installer metadata; publication not checked)`);
   if (r.coreRevision) lines.push(`Core pin: ${r.coreRevision} (${r.coreIntegrity})`);
   if (r.skill) lines.push(`Skill: ${r.skill.contractVersion || 'unknown'} / ${r.skill.status}; client activation NOT_OBSERVED`);
+  for (const key of ['revision', 'manifestSha256', 'archiveSha256']) {
+    if (r.sourceIdentity?.[key]) lines.push(`Runtime ${key}: ${r.sourceIdentity[key]}`);
+  }
   for (const [name, row] of Object.entries(report.sources)) {
     const id = row.revision === undefined ? (row.edition || '') : `revision ${row.revision}`;
     lines.push(`${name}: ${row.status} ${id}; ${row.freshness || row.reason || 'unknown'}; last refresh ${row.lastRefresh?.status || 'NOT_RECORDED'}`);
     if (row.dimensions) {
       const d = row.dimensions;
       lines.push(`  Signature ${d.signature}; freshness ${d.freshness}; completeness ${d.completeness}; scope ${d.scope}`);
+      lines.push(`  Signature scope ${d.signatureScope || 'NOT_OBSERVED'}; publication signature ${d.publicationSignature || 'NOT_OBSERVED'}`);
       lines.push(`  ${row.diagnosis.explanation}`);
+    }
+    for (const key of ['issuedAt', 'publishedAt', 'expiresAt', 'checkedAt']) {
+      if (row[key] !== undefined) lines.push(`  ${key}: ${timestamp(row[key])}`);
+    }
+    if (row.coverage) {
+      const c = row.coverage;
+      lines.push(`  Coverage: ${c.packages ?? 'unknown'} packages; declared managers ${(c.declaredManagers || []).join(', ') || 'NOT_DECLARED'}`);
+      lines.push(`  Evidence levels: ${JSON.stringify(c.evidenceLevels || {})}`);
+      lines.push(`  Native platform coverage ${c.nativePlatformCoverage || 'NOT_INFERRED'}; browser coverage ${c.browserCoverage || 'NOT_INFERRED'}; recipient verification ${c.recipientVerification || 'REQUIRED'}`);
     }
     const failure = row.lastRefresh?.observations?.failure;
     if (failure) lines.push(`  Last attempt: ${failure.category} / ${failure.mechanism}${failure.httpStatus === undefined ? '' : ` / HTTP ${failure.httpStatus}`}`);
   }
-  if (report.knowledgeQuery) lines.push(`Knowledge query: ${report.knowledgeQuery.diagnosis.code}; ${report.knowledgeQuery.diagnosis.explanation}`);
+  if (report.knowledgeQuery) {
+    lines.push(`Knowledge query: ${report.knowledgeQuery.diagnosis.code}; ${report.knowledgeQuery.diagnosis.explanation}`);
+    if (report.knowledgeQuery.diagnosis.nextAction) lines.push(`Next: ${report.knowledgeQuery.diagnosis.nextAction}`);
+  }
   for (const [name, row] of Object.entries(report.activeProfiles)) {
     lines.push(`${name}: ${row.version || 'unknown'}${row.pendingTransaction ? ' (pending recovery; unchanged)' : ''}`);
   }
