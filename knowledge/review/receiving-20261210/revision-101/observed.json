@@ -1,0 +1,341 @@
+{
+  "advisoryOnly": true,
+  "after": {
+    "browsers": {
+      "Chromium": 9,
+      "Firefox": 3,
+      "WebKit": 3
+    },
+    "coverageMapSha256": "4b429c087246cf4f1fe81bc8a57852a38a356d1f9ed0dad35f8ff7845f5b6e8b",
+    "editions": {
+      "v2": {
+        "expiresAt": 1797500065,
+        "freshnessSha256": "fb01b6c0c4b15ab53e9931e26a5c206ed4d06dc7178f849f25b4e3cf60c2b87e",
+        "freshnessSignatureSha256": "8e55d228dcde7b614ff1203b6db80e322a439a155c285e3a50bf4f123f92897c",
+        "indexSha256": "cc8b8b35033d8beb8abdce0b6fab0f786ff689a9fa38de7870ca2ed110702e79",
+        "issuedAt": 1796895265,
+        "recordCount": 1551,
+        "revision": 101,
+        "signatureVerified": true,
+        "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3"
+      },
+      "v3": {
+        "expiresAt": 1797500065,
+        "freshnessSha256": "f2d7aa65948eb16e74389e0871c4d85fa6128c36ea6c14c3ff416b9d3b9c4047",
+        "freshnessSignatureSha256": "d2201be6e2d56809a16d2fa6a3fd485025bf8fb0172a7f9a8bc9efcd357a44be",
+        "indexSha256": "b774123828cea7f19f9d60d61e451b1406bb0ac38670207283b2bf19bec69094",
+        "issuedAt": 1796895265,
+        "recordCount": 1551,
+        "revision": 101,
+        "signatureVerified": true,
+        "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0"
+      }
+    },
+    "observedAt": "2026-12-10T09:37:01.693183+00:00",
+    "platforms": {
+      "Linux": 24,
+      "Windows": 7,
+      "macOS": 7
+    },
+    "recordsWithoutBrowserEvidence": 1542,
+    "recordsWithoutPlatformEvidence": 1527
+  },
+  "before": {
+    "browsers": {
+      "Chromium": 7,
+      "Firefox": 2,
+      "WebKit": 2
+    },
+    "coverageMapSha256": "169806c9ea8df951bddc1065d9e4bdeee6c5ba2062a3d591f5f359565199b320",
+    "editions": {
+      "v2": {
+        "expiresAt": 1797446028,
+        "issuedAt": 1796841228,
+        "recordCount": 1541,
+        "revision": 99,
+        "signatureVerified": true,
+        "sourceSha256": "eadfeba85f8629aa99f3adcf600739120ff352f3117d55d8a4ae5d6a40bc36f6"
+      },
+      "v3": {
+        "expiresAt": 1797446028,
+        "issuedAt": 1796841228,
+        "recordCount": 1541,
+        "revision": 99,
+        "signatureVerified": true,
+        "sourceSha256": "5276f93656ecdabe801859b3792dca60864f0fc84c770f31931a77be061179ad"
+      }
+    },
+    "observedAt": "2026-12-10T09:22:40.308336+00:00",
+    "platforms": {
+      "Linux": 14,
+      "Windows": 5,
+      "macOS": 5
+    },
+    "recordsWithoutBrowserEvidence": 1534,
+    "recordsWithoutPlatformEvidence": 1527
+  },
+  "boundaries": "GitHub API fields are observed metadata. The archive preserves the downloaded receipts by SHA-256. The public signatures cover signed editions and lifetimes, not the coverage documentation or the observation. Reader .35 is not a runtime release. Core pnpm and Yarn PnP refusals are not native support.",
+  "coverage": {
+    "after": {
+      "distinctRecommendations": 1551,
+      "exactTransitions": 1535,
+      "fixture-behavior": 245,
+      "metadataOnlyPackages": 468,
+      "module-load": 124,
+      "npm": 1542,
+      "packages": 697,
+      "pnpm": 9,
+      "records": 1551,
+      "source-inspection": 70,
+      "source-pinned-metadata": 1083,
+      "strongEvidencePackages": 122,
+      "typecheck": 29,
+      "yarn": 6
+    },
+    "before": {
+      "distinctRecommendations": 1541,
+      "exactTransitions": 1527,
+      "fixture-behavior": 237,
+      "metadataOnlyPackages": 469,
+      "module-load": 124,
+      "npm": 1539,
+      "packages": 697,
+      "pnpm": 4,
+      "records": 1541,
+      "source-inspection": 70,
+      "source-pinned-metadata": 1083,
+      "strongEvidencePackages": 121,
+      "typecheck": 27,
+      "yarn": 4
+    },
+    "delta": {
+      "distinctRecommendations": 10,
+      "exactTransitions": 8,
+      "fixture-behavior": 8,
+      "metadataOnlyPackages": -1,
+      "module-load": 0,
+      "npm": 3,
+      "packages": 0,
+      "pnpm": 5,
+      "records": 10,
+      "source-inspection": 0,
+      "source-pinned-metadata": 0,
+      "strongEvidencePackages": 1,
+      "typecheck": 2,
+      "yarn": 2
+    },
+    "historicalPrioritySample": "30/30 (unchanged scope)",
+    "leftMetadataOnly": [
+      "@eslint/js"
+    ],
+    "managerContexts": 10,
+    "matrix": "receiving-projects-20261210",
+    "nativeCells": 14,
+    "newStrongPackages": [
+      "@eslint/js"
+    ],
+    "reference": "same-corpus-excluding-this-cohort",
+    "scenarios": {
+      "D01": "NO_CHANGE",
+      "D02": "PASS_REPAIRED",
+      "E01": "NO_CHANGE",
+      "E02": "NO_CHANGE",
+      "R01": "NO_CHANGE",
+      "R02": "NO_CHANGE",
+      "T01": "NO_CHANGE",
+      "T02": "PASS_REPAIRED",
+      "V01": "PASS_REPAIRED",
+      "V02": "PASS_REPAIRED"
+    }
+  },
+  "createdAt": "2026-12-10T09:39:04.495745+00:00",
+  "managerProfiles": {
+    "PASS": 6,
+    "UNSUPPORTED": 4
+  },
+  "nativeCells": {
+    "Linux x64": 10,
+    "Windows x64": 2,
+    "macOS arm64": 2
+  },
+  "pages": {
+    "attempt": 1,
+    "commit": "b9ac7e31a43020f80e0181b224e05a2685d68e9b",
+    "completed": "2026-12-10T09:37:31Z",
+    "conclusion": "success",
+    "id": 48514772161,
+    "jobs": {
+      "deploy": 149046912164,
+      "prepare": 149041883511,
+      "sign": 149045880096,
+      "verify-candidate": 149046183150,
+      "verify-installed": 149047058830
+    },
+    "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772161",
+    "verifiedDownloads": [
+      {
+        "archivedSubset": {
+          "bytes": 1201583,
+          "members": 494,
+          "path": "signed-editions.zip",
+          "scope": "Original signed v1/v2/v3 data and coverage documents; excludes unrelated historical Pages content. Container repacked, exact member bytes.",
+          "sha256": "7d27ecf06f2a75405750fe35d699828b105d53e7bd94ee7f98d45c4af6fd4ba2"
+        },
+        "bytes": 1562019,
+        "expiresAt": "2027-03-10T09:27:48Z",
+        "id": 16390325065,
+        "name": "signed-candidate",
+        "sha256": "49569c06d282e1d26bd58450c75142c420c96bcaf2fb6480532fd30d121f0b31",
+        "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772161/artifacts/16390325065"
+      },
+      {
+        "bytes": 6251,
+        "expiresAt": "2027-03-10T09:27:48Z",
+        "id": 16389815978,
+        "name": "installed-candidate-acceptance",
+        "sha256": "d3729782fbec17691e2a4b94b02aadd545929cd27efd3e339485f1e3e9673a8e",
+        "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772161/artifacts/16389815978"
+      },
+      {
+        "bytes": 186838,
+        "expiresAt": "2027-03-10T09:27:48Z",
+        "id": 16390515646,
+        "name": "installed-public-data-verification",
+        "sha256": "dd23273408a1b15a3a1942a8562d4d2aad1a65d82b4d723c08923bc717dc9912",
+        "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48514772161/artifacts/16390515646"
+      }
+    ]
+  },
+  "preparedData": {
+    "attempt": 1,
+    "commit": "c3992997df29460cc26bf5f9db3c49f388c65c32",
+    "completed": "2026-12-10T09:19:02Z",
+    "conclusion": "success",
+    "id": 48512994173,
+    "jobs": {
+      "signed-candidate": 149035734302
+    },
+    "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994173",
+    "verifiedDownloads": [
+      {
+        "bytes": 2652,
+        "expiresAt": "2027-03-10T09:17:23Z",
+        "id": 16387437143,
+        "name": "installed-knowledge-freshness-candidate",
+        "sha256": "085815e7b731df40431c007e57fc6b6735126bfbea9583a1a2cd0784a18c0c35",
+        "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48512994173/artifacts/16387437143"
+      }
+    ]
+  },
+  "publicBase": "https://levencode-labs.github.io/deploom-npm/",
+  "readerChecks": {
+    "dataOnly": {
+      "acceptanceSha256": "5dbca82feaa4eb6877ea7f6e2baac4de1be314501ee315781a0bf31131c9503f",
+      "expiredSnapshot": {
+        "reason": "SNAPSHOT_STALE",
+        "status": "UNKNOWN"
+      },
+      "installedRuntime": {
+        "artifactId": 15336900967,
+        "artifactSha256": "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a",
+        "coreHead": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+        "coreVersion": "0.1.23",
+        "installedArchiveFilesVerified": 314,
+        "mcpHead": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+        "mcpRunId": 46327460279,
+        "mcpVersion": "0.2.35",
+        "runtimeReleaseAccepted": false,
+        "scope": "KNOWLEDGE_DATA_GATE_ONLY",
+        "sourceImportsAllowed": false,
+        "status": "EXACT_QUALIFIED_CI_WHEEL_INSTALLED",
+        "wheelSha256": "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"
+      },
+      "knowledgeReviewedRecordParity": true,
+      "osv": {
+        "expires": 1797428039,
+        "manifestAndDatabaseVerified": true,
+        "published": 1796823239,
+        "sha256": "c7698e84e7355162f0692cfcbc0102dd14357836f424e35904c32a11a89301b5",
+        "tag": "osv-1796823239-c7698e84e7355162"
+      },
+      "publishedObjects": {
+        "completedAt": "2026-12-10T09:37:28.825+00:00",
+        "observationErrors": 0,
+        "pagesResponses": 491,
+        "shards": 480,
+        "totalRequestsIncludingOsvRelease": 493
+      },
+      "readbackSha256": "d677160d0d5b4dbeb9015933b85bc4bcccda6df228e62b41849c9f0d2fa40e05",
+      "readbackStatus": "READY"
+    },
+    "released": {
+      "acceptanceSha256": "2d49e036e1c9d9c50c05930fa729c6e6bd24d8ff4f9b43fd64b6128a9ce54562",
+      "expiredSnapshot": {
+        "reason": "SNAPSHOT_STALE",
+        "status": "UNKNOWN"
+      },
+      "installedRuntime": {
+        "coreFilesVerified": 158,
+        "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+        "installedRecordFilesVerified": 294,
+        "mcpCommit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+        "mcpVersion": "0.2.34",
+        "runtimeOrigin": "installed-published-wheel",
+        "sourceImportsAllowed": false,
+        "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+        "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+        "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"
+      },
+      "knowledgeReviewedRecordParity": true,
+      "osv": {
+        "expires": 1797428039,
+        "manifestAndDatabaseVerified": true,
+        "published": 1796823239,
+        "sha256": "c7698e84e7355162f0692cfcbc0102dd14357836f424e35904c32a11a89301b5",
+        "tag": "osv-1796823239-c7698e84e7355162"
+      },
+      "publishedObjects": {
+        "completedAt": "2026-12-10T09:37:09.523+00:00",
+        "observationErrors": 0,
+        "pagesResponses": 487,
+        "shards": 480,
+        "totalRequestsIncludingOsvRelease": 489
+      },
+      "readbackSha256": "99f40bae955b9e4ca4ea4c0e19fd3beea72d81b762c862c879c7afd1d958b812",
+      "readbackStatus": "READY"
+    }
+  },
+  "receipts": {
+    "acceptanceSha256": "2dd5ebdb75476f74c727e3f9b97502cd21e2ef1881f8b6bb36827d53f3113639",
+    "path": "https://github.com/levencode-labs/deploom-npm/tree/b9ac7e31a43020f80e0181b224e05a2685d68e9b/knowledge/review/receiving-20261210/qualification",
+    "run": "https://github.com/levencode-labs/deploom-npm/actions/runs/48510568621"
+  },
+  "schema": 1,
+  "scope": "P1-B and P2-A / signed knowledge v2 and v3 only",
+  "signedCandidateQueriesPerSupportedEdition": {
+    "liveVerification": "Installed .34 and CI data-only .35 independently verified all 1,551 v2 and v3 records and OSV. Public v2/v3 index bytes match the signed candidates. Legacy .33 was checked on the identical pre-deployment signed v2 bytes.",
+    "prior": {
+      "exact": 20,
+      "records": 14,
+      "unsupportedManager": 22
+    },
+    "readers": {
+      "CI-data-only-0.2.35": [
+        "v2",
+        "v3"
+      ],
+      "published-0.2.33": [
+        "v2"
+      ],
+      "published-0.2.34": [
+        "v2",
+        "v3"
+      ]
+    },
+    "receiving": {
+      "exact": 10,
+      "records": 10,
+      "unsupportedManager": 20
+    }
+  }
+}
