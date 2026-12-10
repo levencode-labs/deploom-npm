@@ -67,7 +67,10 @@
     "reviewedSha256": "4d321765a90475d748919afe52e5ad90c35a8dc633785846bf60e8bc79d721bd",
     "admission": 48517805346,
     "admissionResult": "PASS",
-    "browserMatrix": 48517804980
+    "browserMatrix": 48517804980,
+    "result": "PASS 21/21 PR and 21/21 main",
+    "mainRun": 48519462027,
+    "main": "66e9b91ab2cec7f65169857e997d4d4f0eda0c17"
   },
   "npm202Posix": {
     "run": 48515663191,
@@ -82,6 +85,21 @@
     },
     "retry": 149054115556,
     "reason": "CANCELLED_NO_STEPS",
-    "terminal": "PENDING"
+    "terminal": "PENDING",
+    "firstAttempt": {
+      "runner": 0,
+      "steps": 0,
+      "createdAt": "2026-12-10T09:32:57Z",
+      "cancelledAt": "2026-12-10T09:47:58Z"
+    }
+  },
+  "auditBranch": {
+    "run": 48520169848,
+    "failedJob": 149060550029,
+    "base": "b9ac7e31a43020f80e0181b224e05a2685d68e9b",
+    "source": "deb694696d4e4dadf2a89c554a862de8224930b4",
+    "result": "MAIN_ANCESTRY_CHECK_FAILED",
+    "requiredMain": "66e9b91ab2cec7f65169857e997d4d4f0eda0c17",
+    "resolution": "Merge the latest accepted main into the checkpoint and verify the source and records again, without rewriting the branch."
   }
 }

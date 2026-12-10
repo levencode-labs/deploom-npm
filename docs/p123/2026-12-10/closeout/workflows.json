@@ -1,5 +1,5 @@
 {
-  "observed": "2026-12-10 09:58:29 UTC",
+  "observed": "2026-12-10 10:01:05 UTC",
   "notes": "Selected push runs for main; pull_request runs for candidate heads. Secondary activities, non-release gates, historical heads and unsuccessful results retained separately. A skipped run gives no release credit.",
   "sources": [
     {
@@ -772,6 +772,13 @@
       "source": "66e9b91ab2cec7f65169857e997d4d4f0eda0c17",
       "runs": [
         {
+          "id": 48519462027,
+          "name": "Stage B practical migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519462027"
+        },
+        {
           "id": 48519461954,
           "name": "Scan release sources",
           "status": "completed",
@@ -791,13 +798,19 @@
           "status": "completed",
           "conclusion": "success",
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519462024"
-        },
+        }
+      ]
+    },
+    {
+      "repository": "levencode-labs/deploom-npm",
+      "source": "deb694696d4e4dadf2a89c554a862de8224930b4",
+      "runs": [
         {
-          "id": 48519462027,
-          "name": "Stage B practical migrations",
+          "id": 48520169848,
+          "name": "Public data checks",
           "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48519462027"
+          "conclusion": "failure",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48520169848"
         }
       ]
     }
