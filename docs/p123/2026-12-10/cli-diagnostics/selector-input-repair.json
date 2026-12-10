@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "QUALIFICATION_INPUT_REPAIR_NOT_RELEASE_ACCEPTANCE",
+  "originalFailure": {
+    "run": 48504990960,
+    "head": "4d423ccdebb104f3538faf41e8fd33493bcb6b70",
+    "job": 149008503604,
+    "stage": "Read and repackage exact qualified native inputs",
+    "cause": "The former pinned run 46329701587 now returns an empty artifact list. Its four pinned artifacts are unavailable. The observed cause of deletion or expiry is not exposed.",
+    "originalRun": 46329701587,
+    "artifactsObserved": []
+  },
+  "qualifiedReplacement": {
+    "run": 48374082914,
+    "head": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de",
+    "runAttempt": 1,
+    "path": ".github/workflows/postmerge-cli-qualification.yml",
+    "conclusion": "success",
+    "acceptanceScope": "NONPUBLISHING_QUALIFICATION",
+    "summaryArtifact": {
+      "id": 16322325696,
+      "sha256": "90693d5a675469ea55f660c8c931054e83156c4c283d16abac149f6ed48e3e80",
+      "downloadedAndHashVerified": true
+    },
+    "artifacts": [
+      {
+        "id": 16322785651,
+        "name": "cli-postmerge-win32-x64",
+        "size_in_bytes": 50774375,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16322785651",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16322785651/zip",
+        "expired": false,
+        "created_at": "2026-12-09T18:37:56Z",
+        "expires_at": "2027-03-09T18:27:43Z",
+        "updated_at": "2026-12-09T18:37:56Z",
+        "digest": "sha256:9cb6bdaa08b93c5d97abdd7f4bebb98e71dec0629f4b173e9ce17f8bc9606e37",
+        "workflow_run": {
+          "id": 48374082914,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "main",
+          "head_sha": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de"
+        }
+      },
+      {
+        "id": 16319131923,
+        "name": "cli-postmerge-linux-arm64",
+        "size_in_bytes": 98648497,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16319131923",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16319131923/zip",
+        "expired": false,
+        "created_at": "2026-12-09T18:32:42Z",
+        "expires_at": "2027-03-09T18:27:43Z",
+        "updated_at": "2026-12-09T18:32:42Z",
+        "digest": "sha256:f1a9408679171bb8379335ac4c6816285faa057ab2f8114dd4e3a6ead2b128f0",
+        "workflow_run": {
+          "id": 48374082914,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "main",
+          "head_sha": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de"
+        }
+      },
+      {
+        "id": 16317699085,
+        "name": "cli-postmerge-darwin-arm64",
+        "size_in_bytes": 64603560,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16317699085",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16317699085/zip",
+        "expired": false,
+        "created_at": "2026-12-09T18:30:18Z",
+        "expires_at": "2027-03-09T18:27:43Z",
+        "updated_at": "2026-12-09T18:30:18Z",
+        "digest": "sha256:fccf45c1d55d02a0fdaeee1c479953288f07a6b3a2433c133445c05526fb322a",
+        "workflow_run": {
+          "id": 48374082914,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "main",
+          "head_sha": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de"
+        }
+      },
+      {
+        "id": 16317504318,
+        "name": "cli-postmerge-linux-x64",
+        "size_in_bytes": 106428723,
+        "url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16317504318",
+        "archive_download_url": "https://api.github.com/repos/levencode-labs/deploom-npm/actions/artifacts/16317504318/zip",
+        "expired": false,
+        "created_at": "2026-12-09T18:30:37Z",
+        "expires_at": "2027-03-09T18:27:43Z",
+        "updated_at": "2026-12-09T18:30:37Z",
+        "digest": "sha256:90fa99a9016826913edd0fa5cee1fb781f2a94d4f70bdfd6038cd7ecc76d4dee",
+        "workflow_run": {
+          "id": 48374082914,
+          "repository_id": 1465619391,
+          "head_repository_id": 1465619391,
+          "head_branch": "main",
+          "head_sha": "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de"
+        }
+      }
+    ]
+  },
+  "unchanged": [
+    "four native targets",
+    "ZIP digest checks",
+    "successful run/commit/attempt checks",
+    "stage identity and MCP/Core/wheel checks",
+    "TGZ digest checks",
+    "offline smoke and client checks"
+  ],
+  "qualificationPending": true
+}

@@ -13,15 +13,15 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "postmerge-cli"))
 from stage import MCP_HEAD, MCP_VERSION, CORE_HEAD, WHEEL_SHA
 
-RUN = 46329701587
+RUN = 48374082914
 ATTEMPT = 1
-HEAD = "380c7f9a0f7c28c106e3aa2dab5cd9e8ba533394"
+HEAD = "72f51c1c1fa3b28dc4881fa2f6044c632f58b4de"
 API = "https://api.github.com/repos/levencode-labs/deploom-npm"
 PINS = {
-    "win32-x64": (15337996388, "783e0996c8ce166eb70e685e91ab910307df3d3fbf06a8ec4f3c742f6a3ea359"),
-    "linux-x64": (15337278141, "155bee405bfb2ff894ffc44720d71e4a104cf258b5823582704478348967c5e5"),
-    "darwin-arm64": (15337278125, "6623d4f8c58d266d075915b487c3296257acc365c9513e8e10756c5af95e09fa"),
-    "linux-arm64": (15337202368, "e8760172fc3e9ca4308df320d4fa20de4fb1161b45ad350a5e20bab6d2cf4999"),
+    "win32-x64": (16322785651, "9cb6bdaa08b93c5d97abdd7f4bebb98e71dec0629f4b173e9ce17f8bc9606e37"),
+    "linux-x64": (16317504318, "90fa99a9016826913edd0fa5cee1fb781f2a94d4f70bdfd6038cd7ecc76d4dee"),
+    "darwin-arm64": (16317699085, "fccf45c1d55d02a0fdaeee1c479953288f07a6b3a2433c133445c05526fb322a"),
+    "linux-arm64": (16319131923, "f1a9408679171bb8379335ac4c6816285faa057ab2f8114dd4e3a6ead2b128f0"),
 }
 
 
