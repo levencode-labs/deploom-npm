@@ -104,13 +104,13 @@ class CoverageGenerationTests(unittest.TestCase):
 
     def test_retains_all_corpus_and_explicit_review_counts(self):
         prepared = self.first["states"]["prepared"]
-        self.assertEqual(1541, prepared["metrics"]["records"])
+        self.assertEqual(1551, prepared["metrics"]["records"])
         self.assertEqual(697, prepared["metrics"]["packages"])
-        self.assertEqual(1527, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(237, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(108, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1173, self.first["provenance"]["retainedInputEntries"])
-        self.assertEqual({"npm": 1539, "pnpm": 4, "yarn": 4},
+        self.assertEqual(1535, prepared["metrics"]["exactTransitions"])
+        self.assertEqual(245, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(109, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1346, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual({"npm": 1542, "pnpm": 9, "yarn": 6},
                          {name: counts["records"] for name, counts in prepared["metrics"]["packageManagers"].items()})
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
@@ -123,22 +123,25 @@ class CoverageGenerationTests(unittest.TestCase):
         expected = {row["id"] for row in B_ROWS}
         new = {row["id"] for row in NINE_ROWS}
         self.assertEqual(9, len(new))
-        self.assertEqual(expected | new, set(prepared["platforms"]["Linux"]["recordIds"]))
-        self.assertEqual(14, prepared["platforms"]["Linux"]["distinctRecommendations"])
+        wave = {row["id"] for row in RAW if row["id"].startswith("receiving-20261210-")}
+        cross = {identity for identity in wave if "-e01-" in identity or "-r01-" in identity}
+        self.assertEqual((len(wave), len(cross)), (10, 2))
+        self.assertEqual(expected | new | wave, set(prepared["platforms"]["Linux"]["recordIds"]))
+        self.assertEqual(24, prepared["platforms"]["Linux"]["distinctRecommendations"])
         for platform in ("Windows", "macOS"):
-            self.assertEqual(expected, set(prepared["platforms"][platform]["recordIds"]))
-            self.assertEqual(5, prepared["platforms"][platform]["distinctRecommendations"])
+            self.assertEqual(expected | cross, set(prepared["platforms"][platform]["recordIds"]))
+            self.assertEqual(7, prepared["platforms"][platform]["distinctRecommendations"])
         browser_rows = {row["id"] for row in B_ROWS if row["id"].startswith("stageb-react-")}
         new_browser_rows = {"precodex-angular22-create-ng-module-consumer", "precodex-typescript7-runtime-alias-consumers",
                             "precodex-vite-react6-explicit-babel-transform", "precodex-vue3-create-app-consumer",
                             "precodex-webpack5-browser-path-and-asset"}
-        self.assertEqual(browser_rows | new_browser_rows, set(prepared["browsers"]["Chromium"]["recordIds"]))
+        self.assertEqual(browser_rows | new_browser_rows | {r for r in wave if "-v0" in r}, set(prepared["browsers"]["Chromium"]["recordIds"]))
         for browser in ("Firefox", "WebKit"):
-            self.assertEqual(browser_rows, set(prepared["browsers"][browser]["recordIds"]))
+            self.assertEqual(browser_rows | {r for r in wave if "-v01-" in r}, set(prepared["browsers"][browser]["recordIds"]))
         self.assertEqual(1527, prepared["recordsWithoutPlatformEvidence"])
-        self.assertEqual(1534, prepared["recordsWithoutBrowserEvidence"])
+        self.assertEqual(1542, prepared["recordsWithoutBrowserEvidence"])
         matrices = {item["matrix"]: item for item in self.first["qualificationEvidence"]}
-        self.assertEqual({"historical-stageb-10": 10, "precodex-20": 20, "precodex-knowledge-9": 9},
+        self.assertEqual({"historical-stageb-10": 10, "precodex-20": 20, "precodex-knowledge-9": 9, "receiving-projects-20261210": 24},
                          {name: item["verifiedLegs"] for name, item in matrices.items()})
         self.assertTrue(all(not item["recordIds"] for item in matrices["historical-stageb-10"]["observations"]))
         for evidence in matrices.values():
@@ -149,6 +152,31 @@ class CoverageGenerationTests(unittest.TestCase):
                     self.assertFalse(observation["browser"]["physicalDevice"])
                     if observation["browser"]["name"] in ("Firefox", "WebKit"):
                         self.assertEqual(["desktop"], observation["browser"]["viewports"])
+
+    def test_receiving_wave_keeps_profile_refusals_and_real_behavior_separate(self):
+        wave = self.first["states"]["prepared"]["receivingProjectWave"]
+        self.assertEqual((wave["nativeCells"], wave["managerContexts"]), (14, 10))
+        self.assertEqual(wave["newStrongPackages"], ["@eslint/js"])
+        self.assertEqual(wave["leftMetadataOnly"], ["@eslint/js"])
+        self.assertEqual(wave["delta"]["typecheck"], 2)
+        self.assertEqual(wave["delta"]["fixture-behavior"], 8)
+        matrix = next(row for row in self.first["qualificationEvidence"] if row["matrix"] == wave["matrix"])
+        profiles = [row for row in matrix["observations"] if row["suite"] == "manager-profile"]
+        self.assertEqual(len(profiles), 10)
+        self.assertTrue(all(not row["recordIds"] for row in profiles))
+        self.assertEqual({row["case"] for row in profiles if row["status"] == "UNSUPPORTED"},
+                         {"pnpm-workspace", "pnpm-peer", "yarn-pnp-workspace", "yarn-pnp-peer"})
+
+    def test_receiving_wave_rejects_unrelated_or_promoted_records(self):
+        item = next(entry for entry in self.first["qualificationEvidence"] if entry["matrix"] == "receiving-projects-20261210")
+        bundle = str(Path(item["input"]["path"]).parent)
+        rows = [scoped(row) for row in RAW if row["id"].startswith("receiving-20261210-")]
+        self.assertEqual(len(rows), 10)
+        # A behavior claim substituted for T01's narrower typecheck is inadmissible.
+        with self.assertRaisesRegex(ValueError, "exact source, manager and evidence scope"):
+            coverage_map.qualification_coverage(ROOT, bundle, rows)
+        with self.assertRaisesRegex(ValueError, "Missing or extra reviewed"):
+            coverage_map.qualification_coverage(ROOT, bundle, rows[:-1])
 
     def test_changed_input_and_missing_output_detect_staleness(self):
         with tempfile.TemporaryDirectory() as tmp:
