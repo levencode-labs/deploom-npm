@@ -35,6 +35,7 @@ def reject(fn, *args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--legacy-consumer', required=True, type=Path)
+    parser.add_argument('--installed-python', type=Path)
     args = parser.parse_args()
     if not __debug__ or os.environ.get('DEPLOOM_RECORDS_SIGNING_KEY'):
         raise RuntimeError('Source parity requires assertions and no publisher key')
@@ -103,6 +104,11 @@ def main():
                                 'sourceSha256': actual['sourceSha256'], 'shards':sum(map(len, actual['buckets'].values()))}
             approval = verify(Path(tmp) / 'approval', typed, revision, site)
             assert approval['records'] == len(original) and approval['typed'] == len(json.loads(rules)['bindings'])
+            if args.installed_python:
+                subprocess.run([args.installed_python, '-I', '-B', 'ci/check_typed_plans.py',
+                                Path(tmp) / 'approval', pin, str(revision), approval['indexSha256']],
+                               env={k: v for k, v in os.environ.items() if k != 'PYTHONPATH'},
+                               timeout=90, check=True)
             reject(verify, Path(tmp) / 'other-revision', typed, revision + 1, site)
             reject(v3.verified_index, index.read_bytes(), sig.read_bytes())
             reject(v4.verified_index, (site / 'v3/index.json').read_bytes(), (site / 'v3/index.sig').read_bytes())

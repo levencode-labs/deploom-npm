@@ -1,10 +1,10 @@
 name: Typed knowledge source parity
 on:
   pull_request:
-    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
+    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', 'ci/test_typed_monitor.py', 'ci/check_typed_plans.py', 'ci/installed_release_guard.py', 'ci/mcp-release.json', 'bin/posix-requirements.txt', '.github/workflows/public-read.yml', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
   push:
     branches: [main]
-    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
+    paths: ['knowledge/v2/**', 'knowledge/v3/**', 'knowledge/v4/**', 'cache/**', 'ci/typed-cache-requirements.txt', 'ci/cache-requirements.txt', 'ci/typed-reader-release.json', 'ci/typed_edition_parity.py', 'ci/verify_typed_edition.py', 'ci/test_typed_monitor.py', 'ci/check_typed_plans.py', 'ci/installed_release_guard.py', 'ci/mcp-release.json', 'bin/posix-requirements.txt', '.github/workflows/public-read.yml', '.github/workflows/typed-edition-parity.yml', '.github/workflows/cache-pages.yml']
 permissions:
   contents: read
 jobs:
@@ -35,16 +35,25 @@ jobs:
         with:
           node-version: '24.22.3'
           package-manager-cache: false
+      - name: Reject mixed editions and unverified public readbacks
+        run: python -B -m unittest discover -s ci -p test_typed_monitor.py -v
       - name: Install hash-locked cache verifier and version parser
         run: |
           python -m venv "$RUNNER_TEMP/parity"
           "$RUNNER_TEMP/parity/bin/python" -m pip install --only-binary=:all: --require-hashes -r ci/typed-cache-requirements.txt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Install the published runtime in a separate environment
+        run: |
+          python -m venv "$RUNNER_TEMP/typed-installed"
+          "$RUNNER_TEMP/typed-installed/bin/python" -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
       - name: Check complete v2, v3, v4 corpus, exact pins and refusal controls
         env:
           PYTHONPATH: build/typed-consumer/src:cache
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/parity/bin/python" ci/typed_edition_parity.py --legacy-consumer build/legacy 2>&1 | tee parity.log
+          "$RUNNER_TEMP/parity/bin/python" ci/typed_edition_parity.py --legacy-consumer build/legacy --installed-python "$RUNNER_TEMP/typed-installed/bin/python" 2>&1 | tee parity.log
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

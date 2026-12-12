@@ -148,7 +148,16 @@ private key remains in the protected publisher environment, never in agents.
 
 The [v2 protocol](docs/KNOWLEDGE_CACHE_V2.md) describes the signed index and shards. [Scoped v3](docs/KNOWLEDGE_CACHE_V3.md) records what was verified. A matching signature alone does not make expired data usable.
 
-MCP 0.2.36 can read the optional [v4 edition with typed conditions](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.36/docs/typed-knowledge.md). The publisher has yet to release v4. Publication requires separate approval after the installed reader passes verification. Until then, leave `DEPLOOM_MCP_KNOWLEDGE_V4` unset. A fresh installation reports `NOT_CONFIGURED` for this optional source. After publication, you can opt in by setting `DEPLOOM_MCP_KNOWLEDGE_V4=1` for an explicit `deploom cache refresh`. Check the result with `deploom diagnose --json`. Subsequent refreshes include an existing local v4 database even without the flag.
+MCP 0.2.36 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/9bb29fed0d7a468f8804155c5a2998ba6dbdc8d8/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
+
+To opt in, set `DEPLOOM_MCP_KNOWLEDGE_V4=1` for one explicit refresh with network access. For example, with the CLI on your PATH in a POSIX shell, run the following commands.
+
+```sh
+DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh
+deploom diagnose --client codex --json
+```
+
+In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.33. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.36. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
 
 The generated coverage map ([English](docs/COVERAGE.md), [Русский](docs/COVERAGE.ru.md),
 [JSON](docs/coverage-map.json)) separates records, distinct recommendations, exact transitions,

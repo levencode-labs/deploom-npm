@@ -33,6 +33,14 @@ jobs:
         run: python -m unittest discover -s ci -p test_installed_readback_observation.py -v
       - name: Verify signed editions, reviewed corpus parity, and aggregate READY
         run: python ci/verify_public_data.py --source knowledge/v2/records.json --scopes knowledge/v3/evidence-scopes.json --output public-data-verification.json
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        if: hashFiles('ci/typed-reader-release.json') != ''
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Verify the signed typed corpus against the same published revision
+        if: hashFiles('ci/typed-reader-release.json') != ''
+        run: python ci/verify_typed_edition.py --published-with public-data-verification.json --output typed-public.json
       - id: knowledge-reader
         # Preserve the independent reader's evidence after a probe or released-reader failure.
         # The original failed step still keeps the job red.
@@ -53,6 +61,7 @@ jobs:
           name: scheduled-public-data-verification
           path: |
             public-data-verification.json
+            typed-public.json
             freshness-public-data-verification.json
             public-data-verification-diagnostics.json
             freshness-public-data-verification-diagnostics.json
