@@ -53,7 +53,15 @@ jobs:
           PYTHONPATH: build/typed-consumer/src:cache
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/parity/bin/python" ci/typed_edition_parity.py --legacy-consumer build/legacy --installed-python "$RUNNER_TEMP/typed-installed/bin/python" 2>&1 | tee parity.log
+          "$RUNNER_TEMP/parity/bin/python" ci/typed_edition_parity.py --legacy-consumer build/legacy 2>&1 | tee parity.log
+      - name: Repeat with the isolated published wheel and verify the three recipient plans
+        run: |
+          set -euo pipefail
+          env -u PYTHONPATH "$RUNNER_TEMP/typed-installed/bin/python" -I -B -c '
+          import runpy, sys
+          sys.path[:0] = ["ci", "cache"]
+          runpy.run_path("ci/typed_edition_parity.py", run_name="__main__")
+          ' --legacy-consumer build/legacy --installed-plans 2>&1 | tee -a parity.log
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

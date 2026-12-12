@@ -4,7 +4,6 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from unittest.mock import patch
 
@@ -95,17 +94,3 @@ def check_plans(records, edition):
                      (None, 'UNKNOWN', 'CONFIG_FILE_UNOBSERVED')]
             return dict(recordId=RECIPE, query=QUERY, projectChanged=False, httpTransactions=0,
                         cases=[asyncio.run(check(root / row[1], *row, edition)) for row in cases])
-
-
-if __name__ == '__main__':
-    # This entry point runs only against the parity job's throwaway key.
-    sys.path.insert(0, str(Path('ci').resolve()))
-    from installed_release_guard import check_installed
-    require(len(sys.argv) == 5 and sys.flags.isolated and sys.dont_write_bytecode
-            and not os.environ.get('DEPLOOM_RECORDS_SIGNING_KEY'), 'Expected isolated parity job')
-    identity = check_installed('ci/mcp-release.json')
-    from deploom_mcp import shared_records_v2 as v2
-    records, pin, revision, digest = sys.argv[1:]
-    with patch.object(v2, 'public_key_file', Path(pin)):
-        results = check_plans(Path(records), dict(revision=int(revision), indexSha256=digest))
-    print(json.dumps(dict(scope='INSTALLED_WHEEL_EPHEMERAL_TEST_KEY', runtime=identity, plans=results)))
