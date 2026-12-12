@@ -103,6 +103,11 @@ jobs:
           $env:npm_config_cache = Join-Path $env:RUNNER_TEMP 'new-npm-cache'
           $env:npm_config_registry = 'https://registry.npmjs.org/'
           New-Item -ItemType Directory readback | Out-Null
+          $phase = [Diagnostics.Stopwatch]::StartNew()
+          function Write-RegistryTiming([string]$Name, [int]$Attempts = 1) {
+            "- $Name took $($phase.ElapsedMilliseconds) ms across $Attempts attempt(s)" >> $env:GITHUB_STEP_SUMMARY
+            $phase.Restart()
+          }
           # npm can expose metadata before the scanned tarball is available.
           foreach ($attempt in 1..41) {
             npm.cmd pack $spec --pack-destination readback --prefer-online --fetch-retries=0 --quiet
@@ -110,9 +115,11 @@ jobs:
             if ($attempt -eq 41) { throw "Published archive $spec is still unavailable after 20 minutes" }
             Start-Sleep -Seconds 30
           }
+          Write-RegistryTiming 'Registry tarball availability including retries' $attempt
           $received = (Get-ChildItem readback/*.tgz).FullName
           $tested = (Get-ChildItem verified/*.tgz).FullName
           if ((Get-FileHash $received -Algorithm SHA512).Hash -ne (Get-FileHash $tested -Algorithm SHA512).Hash) { throw 'Registry tarball changed' }
+          Write-RegistryTiming 'SHA-512 readback verification'
           $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'registry-codex'
           $env:CODEX_HOME = Join-Path $env:USERPROFILE '.codex'
           $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'local'
@@ -122,9 +129,11 @@ jobs:
           try {
             $active = Join-Path $env:LOCALAPPDATA 'DepLoom/public/clients/codex/active.json'
             foreach ($attempt in 1..41) {
+              $setup = [Diagnostics.Stopwatch]::StartNew()
               $log = npm.cmd exec --prefer-online --yes "--package=$installSpec" -- deploom setup codex 2>&1
               $code = $LASTEXITCODE
               $log | ForEach-Object { Write-Host $_ }
+              $setup.Stop()
               if ($code -eq 0) {
                 $installed = (Get-Content -LiteralPath $active -Raw | ConvertFrom-Json).version
                 if ($installed -ceq $release.version) { break }
@@ -134,7 +143,10 @@ jobs:
               Start-Sleep -Seconds 30
             }
           } finally { Pop-Location }
+          Write-RegistryTiming 'Registry resolution and setup including ETARGET retries' $attempt
+          "- Successful setup command took $($setup.ElapsedMilliseconds) ms" >> $env:GITHUB_STEP_SUMMARY
           ./ci/test-install.ps1 -Tarball $received -Work (Join-Path $PWD 'registry-smoke')
+          Write-RegistryTiming 'Clean installation and smoke checks'
   registry-rollback:
     needs: registry-install
     permissions:

@@ -50,7 +50,7 @@ function fixture(t) {
   return { root, data, base, env, run, runtime, profile, harness };
 }
 
-function successfulProbe(expectedPython, expectedVersion) {
+function successfulProbe(expectedPython, expectedVersion, extra = {}) {
   return `
     const assert = require('node:assert/strict');
     require('node:child_process').execFileSync = (command, args, options) => {
@@ -64,9 +64,37 @@ function successfulProbe(expectedPython, expectedVersion) {
       assert.ok(args.includes('--records-directory'));
       return JSON.stringify({ok:true, schemaVersion:1, kind:'installed-state', readOnly:true,
         authority:'DIAGNOSTIC_ONLY', status:'READY', runtime:{mcpVersion:'0.2.34',coreVersion:'0.1.22',
-        status:'READY',loadingSource:'INSTALLED_WHEEL'}, sources:{}, nextActions:[]});
+        status:'READY',loadingSource:'INSTALLED_WHEEL'}, sources:{}, nextActions:[], ...${JSON.stringify(extra)}});
     };`;
 }
+
+test('pinned readers report the verified rollout gap separately from v4 activation or remote state', t => {
+  const f = fixture(t);
+  const python = f.runtime();
+  f.profile('codex', version);
+  const run = (revision, signed, schemas, enabled = true) => {
+    const probe = successfulProbe(python, version, {
+      knowledgeStates:{local:{status:'READY'}}, knowledgePolicy:{cachedKnowledgeEnabled:enabled},
+      runtime:{status:'READY', supportedKnowledgeSchemas:schemas},
+      sources:{knowledgeV4:{reason:'TYPED_READER_NOT_ACTIVATED'}},
+      selectedKnowledgeSnapshot:{status:'READY', revision, schema:3, signatureVerified:signed},
+    });
+    const result = f.run(['--json'], f.harness(probe));
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const old = run(92, true, [2,3]);
+  assert.deepEqual(old.knowledgeStates.comparison, {reference:'ROLLOUT_BASELINE', referenceRevision:108,
+    status:'BEHIND', revisionGap:16, typedReader:'READER_UPGRADE_REQUIRED', publisher:'NOT_CHECKED'});
+  assert.deepEqual(old.nextActions.map(x => x.code), ['CHECK_KNOWLEDGE_READER','KNOWLEDGE_BEHIND_BASELINE']);
+  const capable = run(108, true, [2,3,4]);
+  assert.equal(capable.knowledgeStates.comparison.status, 'AT_BASELINE');
+  assert.equal(capable.nextActions[0].code, 'TYPED_READER_NOT_ACTIVATED');
+  assert.equal(run(92, false, [2,3]).knowledgeStates.comparison.revisionGap, null);
+  const disabled = run(108, true, [2,3,4], false);
+  assert.equal(disabled.knowledgeStates.comparison.typedReader, 'DISABLED_BY_POLICY');
+  assert.deepEqual(disabled.nextActions, []);
+});
 
 test('missing runtime returns structured local status and creates nothing', t => {
   const f = fixture(t);

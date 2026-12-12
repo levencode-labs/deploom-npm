@@ -126,8 +126,11 @@ jobs:
           python -B ci/assemble.py --python-archive build/inputs/python-embed.zip --solver build/solver --wheelhouse build/inputs --mcp-wheel $wheel --mcp-sha256 $hash --output build/package
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Push-Location build/package
+          $packTime = [Diagnostics.Stopwatch]::StartNew()
           npm.cmd pack --offline --pack-destination .. --quiet
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $packTime.Stop()
+          "- Local npm pack took $($packTime.ElapsedMilliseconds) ms" >> $env:GITHUB_STEP_SUMMARY
           Pop-Location
           $tarball = (Get-ChildItem build/*.tgz).FullName
           python -B ci/check_archive.py build/package $tarball

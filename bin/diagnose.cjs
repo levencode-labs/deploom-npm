@@ -126,6 +126,30 @@ function installedState({ pkg, base, args, env = process.env }) {
         typeof report.runtime !== 'object' || typeof report.sources !== 'object' || !Array.isArray(report.nextActions)) {
       return fail('RUNTIME_DIAGNOSTIC_INVALID');
     }
+    // Older pinned runtimes can verify local signatures without reporting the rollout comparison.
+    if (report.knowledgeStates && !report.knowledgeStates.comparison) {
+      const row = report.selectedKnowledgeSnapshot;
+      const supported = report.runtime.supportedKnowledgeSchemas;
+      const enabled = report.knowledgePolicy?.cachedKnowledgeEnabled !== false;
+      const comparable = enabled && row?.status === 'READY' && row.signatureVerified === true &&
+        [2, 3, 4].includes(row.schema) && Number.isSafeInteger(row.revision) && row.revision >= 0;
+      const referenceRevision = 108;
+      const status = !comparable ? 'NOT_COMPARABLE' : row.revision < referenceRevision
+        ? 'BEHIND' : row.revision === referenceRevision ? 'AT_BASELINE' : 'NEWER_THAN_BASELINE';
+      const typedReader = !Array.isArray(supported) ? 'UNKNOWN' :
+        !supported.includes(4) ? 'READER_UPGRADE_REQUIRED' : !enabled ? 'DISABLED_BY_POLICY' :
+        row?.schema === 4 ? 'ACTIVE' : report.sources.knowledgeV4?.reason === 'TYPED_READER_NOT_ACTIVATED'
+          ? 'NOT_ACTIVATED' : 'UNAVAILABLE';
+      report.knowledgeStates.comparison = { reference: 'ROLLOUT_BASELINE', referenceRevision, status,
+        revisionGap: comparable ? Math.max(0, referenceRevision - row.revision) : null,
+        typedReader, publisher: 'NOT_CHECKED' };
+      if (enabled && typedReader === 'READER_UPGRADE_REQUIRED') report.nextActions.push({
+        code: 'CHECK_KNOWLEDGE_READER', action: 'Check the active profile and restart the client after upgrading the reader.' });
+      if (typedReader === 'NOT_ACTIVATED') report.nextActions.push({ code: 'TYPED_READER_NOT_ACTIVATED',
+        action: 'For typed evidence, explicitly opt in to v4 during an authorized cache refresh.' });
+      if (status === 'BEHIND') report.nextActions.push({ code: 'KNOWLEDGE_BEHIND_BASELINE',
+        action: 'Check the last refresh and host policy. The local revision predates the rollout baseline.' });
+    }
     report.cli = cli;
     report.selection = selection;
     report.activeProfiles = profiles;
@@ -192,6 +216,10 @@ function humanReadable(report) {
   }
   for (const [name, row] of Object.entries(report.activeProfiles)) {
     lines.push(`${name}: ${row.version || 'unknown'}${row.pendingTransaction ? ' (pending recovery; unchanged)' : ''}`);
+  }
+  const comparison = report.knowledgeStates?.comparison;
+  if (comparison) {
+    lines.push(`Knowledge baseline r${comparison.referenceRevision}: ${comparison.status}. Typed reader: ${comparison.typedReader}.`);
   }
   lines.push('Publisher current edition: not checked. Prepared corpus: not observed.');
   lines.push(...report.nextActions.map(item => `Next: ${item.action}`));

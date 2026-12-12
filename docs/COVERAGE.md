@@ -113,7 +113,7 @@ Recommendations merge only when package, kind, exact transitions, manager suppor
 
 - Identity: `recommendation-identity.v1`.
 - Trusted ancestor: `0cd256261bd986fcbdd367cdee5f6ba550b77421`.
-- Input set SHA-256: `69602632658b513ce6e7b28d90aa3dfde2593345468d58624d68b771bf551908`.
+- Input set SHA-256: `4ad04537e32d693e73a42209cc7bbe7cc43a01ede0e883d9938f7a6b48fe9b76`.
 - v2 corpus SHA-256: `b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3`.
 - v3 corpus SHA-256: `0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0`.
 - Reviewed sources: 109; retained input entries: 1346.

@@ -64,6 +64,27 @@ def verified_imports(root, commit, manifest):
     return collect, verify_native
 
 
+def collect_portably(collector, source, target):
+    # The pinned collector used the runner's default encoding and path order.
+    # Replay its inputs as UTF-8 and standardize only its freshly generated outputs.
+    run = ('from pathlib import Path; import sys; '
+           'sys.path.insert(0, sys.argv[1]); from collect import collect; '
+           'collect(Path(sys.argv[2]), Path(sys.argv[3]))')
+    subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8', '-c', run,
+                    str(collector.parent), str(source), str(target)],
+                   check=True, timeout=60)
+    summary = target / 'summary.json'
+    text = summary.read_text(encoding='utf-8')
+    result = json.loads(text)
+    summary.write_text(text, encoding='utf-8', newline='\n')
+
+    manifest = target / 'manifest.json'
+    files = json.loads(manifest.read_bytes())
+    files['files'].sort(key=lambda row: row['path'])
+    manifest.write_text(json.dumps(files, indent=2) + '\n', encoding='utf-8', newline='\n')
+    return result
+
+
 def verify(root, folder, manifest, rows):
     root, folder = root.resolve(), folder.resolve()
     commit = manifest['source']['commit']
@@ -92,10 +113,10 @@ def verify(root, folder, manifest, rows):
         published = directory / 'original-summary'
         shutil.move(source_dir / ('receiving-wave-summary-attempt-' + attempt), published)
         target = directory / 'verification'
-        result = collector.collect(source_dir, target)
+        result = collect_portably(Path(collector.__file__).resolve(), source_dir, target)
         require(result['status'] == 'PASS' and len(result['cells']) == 14 and len(result['managerRows']) == 10,
                 'Receiving coverage requires both parts of the frozen matrix')
-        require(result['workflowIdentities'][0][:2] == (str(run_id), attempt), 'Receiving workflow identity differs')
+        require(tuple(result['workflowIdentities'][0][:2]) == (str(run_id), attempt), 'Receiving workflow identity differs')
         require((published / 'summary.json').read_bytes() == (target / 'summary.json').read_bytes()
                 == (folder / 'acceptance.json').read_bytes(), 'Receiving acceptance differs')
         require((published / 'manifest.json').read_bytes() == (target / 'manifest.json').read_bytes(),

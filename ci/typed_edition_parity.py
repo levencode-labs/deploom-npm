@@ -20,6 +20,7 @@ from deploom_mcp import shared_knowledge_batch as batch
 from evidence_scopes import annotate_corpus, canonical
 from knowledge_trust import trusted_commit
 from verify_typed_edition import verify
+from check_typed_cohort import check_cohort, validate_cohort
 from shards_v3 import write_editions
 from shards_v4 import build, typed_from_reviewed, validate_typed_corpus
 from test_knowledge_editions import verify_legacy_reader
@@ -55,6 +56,7 @@ def main():
     typed = typed_from_reviewed(scoped, rules)
     original = json.loads(scoped)['records']
     expected = validate_typed_corpus(typed)['records']
+    cohort = validate_cohort(expected)
     revision = max(71, int(subprocess.check_output(['git', 'rev-list', '--first-parent', '--count', trusted])))
     identities = {(r['package'], t[k]) for r in original for t in r['verifiedTransitions'] for k in ('from', 'to')}
     def retained(package, version):
@@ -114,7 +116,8 @@ def main():
                 from check_typed_plans import check_plans
                 results = check_plans(Path(tmp) / 'approval', approval)
                 print(json.dumps(dict(scope='INSTALLED_WHEEL_EPHEMERAL_TEST_KEY',
-                                      runtime=identity, plans=results)))
+                                      runtime=identity, plans=results,
+                                      transitionContexts=check_cohort(Path(tmp) / 'approval', approval, expected))))
             reject(verify, Path(tmp) / 'other-revision', typed, revision + 1, site)
             reject(v3.verified_index, index.read_bytes(), sig.read_bytes())
             reject(v4.verified_index, (site / 'v3/index.json').read_bytes(), (site / 'v3/index.sig').read_bytes())
@@ -141,7 +144,7 @@ def main():
     print(json.dumps({'scope':'SOURCE_PARITY_EPHEMERAL_TEST_KEY_NOT_PUBLISHED', 'trustedCommit':trusted,
         'revision':revision, 'python':platform.python_version(), 'node':subprocess.check_output(['node','--version'],text=True).strip(),
         'editions':out,'legacyV2':'PASS','typedBindings':len(json.loads(rules)['bindings']),
-        'exactTypedQueries':'PASS','lookups':approval['lookups'],'absentRecipient':'UNKNOWN','crossDomain':'REFUSED','alteredFreshness':'REFUSED',
+        'exactBehaviorOrTypecheckTransitions':len(cohort), 'exactTypedQueries':'PASS','lookups':approval['lookups'],'absentRecipient':'UNKNOWN','crossDomain':'REFUSED','alteredFreshness':'REFUSED',
         'expired':'REFUSED','invalidBindingsRefused':5,'registryRequests':0},indent=2))
 
 
