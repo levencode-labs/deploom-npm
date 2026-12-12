@@ -1,0 +1,71 @@
+{
+  "commit": "87cda7a996b3de107a1e9c03d77bb72c7d8dd2d5",
+  "edition": {
+    "freshnessSha256": "96e105bd916c88c78f3f70596f98cd24805e1944c738acceb115f384072ee63d",
+    "freshnessSignatureSha256": "359eae6f80c0a436f1348704fb9382565bf53865e923111ecf04a25b25eed57a",
+    "indexSha256": "35905feb398340cc4ca981b27f630ba7fa534057368e11aa8f208a7b2bc13c1d",
+    "indexSignatureSha256": "06f4c17034ec8242213661832b2c6ba09ae2e5d1f133121ccb103e65117f605b",
+    "lookups": {
+      "exact": 19,
+      "receiving": 10,
+      "unsupportedManagers": 32
+    },
+    "records": 1551,
+    "revision": 108,
+    "schema": 4,
+    "sourceSha256": "0c120090430d013f9a935e0eafb2fe480e9931a3dbcac4c1258f30a5a2bc1173",
+    "typed": 17,
+    "window": {
+      "expiresAt": 1797671067,
+      "freshness": "FRESH",
+      "issuedAt": 1797066267
+    }
+  },
+  "planAcceptance": {
+    "cases": [
+      {
+        "compilerOptions": {
+          "baseUrl": "."
+        },
+        "nextProjectCheck": "Run the owning typecheck and build. Verify a known mapped import and each bare import previously resolved via baseUrl.",
+        "reason": "BOUNDED_SYNTAX_MATCH",
+        "status": "APPLICABLE"
+      },
+      {
+        "compilerOptions": {
+          "strict": true
+        },
+        "nextProjectCheck": "Run the owning typecheck and build. Verify a known mapped import and each bare import previously resolved via baseUrl.",
+        "reason": "ABSENT_IN_COMPLETE_INSPECTED_SCOPE",
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "compilerOptions": null,
+        "nextProjectCheck": "Provide the owning configuration file and repeat bounded inspection of this key.",
+        "reason": "CONFIG_FILE_UNOBSERVED",
+        "status": "UNKNOWN"
+      }
+    ],
+    "httpTransactions": 0,
+    "projectChanged": false,
+    "query": {
+      "from_version": "5.9.2",
+      "package": "typescript",
+      "package_manager": "npm",
+      "to_version": "6.0.3"
+    },
+    "recordId": "typescript6-baseurl-alias"
+  },
+  "runtime": {
+    "coreFilesVerified": 164,
+    "coreRevision": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+    "installedRecordFilesVerified": 327,
+    "mcpCommit": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+    "mcpVersion": "0.2.36",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "762b090387d148fe5b3f547eeb940a642ed6a6a2a90348f727bab62695d31934",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.36/deploom_mcp-0.2.36-py3-none-any.whl"
+  }
+}

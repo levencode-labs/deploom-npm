@@ -1,0 +1,61 @@
+name: Verify published 0.2.33 stdio with signed v4
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p123-published-stdio.yml'
+      - 'qualification/p123/published-033/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Install the digest-checked registry archive in a new Codex profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          box="$RUNNER_TEMP/accept"
+          export HOME="$box/fresh home"
+          export XDG_DATA_HOME="$HOME/data" CODEX_HOME="$HOME/.codex" npm_config_cache="$box/cache"
+          mkdir -p "$HOME" "$box/toolchain/bin"
+          ln -s "$(command -v node)" "$box/toolchain/bin/node"
+          export PATH="$box/toolchain/bin:$box/client/node_modules/.bin:$PATH"
+          cd "$HOME"
+          npm install --prefix "$box/client" --no-audit --no-fund @openai/codex@0.165.0
+          npm pack --ignore-scripts --quiet --registry=https://registry.npmjs.org/ @levencode/deploom@0.2.33
+          echo '6db6e35caedb772e17360d42f8f36db41f829830280d75b0230868377e4ff4f8  levencode-deploom-0.2.33.tgz' | sha256sum --check -
+          npm install --prefix "$box/cli" --offline --ignore-scripts --no-audit --no-fund ./levencode-deploom-0.2.33.tgz
+          cli="$box/cli/node_modules/@levencode/deploom/bin/deploom.cjs"
+          node "$cli" setup codex
+          DEPLOOM_MCP_KNOWLEDGE_V4=1 node "$cli" cache refresh > "$box/refresh.json"
+          node -e 'const fs = require("fs"), r = JSON.parse(fs.readFileSync(process.argv[1], "utf8").trim().split("\n").at(-1));
+          if (!r.ok || r.status !== "READY" || r.sources.knowledgeV4.status !== "READY") throw Error("Refresh not ready")' "$box/refresh.json"
+      - name: Require all six cases over stdio with loopback only
+        shell: bash
+        run: |
+          set -euo pipefail
+          box="$RUNNER_TEMP/accept"
+          py="$box/fresh home/data/DepLoom/public/versions/0.2.33/bin/python3.13"
+          probe="$PWD/qualification/p123/published-033"
+          (cd "$probe" && echo '7556386cc894b1e928ca09c25a9b1dd033ee0c63f7e4a83fbf1f31cb0a686e8f  typed-public.json' | sha256sum --check -)
+          idx="$(node -p 'require(process.argv[1]).edition.indexSha256' "$probe/typed-public.json")"
+          cd "$box"
+          sudo unshare --net -- bash -c 'ip link set lo up && exec runuser -u "$1" -- env "PATH=$2" CI=true "${@:3}"' \
+            sh "$(id -un)" "$PATH" "$py" -I -B "$probe/verify_typed.py" --work "$box" --index "$idx" > "$RUNNER_TEMP/stdio.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: npm-033-stdio
+          path: ${{ runner.temp }}/stdio.json
+          if-no-files-found: error
+          retention-days: 90
