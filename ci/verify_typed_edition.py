@@ -17,6 +17,29 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def published_revision(receipt, identity, revision_limit, corpus, scoped):
+    """Use the deployed edition from this job's verified v1-v3 refresh.
+
+    A later main commit can change unrelated files without deploying Pages.
+    This mode is for monitoring only. Deployment still compares exact receipts.
+    """
+    require(receipt['installedRuntime'] == identity and receipt['aggregateRefresh']['status'] == 'READY',
+            'Expected successful readback from the same installed release')
+    knowledge = receipt['knowledge']
+    revision = knowledge['v1']['revision']
+    require(knowledge['reviewedRecordParity'] is True and type(revision) is int
+            and 0 < revision <= revision_limit, 'Invalid published knowledge revision or parity')
+    for key in ('v1', 'v2', 'v3'):
+        row = knowledge[key]
+        require(row['signatureVerified'] is True and type(row['revision']) is int
+                and row['revision'] == revision, 'Mixed or unverified public editions')
+    for key, data in (('v2', corpus), ('v3', scoped)):
+        require(knowledge[key]['sourceSha256'] == sha256(data).hexdigest()
+                and knowledge[key]['records'] == len(json.loads(data)['records']),
+                'Readback belongs to a different reviewed corpus')
+    return revision
+
+
 def check_bindings(root, rows, reader):
     positive = negative = 0
     receiving = [r for r in rows if r['id'].startswith('receiving-20261210-')]
@@ -92,6 +115,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--site', type=Path)
     source.add_argument('--approved', type=Path)
+    source.add_argument('--published-with', type=Path, help='Monitor v4 against the same-job v1-v3 readback')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     lock = Path('ci/mcp-release.json')
@@ -105,11 +129,16 @@ def main():
     trusted = trusted_commit(Path.cwd())
     require(trusted == subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(), 'Stale publisher checkout')
     revision = int(subprocess.check_output(['git','rev-list','--first-parent','--count',trusted]))
-    scoped = annotate_corpus(Path('knowledge/v2/records.json').read_bytes(),
+    corpus = Path('knowledge/v2/records.json').read_bytes()
+    scoped = annotate_corpus(corpus,
                              Path('knowledge/v3/evidence-scopes.json').read_bytes(), trusted_commit=trusted)
+    if args.published_with:
+        revision = published_revision(json.loads(args.published_with.read_bytes()), identity, revision, corpus, scoped)
     expected = typed_from_reviewed(scoped, Path('knowledge/v4/predicates.json').read_bytes())
     with tempfile.TemporaryDirectory() as tmp:
         receipt = dict(runtime=identity, commit=trusted, edition=verify(Path(tmp), expected, revision, args.site))
+        from check_typed_plans import check_plans
+        receipt['planAcceptance'] = check_plans(Path(tmp), receipt['edition'])
     if args.approved:
         require(json.loads(args.approved.read_bytes()) == receipt, 'Published v4 differs from approved signed bytes')
     args.output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')

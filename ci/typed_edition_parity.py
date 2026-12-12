@@ -7,6 +7,7 @@ import os
 import platform
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 from unittest.mock import patch
@@ -35,9 +36,15 @@ def reject(fn, *args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--legacy-consumer', required=True, type=Path)
+    parser.add_argument('--installed-plans', action='store_true')
     args = parser.parse_args()
     if not __debug__ or os.environ.get('DEPLOOM_RECORDS_SIGNING_KEY'):
         raise RuntimeError('Source parity requires assertions and no publisher key')
+    if args.installed_plans:
+        from installed_release_guard import check_installed
+        if not sys.flags.isolated or not sys.dont_write_bytecode:
+            raise RuntimeError('Use the isolated installed reader with -I -B')
+        identity = check_installed('ci/mcp-release.json')
     root = Path.cwd()
     trusted = trusted_commit(root)
     corpus_file = root / 'knowledge/v2/records.json'
@@ -103,6 +110,11 @@ def main():
                                 'sourceSha256': actual['sourceSha256'], 'shards':sum(map(len, actual['buckets'].values()))}
             approval = verify(Path(tmp) / 'approval', typed, revision, site)
             assert approval['records'] == len(original) and approval['typed'] == len(json.loads(rules)['bindings'])
+            if args.installed_plans:
+                from check_typed_plans import check_plans
+                results = check_plans(Path(tmp) / 'approval', approval)
+                print(json.dumps(dict(scope='INSTALLED_WHEEL_EPHEMERAL_TEST_KEY',
+                                      runtime=identity, plans=results)))
             reject(verify, Path(tmp) / 'other-revision', typed, revision + 1, site)
             reject(v3.verified_index, index.read_bytes(), sig.read_bytes())
             reject(v4.verified_index, (site / 'v3/index.json').read_bytes(), (site / 'v3/index.sig').read_bytes())
@@ -123,7 +135,6 @@ def main():
             with patch('time.time', return_value=now + 7 * 86400):
                 expired = batch.lookup_batch(Path(tmp) / 'db', [q])
                 assert expired['reason'] == 'KNOWLEDGE_FRESHNESS_EXPIRED'
-        import sys
         legacy_env = dict(os.environ, PYTHONPATH=str(args.legacy_consumer.resolve() / 'src'))
         verify_legacy_reader(Path(sys.executable), site, pin, corpus_file, legacy_env,
                              installed=False, signed=True, current_corpus=True)

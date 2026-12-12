@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "scope": "NONPUBLISHING_QUALIFICATION",
+  "egressBoundary": "proxy-observed",
+  "npmInstallCIContext": true,
+  "probePhase": "rollback-launch",
+  "lifecycle": {
+    "previous": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ],
+    "recovery": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ],
+    "updated": [
+      "0.2.36",
+      "d9f6e149994c9587fe4c375d9e801008bf93e69d"
+    ],
+    "rollback": [
+      "0.2.35",
+      "c82cc9ff459960f8e814516ef90a262243df32d6"
+    ]
+  },
+  "candidateRuntime": {
+    "mcpVersion": "0.2.36",
+    "mcpHead": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+    "coreVersion": "0.1.23",
+    "coreHead": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+    "coreContentSha256": "bbfc53fc9ae76486c574d8a4d359cb31777be285e4fadb30696ce1fd410088f8",
+    "skillBundleSha256": "8d83db8e60c7cb84f4d9a9be4d57054d6383886cfb3aa886fc9eb457435c405c",
+    "wheelSha256": "762b090387d148fe5b3f547eeb940a642ed6a6a2a90348f727bab62695d31934",
+    "releaseUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.36/deploom_mcp-0.2.36-py3-none-any.whl",
+    "mcpRunId": 48946668937,
+    "status": "EXACT_RELEASE_WHEEL_INSTALLED",
+    "scope": "NONPUBLISHING_QUALIFICATION",
+    "sourceImportsAllowed": false,
+    "runtimeReleaseAccepted": false,
+    "installedArchiveFilesVerified": 324
+  },
+  "installedKnowledgeModes": {
+    "offline": {
+      "status": "snapshot-unavailable",
+      "snapshotSource": "none",
+      "results": [
+        {
+          "status": "snapshot-unavailable",
+          "snapshotSource": null,
+          "snapshotSha256": null,
+          "matchingCount": 0
+        }
+      ]
+    },
+    "mirror-only": {
+      "status": "snapshot-unavailable",
+      "snapshotSource": "none",
+      "results": [
+        {
+          "status": "snapshot-unavailable",
+          "snapshotSource": null,
+          "snapshotSha256": null,
+          "matchingCount": 0
+        }
+      ]
+    },
+    "private": {
+      "signed": {
+        "status": "found",
+        "snapshotSource": "verified-private-local",
+        "snapshotSha256": "9334ce319a808999f6ff548f8c8c1851c088a63b7452d64f96c8b16497cdfa8d",
+        "matchingCount": 1
+      },
+      "wrongDigest": {
+        "status": "private-snapshot-unavailable",
+        "snapshotSource": null,
+        "snapshotSha256": null,
+        "matchingCount": 0
+      },
+      "withoutOptIn": {
+        "status": "skipped-private-scope",
+        "snapshotSource": null,
+        "snapshotSha256": null,
+        "matchingCount": 0
+      }
+    }
+  },
+  "corruption": {
+    "invalidActiveVersionRejected": true,
+    "changedInstalledBytesRejectedAtSetup": true
+  },
+  "proxyObservedRequests": []
+}
