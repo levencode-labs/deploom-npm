@@ -1,4 +1,4 @@
-"""Read back the public wave-one npm release or replay the retained Stage A.
+"""Read back a public npm release for either wave or replay the retained Stage A.
 
 Requires Python 3.11+ and gh with attestation trusted-root and verify. Uses
 anonymous HTTPS reads only, never installs or executes the downloaded packages.
@@ -18,7 +18,7 @@ import tarfile
 import tempfile
 import zipfile
 
-from read_components import Blocked, Mismatch, MIB, MCP, api, get, parse, require, sha
+from read_components import Blocked, Mismatch, MIB, MCP, api, check, get, parse, require, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "ci"), str(ROOT / "qualification/postmerge-cli")]
@@ -27,7 +27,8 @@ from installed_release_guard import validate_lock
 from published_release_checks import REPO, archive_entries, verify_bundle, verify_integrity
 from verify_archive_payloads import verify as verify_payloads
 
-VERSIONS = {"0.2.31": ("historical", "0.2.34"), "0.2.32": ("wave1", "0.2.35")}
+VERSIONS = {"0.2.31": ("historical", "0.2.34"), "0.2.32": ("wave1", "0.2.35"),
+            "0.2.33": ("wave2", "0.2.36")}
 PREVIOUS = "a000d33d72aa47fd734cc627a30bbf5c76d7a37d"
 REPO_URL = "https://github.com/" + REPO
 WORKFLOW = ".github/workflows/publish-npm.yml"
@@ -73,7 +74,7 @@ def registry(report, record, catalog):
     url = f"https://registry.npmjs.org/-/npm/v1/attestations/@levencode%2fdeploom@{version}"
     require(dist["attestations"]["url"] == url
             and dist["attestations"]["provenance"]["predicateType"] == SLSA, "REGISTRY_PROVENANCE_URL")
-    if version == "0.2.32":
+    if VERSIONS[version][0] != "historical":
         require(catalog["dist-tags"]["latest"] == version, "LATEST_TAG")
     report.update(integrity=dist["integrity"], registryTarball=dist["tarball"])
     return parse(get(url, 2 * MIB, "NPM_ATTESTATIONS"))
@@ -170,6 +171,20 @@ def verify_provenance(directory, report, assets, npm):
     report.update(provenanceVerified=True, trustedRootSha256=stage.charge(trust))
 
 
+def verify_second_wave(lock, wheel):
+    # The npm lock has already passed the published allowlist. Independently
+    # re-read MCP's tag, CI, wheel RECORD and sdist from the published release.
+    item = check("mcp", "wave2")
+    if item["status"] == "BLOCKED":
+        raise Blocked("MCP_WAVE2_UNAVAILABLE")
+    require(item["status"] == "PASS" and item["hostImmutable"] is True
+            and item["commit"] == lock["commit"] and item["version"] == lock["version"]
+            and item["coreRevision"] == lock["coreRevision"]
+            and item["assets"][wheel.name]["digest"] == "sha256:" + stage.charge(wheel),
+            "MCP_WAVE2_IDENTITY")
+    return item["run"]
+
+
 def archives(directory, report, release, lock, npm):
     assets = release_assets(report, release)
     github_asset(directory, "upstream.json", assets["upstream.json"])
@@ -199,6 +214,8 @@ def archives(directory, report, release, lock, npm):
     channel = VERSIONS[report["version"]][0]
     if channel == "wave1":
         stage.verify_wheel(wheel, published=True)
+    elif channel == "wave2":
+        report["mcpReleaseRun"] = verify_second_wave(lock, wheel)
     with zipfile.ZipFile(wheel) as archive:
         raw = archive.read("deploom_mcp/resources/release-manifest.json")
         require(sha(raw) == MCP[channel][1], "EMBEDDED_MANIFEST")

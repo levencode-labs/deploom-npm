@@ -114,6 +114,37 @@ class PublicReadbackTests(unittest.TestCase):
         with self.assertRaisesRegex(reader.Mismatch, "RELEASE_NOT_ON_MAIN"):
             reader.source(self.report, ref)
 
+    @patch.object(reader, "get")
+    def test_second_wave_requires_latest_while_first_wave_is_retained(self, get):
+        dist = dict(integrity="sha512-" + base64.b64encode(bytes(64)).decode(),
+                    tarball="https://registry.npmjs.org/@levencode/deploom/-/deploom-0.2.33.tgz",
+                    attestations={"url": "https://registry.npmjs.org/-/npm/v1/attestations/@levencode%2fdeploom@0.2.33",
+                                  "provenance": {"predicateType": reader.SLSA}})
+        record = dict(name=reader.PACKAGE, version="0.2.33", dist=dist)
+        catalog = {"name": reader.PACKAGE, "versions": {"0.2.33": record}, "dist-tags": {"latest": "0.2.32"}}
+        with self.assertRaisesRegex(reader.Mismatch, "LATEST_TAG"):
+            reader.registry({"version": "0.2.33"}, record, catalog)
+        get.assert_not_called()
+
+    @patch.object(reader, "check")
+    def test_second_wave_needs_the_exact_public_component(self, check):
+        with tempfile.TemporaryDirectory() as temp:
+            wheel = Path(temp) / "fixture.whl"
+            wheel.write_bytes(b"example")
+            lock = dict(commit="b" * 40, version="0.2.36", coreRevision="c" * 40)
+            check.return_value = dict(status="BLOCKED")
+            with self.assertRaises(reader.Blocked):
+                reader.verify_second_wave(lock, wheel)
+            check.return_value = dict(**lock, status="PASS", hostImmutable=True, run="test",
+                                      assets={wheel.name: {"digest": "sha256:" + reader.stage.charge(wheel)}})
+            self.assertEqual(reader.verify_second_wave(lock, wheel), "test")
+            with self.assertRaises(reader.Mismatch):
+                reader.verify_second_wave(dict(lock, coreRevision="d" * 40), wheel)
+            wheel.write_bytes(b"changed")
+            with self.assertRaises(reader.Mismatch):
+                reader.verify_second_wave(lock, wheel)
+            check.assert_called_with("mcp", "wave2")
+
     def test_changed_registry_archive_rejected_even_with_the_right_size(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "package.tgz"

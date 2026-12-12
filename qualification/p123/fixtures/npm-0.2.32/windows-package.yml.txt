@@ -1,0 +1,186 @@
+name: Test the Windows npm archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bin/**'
+      - 'ci/**'
+      - 'licenses/**'
+      - 'vendor/**'
+      - 'package.json'
+      - '.github/workflows/windows-package.yml'
+  pull_request:
+    paths: ['bin/**', 'ci/**', 'licenses/**', 'vendor/**', 'package.json', '.github/workflows/windows-package.yml']
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install cross compiler
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ccache g++-mingw-w64-x86-64-posix
+      - name: Identify the cross compiler and headers
+        id: toolchain
+        run: |
+          digest=$(dpkg-query -W 'gcc-mingw*' 'g++-mingw*' 'mingw-w64*' 'binutils-mingw*' ccache | sha256sum | cut -d' ' -f1)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: compiler-cache
+        with:
+          path: ~/.cache/ccache
+          key: z3-mingw-v1-${{ runner.arch }}-${{ steps.toolchain.outputs.digest }}-${{ hashFiles('ci/build-z3-mingw.sh') }}
+      - name: Build the original solver without MSVC runtime dependencies
+        run: bash ci/build-z3-mingw.sh
+      - run: ccache --show-stats
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.compiler-cache.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cache/ccache
+          key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: portable-z3
+          path: build/solver/output/*
+          if-no-files-found: error
+          retention-days: 7
+  candidate:
+    needs: solver
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require the published MCP wheel for release qualifications
+        id: wheel-source
+        env:
+          RELEASE_INPUT: ${{ inputs.release || github.event.pull_request.number == 151 }}
+        run: |
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          $published = $env:RELEASE_INPUT -eq 'true' -or $version -eq '0.2.32'
+          "published=$published" >> $env:GITHUB_OUTPUT
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        if: steps.wheel-source.outputs.published == 'false'
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: 3cca15d1aa968464182fdd6efa172796eb92e873
+          submodules: true
+          path: build/upstream
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          package-manager-cache: false
+          node-version: '22'
+      - name: Build the development MCP wheel
+        if: steps.wheel-source.outputs.published == 'false'
+        run: |
+          python -m pip install build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m build --wheel build/upstream --outdir build/wheels
+      - name: Download the reviewed public release wheel
+        if: steps.wheel-source.outputs.published == 'true'
+        env:
+          DEPLOOM_TAGGED_RELEASE: ${{ inputs.release }}
+        run: |
+          # Only a tagged publication requires the candidate commit on main.
+          if ($env:DEPLOOM_TAGGED_RELEASE -eq 'true') {
+            git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+            if ($LASTEXITCODE) { throw 'Release tag must point to a commit on main' }
+          }
+          $lock = Get-Content -Raw ci/mcp-release.json | ConvertFrom-Json
+          $name = "deploom_mcp-$($lock.version)-py3-none-any.whl"
+          $url = "https://github.com/levencode-labs/deploom-mcp/releases/download/v$($lock.version)/$name"
+          if ($lock.url -ne $url) { throw 'Unexpected MCP release asset URL' }
+          New-Item -ItemType Directory build/wheels -Force | Out-Null
+          $dest = Join-Path build/wheels $name
+          Invoke-WebRequest $url -OutFile $dest
+          if ((Get-FileHash $dest).Hash -ne $lock.sha256) { throw 'MCP release wheel digest mismatch' }
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: portable-z3
+          path: build/solver
+      - name: Verify public runtime inputs
+        run: python -B ci/fetch_inputs.py build/inputs
+      - name: Check development and release package identity
+        run: python -B -m unittest discover -s ci -p test_assemble.py
+      - name: Check native archive comparison controls
+        run: python -B -m unittest discover -s ci -p test_describe_release.py
+      - name: Build and inspect the tarball
+        run: |
+          $wheel = (Get-ChildItem build/wheels/*.whl).FullName
+          $hash = (Get-FileHash $wheel).Hash.ToLowerInvariant()
+          python -B ci/assemble.py --python-archive build/inputs/python-embed.zip --solver build/solver --wheelhouse build/inputs --mcp-wheel $wheel --mcp-sha256 $hash --output build/package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Push-Location build/package
+          npm.cmd pack --offline --pack-destination .. --quiet
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          $tarball = (Get-ChildItem build/*.tgz).FullName
+          python -B ci/check_archive.py build/package $tarball
+      - name: Qualify launcher ownership across abrupt and normal Windows exits
+        run: node ci/verify-launcher-windows.cjs build/package/runtime build/windows-launcher-ownership.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: windows-launcher-ownership
+          path: build/windows-launcher-ownership.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Install offline in a clean Windows Server Core container
+        run: ./ci/test-clean-windows.ps1 -Tarball (Get-ChildItem build/*.tgz).FullName
+      - name: Install supported clients for the smoke test
+        run: ./ci/install-test-clients.ps1
+      - name: Install offline and run each configured MCP server
+        run: |
+          $tarball = (Get-ChildItem build/*.tgz).FullName
+          ./ci/test-install.ps1 -Tarball $tarball -Work (Join-Path $PWD 'build/smoke')
+      - name: Exercise interrupted activation, recovery and rollback
+        run: |
+          Copy-Item build/package build/previous -Recurse
+          # Both fixture versions use the qualified runtime to isolate activation behavior.
+          node -e "const fs=require('node:fs'); for (const [file,key] of [['package.json','version'],['runtime-manifest.json','cliVersion']]) { const p='build/previous/'+file; const doc=JSON.parse(fs.readFileSync(p)); doc[key]='0.0.0-activation.fixture'; fs.writeFileSync(p,JSON.stringify(doc)); }"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node ci/verify-activation.cjs build/previous build/package build/activation
+      - name: Verify anonymous public cache from two installed profiles
+        run: |
+          & ./build/smoke/install/node_modules/@levencode/deploom/runtime/python.exe -I -B ci/probe_public_cache.py build/live-cache
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: windows-public-cache-diagnostics
+          path: build/live-cache-receipt.json
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        if: inputs.release
+        with:
+          pattern: posix-*
+          merge-multiple: true
+          path: build/native
+      - name: Record upstream identity for downstream
+        if: inputs.release
+        run: |
+          $tarball = (Get-ChildItem build/*.tgz).FullName
+          python ci/describe_release.py $tarball ci/mcp-release.json build/upstream.json build/native
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: inputs.release
+        with:
+          name: verified-npm
+          path: |
+            build/*.tgz
+            build/upstream.json
+          if-no-files-found: error

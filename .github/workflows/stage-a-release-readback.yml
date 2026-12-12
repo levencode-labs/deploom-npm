@@ -11,6 +11,9 @@ on:
       - 'qualification/p123/test_read_npm.py'
       - 'qualification/p123/prepare_wave2.py'
       - 'qualification/p123/test_prepare_wave2.py'
+      - 'qualification/p123/fetch_published_pair.py'
+      - 'qualification/p123/test_fetch_published_pair.py'
+      - 'qualification/p123/fixtures/npm-0.2.32/**'
       - '.github/workflows/stage-a-release-readback.yml'
   workflow_dispatch:
 permissions:

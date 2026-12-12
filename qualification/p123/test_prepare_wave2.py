@@ -14,6 +14,17 @@ class WaveTwoTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.output = self.root / 'review'
+        # Replay the two inputs replaced by the .33 release from NPM_COMMIT.
+        # Only the tests use this checkout. The CLI must reject drift in all seven inputs.
+        fixtures = Path(__file__).parent / 'fixtures' / 'npm-0.2.32'
+        retained = {'ci/mcp-release.json': fixtures / 'mcp-release.json',
+                    prep.WINDOWS: fixtures / 'windows-package.yml.txt'}
+        checkout = self.root / 'checkout'
+        for path in prep.TEMPLATES:
+            target = checkout / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(retained.get(path, prep.ROOT / path).read_bytes())
+        self.enterContext(patch.object(prep, 'ROOT', checkout))
         # Also exercise the generator when its test suite is checked out before the reader update.
         sources = dict(core=prep.public.TARGETS['wave1']['core'], mcp=('0.2.36', prep.MCP, prep.SOURCE))
         if 'wave2' not in prep.public.TARGETS:
@@ -66,6 +77,20 @@ class WaveTwoTests(unittest.TestCase):
         with self.assertRaises(prep.public.Blocked):
             self.generate()
         self.assertFalse(self.output.exists())
+
+    def test_generator_rejects_each_changed_checkout_input(self):
+        for path in prep.TEMPLATES:
+            with self.subTest(path=path), patch.object(prep, 'live'):
+                target = prep.ROOT / path
+                original = target.read_bytes()
+                target.write_bytes(original + b'\n')
+                try:
+                    with self.assertRaisesRegex(ValueError, 'Review changed qualification source') as error:
+                        self.generate()
+                    self.assertTrue(str(error.exception).endswith(path))
+                    self.assertFalse(self.output.exists())
+                finally:
+                    target.write_bytes(original)
 
     def test_wrong_origin_old_component_wrong_core_or_missing_platform_cannot_qualify(self):
         for record, key, bad in (
@@ -143,6 +168,9 @@ class WaveTwoTests(unittest.TestCase):
         self.assertFalse((self.output / prep.OLD).exists())
         self.assertFalse((self.output / prep.FLOW).exists())
         self.assertFalse((self.output / 'ci/mcp-release.json').exists())
+        windows = (self.output / prep.WINDOWS).read_text()
+        self.assertIn("$version -in @('0.2.32', '0.2.33')", windows)
+        self.assertIn('ref: ' + prep.MCP, windows)
         workflow = (self.output / '.github/workflows/postmerge-cli-wave2.yml').read_text()
         for required in ('v0.2.36/', 'v0.2.33/', 'verify-published-release.py 0.2.32',
                          'deploom-$TARGET-0.2.33.tgz', 'levencode-deploom-0.2.33.tgz',
