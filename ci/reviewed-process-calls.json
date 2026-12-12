@@ -34,6 +34,12 @@
     "rule": "dangerous-subprocess-use-tainted-env-args",
     "sha256": "1f33e4e874619250dc10d6674fb0cf8352786d9e7add84d5433c95550fa11f05"
   },
+  "deploom-mcp/benchmarks/measure_verified_knowledge.py": {
+    "reason": "The benchmark starts its own worker with sys.executable and __file__ in a fixed argument list without a shell. Fixture paths are single arguments. The worker restricts both plan keys to literal profile and mode choices.",
+    "rule": "dangerous-subprocess-use-tainted-env-args",
+    "line": 214,
+    "sha256": "a3881934662e8de8c6b8e1029e480cf414a169ff1f2609e8ee5f88a979115c4c"
+  },
   "deploom-mcp/benchmarks/run_local_agent_comparison.py": {
     "reason": "At line 274 the local Windows benchmark invokes deploom-install-skill.exe next to the benchmark interpreter with fixed client and project-scope options. The operator-selected absolute fixture path is a separate --project argument. The executable comes from the trusted benchmark environment and no shell is requested.",
     "rule": "dangerous-subprocess-use-tainted-env-args",

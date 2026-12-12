@@ -1,0 +1,135 @@
+{
+  "scope": "PUBLISHED_MCP_WHEEL_WITH_SOURCE_CLI_AND_SYNTHETIC_PROFILES",
+  "observations": [
+    {
+      "profile": "codex",
+      "exitCode": 1,
+      "status": "PARTIAL",
+      "runtime": "READY",
+      "reasons": [],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "NOT_SUPPLIED"
+      },
+      "query": "MATCH_FOUND",
+      "edition": 105,
+      "dimensions": {
+        "completeness": "COMPLETE",
+        "freshness": "FRESH",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "VERIFIED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 9449
+      },
+      "selection": {
+        "source": "SELECTED_ACTIVE_PROFILE",
+        "client": "codex",
+        "version": "0.0.0-review.1"
+      },
+      "cliText": "PASS",
+      "playgroundProjection": "PASS",
+      "osv": "UNKNOWN",
+      "v4": "NOT_CONFIGURED",
+      "indexSha256": "a8fe9f922a2085f393f97a254b28714964afd8d3432e2211b929b920a9bc193f",
+      "records": 1551,
+      "matches": 4
+    },
+    {
+      "profile": "claude",
+      "exitCode": 1,
+      "status": "PARTIAL",
+      "runtime": "READY",
+      "reasons": [],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "NOT_SUPPLIED"
+      },
+      "query": "MATCH_FOUND",
+      "edition": 105,
+      "dimensions": {
+        "completeness": "COMPLETE",
+        "freshness": "FRESH",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "VERIFIED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 9450
+      },
+      "selection": {
+        "source": "SELECTED_ACTIVE_PROFILE",
+        "client": "claude",
+        "version": "0.0.0-review.1"
+      },
+      "cliText": "PASS",
+      "playgroundProjection": "PASS",
+      "osv": "UNKNOWN",
+      "v4": "NOT_CONFIGURED",
+      "indexSha256": "a8fe9f922a2085f393f97a254b28714964afd8d3432e2211b929b920a9bc193f",
+      "records": 1551,
+      "matches": 4
+    },
+    {
+      "profile": "opencode",
+      "exitCode": 1,
+      "status": "PARTIAL",
+      "runtime": "READY",
+      "reasons": [],
+      "pins": {
+        "core": "NOT_SUPPLIED",
+        "mcp": "MATCH",
+        "wheel": "MATCH"
+      },
+      "query": "MATCH_FOUND",
+      "edition": 105,
+      "dimensions": {
+        "completeness": "COMPLETE",
+        "freshness": "FRESH",
+        "matching": "NOT_REQUESTED",
+        "publicationSignature": "VERIFIED",
+        "scope": "ADVISORY_ONLY",
+        "signature": "VERIFIED",
+        "signatureScope": "SIGNED_INDEX"
+      },
+      "view": {
+        "sources": 6,
+        "bytes": 9513
+      },
+      "selection": {
+        "source": "SELECTED_ACTIVE_PROFILE",
+        "client": "opencode",
+        "version": "0.2.33"
+      },
+      "cliText": "PASS",
+      "playgroundProjection": "PASS",
+      "osv": "UNKNOWN",
+      "v4": "NOT_CONFIGURED",
+      "indexSha256": "a8fe9f922a2085f393f97a254b28714964afd8d3432e2211b929b920a9bc193f",
+      "records": 1551,
+      "matches": 4
+    }
+  ],
+  "wheelSha256": "762b090387d148fe5b3f547eeb940a642ed6a6a2a90348f727bab62695d31934",
+  "core": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+  "skillSha256": "8d83db8e60c7cb84f4d9a9be4d57054d6383886cfb3aa886fc9eb457435c405c",
+  "cli": "0.2.33",
+  "publicV3": 105,
+  "clientActivation": "NOT_CHECKED",
+  "cacheMutations": 0,
+  "status": "PASS",
+  "mcp": "0.2.36",
+  "mcpCommit": "435cd5be866336cc832aaa37163ba20cf8e58fff",
+  "manifestSha256": "60c1eeafe442d93a90e9b8e698ae954e17fe135c997e3baa222aa6132dee7a08",
+  "skill": "2.0.34",
+  "coreVersion": "0.1.23",
+  "coreInventorySha256": "bbfc53fc9ae76486c574d8a4d359cb31777be285e4fadb30696ce1fd410088f8",
+  "playgroundModelSha256": "6ab7957de3cf0e8ccabe76f7c22cfaf7e00afca3c5ae0bb3f4581ee38756458f"
+}
