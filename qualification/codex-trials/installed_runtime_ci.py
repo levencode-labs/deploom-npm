@@ -59,13 +59,13 @@ def extract_archive(archive, destination, *, member=None):
                 shutil.copyfileobj(before, after)
 
 
-def pinned_run(binding, workflow, root, token):
+def pinned_run(binding, workflow, root, token, *, expected_event):
     receipt = root / f"run-{binding['run']}.json"
     download(f"{NPM_API}/actions/runs/{binding['run']}", receipt, MIB, token=token)
     run = load(receipt)
     if ((run["id"], run["head_sha"], run["head_branch"], run["event"], run["status"],
          run["conclusion"], run["path"]) !=
-            (binding["run"], binding["source"], "main", "push", "completed", "success", workflow)):
+            (binding["run"], binding["source"], "main", expected_event, "completed", "success", workflow)):
         raise ValueError("Expected the pinned successful main workflow run")
 
 
@@ -92,8 +92,8 @@ def acquire(pins, out):
     if not token:
         raise ValueError("The workflow requires a read-only Actions token")
     npm, knowledge = pins["npm"], pins["knowledge"]
-    pinned_run(npm, ".github/workflows/postmerge-cli-qualification.yml", out, token)
-    pinned_run(knowledge, ".github/workflows/cache-pages.yml", out, token)
+    pinned_run(npm, ".github/workflows/postmerge-cli-qualification.yml", out, token, expected_event="push")
+    pinned_run(knowledge, ".github/workflows/cache-pages.yml", out, token, expected_event="workflow_run")
     for pin, member in ((npm["acceptance"], "unified-candidate.json"), (npm["linux"], LINUX_ARCHIVE)):
         extract_archive(pinned_artifact(npm, pin, out, token), out, member=member)
     extract_archive(pinned_artifact(knowledge, knowledge["pages"], out, token), out / "pages")
