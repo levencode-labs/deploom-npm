@@ -8,10 +8,15 @@ are deliberately unset. Passing this preflight is not a paid-client result or
 evidence that DepLoom improves a model's success rate or cost.
 
 The [2026-12-01 continuation task](../../docs/audits/2026-12-01/CODEX_TASK_RU.md)
-records the accepted work and retained failures. The production native sandbox
-gate remains blocked by namespace creation on its observed CI environment;
-synthetic Docker success does not replace this gate. Signed local runtime
+records the accepted work and retained failures. [CI at 73b7e449](https://github.com/levencode-labs/deploom-npm/actions/runs/46685906266/job/142779689363)
+subsequently passed the native sandbox and runtime gates (`PASS_PRODUCTION_CLI_NO_MODEL`
+and `PASS_RUNTIME_NO_MODEL`). Neither gate runs a model. Signed local runtime
 assembly is documented in [RUNTIME_MATERIALIZATION.md](RUNTIME_MATERIALIZATION.md).
+
+For an offline preflight, add `--offline-cache <directory>` to `prepare`.
+Supply one npm cache per task under `<directory>/<task-id>`. Only content
+verified against the original SHA-512 lock integrities is copied into the
+fresh evaluator caches. Missing or altered content fails the preflight.
 
 ## Registered comparison
 

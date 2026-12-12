@@ -2,7 +2,9 @@
 
 The expanded workflow requires **20 environment legs and 104 scenario executions**.
 A complete source-bound `stage-b-acceptance.json` is the acceptance artifact. This
-file describes required execution; it does not claim that a native run has passed.
+file describes the required execution. The [aggregate CI verification](https://github.com/levencode-labs/deploom-npm/actions/runs/48519462027/job/149059597749)
+at `66e9b91a` passed all 20 legs and 104 executions. That result covers the
+recorded source and environments. It did not involve model calls.
 
 | Suite | Runner and architecture | Package manager / browser | Legs | Scenarios |
 | --- | --- | --- | ---: | ---: |
@@ -116,5 +118,4 @@ its original execution report says `passed` and serializes six screenshot names
 with Windows separators. The fixture now emits POSIX-relative receipt paths on
 every host, while filesystem operations still join them to the native output
 directory. The strict screenshot allowlist and byte-digest verification are
-unchanged. A fresh complete matrix must pass the aggregate verifier before
-evidence admission.
+unchanged. Subsequent changes still require a fresh, complete matrix and aggregate verification.

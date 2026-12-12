@@ -6,6 +6,7 @@ requests. Package preparation uses the exact public archives in retained locks.
 from __future__ import annotations
 
 import argparse
+import base64
 import copy
 import hashlib
 import json
@@ -384,7 +385,32 @@ def grade(project, task, cache, *, target=True, offline=True, command_runner=Non
     return receipt
 
 
-def prepare(out, selected=None):
+def seed_locked_cache(task, source, destination):
+    """Import only digest-bound tarballs. No npmrc, metadata, logs or credentials."""
+    for target in (False, True):
+        for name, row in lock(task, target)['packages'].items():
+            if not name:
+                continue
+            algorithm, encoded = row['integrity'].split('-', 1)
+            digest = base64.b64decode(encoded, validate=True).hex()
+            if algorithm != 'sha512' or len(digest) != 128:
+                raise ValueError('Expected locked SHA-512 tarball')
+            rel = Path('_cacache/content-v2/sha512') / digest[:2] / digest[2:4] / digest[4:]
+            blob = source / rel
+            if (not blob.resolve(strict=True).is_relative_to(source.resolve(strict=True))
+                    or not blob.is_file() or blob.stat().st_size > 64 * 1024 * 1024):
+                raise ValueError('Invalid cache entry')
+            data = blob.read_bytes()
+            if hashlib.sha512(data).hexdigest() != digest:
+                raise ValueError('Cached tarball does not match the retained lock')
+            output = destination / rel
+            if not output.exists():
+                output.parent.mkdir(parents=True, exist_ok=True)
+                with output.open('xb') as f:
+                    f.write(data)
+
+
+def prepare(out, selected=None, *, offline_cache=None):
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     _, _, versions = toolchain()
@@ -401,8 +427,11 @@ def prepare(out, selected=None):
             for path, target, repaired in [(seed, False, False), (positive, True, True), (held, True, False)]:
                 write_project(path, task, target=target, repaired=repaired)
             cache = out / 'package-cache' / name
-            baseline = grade(seed, task, cache, target=False, offline=False)
-            repaired = grade(positive, task, cache, offline=False)
+            if offline_cache is not None:
+                seed_locked_cache(task, offline_cache / name, cache)
+                report['packageSource'] = 'OFFLINE_LOCKED_CONTENT'
+            baseline = grade(seed, task, cache, target=False, offline=offline_cache is not None)
+            repaired = grade(positive, task, cache, offline=offline_cache is not None)
             unchanged = grade(seed, task, cache)
             negative = grade(held, task, cache)
             rows = {'task': name, 'baseline': baseline, 'repaired': repaired, 'unchanged': unchanged, 'held': negative}
@@ -442,6 +471,7 @@ def main():
     prep = commands.add_parser('prepare')
     prep.add_argument('--out', type=Path, required=True)
     prep.add_argument('--task', choices=TASKS, action='append')
+    prep.add_argument('--offline-cache', type=Path, help='Directory of per-task npm caches with locked archives')
     score = commands.add_parser('grade')
     score.add_argument('--task', choices=TASKS, required=True)
     score.add_argument('--project', type=Path, required=True)
@@ -449,7 +479,7 @@ def main():
     score.add_argument('--receipt', type=Path, required=True)
     args = parser.parse_args()
     if args.command == 'prepare':
-        prepare(args.out, args.task)
+        prepare(args.out, args.task, offline_cache=args.offline_cache)
     else:
         result = grade(args.project, TASKS[args.task], args.cache)
         with args.receipt.open('xb') as stream:

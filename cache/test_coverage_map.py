@@ -90,6 +90,34 @@ class CoverageIdentityTests(unittest.TestCase):
             self.assertEqual(item["recommendationId"], recommendation_id(item["record"]), item["name"])
 
 
+class ReceivingCollectorPortabilityTests(unittest.TestCase):
+    def test_pinned_collector_replay_writes_utf8_lf_and_posix_path_order(self):
+        with tempfile.TemporaryDirectory(prefix='portable collector ') as folder:
+            root = Path(folder)
+            collector = root / 'collect.py'
+            original = b'{"value":"\xd0\x9d"}\n'
+            (root / 'receipt.json').write_bytes(original)
+            collector.write_text(
+                "def collect(source, target):\n"
+                "    target.mkdir()\n"
+                "    text = (source / 'receipt.json').read_text()\n"
+                "    (target / 'summary.json').write_text(text, encoding='utf-8', newline='\\r\\n')\n"
+                "    files = '{\"schema\":1,\"files\":[{\"path\":\"a/s.txt\",\"bytes\":4},"
+                "{\"path\":\"Z/log.txt\",\"bytes\":8}]}'\n"
+                "    (target / 'manifest.json').write_text(files + '\\n', encoding='utf-8', newline='\\r\\n')\n",
+                encoding='utf-8',
+            )
+            target = root / 'result'
+            result = coverage_map.receiving_wave_receipts.collect_portably(collector, root, target)
+            self.assertEqual({'value': '\u041d'}, result)
+            self.assertEqual(original, (root / 'receipt.json').read_bytes())
+            self.assertEqual(original, (target / 'summary.json').read_bytes())
+            manifest = (target / 'manifest.json').read_bytes()
+            self.assertNotIn(b'\r', manifest)
+            self.assertEqual([{'path': 'Z/log.txt', 'bytes': 8}, {'path': 'a/s.txt', 'bytes': 4}],
+                             json.loads(manifest)['files'])
+
+
 class CoverageGenerationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

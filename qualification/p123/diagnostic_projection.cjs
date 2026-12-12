@@ -11,6 +11,12 @@ const view = ui.parse(raw);
 const human = cli.humanReadable({...report, selection: {version: null, source:'PROJECTION_TEST'}, activeProfiles: {}});
 assert.equal(view.status, report.status);
 assert.equal(view.ok, report.ok);
+const comparison = report.knowledgeStates?.comparison;
+if (comparison) {
+  for (const key of ['referenceRevision', 'status', 'typedReader', 'revisionGap'])
+    assert.equal(view.comparison[key], comparison[key]);
+  assert.ok(human.includes(`Knowledge baseline r${comparison.referenceRevision}: ${comparison.status}. Typed reader: ${comparison.typedReader}.`));
+}
 assert.equal(view.runtime.coreRevision, report.runtime.coreRevision);
 assert.equal(view.sources.length, Object.keys(report.sources).length);
 assert.deepEqual(view.knowledgeQuery.diagnosis, report.knowledgeQuery.diagnosis);
@@ -24,6 +30,7 @@ for (const source of view.sources) {
   assert.equal(source.lastRefresh.status, row.lastRefresh.status);
   assert.ok(human.includes(source.name + ': ' + row.status));
   assert.ok(human.includes(row.diagnosis.explanation));
+  assert.equal(source.lastRefresh.observations?.total, row.lastRefresh.observations?.total);
   const failure = row.lastRefresh.observations?.failure;
   if (failure) {
     assert.deepEqual(source.lastRefresh.observations.failure, failure);

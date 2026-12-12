@@ -813,6 +813,213 @@
           }
         ]
       }
+    },
+    {
+      "id": "typescript7-baseurl",
+      "scopedRecordSha256": "10aee1388cf346d2f716ffba8e402dc10f7eb05b6834a34e6f7aa6219dec15f8",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "ts7-baseurl",
+            "conditionIndex": 0,
+            "package": "typescript",
+            "key": "compilerOptions.baseUrl",
+            "shape": "DIRECT_OBJECT",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "batch004-typescript-5.1.6-5.2.2",
+      "scopedRecordSha256": "dcb97ada3111b258062adf08e339e05fbc614a51fdbae4457e9e3e8b8987587e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "ts-module-resolution",
+            "conditionIndex": 0,
+            "package": "typescript",
+            "key": "compilerOptions.moduleResolution",
+            "shape": "DIRECT_OBJECT",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-api-vite-5.0.0-6.0.0",
+      "scopedRecordSha256": "29aa26b45e05b6c043a9ce1700688451d53a403941f8906247901e95b6e10b43",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "vite-resolve-conditions",
+            "conditionIndex": 0,
+            "package": "vite",
+            "key": "resolve.conditions",
+            "shape": "DIRECT_OBJECT",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "batch004-prettier-2.8.8-3.0.0",
+      "scopedRecordSha256": "141038f70834098fde855caeb9f5d1f8283242c7aba315c25adc0ec74b997e7f",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "API_USAGE",
+            "id": "prettier-format-call",
+            "conditionIndex": 0,
+            "specifiers": [
+              "prettier"
+            ],
+            "symbols": [
+              "format"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vite8-vue-runtime-chunks",
+      "scopedRecordSha256": "f937abe43960be0586b63870873f3dc5e63cb81c7965f256304dcedf31483937",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "vite-manual-chunks",
+            "conditionIndex": 0,
+            "package": "vite",
+            "key": "build.rollupOptions.output.manualChunks",
+            "shape": "DIRECT_OBJECT",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vitest5-hoisted-mocks",
+      "scopedRecordSha256": "aa9d3b8f95bdd5c69e7e40e3267b25c5c5006b984473879a4dc19381e0b886b1",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "vitest-vi-binding",
+            "conditionIndex": 0,
+            "specifiers": [
+              "vitest"
+            ],
+            "symbols": [
+              "vi"
+            ],
+            "forms": [
+              "MODULE_IMPORT",
+              "DEFAULT_IMPORT",
+              "REQUIRED_DESTRUCTURE",
+              "REQUIRED_MEMBER_ACCESS",
+              "IMPORTED_MEMBER_ACCESS",
+              "DYNAMIC_IMPORT_LITERAL",
+              "REQUIRE_LITERAL",
+              "IMPORTED_DESTRUCTURE"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "precodex-babel8-transform-and-execute-consumer",
+      "scopedRecordSha256": "0b8c4d858c101a9afc1c6a4ce892cadf8d1b5e19ce219dae97961355dfb7fa60",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "MODULE_LOADING",
+            "id": "babel-commonjs-load",
+            "conditionIndex": 0,
+            "forms": [
+              "REQUIRE_LITERAL",
+              "IMPORT_EQUALS_REQUIRE"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zod4-record-key-schema",
+      "scopedRecordSha256": "304ed0079daa1eb93c4fdc84de5cb814b10ad24f2714c137415b24acd7878cc0",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "API_USAGE",
+            "id": "zod-record-call",
+            "conditionIndex": 0,
+            "specifiers": [
+              "zod"
+            ],
+            "symbols": [
+              "record"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-event14-await-interactions",
+      "scopedRecordSha256": "d43288a553d0cb45ad1722521e4654d4b57514856f60c81f79d2c3d4fd9b6133",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "API_USAGE",
+            "id": "user-event-input-call",
+            "conditionIndex": 0,
+            "specifiers": [
+              "@testing-library/user-event"
+            ],
+            "symbols": [
+              "type",
+              "tab"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "precodex-angular22-create-ng-module-consumer",
+      "scopedRecordSha256": "79bc7cf56c9565d582790587370c6afc504fe0aba81cd9335a188913f18337bf",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "API_USAGE",
+            "id": "angular-ng-module-ref",
+            "conditionIndex": 0,
+            "specifiers": [
+              "@angular/core"
+            ],
+            "symbols": [
+              "createNgModuleRef"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
     }
   ]
 }

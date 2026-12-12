@@ -18,6 +18,26 @@ import trials
 
 
 class TrialEvaluatorTest(unittest.TestCase):
+    def test_seed_only_verified_content_from_both_locks(self):
+        import base64
+        import hashlib
+        blob = b'locked tarball'
+        digest = hashlib.sha512(blob)
+        h = digest.hexdigest()
+        rel = Path('_cacache/content-v2/sha512') / h[:2] / h[2:4] / h[4:]
+        original, output = self.root / 'input', self.root / 'output'
+        (original / rel).parent.mkdir(parents=True)
+        (original / rel).write_bytes(blob)
+        (original / '.npmrc').write_bytes(b'private')
+        entry = {'integrity': 'sha512-' + base64.b64encode(digest.digest()).decode()}
+        with mock.patch.object(trials, 'lock', return_value={'packages': {'': {}, 'node_modules/pkg': entry}}):
+            trials.seed_locked_cache({}, original, output)
+            self.assertEqual((output / rel).read_bytes(), blob)
+            self.assertFalse((output / '.npmrc').exists())
+            (original / rel).write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'retained lock'):
+                trials.seed_locked_cache({}, original, self.root / 'rejected')
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -129,7 +149,8 @@ class TrialEvaluatorTest(unittest.TestCase):
                     'NODE_PATH': '/tmp/alternate', 'npm_config_registry': 'https://other.invalid/',
                     'NPM_CONFIG_IGNORE_SCRIPTS': 'false', 'OPENAI_API_KEY': 'fixture-not-a-key',
                     'ANTHROPIC_API_KEY': 'fixture-not-a-key', 'HTTPS_PROXY': 'https://proxy.invalid/'}
-        with mock.patch.dict(os.environ, supplied, clear=True):
+        # Replacing the mapping keeps Windows' inherited empty Git config values intact.
+        with mock.patch.object(trials.os, 'environ', supplied):
             env = trials.evaluator_environment(self.root / 'cache', self.root / 'config')
         for key in ['NODE_OPTIONS', 'NODE_PATH', 'NPM_CONFIG_IGNORE_SCRIPTS', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY']:
             self.assertNotIn(key, env)

@@ -22,7 +22,7 @@ try {
   meta.cpu = [process.arch];
   fs.writeFileSync(path.join(pkg, 'package.json'), JSON.stringify(meta, null, 2) + '\n');
   const archive = path.join(pkg, 'portable-runtime.tar.gz');
-  execFileSync('tar', ['-czf', archive, '-C', runtime, '.'], { stdio: 'inherit' });
+  execFileSync('python3', [path.join(__dirname, 'posix_archive.py'), runtime, archive], { stdio: 'inherit' });
   fs.writeFileSync(path.join(pkg, 'posix-offline.json'), JSON.stringify({ version: meta.version, target, sha256: sha(archive) }) + '\n');
   const notices = path.join(pkg, 'THIRD_PARTY_NOTICES');
   fs.mkdirSync(notices);

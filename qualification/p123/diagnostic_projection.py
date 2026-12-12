@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import socket
 import subprocess
 import sys
 from contextlib import closing
@@ -45,7 +46,8 @@ async def check(case):
         def snapshot():
             return {f:f.read_bytes() for root in (signed.root,folder) for f in root.rglob('*') if f.is_file()}
         before = snapshot()
-        with patch.dict(os.environ,env,clear=True), patch('socket.socket',side_effect=AssertionError('network')):
+        # Windows ProactorEventLoop uses isinstance(sock, socket.socket) on its own pipe.
+        with patch.dict(os.environ,env,clear=True), patch.object(socket.socket, '__init__', side_effect=AssertionError('network')):
             response = await server.get_installed_state_tool(**q)
             wire = response.model_dump(by_alias=True)
             report = wire['structuredContent']
