@@ -1,0 +1,266 @@
+{
+  "run": 48951211246,
+  "attempt": 1,
+  "observations": [
+    {
+      "id": 150562476732,
+      "name": "registry-install",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48951211246/job/150562476732",
+      "conclusion": "success",
+      "output": [
+        {
+          "client": "claude",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "opencode",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        }
+      ],
+      "retryErrors": [
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET",
+        "ETARGET"
+      ]
+    },
+    {
+      "id": 150565377960,
+      "name": "registry-native (macos-15)",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48951211246/job/150565377960",
+      "conclusion": "success",
+      "output": [
+        {
+          "client": "claude",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "opencode",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        }
+      ],
+      "retryErrors": []
+    },
+    {
+      "id": 150565377969,
+      "name": "registry-native (ubuntu-24.04)",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48951211246/job/150565377969",
+      "conclusion": "success",
+      "output": [
+        {
+          "client": "claude",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "opencode",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        }
+      ],
+      "retryErrors": []
+    },
+    {
+      "id": 150565377974,
+      "name": "registry-rollback / consumer",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48951211246/job/150565377974",
+      "conclusion": "success",
+      "output": [
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.33"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.33"
+        },
+        "Registry rollback verified: 0.2.32 -> latest (0.2.33) -> 0.2.32"
+      ],
+      "retryErrors": []
+    },
+    {
+      "id": 150565377984,
+      "name": "registry-native (ubuntu-24.04-arm)",
+      "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48951211246/job/150565377984",
+      "conclusion": "success",
+      "output": [
+        {
+          "client": "claude",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "opencode",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        },
+        {
+          "client": "codex",
+          "protocol": "2025-11-25",
+          "tools": 17,
+          "routes": [
+            "get_upgrade_plan",
+            "get_goal_plan",
+            "verify_goal_candidate"
+          ],
+          "skill": "2.0.34"
+        }
+      ],
+      "retryErrors": []
+    }
+  ]
+}
