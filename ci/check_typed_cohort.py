@@ -126,10 +126,14 @@ def write_project(project, query, manager, *, version=None, mixed_lock=None, sou
 
 
 def check_cohort(database, edition, rows):
+    from deploom_mcp import __version__ as reader_version
     from deploom_mcp.knowledge_observations import enrich
     from deploom_mcp.knowledge_predicates import evaluate
     from deploom_mcp.shared_knowledge_evidence import lookup_evidence
 
+    release = tuple(int(part) for part in reader_version.split("+", 1)[0].split("."))
+    require(len(release) == 3, "Expected a stable version of the installed MCP reader")
+    pnpm_root_observation = release >= (0, 2, 37)
     cohort = validate_cohort(rows)
     evidence = {}
     controls = {}
@@ -157,18 +161,29 @@ def check_cohort(database, edition, rows):
             project = root / id_ / state
             response, applicability = read(project, id_, query, manager, variant)
             rule, = [p for p in applicability["predicateResults"] if p["predicateId"] == rule_id]
-            expected = "UNKNOWN" if manager == "pnpm" else state
+            pnpm = manager == "pnpm"
+            expected = "UNKNOWN" if pnpm and not pnpm_root_observation else state
             require(rule["status"] == expected, f"{id_}: {state} yielded {rule['status']} / {rule['reason']}")
-            if manager == "pnpm":
-                require(response["projectObservation"]["reason"] == "unsupported-manager"
-                        and applicability["status"] == "UNKNOWN", f"{id_}: unsupported pnpm route changed")
-                # A supplied observation tests the clause contract without claiming route support.
-                predicate, = [p for p in cohort[id_]["applicability"]["predicates"] if p["id"] == rule_id]
-                supplied = enrich({"status": "OBSERVED", "manager": "pnpm"}, project, [predicate])
-                observed = evaluate(predicate, supplied, query[0])
-                require(observed["status"] == state, f"{id_}: pnpm predicate contract differs")
-            if not receiving:
-                require(applicability["status"] == ("NOT_APPLICABLE" if state == "NOT_APPLICABLE" else "UNKNOWN")
+            if pnpm:
+                project_context = response["projectObservation"]
+                if pnpm_root_observation and state != "UNKNOWN":
+                    require(project_context.get("status") == "OBSERVED" and project_context.get("manager") == "pnpm"
+                            and project_context.get("managerBasis") == "LOCAL_PNPM_DECLARATION"
+                            and project_context.get("managerVersion") == variant["version"]
+                            and "workspaceMode" not in project_context,
+                            f"{id_}: missing bounded pnpm declaration for {state}")
+                else:
+                    require(project_context.get("status") == "UNAVAILABLE"
+                            and project_context.get("reason") == "unsupported-manager",
+                            f"{id_}: unsupported pnpm route changed for {state}")
+                if not pnpm_root_observation:
+                    # The older reader can check a supplied clause but does not observe this route.
+                    predicate, = [p for p in cohort[id_]["applicability"]["predicates"] if p["id"] == rule_id]
+                    supplied = enrich({"status": "OBSERVED", "manager": "pnpm"}, project, [predicate])
+                    observed = evaluate(predicate, supplied, query[0])
+                    require(observed["status"] == state, f"{id_}: pnpm predicate contract differs")
+            if not receiving or pnpm:
+                require(applicability["status"] == ("NOT_APPLICABLE" if expected == "NOT_APPLICABLE" else "UNKNOWN")
                         and any(row.get("reason") == "PARTIAL_NARRATIVE_COVERAGE"
                                 for row in applicability["unknownConditions"]),
                         f"{id_}: partial observation hid an unverified narrative condition")
