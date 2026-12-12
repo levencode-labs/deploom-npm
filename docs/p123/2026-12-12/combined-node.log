@@ -1,0 +1,54 @@
+✔ updating a private client config preserves its restrictive permissions (4.194481ms)
+✔ replacement preserves the existing sharing policy with a different process umask (0.878544ms)
+✔ new config and rollback journal are private even in an existing shared parent (0.887107ms)
+✔ new profile directories are private without changing an existing parent (0.986306ms)
+✔ failed atomic replacement retains the original config and removes staging bytes (1.444767ms)
+✔ local status uses the source timestamp and exact seven-day expiry (26.375539ms)
+✔ missing, partial and same-size corrupt editions give no freshness claim (6.841871ms)
+✔ CLI checks the configured directory before setup and leaves the data home untouched (249.971627ms)
+✔ offline diagnostic forwards arguments to the installed version and preserves its error status (290.865209ms)
+✔ missing runtime returns structured local status and creates nothing (161.021815ms)
+✔ diagnostic invokes only the selected installed runtime with isolation and no writes (120.663425ms)
+✔ a common active version is selected even when the invoking CLI is newer (95.424078ms)
+✔ different active versions require an explicit profile without inspecting arbitrary config (83.101186ms)
+✔ old runtime is explicit and human output gives a concrete next step (101.057752ms)
+✔ runtime stderr and malformed output cannot leak credentials (75.276029ms)
+✔ invalid arguments never initialize a runtime (83.523142ms)
+✔ one exact diagnostic query is forwarded as argv with no implicit refresh (85.089944ms)
+✔ partial diagnostic queries are rejected before selecting any runtime (75.896228ms)
+✔ human output preserves independent source axes and the original HTTP status (1.988978ms)
+✔ packaged release pins are passed to the installed diagnostic when available (85.132663ms)
+✔ cache-only mode keeps verified local knowledge enabled and preserves explicit host disable (1.399599ms)
+✔ an observed wheel archive digest must match the packaged expected digest (70.87403ms)
+✔ malformed packaged wheel hash is not silently treated as an absent expected pin (69.179066ms)
+▶ POSIX lock checks the observed wheel digest just like the Windows manifest
+  ✔ MATCH (67.276558ms)
+  ✔ MISMATCH (78.719834ms)
+✔ POSIX lock checks the observed wheel digest just like the Windows manifest (146.833573ms)
+▶ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock
+  ✔ reject invalid lock (66.079664ms)
+  ✔ reject invalid lock (75.893544ms)
+  ✔ reject invalid lock (70.016187ms)
+✔ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock (212.494517ms)
+✔ runtime download follows HTTPS redirects and writes exact bytes (12.370142ms)
+✔ installer without curl uses Node and checks the archive before extraction (8.190975ms)
+✔ runtime download refuses a downgrade before requesting the redirect (0.592172ms)
+✔ offline install commands in README.md match the CLI version (1.699451ms)
+✔ offline install commands in README.ru.md match the CLI version (0.312932ms)
+✔ signs both exact indices and rejects unsafe publication statements (1099.490873ms)
+✔ launcher forwards SIGINT, waits for its runtime and removes the lease (246.237555ms)
+✔ launcher forwards SIGTERM, waits for its runtime and removes the lease (164.722557ms)
+✔ launcher force-stops a runtime that ignores a forwarded shutdown signal (5188.144335ms)
+✔ a failed runtime lease registration stops the owned child and removes staging leases (76.314135ms)
+✔ does not load missing, wrongly bound or altered platform packages (7.665854ms)
+✔ relocate pip scripts and RECORD after direct shebangs (323.833073ms)
+✔ relocate pip scripts and RECORD after shell shebangs (306.493282ms)
+✔ reject tampered or redirected entry points before modifying any files (351.076435ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5840.319388

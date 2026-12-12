@@ -1,0 +1,74 @@
+{
+  "aggregateRefresh": {
+    "historyRecorded": true,
+    "ok": true,
+    "schemaVersion": 1,
+    "sources": {
+      "knowledgeV1": {
+        "status": "READY"
+      },
+      "knowledgeV2": {
+        "status": "READY"
+      },
+      "knowledgeV3": {
+        "status": "READY"
+      },
+      "osv": {
+        "edition": "osv-1797016739-0a55d547549a0cd7",
+        "status": "READY"
+      }
+    },
+    "status": "READY"
+  },
+  "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+  "expiredSnapshot": {
+    "reason": "SNAPSHOT_STALE",
+    "status": "UNKNOWN"
+  },
+  "installedRuntime": {
+    "coreFilesVerified": 161,
+    "coreRevision": "c82cc9ff459960f8e814516ef90a262243df32d6",
+    "installedRecordFilesVerified": 318,
+    "mcpCommit": "3cca15d1aa968464182fdd6efa172796eb92e873",
+    "mcpVersion": "0.2.35",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "b5f0d55a716e61e16b9a765f28ee52f32c54cf882abb4cc97e1a42e50c947269",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl"
+  },
+  "knowledge": {
+    "evidenceLevels": {
+      "fixture-behavior": 245,
+      "module-load": 124,
+      "source-inspection": 70,
+      "source-pinned-metadata": 1083,
+      "typecheck": 29
+    },
+    "reviewedRecordParity": true,
+    "v1": {
+      "revision": 103,
+      "signatureVerified": true
+    },
+    "v2": {
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3"
+    },
+    "v3": {
+      "records": 1551,
+      "revision": 103,
+      "signatureVerified": true,
+      "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0"
+    }
+  },
+  "mcpVersion": "0.2.35",
+  "osv": {
+    "expires": 1797621539,
+    "manifestAndDatabaseVerified": true,
+    "published": 1797016739,
+    "sha256": "0a55d547549a0cd79ade1cce380eeeb6482b152da685f77983a404a717f3ac5e",
+    "tag": "osv-1797016739-0a55d547549a0cd7"
+  }
+}

@@ -86,11 +86,9 @@ function buildRuntime(dir, pkg, scratch) {
       '--no-compile', '--require-hashes', '-r', path.join(pkg, 'bin/posix-requirements.txt')]);
     run(python, [...pip, 'check']);
     fs.copyFileSync(path.join(pkg, 'bin/Z3-LICENSE.txt'), path.join(lib, 'z3', 'Z3-LICENSE.txt'));
+    // The installer and native packer both rename this runtime after staging.
+    run(python, ['-I', '-B', '-S', path.join(pkg, 'bin/posix_entrypoints.py')]);
   }
-  // pip's shebang points into the staging directory, which is renamed after verification.
-  const workspace = path.join(dir, 'bin/deploom-workspace');
-  fs.writeFileSync(workspace, '#!/bin/sh\nexec "$(dirname "$0")/python3.13" -I -B -m deploom_mcp.workspace_edits "$@"\n');
-  fs.chmodSync(workspace, 0o755);
   run(path.join(dir, 'bin/python3.13'), ['-I', '-B', '-c', 'from deploom_mcp import server; import z3; x=z3.Int("x"); s=z3.Solver(); s.add(x==17); assert s.check()==z3.sat and s.model()[x].as_long()==17']);
 }
 module.exports = { buildRuntime, checkPlatform, verifyArchive, target, sha, runtimeDigest };

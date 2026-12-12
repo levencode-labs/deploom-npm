@@ -13,7 +13,7 @@ on:
         type: string
         required: true
   push:
-    paths: ['ci/test-registry-rollback.ps1', 'ci/verify-published-release.py', '.github/workflows/registry-rollback.yml']
+    paths: ['ci/test-registry-rollback.ps1', 'ci/verify-published-release.py', 'ci/published_release_checks.py', '.github/workflows/registry-rollback.yml']
 permissions:
   contents: read
 jobs:

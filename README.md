@@ -6,7 +6,7 @@
 
 **Install the DepLoom MCP server and upgrade Skill on Windows, Linux, and macOS.**
 
-[Quick start](#quick-start) · [По-русски](https://github.com/levencode-labs/deploom-npm/blob/main/README.ru.md) · [Windows setup](#windows-installer) · [Linux and macOS](#linux-and-macos) · [Offline setup](#offline-setup) · [Public data](#public-data) · [Releases](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v) · [Levencode Labs](https://github.com/levencode-labs)
+[Quick start](#quick-start) · [По-русски](https://github.com/levencode-labs/deploom-npm/blob/main/README.ru.md) · [Windows setup](#windows-installer) · [Linux and macOS](#linux-and-macos) · [Offline setup](#offline-setup) · [Diagnostics](#check-an-installed-client) · [Public data](#public-data) · [Releases](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v) · [Levencode Labs](https://github.com/levencode-labs)
 
 </div>
 
@@ -14,12 +14,12 @@ DepLoom helps a coding agent upgrade npm dependencies. The MCP server produces a
 
 ## Quick start
 
-These archive examples target CLI 0.2.32 with MCP 0.2.35 and Skill 2.0.33.
-The unversioned npm command always selects the stable release. Check
-`npm view @levencode/deploom dist-tags` first. Use the [release list](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
-to match an offline archive to a published version. The embedded Core revision
-is `c82cc9ff459960f8e814516ef90a262243df32d6`. The separate Core 0.1.23
-release contains a later transport refactor.
+The examples target CLI 0.2.33, MCP 0.2.36 and Skill 2.0.34.
+MCP bundles Core 0.1.23 at commit `d9f6e149994c9587fe4c375d9e801008bf93e69d`.
+Check `npm view @levencode/deploom dist-tags` for the current stable version
+and the [release list](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
+for available archives. Run the unversioned setup command outside a checkout
+that already provides DepLoom to avoid selecting a local copy.
 
 1. Use Node.js 22 or later with npm. Run this from a terminal for Codex, or replace `codex` with `claude` or `opencode`.
 
@@ -50,10 +50,10 @@ npm.cmd exec --yes --package=@levencode/deploom -- deploom setup codex
 
 ## Offline setup
 
-Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.32) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
+Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.33) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.32.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.33.tgz -- deploom setup codex
 ```
 
 Restart the client after setup to load the server and discover the Skill.
@@ -62,19 +62,43 @@ Restart the client after setup to load the server and discover the Skill.
 
 Use Node.js 22 or newer with npm. The Linux builds target glibc on x64 and ARM64. The macOS build targets Apple Silicon. The native CI runs on Ubuntu 24.04 and macOS 15.
 
-For an online installation, run the following from your project. First setup downloads a private CPython interpreter from GitHub and hash-checked packages from PyPI and the DepLoom MCP release. The installed server runs locally.
+For an online installation, run the following in a terminal. First setup downloads a private CPython interpreter from GitHub and hash-checked packages from PyPI and the DepLoom MCP release. The installed server runs locally.
 
 ```sh
 npm exec --yes --package=@levencode/deploom -- deploom setup codex
 ```
 
-For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.32). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
+For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.33). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
 
 ```sh
-npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.32.tgz -- deploom setup codex
+npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.33.tgz -- deploom setup codex
 ```
 
+In 0.2.33, bundled Python commands such as `deploom-workspace` find the interpreter relative to their installed location on Linux and macOS. They continue to work after setup moves the runtime out of its temporary directory, including when the path contains spaces.
+
 Use `claude` or `opencode` in place of `codex` to register another client. Keep running Node.js on its native architecture. Intel macOS, Alpine/musl and Windows ARM64 are outside this release's supported matrix.
+
+## Check an installed client
+
+With CLI 0.2.33 on your PATH, inspect the selected profile and optionally look up one exact transition. If you run the CLI through npm, prefix each command with `npm exec --yes --package=@levencode/deploom --`. Fetching the CLI itself can require network access.
+
+```sh
+deploom diagnose --client codex --json
+deploom diagnose --client codex --json --package react-dom --from-version 18.2.0 --to-version 18.3.1 --manager npm
+```
+
+Use `--client claude` or `--client opencode` for another profile. Select a client explicitly when active versions differ. Compare the CLI version with the active MCP, bundled Core and distributed Skill, especially after rollback. Whether the client loaded the Skill remains `NOT_OBSERVED`. The MCP tool `get_installed_state` checks the connected server directly. Diagnostics read local data without refreshing it or executing project code.
+
+The exact query requires a compatible runtime such as MCP 0.2.36. Supply the package and both versions together. The manager defaults to `npm` and also accepts `pnpm` or `yarn`. Read `knowledgeQuery.diagnosis.code` in the JSON report.
+
+| Code | Meaning |
+|---|---|
+| `VERIFIED_NO_MATCH` | The verified local data has no matching record for this request. |
+| `MISSING_DATA` | The required data is unavailable. |
+| `EXPIRED` | The signed publication window has ended. |
+| `UNSUPPORTED_SCOPE` | The requested scope is outside the enabled coverage. |
+
+Check signature, freshness, completeness and scope separately. A failed refresh can leave a valid local copy usable. The [diagnostics guide](docs/INSTALLED_STATE.md) explains the source-specific next steps and exit codes.
 
 ## Updates and rollback
 
@@ -91,11 +115,11 @@ The planner can also use the public npm metadata it already fetched for planning
 On Windows, run these commands from the directory containing the official release archive, then restart Codex. The second command downloads the shared snapshot and requires internet access.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.32.tgz -- deploom setup codex
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.32.tgz -- deploom cache refresh
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.33.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.33.tgz -- deploom cache refresh
 ```
 
-Hosts can still set `DEPLOOM_MCP_PUBLIC_NAMES` to comma-separated exact npm names whose public identity they have independently verified. For mixed projects, declare private scopes such as `@internal` in `DEPLOOM_MCP_PRIVATE_SCOPES`. In 0.2.32, private scopes take precedence over public names. Hosts still running 0.2.31 have known private-routing gaps, including native audit. Enforce host egress policy before using that version on a private inventory.
+Hosts can still set `DEPLOOM_MCP_PUBLIC_NAMES` to comma-separated exact npm names whose public identity they have independently verified. For mixed projects, declare private scopes such as `@internal` in `DEPLOOM_MCP_PRIVATE_SCOPES`. Since CLI 0.2.32, private scopes take precedence over public names. Hosts still running 0.2.31 have known private-routing gaps, including native audit. Enforce host egress policy before using that version on a private inventory.
 
 For corporate fallback from a local snapshot, the host enables `DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE=1` and sets both `DEPLOOM_MCP_REGISTRY_ADVISORY_SOURCE` and `DEPLOOM_MCP_CORPORATE_ADVISORY_SOURCE` to the approved corporate HTTPS registry used by the plan. For private scoped registry dependencies, the host also grants metadata access by setting `DEPLOOM_MCP_ALLOWED_PROJECT_REGISTRY` to that registry. A package omitted from its bulk response has unconfirmed coverage. A direct dependency plan and a full lockfile audit can have different totals. Compare identical exact package–version pairs and use the same counting unit for both sources.
 
@@ -124,6 +148,8 @@ private key remains in the protected publisher environment, never in agents.
 
 The [v2 protocol](docs/KNOWLEDGE_CACHE_V2.md) describes the signed index and shards. [Scoped v3](docs/KNOWLEDGE_CACHE_V3.md) records what was verified. A matching signature alone does not make expired data usable.
 
+MCP 0.2.36 can read the optional [v4 edition with typed conditions](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.36/docs/typed-knowledge.md). The publisher has yet to release v4. Publication requires separate approval after the installed reader passes verification. Until then, leave `DEPLOOM_MCP_KNOWLEDGE_V4` unset. A fresh installation reports `NOT_CONFIGURED` for this optional source. After publication, you can opt in by setting `DEPLOOM_MCP_KNOWLEDGE_V4=1` for an explicit `deploom cache refresh`. Check the result with `deploom diagnose --json`. Subsequent refreshes include an existing local v4 database even without the flag.
+
 The generated coverage map ([English](docs/COVERAGE.md), [Русский](docs/COVERAGE.ru.md),
 [JSON](docs/coverage-map.json)) separates records, distinct recommendations, exact transitions,
 manager support and explicit evidence levels. It binds platform and browser claims to retained
@@ -139,7 +165,7 @@ CI runs the cache tests with the exact consumer and hash-locked dependencies fro
 
 ### Disable shared cache updates
 
-Set `DEPLOOM_MCP_LOCAL_CACHE_ONLY=1` in the MCP server's environment and restart the client. With CLI 0.2.32 this keeps verified local migration records available within their signed freshness window. The 0.2.31 launcher also disabled shared knowledge. If a user or administrator explicitly sets the external-evidence disable flag, the new launcher preserves that choice. Manual refresh is blocked in a CLI with the same cache-only environment. Offline OSV coverage depends on the local edition and its expiry.
+Set `DEPLOOM_MCP_LOCAL_CACHE_ONLY=1` in the MCP server's environment and restart the client. Starting with CLI 0.2.32, this keeps verified local migration records available within their signed freshness window. The 0.2.31 launcher also disabled shared knowledge. If a user or administrator explicitly sets the external-evidence disable flag, the new launcher preserves that choice. Manual refresh is blocked in a CLI with the same cache-only environment. Offline OSV coverage depends on the local edition and its expiry.
 
 When the host permits external evidence and the OSV snapshot has a coverage gap, the planner can send a package name and exact version to npm's Bulk Advisory endpoint only after verifying the version against anonymous public npm metadata. A completed zero-finding assessment needs no second query. Set `DEPLOOM_MCP_PUBLIC_ADVISORY_FALLBACK=0` to disable those public advisory requests.
 
@@ -160,8 +186,3 @@ Semgrep scans the installer and exact Core and MCP revisions. Trivy scans the fo
 The installer and first-party data tooling use the [Apache License 2.0](LICENSE). Runtime components retain their upstream licenses. Installation and redistribution of the Windows binaries are offered subject to the [CPython Windows binary conditions](https://github.com/python/cpython/blob/3.13/PC/crtlicense.txt). Distributors and external users must agree to those terms for the Microsoft code delivered with the Python interpreter. The package contains the complete original terms in `runtime/LICENSE.txt` and `THIRD_PARTY_NOTICES/CPython/LICENSE.txt`.
 
 The two Visual C++ runtime files included with CPython are distributed unchanged as part of that interpreter. The Z3 binaries are built from the pinned Z3 source with MinGW-w64. Their source identity, compiler notices and GCC Runtime Library Exception are included under `THIRD_PARTY_NOTICES/z3-solver/`. The Windows integration includes the pywin32 components used by the MCP. The optional Pythonwin GUI and Exchange MAPI extensions are omitted.
-
-
-## Installed-state diagnostics (Stage C)
-
-Use MCP `get_installed_state` or CLI `deploom diagnose --json` with a supporting runtime. The diagnostic reports the actual MCP/Core/Skill identity and independently checks each local source's signature, freshness and completeness. It preserves failed refresh observations separately from usable local data. If active versions differ, select a profile with `--client codex|claude|opencode`. Add `--package react-dom --from-version 18.2.0 --to-version 18.3.1 --manager npm` to distinguish a verified no-match from unavailable knowledge. It does not refresh data or change the environment. [English/Russian contract and limits](docs/INSTALLED_STATE.md).

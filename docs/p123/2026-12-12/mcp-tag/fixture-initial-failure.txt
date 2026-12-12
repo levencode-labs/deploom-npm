@@ -1,0 +1,258 @@
+Linux x86_64 3.12.16 git version 2.56.1
+DepLoom-Tag-mcp-0.2.36.zip b9a4b06446ee045ddfc7c55bc389b6374c91b6fae4a1a61f99052ca299cfef08
+test_01_preflight (__main__.Test.test_01_preflight) ... FAIL
+test_02_publish_and_repeat (__main__.Test.test_02_publish_and_repeat) ... FAIL
+test_03_remote_existing_no_local_and_prune (__main__.Test.test_03_remote_existing_no_local_and_prune) ... FAIL
+test_04_untracked (__main__.Test.test_04_untracked) ... ok
+test_05_tracked (__main__.Test.test_05_tracked) ... ok
+test_06_wrong_origin (__main__.Test.test_06_wrong_origin) ... ok
+test_07_wrong_push_origin (__main__.Test.test_07_wrong_push_origin) ... ok
+test_08_multiple_push_urls (__main__.Test.test_08_multiple_push_urls) ... ok
+test_09_remote_main_changed (__main__.Test.test_09_remote_main_changed) ... FAIL
+test_10_lightweight_remote (__main__.Test.test_10_lightweight_remote) ... FAIL
+test_11_wrong_remote_target (__main__.Test.test_11_wrong_remote_target) ... FAIL
+test_12_local_lightweight (__main__.Test.test_12_local_lightweight) ... FAIL
+test_13_wrong_local_target (__main__.Test.test_13_wrong_local_target) ... FAIL
+test_14_local_wrong_annotation (__main__.Test.test_14_local_wrong_annotation) ... FAIL
+test_15_conflicting_tags (__main__.Test.test_15_conflicting_tags) ... FAIL
+test_16_relabelled_tag (__main__.Test.test_16_relabelled_tag) ... FAIL
+test_17_resume_after_failed_push (__main__.Test.test_17_resume_after_failed_push) ... ERROR
+test_18_follow_tags_mirror_and_extra_pushes (__main__.Test.test_18_follow_tags_mirror_and_extra_pushes) ... FAIL
+test_19_stale_clean_checkout (__main__.Test.test_19_stale_clean_checkout) ... FAIL
+test_20_abbreviated_push_rejected (__main__.Test.test_20_abbreviated_push_rejected) ... ok
+test_21_no_version_override (__main__.Test.test_21_no_version_override) ... ok
+test_22_manifest_binding (__main__.Test.test_22_manifest_binding) ... FAIL
+test_23_pin_binding (__main__.Test.test_23_pin_binding) ... FAIL
+test_24_tree_binding (__main__.Test.test_24_tree_binding) ... FAIL
+test_25_pre_push_hook_preserved (__main__.Test.test_25_pre_push_hook_preserved) ... FAIL
+test_26_nested_tag_rejected (__main__.Test.test_26_nested_tag_rejected) ... FAIL
+
+======================================================================
+ERROR: test_17_resume_after_failed_push (__main__.Test.test_17_resume_after_failed_push)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 187, in test_17_resume_after_failed_push
+    oid=git(CHECKOUT,'rev-parse',REF)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<test-root>/test_tags.py", line 33, in git
+    def git(cwd,*args, data=None): return cmd('git',*args,cwd=cwd,data=data).stdout.strip().decode('ascii')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<test-root>/test_tags.py", line 29, in cmd
+    raise RuntimeError((a, result.returncode, result.stdout, result.stderr))
+RuntimeError: (('git', 'rev-parse', 'refs/tags/v0.2.36'), 128, b'refs/tags/v0.2.36\n', b"fatal: ambiguous argument 'refs/tags/v0.2.36': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n")
+
+======================================================================
+FAIL: test_01_preflight (__main__.Test.test_01_preflight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 112, in test_01_preflight
+    self.run_zip('PREFLIGHT ONLY',push=False)
+  File "<test-root>/test_tags.py", line 87, in run_zip
+    self.assertEqual(rc.returncode==0,success,output)
+AssertionError: False != True : fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+STOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.
+
+
+======================================================================
+FAIL: test_02_publish_and_repeat (__main__.Test.test_02_publish_and_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 116, in test_02_publish_and_repeat
+    self.run_zip('TAG VERIFIED')
+  File "<test-root>/test_tags.py", line 87, in run_zip
+    self.assertEqual(rc.returncode==0,success,output)
+AssertionError: False != True : fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+STOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.
+
+
+======================================================================
+FAIL: test_03_remote_existing_no_local_and_prune (__main__.Test.test_03_remote_existing_no_local_and_prune)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 126, in test_03_remote_existing_no_local_and_prune
+    self.run_zip('ALREADY PRESENT')
+  File "<test-root>/test_tags.py", line 87, in run_zip
+    self.assertEqual(rc.returncode==0,success,output)
+AssertionError: False != True : fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+STOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.
+
+
+======================================================================
+FAIL: test_09_remote_main_changed (__main__.Test.test_09_remote_main_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 152, in test_09_remote_main_changed
+    self.run_zip('Remote main changed',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Remote main changed' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_10_lightweight_remote (__main__.Test.test_10_lightweight_remote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 156, in test_10_lightweight_remote
+    self.run_zip('Existing remote tag',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Existing remote tag' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_11_wrong_remote_target (__main__.Test.test_11_wrong_remote_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 160, in test_11_wrong_remote_target
+    self.run_zip('Existing remote tag',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Existing remote tag' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_12_local_lightweight (__main__.Test.test_12_local_lightweight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 164, in test_12_local_lightweight
+    self.run_zip('Expected an annotated tag',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Expected an annotated tag' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_13_wrong_local_target (__main__.Test.test_13_wrong_local_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 168, in test_13_wrong_local_target
+    self.run_zip('Tag identity mismatch',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Tag identity mismatch' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_14_local_wrong_annotation (__main__.Test.test_14_local_wrong_annotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 172, in test_14_local_wrong_annotation
+    self.run_zip('Unexpected local annotation',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Unexpected local annotation' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_15_conflicting_tags (__main__.Test.test_15_conflicting_tags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 177, in test_15_conflicting_tags
+    self.run_zip('local and remote tags differ',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'local and remote tags differ' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_16_relabelled_tag (__main__.Test.test_16_relabelled_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 182, in test_16_relabelled_tag
+    self.run_zip('Tag identity mismatch',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Tag identity mismatch' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_18_follow_tags_mirror_and_extra_pushes (__main__.Test.test_18_follow_tags_mirror_and_extra_pushes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 200, in test_18_follow_tags_mirror_and_extra_pushes
+    self.run_zip('TAG VERIFIED')
+  File "<test-root>/test_tags.py", line 87, in run_zip
+    self.assertEqual(rc.returncode==0,success,output)
+AssertionError: False != True : fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+STOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.
+
+
+======================================================================
+FAIL: test_19_stale_clean_checkout (__main__.Test.test_19_stale_clean_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 213, in test_19_stale_clean_checkout
+    self.run_zip('TAG VERIFIED')
+  File "<test-root>/test_tags.py", line 87, in run_zip
+    self.assertEqual(rc.returncode==0,success,output)
+AssertionError: False != True : fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+STOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.
+
+
+======================================================================
+FAIL: test_22_manifest_binding (__main__.Test.test_22_manifest_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 233, in test_22_manifest_binding
+    self.bad_constant('MANIFEST','Unexpected release-manifest.json')
+  File "<test-root>/test_tags.py", line 229, in bad_constant
+    self.run_zip(reason,success=False,exe=mutant)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Unexpected release-manifest.json' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_23_pin_binding (__main__.Test.test_23_pin_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 236, in test_23_pin_binding
+    self.bad_constant('CORE','Bundled Core pin mismatch')
+  File "<test-root>/test_tags.py", line 229, in bad_constant
+    self.run_zip(reason,success=False,exe=mutant)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Bundled Core pin mismatch' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_24_tree_binding (__main__.Test.test_24_tree_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 239, in test_24_tree_binding
+    self.bad_constant('TREE','Unexpected release tree')
+  File "<test-root>/test_tags.py", line 229, in bad_constant
+    self.run_zip(reason,success=False,exe=mutant)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Unexpected release tree' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_25_pre_push_hook_preserved (__main__.Test.test_25_pre_push_hook_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 245, in test_25_pre_push_hook_preserved
+    self.run_zip('pre-push-reject',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'pre-push-reject' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+======================================================================
+FAIL: test_26_nested_tag_rejected (__main__.Test.test_26_nested_tag_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<test-root>/test_tags.py", line 250, in test_26_nested_tag_rejected
+    self.run_zip('Tag identity mismatch',success=False)
+  File "<test-root>/test_tags.py", line 88, in run_zip
+    self.assertIn(msg,output)
+AssertionError: 'Tag identity mismatch' not found in 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\nSTOP: Git operation failed (ls-remote, exit 128). Inspect the tag and release workflow before retrying.\n'
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.372s
+
+FAILED (failures=18, errors=1)

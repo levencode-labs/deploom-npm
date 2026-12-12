@@ -1,0 +1,104 @@
+(node:19) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Looking in indexes: https://pypi.org/simple/
+Collecting deploom-mcp @ https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.35/deploom_mcp-0.2.35-py3-none-any.whl (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 40))
+  Downloading deploom_mcp-0.2.35-py3-none-any.whl (3.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 41.0 MB/s  0:00:00
+Collecting annotated-types==0.8.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Collecting anyio==4.15.1 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 2))
+  Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+Collecting attrs==26.1.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 3))
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting certifi==2026.10.23 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 4))
+  Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Collecting cffi==2.1.1 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 5))
+  Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Collecting charset-normalizer==3.5.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 6))
+  Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Collecting click==8.5.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 7))
+  Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Collecting cryptography==50.0.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 8))
+  Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 49.0 MB/s  0:00:00
+Collecting cvss==3.6 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 9))
+  Downloading cvss-3.6-py2.py3-none-any.whl (31 kB)
+Collecting h11==0.16.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 10))
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting httpcore2==2.16.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 11))
+  Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+Collecting httpx2==2.16.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 12))
+  Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+Collecting idna==3.20 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 13))
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+Collecting jsonschema==4.26.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 14))
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 15))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting mcp==2.3.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 16))
+  Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+Collecting mcp-types==2.3.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 17))
+  Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+Collecting opentelemetry-api==1.45.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 18))
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+Collecting pycparser==3.12 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 19))
+  Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Collecting pydantic==2.14.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 20))
+  Downloading pydantic-2.14.2-py3-none-any.whl (490 kB)
+Collecting pydantic_core==2.50.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 21))
+  Downloading pydantic_core-2.50.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 28.2 MB/s  0:00:00
+Collecting PyJWT==2.15.1 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 22))
+  Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Collecting python-dateutil==3.0.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 23))
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Collecting python-multipart==0.0.32 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 24))
+  Downloading python_multipart-0.0.32-py3-none-any.whl (30 kB)
+Collecting PyYAML==6.0.3 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 25))
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 9.7 MB/s  0:00:00
+Collecting referencing==0.37.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 26))
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting requests==2.34.2 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 27))
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Collecting rpds-py==2026.9.1 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 28))
+  Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+Collecting semantic-version==2.10.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 29))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Collecting six==1.17.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 30))
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting sse-starlette==3.6.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 31))
+  Downloading sse_starlette-3.6.0-py3-none-any.whl (17 kB)
+Collecting starlette==1.10.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 32))
+  Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Collecting truststore==0.10.5 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 33))
+  Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Collecting typing-inspection==0.4.4 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 34))
+  Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Collecting typing_extensions==4.16.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 35))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting tzdata==2026.6 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 36))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Collecting urllib3==2.8.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 37))
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Collecting uvicorn==0.54.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 38))
+  Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+Collecting z3-solver==4.13.0.0 (from -r <temporary-profile>/npmcache/_npx/825a884602545ff0/node_modules/@levencode/deploom/bin/posix-requirements.txt (line 39))
+  Downloading z3_solver-4.13.0.0-py2.py3-none-manylinux2014_x86_64.whl (57.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 MB 66.6 MB/s  0:00:00
+Installing collected packages: z3-solver, cvss, urllib3, tzdata, typing_extensions, truststore, six, semantic-version, rpds-py, PyYAML, python-multipart, PyJWT, pycparser, idna, h11, click, charset-normalizer, certifi, attrs, annotated-types, uvicorn, typing-inspection, requests, referencing, python-dateutil, pydantic_core, opentelemetry-api, httpcore2, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx2, cryptography, sse-starlette, mcp-types, jsonschema, mcp, deploom-mcp
+
+Successfully installed PyJWT-2.15.1 PyYAML-6.0.3 annotated-types-0.8.0 anyio-4.15.1 attrs-26.1.0 certifi-2026.10.23 cffi-2.1.1 charset-normalizer-3.5.2 click-8.5.0 cryptography-50.0.2 cvss-3.6 deploom-mcp-0.2.35 h11-0.16.0 httpcore2-2.16.0 httpx2-2.16.0 idna-3.20 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 mcp-2.3.0 mcp-types-2.3.0 opentelemetry-api-1.45.2 pycparser-3.12 pydantic-2.14.2 pydantic_core-2.50.2 python-dateutil-3.0.0 python-multipart-0.0.32 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 semantic-version-2.10.0 six-1.17.0 sse-starlette-3.6.0 starlette-1.10.0 truststore-0.10.5 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.54.0 z3-solver-4.13.0.0
+No broken requirements found.
+(node:54) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:76) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DepLoom ready for codex. Restart the client to load the Skill.
+npm notice
+npm notice New major version of npm available! 10.9.11 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

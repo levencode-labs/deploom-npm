@@ -1,6 +1,5 @@
 """Verify an immutable DepLoom release and save its provenance for offline import."""
 import argparse
-import base64
 import hashlib
 import json
 from pathlib import Path
@@ -10,8 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-REPO = "levencode-labs/deploom-npm"
-SIGNER = REPO + "/.github/workflows/publish-npm.yml"
+from published_release_checks import REPO, archive_entries, verify_bundle, verify_integrity
 
 
 def collect(version, dest):
@@ -28,11 +26,6 @@ def collect(version, dest):
     trust = dest / "github-trusted-root.jsonl"
     trust.write_bytes(gh("attestation", "trusted-root"))
 
-    def verify(file, algorithm, bundle):
-        gh("attestation", "verify", file.name, "--repo", REPO, "--digest-alg", algorithm,
-           "--bundle", str(bundle), "--custom-trusted-root", str(trust),
-           "--signer-workflow", SIGNER, "--source-ref", "refs/tags/" + tag)
-
     def verify_asset(file):
         with file.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -42,33 +35,19 @@ def collect(version, dest):
         bundles = [p for p in dest.glob("sha256*.jsonl") if p.stem[7:] == digest]
         if len(bundles) != 1:
             raise ValueError(f"Missing attestation for {file.name}")
-        verify(file, "sha256", bundles[0])
+        verify_bundle(gh, file, "sha256", bundles[0], trust, tag)
         bundles[0].rename(dest / f"sha256-{digest}.jsonl")
 
     manifest = dest / "upstream.json"
     verify_asset(manifest)
     data = json.loads(manifest.read_bytes())
-    if (data["repository"], data["name"], data["version"], data["schema"]) != (REPO, "@levencode/deploom", version, 1):
-        raise ValueError("Upstream identity differs from release")
-    primary = f"levencode-deploom-{version}.tgz"
-    if data["tarball"] != primary:
-        raise ValueError("Unexpected registry archive name")
-    archives = [(primary, data)]
-    for entry in data.get("platformArchives", []):
-        target = entry["platform"]
-        if target not in {"linux-x64", "linux-arm64", "darwin-arm64"} or entry["tarball"] != f"deploom-{target}-{version}.tgz":
-            raise ValueError("Unexpected offline archive")
-        archives.append((entry["tarball"], entry))
-    if len(set(name for name, _ in archives)) != len(archives) or {name for name in assets if name.endswith(".tgz")} != {name for name, _ in archives}:
-        raise ValueError("Archive list differs from immutable release")
+    archives = archive_entries(data, version, assets)
+    primary = data["tarball"]
     for name, entry in archives:
         gh("release", "download", tag, "--repo", REPO, "--pattern", name)
         file = dest / name
         verify_asset(file)
-        with file.open("rb") as stream:
-            integrity = "sha512-" + base64.b64encode(hashlib.file_digest(stream, "sha512").digest()).decode()
-        if integrity != entry["integrity"] or file.stat().st_size != entry["bytes"]:
-            raise ValueError(f"Archive differs from upstream contract: {name}")
+        verify_integrity(file, entry)
     with urlopen("https://registry.npmjs.org/@levencode%2fdeploom/" + version, timeout=30) as response:
         dist = json.load(response)["dist"]
     url = urlsplit(dist["attestations"]["url"])
@@ -79,7 +58,7 @@ def collect(version, dest):
     provenance, = [a["bundle"] for a in attestations if a["predicateType"] == "https://slsa.dev/provenance/v1"]
     npm_bundle = dest / "npm-provenance.json"
     npm_bundle.write_text(json.dumps(provenance) + "\n", encoding="utf-8")
-    verify(dest / primary, "sha512", npm_bundle)
+    verify_bundle(gh, dest / primary, "sha512", npm_bundle, trust, tag)
     print(f"Verified {len(archives)} archive(s), signed upstream contract and npm provenance for {tag}")
 
 

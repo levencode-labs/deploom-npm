@@ -1,0 +1,461 @@
+{
+  "name": "Replay published 0.2.31 to 0.2.32 and back",
+  "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48929301785",
+  "head_branch": "codex/p123-publication-readback",
+  "head_sha": "36c9dc4f90de21d2d28b5d7ccc1235bede392433",
+  "event": "pull_request",
+  "path": ".github/workflows/p123-published-rollback.yml",
+  "id": 48929301785,
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-12T04:11:15Z",
+  "run_started_at": "2026-12-12T04:11:15Z",
+  "updated_at": "2026-12-12T04:13:17Z",
+  "jobs": [
+    {
+      "id": 150487350354,
+      "name": "replay (ubuntu-24.04, linux-x64, 3.13)",
+      "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48929301785/job/150487350354",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000014815",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "started_at": "2026-12-12T04:11:18Z",
+      "completed_at": "2026-12-12T04:12:32Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:19Z",
+          "completed_at": "2026-12-12T04:11:20Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:20Z",
+          "completed_at": "2026-12-12T04:11:23Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:23Z",
+          "completed_at": "2026-12-12T04:11:27Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:27Z",
+          "completed_at": "2026-12-12T04:11:27Z"
+        },
+        {
+          "number": 5,
+          "name": "Match both public archives and the production wheel to the pinned receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:27Z",
+          "completed_at": "2026-12-12T04:11:36Z"
+        },
+        {
+          "number": 6,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on POSIX",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:36Z",
+          "completed_at": "2026-12-12T04:12:27Z"
+        },
+        {
+          "number": 7,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-12T04:12:27Z",
+          "completed_at": "2026-12-12T04:12:27Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:27Z",
+          "completed_at": "2026-12-12T04:12:29Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:29Z",
+          "completed_at": "2026-12-12T04:12:29Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:29Z",
+          "completed_at": "2026-12-12T04:12:29Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:29Z",
+          "completed_at": "2026-12-12T04:12:30Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:30Z",
+          "completed_at": "2026-12-12T04:12:30Z"
+        }
+      ]
+    },
+    {
+      "id": 150487350668,
+      "name": "replay (macos-15, darwin-arm64, 3.13)",
+      "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48929301785/job/150487350668",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000014817",
+      "labels": [
+        "macos-15"
+      ],
+      "started_at": "2026-12-12T04:11:18Z",
+      "completed_at": "2026-12-12T04:12:28Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:19Z",
+          "completed_at": "2026-12-12T04:11:21Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:21Z",
+          "completed_at": "2026-12-12T04:11:23Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:23Z",
+          "completed_at": "2026-12-12T04:11:24Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:24Z",
+          "completed_at": "2026-12-12T04:11:24Z"
+        },
+        {
+          "number": 5,
+          "name": "Match both public archives and the production wheel to the pinned receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:24Z",
+          "completed_at": "2026-12-12T04:11:29Z"
+        },
+        {
+          "number": 6,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on POSIX",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:29Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 7,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:24Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:24Z",
+          "completed_at": "2026-12-12T04:12:24Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:24Z",
+          "completed_at": "2026-12-12T04:12:24Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:24Z",
+          "completed_at": "2026-12-12T04:12:25Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:25Z",
+          "completed_at": "2026-12-12T04:12:26Z"
+        }
+      ]
+    },
+    {
+      "id": 150487350692,
+      "name": "replay (ubuntu-24.04-arm, linux-arm64, 3.13)",
+      "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48929301785/job/150487350692",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000014818",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "started_at": "2026-12-12T04:11:19Z",
+      "completed_at": "2026-12-12T04:12:24Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:20Z",
+          "completed_at": "2026-12-12T04:11:21Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:21Z",
+          "completed_at": "2026-12-12T04:11:23Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:23Z",
+          "completed_at": "2026-12-12T04:11:26Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:26Z",
+          "completed_at": "2026-12-12T04:11:26Z"
+        },
+        {
+          "number": 5,
+          "name": "Match both public archives and the production wheel to the pinned receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:26Z",
+          "completed_at": "2026-12-12T04:11:29Z"
+        },
+        {
+          "number": 6,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on POSIX",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:29Z",
+          "completed_at": "2026-12-12T04:12:21Z"
+        },
+        {
+          "number": 7,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-12T04:12:21Z",
+          "completed_at": "2026-12-12T04:12:21Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:21Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:22Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:12:22Z",
+          "completed_at": "2026-12-12T04:12:23Z"
+        }
+      ]
+    },
+    {
+      "id": 150487350791,
+      "name": "replay (windows-2025, win32-x64, 3.14)",
+      "html_url": "https://github.com/levencode-labs/deploom-npm/actions/runs/48929301785/job/150487350791",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000014819",
+      "labels": [
+        "windows-2025"
+      ],
+      "started_at": "2026-12-12T04:11:17Z",
+      "completed_at": "2026-12-12T04:13:17Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:18Z",
+          "completed_at": "2026-12-12T04:11:20Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:20Z",
+          "completed_at": "2026-12-12T04:11:29Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:29Z",
+          "completed_at": "2026-12-12T04:11:33Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:33Z",
+          "completed_at": "2026-12-12T04:11:34Z"
+        },
+        {
+          "number": 5,
+          "name": "Match both public archives and the production wheel to the pinned receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:34Z",
+          "completed_at": "2026-12-12T04:11:38Z"
+        },
+        {
+          "number": 6,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on POSIX",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-12T04:11:38Z",
+          "completed_at": "2026-12-12T04:11:38Z"
+        },
+        {
+          "number": 7,
+          "name": "Check interrupted setup, recovery, upgrade and rollback on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:11:38Z",
+          "completed_at": "2026-12-12T04:13:12Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:13:12Z",
+          "completed_at": "2026-12-12T04:13:13Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:13:13Z",
+          "completed_at": "2026-12-12T04:13:13Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:13:13Z",
+          "completed_at": "2026-12-12T04:13:13Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:13:13Z",
+          "completed_at": "2026-12-12T04:13:16Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-12T04:13:16Z",
+          "completed_at": "2026-12-12T04:13:16Z"
+        }
+      ]
+    }
+  ]
+}
