@@ -26,7 +26,9 @@ def main(report, reviews):
         repo = "deploom-npm" if parts[0] == "installer" and (Path("installer/ci/mcp-release.json")).is_file() else parts[0]
         key = "/".join((repo, *parts[1:]))
         decision = reviewed.get(key)
-        if decision and rule == decision["rule"] and hashlib.sha256(path.read_bytes()).hexdigest() == decision["sha256"]:
+        if (decision and rule == decision["rule"]
+                and ("line" not in decision or finding["start"]["line"] == decision["line"])
+                and hashlib.sha256(path.read_bytes()).hexdigest() == decision["sha256"]):
             print("Reviewed:", location, "-", decision["reason"])
         else:
             blocking.append(location)

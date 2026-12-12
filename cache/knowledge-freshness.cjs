@@ -18,7 +18,7 @@ function prepared(indexRaw, issuedAt) {
     throw Error('Invalid freshness issue time or index size');
   }
   const index = JSON.parse(indexRaw.toString('utf8'));
-  if (![2, 3].includes(index.schema) || !Number.isSafeInteger(index.revision) || index.revision < 25) {
+  if (![2, 3, 4].includes(index.schema) || !Number.isSafeInteger(index.revision) || index.revision < 25) {
     throw Error('Invalid knowledge edition for freshness statement');
   }
   return Buffer.from(JSON.stringify({

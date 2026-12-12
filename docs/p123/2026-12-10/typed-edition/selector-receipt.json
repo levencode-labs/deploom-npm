@@ -1,0 +1,140 @@
+{
+  "scope": "Consumer selector and narrative completeness on generated examples; not signed publication or receiving-project proof",
+  "runtime": "b8bf7e869ba8d92939d2c5de352f7ffcfc3c3142",
+  "ledgerSha256": "3104048318435403bd521245ceefd63fe5d2e781c52d5fd69c95eb276587083c",
+  "parserSha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "validatedBindings": 7,
+  "checks": [
+    {
+      "id": "apollo4-react-entrypoints",
+      "path": "src/Widget.tsx",
+      "caseSource": "import {ApolloProvider,useQuery as read} from '@apollo/client';read(query);",
+      "forms": [
+        "MODULE_IMPORT",
+        "API_CALL"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "apollo4-react-entrypoints",
+      "path": "src/Widget.tsx",
+      "caseSource": "const {useQuery}=await import('@apollo/client');useQuery(query);",
+      "forms": [
+        "DYNAMIC_IMPORT_LITERAL",
+        "API_CALL"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "sveltekit2-vite-preprocess",
+      "path": "svelte.config.js",
+      "caseSource": "import {vitePreprocess} from '@sveltejs/kit/vite';export default {preprocess:vitePreprocess()};",
+      "forms": [
+        "MODULE_IMPORT",
+        "API_CALL"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "sveltekit2-vite-preprocess",
+      "path": "svelte.config.js",
+      "caseSource": "const {vitePreprocess}=await import('@sveltejs/kit/vite');export default {preprocess:vitePreprocess()};",
+      "forms": [
+        "DYNAMIC_IMPORT_LITERAL",
+        "API_CALL"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "sveltekit2-vite-preprocess",
+      "path": "example.ts",
+      "caseSource": "import {vitePreprocess} from '@sveltejs/kit/vite';",
+      "forms": [
+        "MODULE_IMPORT"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "precodex-jest-dom6-real-dom-matchers",
+      "path": "tests/setup-env.js",
+      "caseSource": "import '@testing-library/jest-dom/extend-expect';",
+      "forms": [
+        "MODULE_IMPORT"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": [
+        "PARTIAL_NARRATIVE_COVERAGE",
+        "PARTIAL_NARRATIVE_COVERAGE"
+      ]
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "path": "tsconfig.json",
+      "caseSource": "{\"compilerOptions\":{\"baseUrl\":\".\"}}",
+      "forms": [
+        "CONFIG_FILE",
+        "CONFIG_KEY"
+      ],
+      "overallStatus": "APPLICABLE",
+      "predicateStatus": "APPLICABLE",
+      "unknownReasons": []
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "path": "tsconfig.json",
+      "caseSource": "{\"compilerOptions\":{\"strict\":true}}",
+      "forms": [
+        "CONFIG_FILE"
+      ],
+      "overallStatus": "NOT_APPLICABLE",
+      "predicateStatus": "NOT_APPLICABLE",
+      "unknownReasons": []
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "path": "tsconfig.json",
+      "caseSource": "{\"extends\":\"./base.json\",\"compilerOptions\":{}}",
+      "forms": [
+        "CONFIG_FILE"
+      ],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "UNKNOWN",
+      "unknownReasons": [
+        "DYNAMIC_OR_INCOMPLETE_CONFIG"
+      ]
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "path": "src/main.js",
+      "caseSource": "const n=1;",
+      "forms": [],
+      "overallStatus": "UNKNOWN",
+      "predicateStatus": "UNKNOWN",
+      "unknownReasons": [
+        "CONFIG_FILE_UNOBSERVED"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,31 @@
+✔ missing runtime returns structured local status and creates nothing (106.084857ms)
+✔ diagnostic invokes only the selected installed runtime with isolation and no writes (81.087793ms)
+✔ a common active version is selected even when the invoking CLI is newer (80.633834ms)
+✔ different active versions require an explicit profile without inspecting arbitrary config (70.71827ms)
+✔ old runtime is explicit and human output gives a concrete next step (71.740315ms)
+✔ runtime stderr and malformed output cannot leak credentials (81.011353ms)
+✔ invalid arguments never initialize a runtime (80.249301ms)
+✔ one exact diagnostic query is forwarded as argv with no implicit refresh (75.545984ms)
+✔ partial diagnostic queries are rejected before selecting any runtime (68.029035ms)
+✔ human output preserves independent source axes and the original HTTP status (5.62563ms)
+✔ packaged release pins are passed to the installed diagnostic when available (81.498216ms)
+✔ cache-only mode keeps verified local knowledge enabled and preserves explicit host disable (1.576043ms)
+✔ an observed wheel archive digest must match the packaged expected digest (81.527475ms)
+✔ malformed packaged wheel hash is not silently treated as an absent expected pin (69.173844ms)
+▶ POSIX lock checks the observed wheel digest just like the Windows manifest
+  ✔ MATCH (84.853087ms)
+  ✔ MISMATCH (93.942594ms)
+✔ POSIX lock checks the observed wheel digest just like the Windows manifest (179.473662ms)
+▶ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock
+  ✔ reject invalid lock (90.633892ms)
+  ✔ reject invalid lock (76.890673ms)
+  ✔ reject invalid lock (78.576562ms)
+✔ malformed, missing and duplicate MCP entries fail closed in a present POSIX lock (246.944827ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1497.276464

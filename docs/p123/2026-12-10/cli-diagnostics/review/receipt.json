@@ -1,0 +1,29 @@
+{
+  "scope": "SOURCE_CONTRACT_TESTS_NOT_RELEASE_ACCEPTANCE",
+  "parentRemoteCommit": "48322ecfbafb45f9265fc1ac6f0c8d27a9e01b7d",
+  "command": [
+    "node",
+    "--test",
+    "test/diagnose-installed.test.cjs"
+  ],
+  "result": 0,
+  "runtime": "v24.22.3",
+  "change": "fix: show publication window and declared coverage in diagnostic output",
+  "files": [
+    {
+      "path": "bin/diagnose.cjs",
+      "bytes": 12142,
+      "sha256": "a658f40da7149255119c5a9fe7746cabcc6e72aad11445c17fa4ce9e7eff1247"
+    },
+    {
+      "path": "test/diagnose-installed.test.cjs",
+      "bytes": 17824,
+      "sha256": "9d3b9dc137f11c29511e927766b79f9b7e7abadfa788b28de1b621771cec7c4f"
+    },
+    {
+      "path": "docs/p123/2026-12-10/cli-diagnostics/review/tests.log",
+      "bytes": 1925,
+      "sha256": "54db601c379703e18e50cfc1b898fda98a97c7cbb53bcad8f7c8f6c2078dcc23"
+    }
+  ]
+}

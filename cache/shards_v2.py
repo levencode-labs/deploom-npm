@@ -117,12 +117,18 @@ def write_shards(raw, destination, *, revision, trusted_commit=None, max_shard_b
         raise ValueError("Invalid signed edition revision")
     if not 512 <= max_shard_bytes <= MAX_SHARD:
         raise ValueError("Invalid shard size budget")
-    if type(edition_schema) is not int or edition_schema not in (2, 3):
+    if type(edition_schema) is not int or edition_schema not in (2, 3, 4):
         raise ValueError("Invalid signed knowledge edition schema")
-    data = validate_corpus(raw)
+    if edition_schema == 4:
+        # Older strict consumers need not import the typed contract.
+        from shards_v4 import validate_typed_corpus
+        data = validate_typed_corpus(raw)
+    else:
+        data = validate_corpus(raw)
+    record_schema = 3 if edition_schema == 4 else 2
     for row in data["records"]:
-        if ("evidenceScope" in row) != (edition_schema == 3):
-            raise ValueError("Scoped evidence belongs only in a complete v3 edition")
+        if ("evidenceScope" in row) != (edition_schema >= 3):
+            raise ValueError("Scoped evidence belongs only in a complete scoped edition")
     if trusted_commit is not None:
         verifier = _TrustedFixtureVerifier(trusted_commit)
         for row in data["records"]:
@@ -139,12 +145,12 @@ def write_shards(raw, destination, *, revision, trusted_commit=None, max_shard_b
         pieces, current = [], []
         for record in records:
             item = current + [record]
-            if len(encode({"schema": 2, "records": item})) > max_shard_bytes:
+            if len(encode({"schema": record_schema, "records": item})) > max_shard_bytes:
                 if not current:
                     raise ValueError("One record exceeds the per-shard limit")
                 pieces.append(current)
                 current = [record]
-                if len(encode({"schema": 2, "records": current})) > max_shard_bytes:
+                if len(encode({"schema": record_schema, "records": current})) > max_shard_bytes:
                     raise ValueError("One record exceeds the per-shard limit")
             else:
                 current = item
@@ -152,7 +158,7 @@ def write_shards(raw, destination, *, revision, trusted_commit=None, max_shard_b
             pieces.append(current)
         descriptors = []
         for rows in pieces:
-            blob = encode({"schema": 2, "records": rows})
+            blob = encode({"schema": record_schema, "records": rows})
             sha = hashlib.sha256(blob).hexdigest()
             rel = f"shards/{bucket}/{sha}.json"
             blobs[rel] = blob

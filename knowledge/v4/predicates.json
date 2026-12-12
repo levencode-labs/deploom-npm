@@ -1,0 +1,818 @@
+{
+  "schema": 1,
+  "bindings": [
+    {
+      "id": "apollo4-react-entrypoints",
+      "scopedRecordSha256": "ce6cad304707d30862cc7de32a3de2e9251de3330bb21af3b5ac1fd30837020e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "apollo-root-bindings",
+            "conditionIndex": 0,
+            "forms": [
+              "MODULE_IMPORT",
+              "DEFAULT_IMPORT",
+              "REQUIRED_DESTRUCTURE",
+              "IMPORTED_MEMBER_ACCESS",
+              "REQUIRED_MEMBER_ACCESS",
+              "IMPORTED_DESTRUCTURE",
+              "DYNAMIC_IMPORT_LITERAL",
+              "REQUIRE_LITERAL"
+            ],
+            "specifiers": [
+              "@apollo/client"
+            ],
+            "symbols": [
+              "ApolloProvider",
+              "useQuery"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sveltekit2-vite-preprocess",
+      "scopedRecordSha256": "83e393ca9f3dad32dbd45292ada2458938d5e07935341d5b78e4cd7302fd2247",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "kit-vite-preprocess",
+            "conditionIndex": 0,
+            "forms": [
+              "MODULE_IMPORT",
+              "DEFAULT_IMPORT",
+              "REQUIRED_DESTRUCTURE",
+              "IMPORTED_MEMBER_ACCESS",
+              "REQUIRED_MEMBER_ACCESS",
+              "IMPORTED_DESTRUCTURE",
+              "DYNAMIC_IMPORT_LITERAL",
+              "REQUIRE_LITERAL"
+            ],
+            "specifiers": [
+              "@sveltejs/kit/vite"
+            ],
+            "symbols": [
+              "vitePreprocess"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript6-baseurl-alias",
+      "scopedRecordSha256": "567510e3e06fff174a3537bfad7b6391f26a600943758418dd2ac9d401a096fb",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "CONFIG_USAGE",
+            "id": "ts-baseurl",
+            "conditionIndex": 0,
+            "package": "typescript",
+            "key": "compilerOptions.baseUrl",
+            "shape": "DIRECT_OBJECT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "precodex-jest-dom6-real-dom-matchers",
+      "scopedRecordSha256": "7faa78a9a4d01c06181eeee9937e1e10948ded7ffef641952bd0330f56598348",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "legacy-entrypoint",
+            "conditionIndex": 0,
+            "specifiers": [
+              "@testing-library/jest-dom/extend-expect"
+            ],
+            "forms": [
+              "MODULE_IMPORT",
+              "REQUIRE_LITERAL",
+              "DYNAMIC_IMPORT_LITERAL",
+              "IMPORT_EQUALS_REQUIRE"
+            ],
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "jest-runner",
+            "conditionIndex": 1,
+            "package": "jest",
+            "range": "29.7.0",
+            "state": "ANY",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "jest-jsdom",
+            "conditionIndex": 1,
+            "package": "jest-environment-jsdom",
+            "range": "29.7.0",
+            "state": "ANY",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript6-tsup-declaration-base-url",
+      "scopedRecordSha256": "f1e41a454ab83cd2c7c01bc5ab8f1411f996f4b66bf6154a8a97fc95fc88bfbd",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-tsup",
+            "conditionIndex": 0,
+            "package": "tsup",
+            "range": "8.5.0",
+            "state": "HELD",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "pnpm-manager",
+            "conditionIndex": 0,
+            "names": [
+              "pnpm"
+            ],
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stageb-typescript6-composite-workspace",
+      "scopedRecordSha256": "6c1a6d4c6843edce243e186368fb237ce1f4211e8f992f157b1ad90f47ccdc1e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "WORKSPACE",
+            "id": "composite-workspace",
+            "conditionIndex": 0,
+            "mode": "WORKSPACE",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 0,
+            "range": "24.18.0",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stageb-react-dom19-coupled-browser-transition",
+      "scopedRecordSha256": "744ef6861549ab47f8efca2f6ab800bf203bc34f6a8d8d932d1ea9d51bec206d",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-transition-group",
+            "conditionIndex": 0,
+            "package": "react-transition-group",
+            "range": "4.4.5",
+            "state": "HELD",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "BROWSER",
+            "id": "tested-engine",
+            "conditionIndex": 1,
+            "engines": [
+              "chromium",
+              "firefox",
+              "webkit"
+            ],
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 1,
+            "range": "24.18.0",
+            "coverage": "PARTIAL"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-npm",
+            "conditionIndex": 1,
+            "names": [
+              "npm"
+            ],
+            "range": "11.16.0",
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-t01-ts-essentials",
+      "scopedRecordSha256": "e01c3aa302ad1a51b4ec91e20238b8c4905f2a2e86904f691ce6ee4bd3b297be",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-eslint-plugin-expect-type",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "eslint-plugin-expect-type",
+            "range": "0.4.3",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-parser",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "@typescript-eslint/parser",
+            "range": "8.15.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "yarn"
+            ],
+            "range": "1.22.22",
+            "modes": [
+              "yarn-classic"
+            ]
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-t02-vite-plugin-react",
+      "scopedRecordSha256": "efcbdd82e863bfbacd8b8cf2b4a46cca9a925b2a9291b549f48891e23a4d34d4",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "WORKSPACE",
+            "id": "project-workspace",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "mode": "WORKSPACE"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-vite",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "vite",
+            "range": "7.0.6",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-node",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "@types/node",
+            "range": "22.17.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "pnpm"
+            ],
+            "range": "10.14.0"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-r01-zustand",
+      "scopedRecordSha256": "c91c976bf9619d1da676df1a3c250b1e9c1d43091e2430235618189df26a4263",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-react",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "@types/react",
+            "range": "19.1.10",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-react-dom",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "@types/react-dom",
+            "range": "19.1.7",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "pnpm"
+            ],
+            "range": "9.15.5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-r02-react-testing-library",
+      "scopedRecordSha256": "ea6fd0c3e719d4d8747604dbabb7dbf093f4b6ad009927e1f5110fe7f3ba4210",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-dom",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "@testing-library/dom",
+            "range": "10.4.2",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-jest-dom",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "@testing-library/jest-dom",
+            "range": "5.11.6",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "npm"
+            ],
+            "range": "11.21.3"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-v01-vitesse-lite",
+      "scopedRecordSha256": "763f94c5b9a5258c2d1dd6a82fe3ca972f75d1f5e95dd70b7152c003fefcd76f",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-vue",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "vue",
+            "range": "3.5.16",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "pnpm"
+            ],
+            "range": "10.12.1"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          },
+          {
+            "kind": "BROWSER",
+            "id": "tested-browser",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "engines": [
+              "chromium",
+              "firefox",
+              "webkit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-v02-vite-plugin-react",
+      "scopedRecordSha256": "1f70f0686e99cdf97209edb5e9cca5358147e0ff35f2d17271aadabcb9973518",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "WORKSPACE",
+            "id": "project-workspace",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "mode": "WORKSPACE"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-typescript",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "typescript",
+            "range": "5.9.2",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-vitest",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "vitest",
+            "range": "3.2.4",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "pnpm"
+            ],
+            "range": "10.14.0"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          },
+          {
+            "kind": "BROWSER",
+            "id": "tested-browser",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "engines": [
+              "chromium"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-e01-ts-essentials",
+      "scopedRecordSha256": "e1e60f88bc17339cbba8ece1fbaf79490995e421ec9b01995d92e63c0826af0e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-typescript",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "typescript",
+            "range": "4.9.5",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-parser",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "@typescript-eslint/parser",
+            "range": "8.15.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "yarn"
+            ],
+            "range": "1.22.22",
+            "modes": [
+              "yarn-classic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-e02-eslint-markdown",
+      "scopedRecordSha256": "71267a3d8bc7b46468aacd33b07cf14e012f7d1bab22bb04a062ccd88bab6299",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "WORKSPACE",
+            "id": "project-workspace",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "mode": "WORKSPACE"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-typescript",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "typescript",
+            "range": "5.9.3",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "npm"
+            ],
+            "range": "11.21.3"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-d01-zustand",
+      "scopedRecordSha256": "90d2fcbaab0a22723f28b0613b1de7e368d6ffdab59124fc8345549ec0e3df5d",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-react",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "react",
+            "range": "19.1.1",
+            "state": "HELD"
+          },
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-react-dom",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "react-dom",
+            "range": "19.1.1",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-vitest",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "vitest",
+            "range": "3.2.4",
+            "state": "HELD"
+          },
+          {
+            "kind": "TOOLCHAIN_VERSION",
+            "id": "held-jest-dom",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "package": "@testing-library/jest-dom",
+            "range": "6.7.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "pnpm"
+            ],
+            "range": "9.15.5"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiving-20261210-d02-react-testing-library",
+      "scopedRecordSha256": "4f16c61bf5fb9d4c392b1e57d6ceb145e8279341a0fcf4f4fb2cf7fc65e83909",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "kind": "IMPORT_EXPORT",
+            "id": "removed-expect-import",
+            "conditionIndex": 0,
+            "coverage": "PARTIAL",
+            "specifiers": [
+              "@testing-library/jest-dom/extend-expect"
+            ],
+            "forms": [
+              "MODULE_IMPORT"
+            ]
+          },
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-react",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "react",
+            "range": "19.0.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "PEER_VERSION",
+            "id": "held-react-dom",
+            "conditionIndex": 1,
+            "coverage": "PARTIAL",
+            "package": "react-dom",
+            "range": "19.0.0",
+            "state": "HELD"
+          },
+          {
+            "kind": "NODE_VERSION",
+            "id": "tested-node",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "range": "24.22.3"
+          },
+          {
+            "kind": "PACKAGE_MANAGER",
+            "id": "tested-manager",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "names": [
+              "npm"
+            ],
+            "range": "11.21.3"
+          },
+          {
+            "kind": "PLATFORM",
+            "id": "tested-host",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
