@@ -47,3 +47,16 @@ For a second transport check with the matching publisher-signed edition and inst
 ```
 
 The later training-only reader, SHA-256 `e2532699bec1338b618d578f93a5fc1f1f5b21b72fc459f196963e67fae77adc`, is measured in `trained-r111`. The first reader missed the pnpm and total floors. The intervening build had a source-level regression where the selector fallback dropped the precise manifest section. It was corrected against training before being applied to this cohort. The holdout, oracle and scoring code stayed unchanged.
+
+## Final paired measurement
+
+Use `final-r111` and `final-candidate` for the isolated effect of the 63 added records. Both use the same installed experimental wheel with SHA-256 `98044aff8bbe251400631b7c88bb78460fd3255fcb60cad432756b769945c982`. The last edition is an isolated test candidate, v4 index SHA-256 `b5fc495d9bb004f052927994b273953b3b1be90e7c077fbaa647eeb2cdc076b8`. The prior experimental `trained-candidate` has a distinct test key and earlier pinned evidence. Do not mix those two receipts, or treat test-only verification as a publisher signature.
+
+```sh
+python3 check_receipts.py before treatment-r111 trained-r111 trained-candidate final-r111 final-candidate
+python3 compare_arms.py before final-r111 final-candidate
+```
+
+The final reader resolved 69 of 75 cases with each of the two editions. All 69 were the same projects and commits. The newer data made four exact same-manager queries visible in three cases, and provided two exact pairs for investigation under a different manager. Two matching same-manager cards were contradicted by workspace requirements, and two lacked enough evidence. None was fully applicable. The conservative rule excluded two contradicted rows from individual diagnostic credit. Complete batch coverage fell from 58 to 56 cases and component coverage from 253 to 251 of 285. The measured case-level increase relative to the published baseline came from the reader's local diagnostics. No case-level gain can be attributed solely to the added records in this cohort.
+
+The six unsuccessful scenarios included three queries for absent packages and six without the exact pair. Two cases were npm, two Classic and two PnP. All six had a verified response, but no qualifying recipient decision. The comparison measures the ability to diagnose a proposed change using root manifest and lock evidence. It does not establish that the project builds, that peer validation passes, or that all target pairs must be upgraded together.

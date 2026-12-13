@@ -1,0 +1,824 @@
+[
+  {
+    "mode": "npm",
+    "case": "positive",
+    "expected": "APPLICABLE",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "mode-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "mode-yarn-berry-node-modules",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "mode-yarn-berry-pnp",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "mode-yarn-classic",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-yarn",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-version-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-version-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-version-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "manager-version-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "peer-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "peer-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "peer-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "peer-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "node-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "node-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "node-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "node-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "source-17.0.2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "source-18.1.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "source-18.2.1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "source-19.0.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "missing-node",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "npm",
+    "case": "missing-peer",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "npm",
+    "case": "missing-source",
+    "expected": "UNKNOWN",
+    "actual": "APPLICABLE"
+  },
+  {
+    "mode": "npm",
+    "case": "missing-manager-version",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "positive",
+    "expected": "APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "mode-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "mode-yarn-berry-node-modules",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "mode-yarn-berry-pnp",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "mode-yarn-classic",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-yarn",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-version-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-version-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-version-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "manager-version-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "pnpm",
+    "case": "peer-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "peer-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "peer-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "peer-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "node-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "node-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "node-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "node-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "source-17.0.2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "source-18.1.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "source-18.2.1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "source-19.0.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "missing-node",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "missing-peer",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "missing-source",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "pnpm",
+    "case": "missing-manager-version",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "positive",
+    "expected": "APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "mode-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "mode-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "mode-yarn-berry-node-modules",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "mode-yarn-berry-pnp",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-version-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-version-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-version-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "manager-version-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "peer-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "peer-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "peer-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "peer-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "node-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "node-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "node-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "node-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "source-17.0.2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "source-18.1.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "source-18.2.1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "source-19.0.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "missing-node",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "missing-peer",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "missing-source",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-classic",
+    "case": "missing-manager-version",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "positive",
+    "expected": "APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "mode-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "mode-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "mode-yarn-berry-pnp",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "mode-yarn-classic",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-version-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-version-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-version-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "manager-version-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "peer-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "peer-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "peer-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "peer-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "node-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "node-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "node-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "node-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "source-17.0.2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "source-18.1.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "source-18.2.1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "source-19.0.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "missing-node",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "missing-peer",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "missing-source",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "missing-manager-version",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-node-modules",
+    "case": "missing-linker",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "positive",
+    "expected": "APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "mode-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "mode-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "mode-yarn-berry-node-modules",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "mode-yarn-classic",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-npm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-pnpm",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-version-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-version-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-version-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "manager-version-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "peer-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "peer-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "peer-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "peer-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "node-0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "node-1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "node-2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "node-3",
+    "expected": "NOT_APPLICABLE",
+    "actual": "NOT_APPLICABLE"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "source-17.0.2",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "source-18.1.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "source-18.2.1",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "source-19.0.0",
+    "expected": "NOT_APPLICABLE",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "missing-node",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "missing-peer",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "missing-source",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "missing-manager-version",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  },
+  {
+    "mode": "yarn-berry-pnp",
+    "case": "missing-linker",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN"
+  }
+]

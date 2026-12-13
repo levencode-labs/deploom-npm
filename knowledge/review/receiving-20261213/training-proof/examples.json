@@ -1,0 +1,559 @@
+{
+  "cohortSha256": "037131002e3dc6b6bf1ac1d308257675c7922a386b2b905dc2826cffe8dc15bb",
+  "editions": {
+    "production_r111": {
+      "indexSha256": "32b4e1001c7daff328aaa29ed8ed07c3344fdf2a93634188efe836fcb786c21b",
+      "publicKeySha256": "a237dd39b8190ead0567797d2871e5daa907e69b13eb8e59e38aeb3f98fe1c4b",
+      "records": 1551,
+      "revision": 111,
+      "sourceSha256": "1bffb260f2bef552eb52125601005b244d1a64d26320f0bc13eda5ed1e037b31"
+    },
+    "test_candidate": {
+      "indexSha256": "b5fc495d9bb004f052927994b273953b3b1be90e7c077fbaa647eeb2cdc076b8",
+      "publicKeySha256": "a3266d8dd69e280b0918123a8fee6c79c48c4cde35d88fdfb7650bc31af40934",
+      "records": 1614,
+      "revision": 112,
+      "sourceSha256": "16ba087259d52652a64c9d6d313f1a7d03866778792c07e08309beb0a4d6c542"
+    }
+  },
+  "examples": [
+    {
+      "base": "e4b124db99a76b4366d299a8fb3b054a18d779af",
+      "baseFiles": {
+        ".yarnrc.yml": "c7a64e168eccc65b285e86d043c0a136cf192fc7bfe2886e2091c25217959b72",
+        "package.json": "128ad50c4b5feb9021dd1e59ada7c4edd9e2defc97411417e51659215e0d7253",
+        "yarn.lock": "285b6bfac1d08d79c028b5aa09b829e9548de1545678e921dd570abf0b386965"
+      },
+      "behavior": "UNKNOWN",
+      "head": "bdd18e049f66068941291067df0ebde1c28ade8d",
+      "headLockSha256": "1170cdb41056b6c092f512fd3407cedb4b15c6c49e0ee03253808962944379f2",
+      "headManifestSha256": "7e586aceba0d2b4a8a4a4f41d616838e79a28637d16f287e10628a4083c3069b",
+      "id": "train-bdd18e049f660689",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "4.5.0",
+        "baseSelector": "^7.5.3",
+        "baselinePeerFits": true,
+        "before": "4.5.0",
+        "headPeerFits": true,
+        "headSelector": "^8.0.0",
+        "peer": "vite",
+        "peerRetained": true,
+        "targetFitsBaseSelector": false,
+        "targetPeerRange": "^4.0.0 || ^5.0.0"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationSection": "devDependencies",
+          "nextProjectCheck": "Compare @storybook/react-vite@8.0.0 peerDependencies and engines.node with the recipient. Review package.json devDependencies.@storybook/react-vite to admit 8.0.0 before regenerating the lock. Check the node-modules linker with yarn install --immutable and yarn explain peer-requirements.",
+          "observedVersion": "7.5.3",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "exactRecordIds": [],
+        "status": "no-matching-record"
+      },
+      "profile": "yarn-berry",
+      "project": "storybookjs/test-runner",
+      "query": {
+        "from_version": "7.5.3",
+        "package": "@storybook/react-vite",
+        "package_manager": "yarn",
+        "to_version": "8.0.0"
+      },
+      "test_candidate": {
+        "action": "Keep vite@4.5.0 as a candidate for this edge. It satisfies ^4.0.0 || ^5.0.0. Check the other consumers before deciding whether to hold it.",
+        "applicability": "APPLICABLE",
+        "diagnostic": null,
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-yarn-berry-storybook-react-vite-7.5.3-8.0.0"
+        ],
+        "recordId": "receiver13-peer-yarn-berry-storybook-react-vite-7.5.3-8.0.0",
+        "status": "found",
+        "unknownReasons": [],
+        "verification": [
+          "Inspect @storybook/react-vite@8.0.0 peerDependencies for vite and compare the provider at the importing workspace with ^4.0.0 || ^5.0.0.",
+          "Confirm nodeLinker node-modules and run yarn install --immutable and yarn explain peer-requirements. Inspect the resolved provider at the importing workspace."
+        ]
+      },
+      "url": "https://github.com/storybookjs/test-runner/commit/bdd18e049f66068941291067df0ebde1c28ade8d"
+    },
+    {
+      "base": "b1ad7bac7195eb5178f90d2a30dc88312e59cbc5",
+      "baseFiles": {
+        "package-lock.json": "a14858756b9ea28cee91a425405afce069f356af5999d36b440a79da838781b8",
+        "package.json": "d5682caf839eb00c1fa2e1e429cb4b2fc4b8791894750a434b544accf532f1d2"
+      },
+      "behavior": "UNKNOWN",
+      "head": "7590ec31876b524145aea4e88b685d6ee2795e56",
+      "headLockSha256": "9d3b17df2898780ab7c383ceb099a675d06eab8ed616f9f94da4c0a18f1724db",
+      "headManifestSha256": "dc4a81bf0791912caa23fbee437e08757ba87af13bf967ce45642d6eb344650b",
+      "id": "train-7590ec31876b5241",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "8.4.38",
+        "baseSelector": "^6.2.1",
+        "baselinePeerFits": true,
+        "before": "8.4.33",
+        "headPeerFits": true,
+        "headSelector": "^8.1.1",
+        "peer": "postcss",
+        "peerRetained": false,
+        "targetFitsBaseSelector": false,
+        "targetPeerRange": "^7.0.0 || ^8.0.1"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationSection": "devDependencies",
+          "nextProjectCheck": "Compare postcss-loader@8.1.1 peerDependencies and engines.node with the recipient. Review package.json devDependencies.postcss-loader to admit 8.1.1 before regenerating the lock. Verify the owning node_modules entry in package-lock.json or npm-shrinkwrap.json with npm ci --strict-peer-deps.",
+          "observedVersion": "6.2.1",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "exactRecordIds": [],
+        "status": "found"
+      },
+      "profile": "npm",
+      "project": "webpack-contrib/css-loader",
+      "query": {
+        "from_version": "6.2.1",
+        "package": "postcss-loader",
+        "package_manager": "npm",
+        "to_version": "8.1.1"
+      },
+      "test_candidate": {
+        "action": "Keep postcss@8.4.33 as a candidate for this edge. It satisfies ^7.0.0 || ^8.0.1. Check the other consumers before deciding whether to hold it.",
+        "applicability": "APPLICABLE",
+        "diagnostic": null,
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-npm-postcss-loader-6.2.1-8.1.1"
+        ],
+        "recordId": "receiver13-peer-npm-postcss-loader-6.2.1-8.1.1",
+        "status": "found",
+        "unknownReasons": [],
+        "verification": [
+          "Inspect postcss-loader@8.1.1 peerDependencies for postcss and compare the provider at the importing workspace with ^7.0.0 || ^8.0.1.",
+          "Review the owning package-lock.json entry and run npm ci --strict-peer-deps with the proposed lock."
+        ]
+      },
+      "url": "https://github.com/webpack-contrib/css-loader/commit/7590ec31876b524145aea4e88b685d6ee2795e56"
+    },
+    {
+      "base": "754c4a5bcab6bf9496a7bcf3c2d61dce52c14545",
+      "baseFiles": {
+        "package-lock.json": "64e0a56ddd0788fc2109d8b7d7b4be7953c8091d3cea8527840b4d7808e94168",
+        "package.json": "9ecccb5d9a95ffd58f0571d676852b0913a5671c4b88728ec36636baf4622c14"
+      },
+      "behavior": "UNKNOWN",
+      "head": "8dd0315c03e0f608b6a9a4c6a58e9e7a64775e56",
+      "headLockSha256": "8fc0140f37c3c1bf465515aba3c40010e6100c41e4d625354276fea084f29bd8",
+      "headManifestSha256": "f6bbbcfed3b3908ab640068b8933a21ea9789e3c75b9e9e19a6acff18e2999ff",
+      "id": "train-8dd0315c03e0f608",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "1.69.7",
+        "baseSelector": "^13.2.2",
+        "baselinePeerFits": true,
+        "before": "1.69.5",
+        "headPeerFits": true,
+        "headSelector": "^14.0.0",
+        "peer": "sass",
+        "peerRetained": false,
+        "targetFitsBaseSelector": false,
+        "targetPeerRange": "^1.3.0"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationSection": "devDependencies",
+          "nextProjectCheck": "Compare sass-loader@14.0.0 peerDependencies and engines.node with the recipient. Review package.json devDependencies.sass-loader to admit 14.0.0 before regenerating the lock. Verify the owning node_modules entry in package-lock.json or npm-shrinkwrap.json with npm ci --strict-peer-deps.",
+          "observedVersion": "13.3.2",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "exactRecordIds": [],
+        "status": "found"
+      },
+      "profile": "npm",
+      "project": "webpack-contrib/postcss-loader",
+      "query": {
+        "from_version": "13.3.2",
+        "package": "sass-loader",
+        "package_manager": "npm",
+        "to_version": "14.0.0"
+      },
+      "test_candidate": {
+        "action": "Keep sass@1.69.5 as a candidate for this edge. It satisfies ^1.3.0. Check the other consumers before deciding whether to hold it.",
+        "applicability": "APPLICABLE",
+        "diagnostic": null,
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-npm-sass-loader-13.3.2-14.0.0"
+        ],
+        "recordId": "receiver13-peer-npm-sass-loader-13.3.2-14.0.0",
+        "status": "found",
+        "unknownReasons": [],
+        "verification": [
+          "Inspect sass-loader@14.0.0 peerDependencies for sass and compare the provider at the importing workspace with ^1.3.0.",
+          "Review the owning package-lock.json entry and run npm ci --strict-peer-deps with the proposed lock."
+        ]
+      },
+      "url": "https://github.com/webpack-contrib/postcss-loader/commit/8dd0315c03e0f608b6a9a4c6a58e9e7a64775e56"
+    },
+    {
+      "base": "20cce3b0be38e1e845ad90e13c81cefefbe1025d",
+      "baseFiles": {
+        ".yarnrc.yml": "96775c3725c597f4c2a788a7742d2775e1d3737f8e78a9cb5dcb26bae6bcb663",
+        "package.json": "f1945efbab6614e09675bd9f0e6fd1b7bf6be0b6a4855a0a779fb1605a21d239",
+        "yarn.lock": "023a6a8c30b06883fc8fd6e47d27f9fc311f2c002301f50383abd1510dd014c5"
+      },
+      "behavior": "UNKNOWN",
+      "head": "991977b557537f233c4a38e4836bda1dfa67c4b4",
+      "headLockSha256": "1b2c8c7b8971ffdfed184d6d07706f282310bb4cad0668fb14f80e76eace8acd",
+      "headManifestSha256": "0796eee0747bfd0feeef997e40f51645da12afebad4f11775d53958671f88361",
+      "id": "train-991977b557537f23",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "4.1.11",
+        "baseSelector": "3.2.4",
+        "baselinePeerFits": false,
+        "before": "3.2.6",
+        "headPeerFits": true,
+        "headSelector": "4.1.11",
+        "peer": "vitest",
+        "peerRetained": false,
+        "targetFitsBaseSelector": false,
+        "targetPeerRange": "4.1.11"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "023a6a8c30b06883fc8fd6e47d27f9fc311f2c002301f50383abd1510dd014c5",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the yarn.lock descriptor for @vitest/coverage-v8@3.2.4 against 4.1.11. The observed range excludes the target. Review the owning package.json devDependencies.@vitest/coverage-v8 before relocking. Check the PnP issuer with yarn install --immutable and yarn explain peer-requirements.",
+          "observedVersion": "3.2.4",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "selectorBasis": "YARN_DESCRIPTOR",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "exactRecordIds": [],
+        "status": "no-matching-record"
+      },
+      "profile": "yarn-pnp",
+      "project": "OpenNeuroOrg/openneuro",
+      "query": {
+        "from_version": "3.2.4",
+        "package": "@vitest/coverage-v8",
+        "package_manager": "yarn",
+        "to_version": "4.1.11"
+      },
+      "test_candidate": {
+        "action": "Do not hold vitest@3.2.6 with this provider present. Align it to a version satisfying 4.1.11 when upgrading @vitest/coverage-v8 to 4.1.11. The observed pair used vitest@4.1.11.",
+        "applicability": "UNKNOWN",
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "023a6a8c30b06883fc8fd6e47d27f9fc311f2c002301f50383abd1510dd014c5",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the yarn.lock descriptor for @vitest/coverage-v8@3.2.4 against 4.1.11. The observed range excludes the target. Review the owning package.json devDependencies.@vitest/coverage-v8 before relocking. Check the PnP issuer with yarn install --immutable and yarn explain peer-requirements.",
+          "observedVersion": "3.2.4",
+          "reason": "APPLICABILITY_UNCONFIRMED",
+          "selectorBasis": "YARN_DESCRIPTOR",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-yarn-pnp-vitest-coverage-v8-3.2.4-4.1.11"
+        ],
+        "recordId": "receiver13-peer-yarn-pnp-vitest-coverage-v8-3.2.4-4.1.11",
+        "status": "found",
+        "unknownReasons": [
+          "LOCKED_DEPENDENCY_UNOBSERVED",
+          "SOURCE_LOCK_UNOBSERVED"
+        ],
+        "verification": [
+          "Inspect @vitest/coverage-v8@4.1.11 peerDependencies for vitest and compare the provider at the importing workspace with 4.1.11.",
+          "Confirm nodeLinker pnp and run yarn install --immutable. Resolve the peer from the consuming issuer under yarn node and inspect yarn explain peer-requirements."
+        ]
+      },
+      "url": "https://github.com/OpenNeuroOrg/openneuro/commit/991977b557537f233c4a38e4836bda1dfa67c4b4"
+    },
+    {
+      "base": "a465276d5eb88ece62ed49cf6d2a8389b316a8cc",
+      "baseFiles": {
+        ".yarnrc.yml": "337ce59e03a3ca94b12a67a2f66aee89f6c5cd7ab0efed7b039ecb299914d933",
+        "package.json": "9c04eb606d0a70484bfd61cd69b26d82d42ce23cdcfd3d0fcc540bdfaeed5351",
+        "yarn.lock": "06fb50870a72445107f3e47f329e9b3fe93f750d8624e512206a5199601b148f"
+      },
+      "behavior": "UNKNOWN",
+      "head": "c5fc21c02c7d50772d3f303fe3c58c90c8bb2935",
+      "headLockSha256": "294174698ee19929649f9e00219c8e633ec86a49442e77d2108b3769539f15ff",
+      "headManifestSha256": "cc88d44303dc8459735b912ca0ddf4b173cd35f54f29242756f0a7a3cd4b9d9f",
+      "id": "train-c5fc21c02c7d5077",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "10.4.0",
+        "baseSelector": "^10.3.5",
+        "baselinePeerFits": false,
+        "before": "10.3.5",
+        "headPeerFits": true,
+        "headSelector": "^10.4.0",
+        "peer": "storybook",
+        "peerRetained": false,
+        "targetFitsBaseSelector": true,
+        "targetPeerRange": "^10.4.0"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "06fb50870a72445107f3e47f329e9b3fe93f750d8624e512206a5199601b148f",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the yarn.lock descriptor for @storybook/nextjs@10.3.5 against 10.4.0. The observed range admits the target. Check if a lock-only update preserves the owning package.json devDependencies.@storybook/nextjs. Check the node-modules linker with yarn install --immutable and yarn explain peer-requirements.",
+          "observedVersion": "10.3.5",
+          "reason": "PACKAGE_NOT_COVERED",
+          "selectorBasis": "YARN_DESCRIPTOR",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": true
+        },
+        "exactRecordIds": [],
+        "status": "no-matching-record"
+      },
+      "profile": "yarn-berry",
+      "project": "mantinedev/mantine",
+      "query": {
+        "from_version": "10.3.5",
+        "package": "@storybook/nextjs",
+        "package_manager": "yarn",
+        "to_version": "10.4.0"
+      },
+      "test_candidate": {
+        "action": "Do not hold storybook@10.3.5 with this provider present. Align it to a version satisfying ^10.4.0 when upgrading @storybook/nextjs to 10.4.0. The observed pair used storybook@10.4.0.",
+        "applicability": "UNKNOWN",
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "06fb50870a72445107f3e47f329e9b3fe93f750d8624e512206a5199601b148f",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the yarn.lock descriptor for @storybook/nextjs@10.3.5 against 10.4.0. The observed range admits the target. Check if a lock-only update preserves the owning package.json devDependencies.@storybook/nextjs. Check the node-modules linker with yarn install --immutable and yarn explain peer-requirements.",
+          "observedVersion": "10.3.5",
+          "reason": "APPLICABILITY_UNCONFIRMED",
+          "selectorBasis": "YARN_DESCRIPTOR",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": true
+        },
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-yarn-berry-storybook-nextjs-10.3.5-10.4.0"
+        ],
+        "recordId": "receiver13-peer-yarn-berry-storybook-nextjs-10.3.5-10.4.0",
+        "status": "found",
+        "unknownReasons": [
+          "LOCKED_DEPENDENCY_UNOBSERVED",
+          "SOURCE_LOCK_UNOBSERVED"
+        ],
+        "verification": [
+          "Inspect @storybook/nextjs@10.4.0 peerDependencies for storybook and compare the provider at the importing workspace with ^10.4.0.",
+          "Confirm nodeLinker node-modules and run yarn install --immutable and yarn explain peer-requirements. Inspect the resolved provider at the importing workspace."
+        ]
+      },
+      "url": "https://github.com/mantinedev/mantine/commit/c5fc21c02c7d50772d3f303fe3c58c90c8bb2935"
+    },
+    {
+      "base": "4e9bcf0c82938cfe2463495a845806cd5ec3e59b",
+      "baseFiles": {
+        "package.json": "f6ca6b4caca74d71886e87f67059c46544e9d485f2bb9e75cfc0bcf0032fb20c",
+        "pnpm-lock.yaml": "d59412e9d94e25b0f9526ba13f32e986a8435af966055481e7591e894954a546",
+        "pnpm-workspace.yaml": "97b9cb82c7aa6a4197720940e562966c04aad639795897ba6ab186aa4f5e9800"
+      },
+      "behavior": "UNKNOWN",
+      "head": "8ec2169e85d53899a98007c9d2465d3f11ac1281",
+      "headLockSha256": "f027e085e3fbafb779aab1db265c072409c78574886c176cdc281f3f6511b9df",
+      "headManifestSha256": "e64d88635ff05702df9a71c2c51a467f94e52535a5b074ed63e4f8a757d138bb",
+      "id": "train-8ec2169e85d53899",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "19.2.5",
+        "baseSelector": "^19.2.4",
+        "baselinePeerFits": false,
+        "before": "19.2.4",
+        "headPeerFits": true,
+        "headSelector": "^19.2.5",
+        "peer": "react",
+        "peerRetained": false,
+        "targetFitsBaseSelector": true,
+        "targetPeerRange": "^19.2.5"
+      },
+      "manifest": "package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "d59412e9d94e25b0f9526ba13f32e986a8435af966055481e7591e894954a546",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the pnpm-lock.yaml importer for react-dom@19.2.4 against 19.2.5. The observed range admits the target. Check if a lock-only update preserves the owning package.json devDependencies.react-dom. Check the pnpm-lock.yaml importer and peer suffix with pnpm install --frozen-lockfile --strict-peer-dependencies.",
+          "observedVersion": "19.2.4",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "selectorBasis": "PNPM_IMPORTER",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": true
+        },
+        "exactRecordIds": [],
+        "status": "no-matching-record"
+      },
+      "profile": "pnpm",
+      "project": "pmndrs/zustand",
+      "query": {
+        "from_version": "19.2.4",
+        "package": "react-dom",
+        "package_manager": "pnpm",
+        "to_version": "19.2.5"
+      },
+      "test_candidate": {
+        "action": "Do not hold react@19.2.4 with this provider present. Align it to a version satisfying ^19.2.5 when upgrading react-dom to 19.2.5. The observed pair used react@19.2.5.",
+        "applicability": "UNKNOWN",
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "ROOT_MANIFEST",
+          "declarationSection": "devDependencies",
+          "lockSha256": "d59412e9d94e25b0f9526ba13f32e986a8435af966055481e7591e894954a546",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the pnpm-lock.yaml importer for react-dom@19.2.4 against 19.2.5. The observed range admits the target. Check if a lock-only update preserves the owning package.json devDependencies.react-dom. Check the pnpm-lock.yaml importer and peer suffix with pnpm install --frozen-lockfile --strict-peer-dependencies.",
+          "observedVersion": "19.2.4",
+          "reason": "APPLICABILITY_UNCONFIRMED",
+          "selectorBasis": "PNPM_IMPORTER",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": true
+        },
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-pnpm-react-dom-19.2.4-19.2.5"
+        ],
+        "recordId": "receiver13-peer-pnpm-react-dom-19.2.4-19.2.5",
+        "status": "found",
+        "unknownReasons": [
+          "PROJECT_MANAGER_NOT_OBSERVED",
+          "PROJECT_OBSERVATION_UNAVAILABLE"
+        ],
+        "verification": [
+          "Match react and react-dom versions exactly and run a server render. Check the actual renderer even when the declared peer range is satisfied.",
+          "Inspect react-dom@19.2.5 peerDependencies for react and compare the provider at the importing workspace with ^19.2.5.",
+          "Compare pnpm-lock.yaml importer and peer suffixes. Run pnpm install --frozen-lockfile --strict-peer-dependencies with auto-install-peers=false."
+        ]
+      },
+      "url": "https://github.com/pmndrs/zustand/commit/8ec2169e85d53899a98007c9d2465d3f11ac1281"
+    },
+    {
+      "base": "5901fb458eb0d3ea134ccec5f79b0e12bdadf181",
+      "baseFiles": {
+        ".npmrc": "3b8cc07ba496eace5841716914fd1b45d05e9752dd4b6be2814b4d542c23975b",
+        "docs/package.json": "f9bdbd02573033b43004b2723e657e3c5465649f18e192906ec20dbb4c6b45f2",
+        "package.json": "db316dbb980e97049c1005311d3188955c226a5b762583da5c350c49c1c6fe41",
+        "pnpm-lock.yaml": "d8cde4c358ca8fe9e410a3845b1f4785fa0bd9f68a7f2f652e9b22e4ab04ddee",
+        "pnpm-workspace.yaml": "3ccaf67e97f5a65bd98978c6badba95f3340d887ef0f20c99eb500783dcb0b3a"
+      },
+      "behavior": "UNKNOWN",
+      "head": "5ea35816c6121272df3f4ca1d9555461147acce4",
+      "headLockSha256": "1f829579f675d57df576c0f2f8f1b0c8402a4a89cf8d3fc8c9f1f9ef36fd1464",
+      "headManifestSha256": "a150d6febda3c7ecdc038be5dc5bcf2f969615d0fc51ab8b81f1e8630bba4e54",
+      "id": "train-5ea35816c6121272",
+      "install": "UNKNOWN",
+      "lockFacts": {
+        "after": "7.4.1",
+        "baseSelector": "^1.3.0",
+        "baselinePeerFits": true,
+        "before": "7.4.1",
+        "headPeerFits": true,
+        "headSelector": "^2.0.0",
+        "peer": "workbox-window",
+        "peerRetained": true,
+        "targetFitsBaseSelector": false,
+        "targetPeerRange": "^7.4.1"
+      },
+      "manifest": "docs/package.json",
+      "production_r111": {
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "LOCK_IMPORTER",
+          "declarationSection": "devDependencies",
+          "lockSha256": "d8cde4c358ca8fe9e410a3845b1f4785fa0bd9f68a7f2f652e9b22e4ab04ddee",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the pnpm-lock.yaml importer for vite-plugin-pwa@1.3.0 against 2.0.0. The observed range excludes the target. Review the owning package.json devDependencies.vite-plugin-pwa before relocking. Check the pnpm-lock.yaml importer and peer suffix with pnpm install --frozen-lockfile --strict-peer-dependencies.",
+          "observedVersion": "1.3.0",
+          "reason": "TRANSITION_NOT_VERIFIED",
+          "selectorBasis": "PNPM_IMPORTER",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "exactRecordIds": [],
+        "status": "no-matching-record"
+      },
+      "profile": "pnpm",
+      "project": "vitest-dev/vitest",
+      "query": {
+        "from_version": "1.3.0",
+        "package": "vite-plugin-pwa",
+        "package_manager": "pnpm",
+        "to_version": "2.0.0"
+      },
+      "test_candidate": {
+        "action": "Keep workbox-window@7.4.1 as a candidate for this edge. It satisfies ^7.4.1. Check the other consumers before deciding whether to hold it.",
+        "applicability": "UNKNOWN",
+        "diagnostic": {
+          "basis": "LOCAL_COVERAGE_DIAGNOSTIC",
+          "declarationBasis": "LOCK_IMPORTER",
+          "declarationSection": "devDependencies",
+          "lockSha256": "d8cde4c358ca8fe9e410a3845b1f4785fa0bd9f68a7f2f652e9b22e4ab04ddee",
+          "matchingOwnerCount": 1,
+          "nextProjectCheck": "Compare the pnpm-lock.yaml importer for vite-plugin-pwa@1.3.0 against 2.0.0. The observed range excludes the target. Review the owning package.json devDependencies.vite-plugin-pwa before relocking. Check the pnpm-lock.yaml importer and peer suffix with pnpm install --frozen-lockfile --strict-peer-dependencies.",
+          "observedVersion": "1.3.0",
+          "reason": "APPLICABILITY_UNCONFIRMED",
+          "selectorBasis": "PNPM_IMPORTER",
+          "status": "UNKNOWN",
+          "targetInDeclaredRange": false
+        },
+        "evidence": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+        "exactRecordIds": [
+          "receiver13-peer-pnpm-vite-plugin-pwa-1.3.0-2.0.0"
+        ],
+        "recordId": "receiver13-peer-pnpm-vite-plugin-pwa-1.3.0-2.0.0",
+        "status": "found",
+        "unknownReasons": [
+          "PROJECT_MANAGER_NOT_OBSERVED",
+          "PROJECT_OBSERVATION_UNAVAILABLE"
+        ],
+        "verification": [
+          "Inspect vite-plugin-pwa@2.0.0 peerDependencies for workbox-window and compare the provider at the importing workspace with ^7.4.1.",
+          "Compare pnpm-lock.yaml importer and peer suffixes. Run pnpm install --frozen-lockfile --strict-peer-dependencies with auto-install-peers=false."
+        ]
+      },
+      "url": "https://github.com/vitest-dev/vitest/commit/5ea35816c6121272df3f4ca1d9555461147acce4"
+    }
+  ],
+  "runtime": {
+    "verifiedPackageFiles": 322,
+    "version": "0.2.37",
+    "wheelSha256": "98044aff8bbe251400631b7c88bb78460fd3255fcb60cad432756b769945c982"
+  },
+  "scope": "SELECTED_TRAINING_EXAMPLES_ONLY"
+}
