@@ -132,13 +132,13 @@ class CoverageGenerationTests(unittest.TestCase):
 
     def test_retains_all_corpus_and_explicit_review_counts(self):
         prepared = self.first["states"]["prepared"]
-        self.assertEqual(1551, prepared["metrics"]["records"])
-        self.assertEqual(697, prepared["metrics"]["packages"])
-        self.assertEqual(1535, prepared["metrics"]["exactTransitions"])
-        self.assertEqual(245, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
-        self.assertEqual(109, self.first["provenance"]["reviewedSources"])
-        self.assertEqual(1346, self.first["provenance"]["retainedInputEntries"])
-        self.assertEqual({"npm": 1542, "pnpm": 9, "yarn": 6},
+        self.assertEqual(1614, prepared["metrics"]["records"])
+        self.assertEqual(699, prepared["metrics"]["packages"])
+        self.assertEqual(1590, prepared["metrics"]["exactTransitions"])
+        self.assertEqual(261, prepared["metrics"]["evidenceLevels"]["fixture-behavior"]["records"])
+        self.assertEqual(115, self.first["provenance"]["reviewedSources"])
+        self.assertEqual(1488, self.first["provenance"]["retainedInputEntries"])
+        self.assertEqual({"npm": 1553, "pnpm": 27, "yarn": 40},
                          {name: counts["records"] for name, counts in prepared["metrics"]["packageManagers"].items()})
         self.assertIsNone(prepared["revision"])
         self.assertEqual("NOT_SIGNED", prepared["signature"])
@@ -166,8 +166,8 @@ class CoverageGenerationTests(unittest.TestCase):
         self.assertEqual(browser_rows | new_browser_rows | {r for r in wave if "-v0" in r}, set(prepared["browsers"]["Chromium"]["recordIds"]))
         for browser in ("Firefox", "WebKit"):
             self.assertEqual(browser_rows | {r for r in wave if "-v01-" in r}, set(prepared["browsers"][browser]["recordIds"]))
-        self.assertEqual(1527, prepared["recordsWithoutPlatformEvidence"])
-        self.assertEqual(1542, prepared["recordsWithoutBrowserEvidence"])
+        self.assertEqual(1590, prepared["recordsWithoutPlatformEvidence"])
+        self.assertEqual(1605, prepared["recordsWithoutBrowserEvidence"])
         matrices = {item["matrix"]: item for item in self.first["qualificationEvidence"]}
         self.assertEqual({"historical-stageb-10": 10, "precodex-20": 20, "precodex-knowledge-9": 9, "receiving-projects-20261210": 24},
                          {name: item["verifiedLegs"] for name, item in matrices.items()})
