@@ -20,7 +20,7 @@ class InstalledReleaseGuardTests(unittest.TestCase):
     def test_retained_fixture_uses_distinct_pins_for_signed_lifetime_readers(self):
         self.assertEqual(_fixture_for("0.2.34"), (
             STAGE_A["commit"], "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"))
-        for version in ("0.2.35", "0.2.36", "0.2.37"):
+        for version in ("0.2.35", "0.2.36", "0.2.37", "0.2.38"):
             self.assertEqual(_fixture_for(version), (
                 "2baea63d9a2440067b5462660d9b5f6cda0d5456",
                 "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"))
@@ -30,7 +30,7 @@ class InstalledReleaseGuardTests(unittest.TestCase):
     def test_declared_version_cannot_select_tests_before_published_installation_check(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / "release.json"
-            for version in ("0.2.34", "0.2.35", "0.2.36", "0.2.37"):
+            for version in ("0.2.34", "0.2.35", "0.2.36", "0.2.37", "0.2.38"):
                 source.write_text(json.dumps(dict(lock(), version=version, sha256="0" * 64)))
                 with self.assertRaisesRegex(ValueError, "PUBLISHED_RELEASE_LOCK_NOT_READY"):
                     verified_inputs(source)
@@ -102,14 +102,20 @@ class InstalledReleaseGuardTests(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 validate_lock({**published, key: value})
 
-    def test_published_037_matches_the_installed_and_typed_reader_pins(self):
+    def test_published_038_matches_the_installed_and_typed_reader_pins(self):
         root = Path(__file__).parent
         release = json.loads((root / "mcp-release.json").read_bytes())
         self.assertEqual(release, json.loads((root / "typed-reader-release.json").read_bytes()))
-        self.assertEqual(release["version"], "0.2.37")
+        self.assertEqual(release["version"], "0.2.38")
+        requirements = (root.parent / "bin" / "posix-requirements.txt").read_text().splitlines()
+        self.assertEqual([row for row in requirements if row.startswith("deploom-mcp @ ")],
+                         [f"deploom-mcp @ {release['url']} --hash=sha256:{release['sha256']}"])
         self.assertEqual(validate_lock(release), release)
         for key, wrong in (("commit", "435cd5be866336cc832aaa37163ba20cf8e58fff"), ("sha256", "762b090387d148fe5b3f547eeb940a642ed6a6a2a90348f727bab62695d31934"),
-                           ("tag", "v0.2.36"), ("coreRevision", "0" * 40)):
+                           ("tag", "v0.2.36"), ("coreRevision", "0" * 40),
+                           ("commit", "964053a80cb96a47b34cf64ec2ba745ac005dbf2"),
+                           ("sha256", "139577318ac07050be3d9ce4b64caf222ba52bb966f3224f9aea373e092fc590"),
+                           ("tag", "v0.2.37"), ("url", release["url"].replace("0.2.38", "0.2.37"))):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 validate_lock({**release, key: wrong})
 
