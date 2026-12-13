@@ -9,16 +9,13 @@ on one another. None of these projects is a held-out scoring case.
 
 Use a Linux x64 host, Node.js 24.24.0 and Python 3.12. Manager executables must
 resolve to npm 11.21.3, pnpm 10.26.1, Yarn Classic 1.22.22 and Yarn Berry 4.12.0.
-Use the environment variables below to select local executables if needed.
-The commands run from this directory, create clean temporary working trees,
-disable lifecycle scripts, and may fetch public packages from npm. They do
-not change a global package-manager configuration.
+Use npm and pnpm on PATH. Put yarn-classic and yarn-berry executables on
+PATH for the two Yarn versions or let the yarn shim use the pinned packageManager.
+Both scripts verify each version in the corresponding project before installation.
+The commands run in temporary trees, disable lifecycle scripts and may fetch
+public dependencies. No global configuration changes are required.
 
 ```sh
-export DEPLOOM_NPM_11=/path/to/npm
-export DEPLOOM_PNPM_10=/path/to/pnpm
-export DEPLOOM_YARN_CLASSIC=/path/to/yarn-classic
-export DEPLOOM_YARN_BERRY=/path/to/yarn-berry
 python replay.py
 python peer_matrix.py
 ```

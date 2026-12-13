@@ -13,14 +13,14 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PUBLIC = "https://registry.npmjs.org/"
 PROFILE = {
-    "npm": ("DEPLOOM_NPM_11", "npm", ["ci", "--strict-peer-deps", "--ignore-scripts",
+    "npm": ("npm", "npm", ["ci", "--strict-peer-deps", "--ignore-scripts",
                                 "--no-audit", "--no-fund", "--registry=" + PUBLIC]),
-    "pnpm": ("DEPLOOM_PNPM_10", "pnpm", ["install", "--ignore-scripts", "--strict-peer-dependencies",
+    "pnpm": ("pnpm", "pnpm", ["install", "--ignore-scripts", "--strict-peer-dependencies",
                                   "--config.auto-install-peers=false", "--frozen-lockfile", "--registry=" + PUBLIC]),
-    "yarn-classic": ("DEPLOOM_YARN_CLASSIC", "yarn", ["install", "--frozen-lockfile", "--ignore-scripts",
+    "yarn-classic": ("yarn-classic", "yarn", ["install", "--frozen-lockfile", "--ignore-scripts",
                                          "--non-interactive", "--registry", PUBLIC]),
-    "yarn-berry": ("DEPLOOM_YARN_BERRY", "yarn", ["install", "--immutable"]),
-    "yarn-pnp": ("DEPLOOM_YARN_BERRY", "yarn", ["install", "--immutable"]),
+    "yarn-berry": ("yarn-berry", "yarn", ["install", "--immutable"]),
+    "yarn-pnp": ("yarn-berry", "yarn", ["install", "--immutable"]),
 }
 
 
@@ -38,8 +38,10 @@ def run(args, cwd, env):
 
 
 def replay(profile):
-    variable, command, options = PROFILE[profile]
-    manager = os.environ.get(variable, command)
+    executable, command, options = PROFILE[profile]
+    manager = shutil.which(executable) or shutil.which(command)
+    if not manager or not Path(manager).is_absolute():
+        raise ValueError(f'Missing executable {executable} on PATH')
     env = dict(os.environ, YARN_ENABLE_TELEMETRY="0", YARN_ENABLE_HARDENED_MODE="0",
                YARN_NETWORK_CONCURRENCY="6")
     source = ROOT.parent / (ROOT.name + "-" + profile)

@@ -27,8 +27,10 @@ EXPECTED = {"npm":"ERESOLVE","pnpm":"ERR_PNPM_PEER_DEP_ISSUES",
 
 
 def matrix(profile, output):
-    variable, command, options = PROFILE[profile]
-    manager = os.environ.get(variable, command)
+    executable, command, options = PROFILE[profile]
+    manager = shutil.which(executable) or shutil.which(command)
+    if not manager or not Path(manager).is_absolute():
+        raise ValueError(f'Missing executable {executable} on PATH')
     env = dict(os.environ, YARN_ENABLE_TELEMETRY="0", YARN_ENABLE_HARDENED_MODE="0",
                YARN_NETWORK_CONCURRENCY="4")
     source = ROOT.parent / (ROOT.name + "-" + profile)
@@ -94,8 +96,7 @@ def matrix(profile, output):
 def frozen_pnpm_replay(directory):
     """A frozen install can consume the lock left by a failed peer check."""
     source = directory / "pnpm" / "held"
-    name, _, options = PROFILE["pnpm"]
-    manager = os.environ.get(name, "pnpm")
+    manager, _, options = PROFILE["pnpm"]
     with tempfile.TemporaryDirectory(prefix="deploom-frozen-held-") as tmp:
         cwd = Path(tmp)
         shutil.copytree(source, cwd, dirs_exist_ok=True)

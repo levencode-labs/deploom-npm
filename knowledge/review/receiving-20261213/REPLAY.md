@@ -33,9 +33,17 @@ The scoring rules are fixed in RUBRIC.md. For clarity, `missedCaseAxes` counts c
 ## Audit stored evidence
 
 ```sh
-python3 check_receipts.py before treatment-r111 --training ../research/training.jsonl
+python3 check_receipts.py before treatment-r111 --training training.jsonl
 ```
 
 Supply the actual training file path if different, or omit the training option for a receipts-only check. Additional run directories are positional arguments. This checks the frozen input hashes, disjointness, complete order and exact request identity, stored wire hashes, profile evidence, independent declaration decisions and aggregate scores. It checks historical receipts, without substituting for a live installed signature and freshness check.
 
 The baseline uses published MCP 0.2.37, wheel SHA-256 `139577318ac07050be3d9ce4b64caf222ba52bb966f3224f9aea373e092fc590`. The first reader-only comparison uses the separately built unpublished wheel SHA-256 `49cb08b1e3aebadd7f5c78ac097a5c82dc3d750e2021387117e131395a8cc0db`. Both use the exact same publisher-signed revision 111, v4 index SHA-256 `32b4e1001c7daff328aaa29ed8ed07c3344fdf2a93634188efe836fcb786c21b`. A reader-only improvement is distinct from a change to the signed cards.
+
+For a second transport check with the matching publisher-signed edition and installed wheel, run the official Python MCP client over stdio. The command checks initialization, tool discovery, the exact 75 argument batches, wire/structured equality and full payload parity against the stored handler receipt. It writes an additional `stdio.json` into the selected run directory. The ordinary path uses only the installed publisher key. For isolated experimental receipts only, append the same explicit test key to the stdio invocation. The script verifies the distinct key against the marked experimental receipt and sets the alternative test pin in the verifier and the local child process only. The transport result remains test-only.
+
+```sh
+"$INSTALLED_PYTHON" verify_stdio.py --site "$SITE" --arm before
+```
+
+The later training-only reader, SHA-256 `e2532699bec1338b618d578f93a5fc1f1f5b21b72fc459f196963e67fae77adc`, is measured in `trained-r111`. The first reader missed the pnpm and total floors. The intervening build had a source-level regression where the selector fallback dropped the precise manifest section. It was corrected against training before being applied to this cohort. The holdout, oracle and scoring code stayed unchanged.
