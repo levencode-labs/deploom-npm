@@ -6,11 +6,11 @@ The prepared corpus does not establish publication or installation in a local cl
 
 | Metric | Count |
 | --- | ---: |
-| Records | 1551 |
-| Distinct recommendations | 1551 |
+| Records | 1776 |
+| Distinct recommendations | 1776 |
 | Merged records | 0 |
-| Packages | 697 |
-| Exact transitions | 1535 |
+| Packages | 700 |
+| Exact transitions | 1730 |
 
 ## Receiving projects: separate 10 December 2026 wave
 
@@ -18,20 +18,20 @@ One edition with and without ten reviewed cards from six public projects. The hi
 
 | Metric | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| Records | 1541 | 1551 | +10 |
-| Packages | 697 | 697 | +0 |
-| Exact transitions | 1527 | 1535 | +8 |
-| Distinct recommendations | 1541 | 1551 | +10 |
-| Packages with strong evidence | 121 | 122 | +1 |
+| Records | 1766 | 1776 | +10 |
+| Packages | 700 | 700 | +0 |
+| Exact transitions | 1722 | 1730 | +8 |
+| Distinct recommendations | 1766 | 1776 | +10 |
+| Packages with strong evidence | 124 | 125 | +1 |
 | Metadata-only packages | 469 | 468 | -1 |
-| fixture-behavior | 237 | 245 | +8 |
+| fixture-behavior | 253 | 261 | +8 |
 | module-load | 124 | 124 | +0 |
 | source-inspection | 70 | 70 | +0 |
-| source-pinned-metadata | 1083 | 1083 | +0 |
-| typecheck | 27 | 29 | +2 |
-| npm | 1539 | 1542 | +3 |
-| pnpm | 4 | 9 | +5 |
-| yarn | 4 | 6 | +2 |
+| source-pinned-metadata | 1287 | 1287 | +0 |
+| typecheck | 32 | 34 | +2 |
+| npm | 1711 | 1714 | +3 |
+| pnpm | 181 | 186 | +5 |
+| yarn | 196 | 198 | +2 |
 
 `@eslint/js` gained behavior evidence. Six transitions required no migration edits; four passed with recorded repairs. The cards state the baseline and test-environment prerequisites.
 
@@ -68,19 +68,19 @@ All rows use Node 24.22.3. Manager rows check selected profiles separately. The 
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| fixture-behavior | 245 | 245 |
+| fixture-behavior | 261 | 261 |
 | module-load | 124 | 124 |
 | source-inspection | 70 | 70 |
-| source-pinned-metadata | 1083 | 1083 |
-| typecheck | 29 | 29 |
+| source-pinned-metadata | 1287 | 1287 |
+| typecheck | 34 | 34 |
 
 ## Package managers
 
 | Level / manager | Records | Recommendations |
 | --- | ---: | ---: |
-| npm | 1542 | 1542 |
-| pnpm | 9 | 9 |
-| yarn | 6 | 6 |
+| npm | 1714 | 1714 |
+| pnpm | 186 | 186 |
+| yarn | 198 | 198 |
 
 Manager and evidence-level rows may overlap; do not sum them.
 
@@ -95,7 +95,7 @@ Manager and evidence-level rows may overlap; do not sum them.
 | Firefox | 3 | 3 |
 | WebKit | 3 | 3 |
 
-1527 records have no platform evidence in this map; 1542 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation. The table includes only retained runs bound to records; WebKit does not establish native Safari coverage. Physical devices are untested. Separate manager, platform and browser totals do not establish every combination; observations list the actual combinations.
+1752 records have no platform evidence in this map; 1767 have no browser evidence. This is unknown coverage, not incompatibility. Mobile Chromium is viewport/touch emulation. The table includes only retained runs bound to records; WebKit does not establish native Safari coverage. Physical devices are untested. Separate manager, platform and browser totals do not establish every combination; observations list the actual combinations.
 
 ## Data states
 
@@ -112,11 +112,11 @@ v2 and v3 represent one corpus and are never added together. Supplied signed exp
 Recommendations merge only when package, kind, exact transitions, manager support, verbatim conditions, ordered actions and verification match. Conditions preserve the joint-migration cohort. Titles, summaries and sources do not replace these fields. nodeRef and relative navigation remain distinct recommendations. Exact transition match, evidence level and applicability to your project are separate dimensions.
 
 - Identity: `recommendation-identity.v1`.
-- Trusted ancestor: `0cd256261bd986fcbdd367cdee5f6ba550b77421`.
-- Input set SHA-256: `4ad04537e32d693e73a42209cc7bbe7cc43a01ede0e883d9938f7a6b48fe9b76`.
-- v2 corpus SHA-256: `b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3`.
-- v3 corpus SHA-256: `0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0`.
-- Reviewed sources: 109; retained input entries: 1346.
+- Trusted ancestor: `3e5a7f8be80900bd918699d4e3770d0b2501485a`.
+- Input set SHA-256: `44647e7585b0f0dd50c1c1afbed379aaaca440762d6be339e4e34e1c7e88b266`.
+- v2 corpus SHA-256: `5af22e17bd7b78f2c498c9332e5a5e18b8925a6987e17931f73d7294d96e1c4e`.
+- v3 corpus SHA-256: `2b66c77e139400b6958265ffe9e4285f745518bfc0d82a2db55b4fa874447b57`.
+- Reviewed sources: 117; retained input entries: 1496.
 
 - [Qualification run 46162323251](https://github.com/levencode-labs/deploom-npm/actions/runs/46162323251): 10 verified legs; `13ae70989bccd4db68ed1cad5df18846b903f77e5234c4f1f9ad6c72e4877fa9`.
 - [Qualification run 46625713258](https://github.com/levencode-labs/deploom-npm/actions/runs/46625713258): 20 verified legs; `f5b8dd03bcc448fe408d06badb9407974d4de0384806df98d67fba3c11336f9c`.

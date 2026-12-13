@@ -1,0 +1,106 @@
+{
+  "editions": {
+    "v2": {
+      "indexSha256": "5b46de5226c351896ffe2d28d73f6d535db1e188b8622526ead9ce9e24de86c4",
+      "records": 1776,
+      "shards": 240,
+      "sourceSha256": "5af22e17bd7b78f2c498c9332e5a5e18b8925a6987e17931f73d7294d96e1c4e",
+      "tamperRejected": true
+    },
+    "v3": {
+      "indexSha256": "2fe44e6e2e1ef560970eb4f035c9bbfcfa53217915c7fdd5b145a33c8cd2af99",
+      "records": 1776,
+      "shards": 240,
+      "sourceSha256": "2b66c77e139400b6958265ffe9e4285f745518bfc0d82a2db55b4fa874447b57",
+      "tamperRejected": true
+    },
+    "v4": {
+      "indexSha256": "d0e32dbbe44f9ea5e40f0d06dbb481fd64005b05a9e56315b43647070e6e4312",
+      "records": 1776,
+      "shards": 240,
+      "sourceSha256": "d27f3ad49de1b1542510b82234117fda4cbbaa6fb5e60abfb5b48c69afeab0f4",
+      "tamperRejected": true
+    }
+  },
+  "ephemeralPublicKey": "cd4880d9443ddb9ec8efd37a530b3ebd62289c1d47905d651786a8fac8f79075",
+  "installedV4": {
+    "freshnessSha256": "a13f94db6927f52188ab2cf2c154559532bd6d320be48f64708a94610711e96e",
+    "freshnessSignatureSha256": "b2dd61a438bce7560d0d15cc7535bbd8520575b602af2c6d7070b379a35de8e0",
+    "indexSha256": "d0e32dbbe44f9ea5e40f0d06dbb481fd64005b05a9e56315b43647070e6e4312",
+    "indexSignatureSha256": "38862b3df5676f4610c36fa7e2f05d1deb4a35b5785ebb699ada8c9a47ac9902",
+    "lookups": {
+      "exact": 570,
+      "receiving": 10,
+      "unsupportedManagers": 186
+    },
+    "records": 1776,
+    "revision": 115,
+    "schema": 4,
+    "sourceSha256": "d27f3ad49de1b1542510b82234117fda4cbbaa6fb5e60abfb5b48c69afeab0f4",
+    "typed": 252,
+    "window": {
+      "expiresAt": 1797792039,
+      "freshness": "FRESH",
+      "issuedAt": 1797187239
+    }
+  },
+  "metrics": {
+    "distinctRecommendations": 1776,
+    "evidenceLevels": {
+      "fixture-behavior": {
+        "distinctRecommendations": 261,
+        "records": 261
+      },
+      "module-load": {
+        "distinctRecommendations": 124,
+        "records": 124
+      },
+      "source-inspection": {
+        "distinctRecommendations": 70,
+        "records": 70
+      },
+      "source-pinned-metadata": {
+        "distinctRecommendations": 1287,
+        "records": 1287
+      },
+      "typecheck": {
+        "distinctRecommendations": 34,
+        "records": 34
+      }
+    },
+    "exactTransitions": 1730,
+    "mergedRecords": 0,
+    "packageManagers": {
+      "npm": {
+        "distinctRecommendations": 1714,
+        "records": 1714
+      },
+      "pnpm": {
+        "distinctRecommendations": 186,
+        "records": 186
+      },
+      "yarn": {
+        "distinctRecommendations": 198,
+        "records": 198
+      }
+    },
+    "packages": 700,
+    "records": 1776
+  },
+  "productionKeyRefusedTestSignature": true,
+  "publicVersionsChecked": 262,
+  "runtime": {
+    "coreFilesVerified": 164,
+    "coreRevision": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+    "installedRecordFilesVerified": 330,
+    "mcpCommit": "c25cb23d8a8fa105f9a6c6be68c31b7788e013fe",
+    "mcpVersion": "0.2.38",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "6b573b1d67560ed47f593acd5d17b0f382058f64302c427ec06a5469571d0383",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.38/deploom_mcp-0.2.38-py3-none-any.whl"
+  },
+  "scope": "ISOLATED_TEST_SIGNATURE_ONLY",
+  "source": "3e5a7f8be80900bd918699d4e3770d0b2501485a"
+}

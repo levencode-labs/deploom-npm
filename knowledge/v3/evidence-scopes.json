@@ -21891,6 +21891,2872 @@
           }
         }
       ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-peers-20261213/check.cjs",
+      "fixtureSha256": "0a26765beb35e722174599fe03efc7e55f0ccb872d39980fcbd1bcb75b21a5d8",
+      "inputRoots": [
+        "fixtures/receiving-peers-20261213"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-peers-20261213/check.cjs",
+          "bytes": 5471,
+          "sha256": "0a26765beb35e722174599fe03efc7e55f0ccb872d39980fcbd1bcb75b21a5d8"
+        },
+        {
+          "path": "fixtures/receiving-peers-20261213/evidence.json",
+          "bytes": 6622,
+          "sha256": "ced2a7b56f524ea94b2ffd5d9be67639199b65dbbf6bbd773227cf0ebefa6434"
+        },
+        {
+          "path": "fixtures/receiving-peers-20261213/package-lock.json",
+          "bytes": 656,
+          "sha256": "233250c05367cf27e91761257e512b8a8307329aa472b13cf110bd860bd1e208"
+        },
+        {
+          "path": "fixtures/receiving-peers-20261213/package.json",
+          "bytes": 103,
+          "sha256": "f58369373fb95696b576bf629867c7b1eb09e17b369c65fe2f609e7ce963ff6c"
+        },
+        {
+          "path": "fixtures/receiving-peers-20261213/peers.json",
+          "bytes": 69101,
+          "sha256": "699fc96d8eacee2d1545e9523112d31d49cd0e48878123e61c5a0a5e7cc2e27c"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-peer-npm-babel-preset-env-7.24.5-7.24.6",
+          "recordSha256": "e1f3a6cb78c26a7705f07d672c535d0008f81bfee2f8f513895223abe55284e2",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-env|7.24.5|7.24.6|npm|@babel/core|7.24.5|7.24.6"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-babel-preset-env-7.24.6-7.24.7",
+          "recordSha256": "e04b4df7403195db924f248bacf6dc0b3d0c48ccd8c151d6245542883bfad002",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-env|7.24.6|7.24.7|npm|@babel/core|7.24.6|7.24.7"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-babel-preset-env-8.0.1-8.1.5",
+          "recordSha256": "25ac0a90fa7c73f354556de396393d9c0bb7295be65cf37c8839a8f12f640bf8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-env|8.0.1|8.1.5|yarn-berry|@babel/core|8.1.2|8.1.7"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-classic-babel-preset-react-7.12.13-7.18.6",
+          "recordSha256": "a0fdfd4cb2da6cc7252d27c65630d816a8471e3bf92aaa2aff34701625db2ff9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-react|7.12.13|7.18.6|yarn-classic|@babel/core|7.13.10|7.18.9"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-babel-preset-react-7.18.6-7.23.3",
+          "recordSha256": "869ba1dc652fb2a067cf13a478ca26b8db9f3cd2f3e0ca4956a5aeef36a06fc9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-react|7.18.6|7.23.3|yarn-berry|@babel/core|7.22.9|7.23.3"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-babel-preset-react-7.23.3-7.24.1",
+          "recordSha256": "c701439d6dae28d22180b10cf9acc94d521c5f7fe69c4d5215aafea7d9da691b",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@babel/preset-react|7.23.3|7.24.1|yarn-berry|@babel/core|7.23.7|7.24.5"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.3.5-10.4.0",
+          "recordSha256": "58282949b2a07a9f4a9591be1d2b19cf4394f2029cf4200e5b8d3bd89b1ac045",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.3.5|10.4.0|yarn-berry|storybook|10.3.5|10.4.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.4.6-10.5.10",
+          "recordSha256": "703a2337de7d03e176f1c49d1938138237189763e078a407c2e813f62419bd45",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.4.6|10.5.10|yarn-berry|storybook|10.4.6|10.5.10"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.5.10-10.6.0",
+          "recordSha256": "938f087171fbd8412e2dbd96ad9da13447933016d5f2faabd23c3acb503a9205",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.5.10|10.6.0|yarn-berry|storybook|10.5.10|10.6.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-storybook-react-vite-10.0.0-10.6.2",
+          "recordSha256": "01b878b5dc7aa675c3b8c2ebcaf4cc60166a0562d8e5cd2f6d852513102ef79e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/react-vite|10.0.0|10.6.2|pnpm|storybook|10.0.0|10.6.2"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-react-vite-7.3.1-7.5.3",
+          "recordSha256": "416ef5484e46f125356bf85d142011e70bd86786457faf4f9075fcdf0869c863",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/react-vite|7.3.1|7.5.3|yarn-berry|vite|4.4.8|4.5.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-react-vite-7.5.3-8.0.0",
+          "recordSha256": "c5f992f376765d6664165b7449f6462d3d5f23dd416caf7a4237ff396163463c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/react-vite|7.5.3|8.0.0|yarn-berry|vite|4.5.0|4.5.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-react-vite-8.0.0-8.1.1",
+          "recordSha256": "7d7d3773ddb3a119ae2ce87c8d0669bc2367774ac5cb97d921995119fc8d640a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@storybook/react-vite|8.0.0|8.1.1|yarn-berry|vite|4.5.0|4.5.3"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-testing-library-react-14.1.2-14.2.1",
+          "recordSha256": "bd0ac39016c4a7ac2ab3ebafa9c61c5e80316eb53b9e358354aa8e9e5cad6fde",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@testing-library/react|14.1.2|14.2.1|yarn-pnp|react|18.2.0|18.2.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-testing-library-react-16.3.0-16.3.1",
+          "recordSha256": "416dcc86439d32a0f440fb3500e1519d6d928f26e2837b659d2e861ded9e9d56",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@testing-library/react|16.3.0|16.3.1|pnpm|react|19.2.0|19.2.3"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-testing-library-react-16.3.2-16.3.3",
+          "recordSha256": "282658b78a49c52c49425d93add7f8d8e344e2c326fe5ac04f1bd16cdc7197c4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@testing-library/react|16.3.2|16.3.3|yarn-berry|react|19.2.8|19.3.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-types-react-dom-19.2.3-19.2.4",
+          "recordSha256": "7bc113a6959c15d111e1d472a2cee2d6e5bf3cbb19b4cc96246a54e71c3c8243",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@types/react-dom|19.2.3|19.2.4|pnpm|@types/react|19.2.15|19.2.18"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-typescript-eslint-eslint-plugin-5.27.0-5.28.0",
+          "recordSha256": "0fc8e0c36385dea240f74cfc8b769ab2112e9e2679d229506d8f3e80cd8e0627",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@typescript-eslint/eslint-plugin|5.27.0|5.28.0|yarn-pnp|eslint|8.16.0|8.17.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-typescript-eslint-parser-5.27.0-5.28.0",
+          "recordSha256": "bdfd2755a392293f8428786a735b12442767f98703856e6fbea843e90b20513a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@typescript-eslint/parser|5.27.0|5.28.0|yarn-pnp|eslint|8.16.0|8.17.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-vitejs-plugin-react-3.1.0-4.0.0",
+          "recordSha256": "e4a34ba776789e97c87f3abe4f905c61261f9aae6d62d1383af9f8e153e85a4a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@vitejs/plugin-react|3.1.0|4.0.0|yarn-pnp|vite|4.1.4|4.3.4"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-vitejs-plugin-react-4.0.0-4.0.1",
+          "recordSha256": "24072a8aa975a1075693b0de088d116d80a6df53e3fc1a3daca2ae92ce8d50e4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@vitejs/plugin-react|4.0.0|4.0.1|yarn-pnp|vite|4.3.9|4.3.9"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-vitest-coverage-v8-3.2.4-4.1.11",
+          "recordSha256": "daf9ea77af08e0fe4d0cab73eea89aae92c0f2f4e66e0d8bd0f5a66559b1ea82",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|3.2.4|4.1.11|yarn-pnp|vitest|3.2.6|4.1.11"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-vitest-coverage-v8-4.1.0-4.1.5",
+          "recordSha256": "173ced4ef483a3147eb435a76811e783cd35e53461ccf4d5485b0446139567b8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|4.1.0|4.1.5|pnpm|vitest|4.1.0|4.1.5"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-postcss-loader-6.2.1-8.1.1",
+          "recordSha256": "9673b2061fdf0513d261911d892f152f51668ac637626a7841194b70cc675c30",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "postcss-loader|6.2.1|8.1.1|npm|postcss|8.4.33|8.4.38"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-react-dom-19.2.4-19.2.5",
+          "recordSha256": "f66350e230c2b730d58bf8b56b51bf1207351f71b5de191551c4358de6c57cbd",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-dom|19.2.4|19.2.5|pnpm|react|19.2.4|19.2.5"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-react-dom-19.2.5-19.2.6",
+          "recordSha256": "e5b5a72137908e89ce53d1f54afde3c6af27f816d927cbf7444ba6a6132c5e62",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-dom|19.2.5|19.2.6|pnpm|react|19.2.5|19.2.6"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-react-dom-19.2.5-19.2.6",
+          "recordSha256": "a9f963d353105bc49901a2368a39b7fdd5cc011bc30664c5112dd91b7119323f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-dom|19.2.5|19.2.6|yarn-berry|react|19.2.5|19.2.6"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-react-dom-19.2.6-19.2.7",
+          "recordSha256": "dfb647b82bfb3b20d12ca758956e7e288b03c0ccb97f60cc963e1855522c8869",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-dom|19.2.6|19.2.7|pnpm|react|19.2.6|19.2.7"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-react-router-8.4.0-8.5.1",
+          "recordSha256": "839aa656ffb0047e761d082289bf531cf2d985574d3a19f0b6e6aaa6cf0661da",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router|8.4.0|8.5.1|yarn-berry|react|19.3.0|19.3.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-react-router-8.5.1-8.5.3",
+          "recordSha256": "5e49177e5075280adc4de6cf6960f93ca7b8f9c4f84d82cc62f3416fad94a81e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router|8.5.1|8.5.3|pnpm|react|19.3.1|19.3.1"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-react-router-dom-6.11.1-6.11.2",
+          "recordSha256": "75b2785319ea10ac04f626ed02fe4970f53ceb4ab4f177a9376d1e07e248e155",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router-dom|6.11.1|6.11.2|yarn-pnp|react|18.2.0|18.2.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-react-router-dom-6.11.2-6.13.0",
+          "recordSha256": "46b3ede367e09b4beb6accd8386d7f6963e7f859147f03ab1b9783828087ad0e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router-dom|6.11.2|6.13.0|yarn-pnp|react|18.2.0|18.2.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-react-router-dom-6.13.0-6.14.0",
+          "recordSha256": "305afb31881a8b97d45474db75758dc65942621202584b76d20a61af56a2a864",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router-dom|6.13.0|6.14.0|yarn-pnp|react|18.2.0|18.2.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-react-router-dom-6.8.2-6.11.1",
+          "recordSha256": "c369f81ca343c97bd5dfd68a2a5e21325d44f67183e046df3362e4728394c8c9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "react-router-dom|6.8.2|6.11.1|yarn-pnp|react|18.2.0|18.2.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-sass-loader-12.6.0-14.1.1",
+          "recordSha256": "ba21828de1ed7ed9b64c8c5d7d2bcb4fb506ce61bd852c2b98255720143b5559",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "sass-loader|12.6.0|14.1.1|npm|sass|1.69.7|1.72.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-sass-loader-13.3.2-14.0.0",
+          "recordSha256": "7d9c56b4e38a4c9f9e329b57a95884497afbfb2e845f77baaba0a9f623efb2f4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "sass-loader|13.3.2|14.0.0|npm|sass|1.69.5|1.69.7"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-sass-loader-14.0.0-14.1.1",
+          "recordSha256": "6b1eee5697f2df1b1a49dbdbaf6a57b54069df1dd6555d5838cabd792af44f46",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "sass-loader|14.0.0|14.1.1|npm|sass|1.69.7|1.71.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-npm-sass-loader-14.1.1-14.2.1",
+          "recordSha256": "521265dd0bcce9e275214342b6384f1e44a558280d2b32ef1ffec12fe46d3d38",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "sass-loader|14.1.1|14.2.1|npm|sass|1.72.0|1.76.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-10.3.5-10.4.0",
+          "recordSha256": "5ff00560c2a8532ec2e6f9dfcd92a5770f23400461b01e94fcf11c33918a5ae7",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "storybook|10.3.5|10.4.0|yarn-berry|@types/react|19.2.14|19.2.14"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-berry-storybook-10.5.10-10.6.0",
+          "recordSha256": "ace3a6a259be5d12d7dba8e3d6bf71c7230ae11f0640eec8934878505687a2b9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "storybook|10.5.10|10.6.0|yarn-berry|@types/react|19.2.18|19.3.0"
+          }
+        },
+        {
+          "id": "receiver13-peer-pnpm-vite-plugin-pwa-1.3.0-2.0.0",
+          "recordSha256": "a5f3be56b917e52b94acace362b6608c442703c1ca76b5890ea53631e57416bd",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "vite-plugin-pwa|1.3.0|2.0.0|pnpm|workbox-window|7.4.1|7.4.1"
+          }
+        },
+        {
+          "id": "receiver13-peer-yarn-pnp-vitest-3.2.6-4.1.11",
+          "recordSha256": "92475dab450f9f0042888e74d0dc1c5961908ef36869bfbe9e7d86f38be46467",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-peers-20261213/check.cjs",
+            "contains": "vitest|3.2.6|4.1.11|yarn-pnp|@vitest/coverage-v8|3.2.4|4.1.11"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-lock-20261213-npm/check.cjs",
+      "fixtureSha256": "22a10dffabe78c92b1ba40c5ac1a674d9412fea29f7d8e244826cdbb46ce0ca2",
+      "inputRoots": [
+        "fixtures/receiving-lock-20261213",
+        "fixtures/receiving-lock-20261213-npm"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/after/package-lock.json",
+          "bytes": 4834,
+          "sha256": "f57973996f4f314e8b6fb78b7f9dbf85ba7fae959ec499a47262b5381b02e99d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/after/package.json",
+          "bytes": 305,
+          "sha256": "4b54e3dba4742dced7af7b1e8fcb1bfc3a75dd0192d49b09cc601bddede14e39"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/after/packages/codec/index.cjs",
+          "bytes": 70,
+          "sha256": "dc7059c157a2ad64393b660d999e27c3c9aa555e40423ac87256500a50ec5fbb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/after/packages/codec/package.json",
+          "bytes": 173,
+          "sha256": "c6fd96166931cd63a67b0ce20c5c3a8f5f5790c47e2e46cd18066ad9d6cdce88"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/before/package-lock.json",
+          "bytes": 4830,
+          "sha256": "f34a5f50338fc1ba75dc163329007ac5655e22616b73055ae7f3e3a7d02948bf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/before/package.json",
+          "bytes": 304,
+          "sha256": "e64c070c6fd972d90f3fb04a75e6361f1ebe794731ec11a583cfb010f9bfc236"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/before/packages/codec/index.cjs",
+          "bytes": 70,
+          "sha256": "dc7059c157a2ad64393b660d999e27c3c9aa555e40423ac87256500a50ec5fbb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/before/packages/codec/package.json",
+          "bytes": 172,
+          "sha256": "58ebab8056c7c130ba65d19733109729bd8827d977a0fe1280ddd1172e2c2044"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/check.cjs",
+          "bytes": 5588,
+          "sha256": "22a10dffabe78c92b1ba40c5ac1a674d9412fea29f7d8e244826cdbb46ce0ca2"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/evidence.json",
+          "bytes": 662,
+          "sha256": "51911ca241a14300f20b6264aa43e39ecb285feff5fa6b6a5051f26459961c02"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/receipt.json",
+          "bytes": 2588,
+          "sha256": "d910dec20a13a973d2c08e00f0e8a8324939bd9876bc64fc258ebea03f7603a8"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/review.json",
+          "bytes": 399,
+          "sha256": "8b3a909dd8fc30197c4e801e824747ce75903a001bff24dddf10e95fb9580485"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-npm/selection.json",
+          "bytes": 1005,
+          "sha256": "929378137b25bb4e6419417f43bba04d2964e294025b04244da35e9365d726b0"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/README.md",
+          "bytes": 4280,
+          "sha256": "ab538382a8bf4bba1771cb28b3422023336f526d2f85881fc38c62669730df33"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peer_matrix.py",
+          "bytes": 6868,
+          "sha256": "4550232de77a527b3199c23a7b28300462eff1ec666ed86666a22ecc6ac0de0e"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package-lock.json",
+          "bytes": 1314,
+          "sha256": "9ca696f17c57d1117a9cb9b651c9234eb54fe8852b1487f5a633dc0fd6d96e54"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package.json",
+          "bytes": 180,
+          "sha256": "f97b1525204b572579512df74498c435ee51ac69ec1f1de58df8f2db851c073c"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/held/package.json",
+          "bytes": 180,
+          "sha256": "8a52044acdfa5ea0a6885b0254c4d6fe1d69e6721e7338658fc5d0a8fb31b6fe"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/package.json",
+          "bytes": 181,
+          "sha256": "86eb0108083f0312059c4b71a681c566b7fc7b67d9cf790c7f0f16ff1b4ebb57"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "3e3eaaa354f2b71420c9d2abaa7d1955e1f9096f23b5a63845ed55225cec7ddf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/package.json",
+          "bytes": 181,
+          "sha256": "416e260ed2d8ed256adfb43f888a4f06bc8cdfc399b4ff5050248da9c8ce4c41"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "d16998d28a8e9885ba9e2fb6a2b8aa45af082411f57fae31b155af7577d923bf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/summary.json",
+          "bytes": 4817,
+          "sha256": "ad08fa27bd0a8aad089e2ac13b69f9146755bb4bd3e1f5af63004244a226d785"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/package.json",
+          "bytes": 181,
+          "sha256": "23d0382fbcce20a5a2309aa116bbe52e2da7deb7dbc67fc5e48128bed512c337"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/yarn.lock",
+          "bytes": 894,
+          "sha256": "bee3a8bfdd3af0c0588793a16224acf86a5a124bdef0a67dd6604c2c99fd0bef"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/package.json",
+          "bytes": 181,
+          "sha256": "6d7052049b009cd9784e494f623607b7b236de3ef512ea65e23f096bedc3e13d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/yarn.lock",
+          "bytes": 894,
+          "sha256": "f9bf200243b6fef165d2570b6c81d5a02af03041ccb1e5fa4810fcf63849d4fb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/replay.py",
+          "bytes": 5804,
+          "sha256": "e59114e463512e6a08d5fe3f9eadb58108d2337afe31ec9b8750faf3c3fd19a2"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/verify_evidence.py",
+          "bytes": 4611,
+          "sha256": "122340fb90989e9e3cf55efc116992b86a2ac24ee20037b0e9310a692f9d3865"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-lock-npm-react-19.3.0-19.3.1",
+          "recordSha256": "5ae6443e70503c4c025024f4b42f56c5b37005c5d35787b11a7a9cc642a3c713",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-npm/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-npm-react-dom-19.3.0-19.3.1",
+          "recordSha256": "f58d7ceda34dff42296276e57914213820e6b96f6e315671c7bc5d1ed3e2bea5",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-npm/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-npm-postcss-8.5.33-8.5.34",
+          "recordSha256": "39b5d939145954a4ade0478a8b0f97aee70b3ee6672f16ccdb2f7d6985944141",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-npm/check.cjs",
+            "contains": "postcss-transform-and-invalid-block"
+          }
+        },
+        {
+          "id": "receiver13-lock-npm-types-node-26.6.6-26.6.11",
+          "recordSha256": "38d934e8fcfbcf0a73399c753644ce0e37e5d1c25333c7578f0b96f0abe41bdb",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-npm/check.cjs",
+            "contains": "node-buffer-typecheck-and-TS2322"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-lock-20261213-pnpm/check.cjs",
+      "fixtureSha256": "ae669dce0bfc537036a7f745c5fb59b01f1205c0e3226591f8bb6766f3db0a1f",
+      "inputRoots": [
+        "fixtures/receiving-lock-20261213",
+        "fixtures/receiving-lock-20261213-pnpm"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/after/package.json",
+          "bytes": 363,
+          "sha256": "0541aa092f8b3d643ab8253b1b398be2e3701f5604e65d7c50f660d77d7cf5c6"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/after/pnpm-lock.yaml",
+          "bytes": 49946,
+          "sha256": "3a25829b3178ae3809c9c36be10f888c1fb142561676a12aaa4fea9e68b95a15"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/before/package.json",
+          "bytes": 362,
+          "sha256": "6e9946238bd48530d14f1929d3bc464c6973821c371b83541ac9e0e45a1cc7ad"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/before/pnpm-lock.yaml",
+          "bytes": 49765,
+          "sha256": "3c2b9f8439bec33dde4c4abc96b46b5dd93cfbcc0b62f213b9eac82c6bdca9fa"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+          "bytes": 7408,
+          "sha256": "ae669dce0bfc537036a7f745c5fb59b01f1205c0e3226591f8bb6766f3db0a1f"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/evidence.json",
+          "bytes": 1347,
+          "sha256": "d43b8c20d6e0fdf4e1f3838493ae221f1646d15cdd437864c1008605fb99dd50"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/receipt.json",
+          "bytes": 4033,
+          "sha256": "0480be924f7363f333f1cf067be8a95f8e2e80b16c6a4aea86c203af3f9e55a1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/review.json",
+          "bytes": 888,
+          "sha256": "03d4351caec49529415f4ccb6f127d035693098f6c53d83f0026d271eb18a36c"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-pnpm/selection.json",
+          "bytes": 1905,
+          "sha256": "b75a8eeed21d4be3a5cb7b9483c1248a28269e689c7ad09026749ee678a105ed"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/README.md",
+          "bytes": 4280,
+          "sha256": "ab538382a8bf4bba1771cb28b3422023336f526d2f85881fc38c62669730df33"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peer_matrix.py",
+          "bytes": 6868,
+          "sha256": "4550232de77a527b3199c23a7b28300462eff1ec666ed86666a22ecc6ac0de0e"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package-lock.json",
+          "bytes": 1314,
+          "sha256": "9ca696f17c57d1117a9cb9b651c9234eb54fe8852b1487f5a633dc0fd6d96e54"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package.json",
+          "bytes": 180,
+          "sha256": "f97b1525204b572579512df74498c435ee51ac69ec1f1de58df8f2db851c073c"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/held/package.json",
+          "bytes": 180,
+          "sha256": "8a52044acdfa5ea0a6885b0254c4d6fe1d69e6721e7338658fc5d0a8fb31b6fe"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/package.json",
+          "bytes": 181,
+          "sha256": "86eb0108083f0312059c4b71a681c566b7fc7b67d9cf790c7f0f16ff1b4ebb57"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "3e3eaaa354f2b71420c9d2abaa7d1955e1f9096f23b5a63845ed55225cec7ddf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/package.json",
+          "bytes": 181,
+          "sha256": "416e260ed2d8ed256adfb43f888a4f06bc8cdfc399b4ff5050248da9c8ce4c41"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "d16998d28a8e9885ba9e2fb6a2b8aa45af082411f57fae31b155af7577d923bf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/summary.json",
+          "bytes": 4817,
+          "sha256": "ad08fa27bd0a8aad089e2ac13b69f9146755bb4bd3e1f5af63004244a226d785"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/package.json",
+          "bytes": 181,
+          "sha256": "23d0382fbcce20a5a2309aa116bbe52e2da7deb7dbc67fc5e48128bed512c337"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/yarn.lock",
+          "bytes": 894,
+          "sha256": "bee3a8bfdd3af0c0588793a16224acf86a5a124bdef0a67dd6604c2c99fd0bef"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/package.json",
+          "bytes": 181,
+          "sha256": "6d7052049b009cd9784e494f623607b7b236de3ef512ea65e23f096bedc3e13d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/yarn.lock",
+          "bytes": 894,
+          "sha256": "f9bf200243b6fef165d2570b6c81d5a02af03041ccb1e5fa4810fcf63849d4fb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/replay.py",
+          "bytes": 5804,
+          "sha256": "e59114e463512e6a08d5fe3f9eadb58108d2337afe31ec9b8750faf3c3fd19a2"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/verify_evidence.py",
+          "bytes": 4611,
+          "sha256": "122340fb90989e9e3cf55efc116992b86a2ac24ee20037b0e9310a692f9d3865"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-lock-pnpm-vite-6.1.0-6.2.0",
+          "recordSha256": "46e4cbeb353f073aa0058cc928844d65aeba7ea78c768d040b3853475f4a0429",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "vite-build-in-memory-es-module"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-vitest-3.0.5-3.0.7",
+          "recordSha256": "507180e2ca3b43c1550dc91c3a72034a3d9603e1e117aa906f66f37d4dff237f",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "vitest-path-assertion"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-workbox-window-7.4.0-7.4.1",
+          "recordSha256": "044b32a45709af8534a0949807f45b8390cb5b76ca1db88f06ef9f31e519acaa",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "workbox-message-channel-mock"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-eslint-10.14.0-10.15.0",
+          "recordSha256": "25a9698f6fbf298126beff882d7add8c7e06432c74d3c83d0b347ccd21dff8e0",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "eslint-flat-no-undef"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-types-node-26.6.6-26.6.11",
+          "recordSha256": "d74ad5821a643f3bc0cb1f53729d1679ea4f779950478b0eaf7299605a13e393",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "node-buffer-typecheck-and-TS2322"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-typescript-5.9.3-6.0.3",
+          "recordSha256": "3fcf3c88bb76892ddd4159c5df1a7a458fb89b3f50b35555d181f83654f4f599",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "node-buffer-typecheck-and-TS2322"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-react-19.3.0-19.3.1",
+          "recordSha256": "6eddb64f7f06ace8ee088473106fa307b7691553248ff8437b50bda986134448",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-react-dom-19.3.0-19.3.1",
+          "recordSha256": "37e29ae207df9e13d5bdb89385624bf1fe076ad8cbcd379ecb933bbe549f5187",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-pnpm-postcss-8.5.33-8.5.34",
+          "recordSha256": "0bd68266c23f81cb0e084499bbdefe9343ecd1f90970f4b176ad0ad323cf7c45",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-pnpm/check.cjs",
+            "contains": "postcss-transform-and-invalid-block"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-lock-20261213-yarn-classic/check.cjs",
+      "fixtureSha256": "5888ac29cdaa0367e96d7ffc1ebbcf3e4f56befc446435adbe34b74cc141520b",
+      "inputRoots": [
+        "fixtures/receiving-lock-20261213-yarn-classic"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/after/package.json",
+          "bytes": 222,
+          "sha256": "45aebbfd3b9bf1d3de7f4ce308ca12eca6c2ef35483cbb98af3cbe1fd32174f6"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/after/yarn.lock",
+          "bytes": 866,
+          "sha256": "fc3e2c24dc4e3dbab6ce5596f6d6e96099277376cdcd6435eac1dba17d9c5340"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/before/package.json",
+          "bytes": 222,
+          "sha256": "dbdf96fc33ab5791fabb0b06199d70d6907cab18adcc9c69063b070d808b7f6b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/before/yarn.lock",
+          "bytes": 866,
+          "sha256": "a3b032c2f648caebd3e5f943723b9390ea7f366f9f6f1e20dc523bb8e8539747"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/check.cjs",
+          "bytes": 4435,
+          "sha256": "5888ac29cdaa0367e96d7ffc1ebbcf3e4f56befc446435adbe34b74cc141520b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/evidence.json",
+          "bytes": 534,
+          "sha256": "5e00f4781b27f45fac7b68003ce49d1a63d6be540e14376ea2aac1f52372b78a"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/receipt.json",
+          "bytes": 1693,
+          "sha256": "99c7d370a5dde0ff4a2232b117ca91cbcaca806ca82d08260036934915eb4c5f"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/review.json",
+          "bytes": 321,
+          "sha256": "3fe600ef44e586346ed56b5a9dbf78ade0a7c30975eddf4bfd65804ef313608b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-classic/selection.json",
+          "bytes": 543,
+          "sha256": "45e3c9561a6bf59a4e887841a0abefdc0aee85d7816062a7b2f3e7ad09e9fdf5"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-lock-yarn-classic-typescript-4.9.4-4.9.5",
+          "recordSha256": "485fff188b924ec9fdc6ecc29f6d6ea43a1f14d304c36e128cb40c1dc40c9e0b",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-classic/check.cjs",
+            "contains": "node-buffer-typecheck-and-TS2322"
+          }
+        },
+        {
+          "id": "receiver13-lock-yarn-classic-types-node-16.18.11-16.18.23",
+          "recordSha256": "58e7810fd7a42e5d69150ebfe38500e9ae9bc21161993c226f59c5824346694a",
+          "level": "typecheck",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-classic/check.cjs",
+            "contains": "node-buffer-typecheck-and-TS2322"
+          }
+        },
+        {
+          "id": "receiver13-lock-yarn-classic-prettier-2.8.1-2.8.7",
+          "recordSha256": "70d110ef8ef90b32f66f1a4a96a6cdda1aaf89e766aac650ba9bf963af410622",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-classic/check.cjs",
+            "contains": "prettier-typescript-format-and-invalid-input"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+      "fixtureSha256": "d094c725620fc73c6cca6456e49756278ed74ba69b024e448b00c253f93745a0",
+      "inputRoots": [
+        "fixtures/receiving-lock-20261213",
+        "fixtures/receiving-lock-20261213-yarn-berry"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/after/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/after/package.json",
+          "bytes": 238,
+          "sha256": "d4bbd17d1ed41e38ad569892b49fb82e879bf478afe94cf3aebe37f4450eea52"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/after/yarn.lock",
+          "bytes": 47600,
+          "sha256": "d5ad9ac66b3bbcb58a1ddb0daba2fe495bfc5de559ba7992e6a746af7948957d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/before/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/before/package.json",
+          "bytes": 238,
+          "sha256": "f3dfe084e1fbd5be276cf88f3f02a6d992a6479bfca07d7305161761c4ce4a43"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/before/yarn.lock",
+          "bytes": 47600,
+          "sha256": "d455c9ceb279632ea399c0b01e1b9a6e641001416038b98332834efff742d5ea"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+          "bytes": 4446,
+          "sha256": "d094c725620fc73c6cca6456e49756278ed74ba69b024e448b00c253f93745a0"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/evidence.json",
+          "bytes": 654,
+          "sha256": "2e559d40e03d116c32a4e3609a85f10561cc8fc2a32690704bb145072e6c6b95"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/receipt.json",
+          "bytes": 2650,
+          "sha256": "b19d32860fb3110ddf9cd00815dc06f5d1eba27552c37b727041a803d3d572c1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/review.json",
+          "bytes": 403,
+          "sha256": "7369c9d582233e90bd031c8f8c9e8fff6869b861645d4852cb5d1e54f2048051"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-berry/selection.json",
+          "bytes": 778,
+          "sha256": "9aa7a7ae076b713e61ba82b766211541be4cbf5894136acd30b913f1ce69ef57"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/README.md",
+          "bytes": 4280,
+          "sha256": "ab538382a8bf4bba1771cb28b3422023336f526d2f85881fc38c62669730df33"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peer_matrix.py",
+          "bytes": 6868,
+          "sha256": "4550232de77a527b3199c23a7b28300462eff1ec666ed86666a22ecc6ac0de0e"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package-lock.json",
+          "bytes": 1314,
+          "sha256": "9ca696f17c57d1117a9cb9b651c9234eb54fe8852b1487f5a633dc0fd6d96e54"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/aligned/package.json",
+          "bytes": 180,
+          "sha256": "f97b1525204b572579512df74498c435ee51ac69ec1f1de58df8f2db851c073c"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/npm/held/package.json",
+          "bytes": 180,
+          "sha256": "8a52044acdfa5ea0a6885b0254c4d6fe1d69e6721e7338658fc5d0a8fb31b6fe"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/package.json",
+          "bytes": 181,
+          "sha256": "86eb0108083f0312059c4b71a681c566b7fc7b67d9cf790c7f0f16ff1b4ebb57"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/aligned/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "3e3eaaa354f2b71420c9d2abaa7d1955e1f9096f23b5a63845ed55225cec7ddf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/package.json",
+          "bytes": 181,
+          "sha256": "416e260ed2d8ed256adfb43f888a4f06bc8cdfc399b4ff5050248da9c8ce4c41"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/pnpm/held/pnpm-lock.yaml",
+          "bytes": 947,
+          "sha256": "d16998d28a8e9885ba9e2fb6a2b8aa45af082411f57fae31b155af7577d923bf"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/summary.json",
+          "bytes": 4817,
+          "sha256": "ad08fa27bd0a8aad089e2ac13b69f9146755bb4bd3e1f5af63004244a226d785"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/.yarnrc.yml",
+          "bytes": 94,
+          "sha256": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-berry/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/package.json",
+          "bytes": 181,
+          "sha256": "23d0382fbcce20a5a2309aa116bbe52e2da7deb7dbc67fc5e48128bed512c337"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/aligned/yarn.lock",
+          "bytes": 894,
+          "sha256": "bee3a8bfdd3af0c0588793a16224acf86a5a124bdef0a67dd6604c2c99fd0bef"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/package.json",
+          "bytes": 181,
+          "sha256": "6d7052049b009cd9784e494f623607b7b236de3ef512ea65e23f096bedc3e13d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-classic/held/yarn.lock",
+          "bytes": 894,
+          "sha256": "f9bf200243b6fef165d2570b6c81d5a02af03041ccb1e5fa4810fcf63849d4fb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/package.json",
+          "bytes": 180,
+          "sha256": "5e239cf8aa2212f82dcb3e029bd3e3e92e1d4e19c8612a3a105b5c9d3ba7b095"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/aligned/yarn.lock",
+          "bytes": 1247,
+          "sha256": "d8c4aafdc75b19453837ccc511865f6404cbf7fdf73fddefebaeb963dd29a64d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/package.json",
+          "bytes": 180,
+          "sha256": "3b459f5b99a9f143264ac7aeac6b2b817e4d65521de41911e095612a0a9e1c2b"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/peers/yarn-pnp/held/yarn.lock",
+          "bytes": 1247,
+          "sha256": "c345b3c77a9e1b1da72dce85f6d8f57007e45d783c7007602820bcd2c5c9ee82"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/replay.py",
+          "bytes": 5804,
+          "sha256": "e59114e463512e6a08d5fe3f9eadb58108d2337afe31ec9b8750faf3c3fd19a2"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213/verify_evidence.py",
+          "bytes": 4611,
+          "sha256": "122340fb90989e9e3cf55efc116992b86a2ac24ee20037b0e9310a692f9d3865"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-lock-yarn-berry-react-19.3.0-19.3.1",
+          "recordSha256": "f9767b7d45ba55d51ee3475d31905bb4f855a59cdd74f43c768125abf2bd0700",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-yarn-berry-react-dom-19.3.0-19.3.1",
+          "recordSha256": "c209109dad27dd179e2f69705f8f77d1219fb5cf711054e898387d13e0a49e64",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+            "contains": "react-dom-peer-and-ssr"
+          }
+        },
+        {
+          "id": "receiver13-lock-yarn-berry-storybook-10.6.0-10.6.3",
+          "recordSha256": "e13f5718d149d312065f0c07d4e3a27598a6a2e4719ac63ea81fb4d0809087be",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+            "contains": "storybook-test-mock-interaction"
+          }
+        },
+        {
+          "id": "receiver13-lock-yarn-berry-postcss-8.5.33-8.5.34",
+          "recordSha256": "206d9d1ef74136107adbd914aa3235659885c40d8f479e3d92698420bc160b91",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-berry/check.cjs",
+            "contains": "postcss-transform-and-invalid-block"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/10fd81e808095be3f24029022143d8637c744b08/fixtures/receiving-lock-20261213-yarn-pnp/check.cjs",
+      "fixtureSha256": "c2de35a3fb36faaf470ae9af8a44fcbccf776e6a62dbf346fd7d17c96a974f48",
+      "inputRoots": [
+        "fixtures/receiving-lock-20261213-yarn-pnp"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/after/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/after/package.json",
+          "bytes": 218,
+          "sha256": "373d81b587bee202a466264589b27cc4f94f32189fa2443a0373ba93076aaa76"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/after/yarn.lock",
+          "bytes": 3112,
+          "sha256": "77ae54a95a09a32888a502479b5360a51291b353594d25603412dfb858361d79"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/before/.yarnrc.yml",
+          "bytes": 85,
+          "sha256": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/before/package.json",
+          "bytes": 218,
+          "sha256": "79cecdbf8aefa95512102a4905510ca08a069218ac4737edc32a057c8309a2c6"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/before/yarn.lock",
+          "bytes": 3112,
+          "sha256": "1010364fe8b39a148a01749e0724ffb37ac567b4213fe0c51d3875166d3b747d"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/check.cjs",
+          "bytes": 4041,
+          "sha256": "c2de35a3fb36faaf470ae9af8a44fcbccf776e6a62dbf346fd7d17c96a974f48"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/evidence.json",
+          "bytes": 253,
+          "sha256": "bbb835a176af241cf04c1e8d5af7827cc73d603850be3f8a73b66ab9874bf5c4"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/receipt.json",
+          "bytes": 2054,
+          "sha256": "807821297ca2abd7d85ea74897eba04b458aadaf3152cda111c41845f937f1bb"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/review.json",
+          "bytes": 125,
+          "sha256": "0ca844446839b6243dbd1ee6fc99955655ff5db835c82a5e3dcdc0aef1f3f7ef"
+        },
+        {
+          "path": "fixtures/receiving-lock-20261213-yarn-pnp/selection.json",
+          "bytes": 449,
+          "sha256": "131cc215a1f9a5b42848dca873952932b449fd979caa8ccc670b818879f365f2"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-lock-yarn-pnp-react-router-dom-6.21.3-6.22.0",
+          "recordSha256": "667eeeba9fcbe57a0d86bb130c8b16040ea19ad1f4a7c448e47730eb6e15aa61",
+          "level": "fixture-behavior",
+          "basis": {
+            "path": "fixtures/receiving-lock-20261213-yarn-pnp/check.cjs",
+            "contains": "router-memory-navigation-and-pnp-boundary"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/132cd135872ccaac7d3232bb1dfb6dfa79fa6166/fixtures/receiving-engines-20261213/check.cjs",
+      "fixtureSha256": "82bb0ea4c3c39d33e67805edb4c4a39386fd9d0fcf061bb30bf10955bffa8d8f",
+      "inputRoots": [
+        "fixtures/receiving-engines-20261213"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-engines-20261213/check.cjs",
+          "bytes": 2399,
+          "sha256": "82bb0ea4c3c39d33e67805edb4c4a39386fd9d0fcf061bb30bf10955bffa8d8f"
+        },
+        {
+          "path": "fixtures/receiving-engines-20261213/evidence.json",
+          "bytes": 652,
+          "sha256": "6e6987375d6ea848ed013b951bf29e0a6be32978f3daf4d9ef896b5c7fbe2de1"
+        },
+        {
+          "path": "fixtures/receiving-engines-20261213/observations.json",
+          "bytes": 7189,
+          "sha256": "05be8e705a431be8f203e7f9b223653e40408be809a772bc3c30919b893c3b18"
+        },
+        {
+          "path": "fixtures/receiving-engines-20261213/replay.py",
+          "bytes": 6013,
+          "sha256": "5750a78e95773fd1d3905d13dcc5cedcbff1e7dfddd2b760bd0a4d3192cd99ab"
+        }
+      ],
+      "records": [
+        {
+          "id": "receiver13-engine-npm-eslint-8.57.0-9.32.0",
+          "recordSha256": "7c2a1ccf55b5cda721819f82ad68405c2b40745b1c781c41e4207111750f8313",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-engines-20261213/check.cjs",
+            "contains": "eslint|8.57.0|9.32.0"
+          }
+        },
+        {
+          "id": "receiver13-engine-npm-eslint-8.57.1-9.32.0",
+          "recordSha256": "7244a53b0d1091cab95674b8fdaf64d9bc7506d7e3950e38e4c990138e69441c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-engines-20261213/check.cjs",
+            "contains": "eslint|8.57.1|9.32.0"
+          }
+        },
+        {
+          "id": "receiver13-engine-pnpm-eslint-9.28.0-10.0.2",
+          "recordSha256": "dbda29255fe0bfc44d6657deac99660660494644f58eaec48a015ec8a8dd8f0a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-engines-20261213/check.cjs",
+            "contains": "eslint|9.28.0|10.0.2"
+          }
+        },
+        {
+          "id": "receiver13-engine-npm-babel-core-7.29.6-8.0.6",
+          "recordSha256": "562c5d052e0d1974303ab4f42baebd04b83e5a2c064f5d78c4bf5d605ff4a162",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-engines-20261213/check.cjs",
+            "contains": "@babel/core|7.29.6|8.0.6"
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/levencode-labs/deploom-npm/blob/3e5a7f8be80900bd918699d4e3770d0b2501485a/fixtures/receiving-contracts-20261213/check.cjs",
+      "fixtureSha256": "a8f4d4703abd297acf30439363f97ee76fbee4ff679ac7a4263ac0c425c21f5d",
+      "inputRoots": [
+        "fixtures/receiving-contracts-20261213"
+      ],
+      "inputs": [
+        {
+          "path": "fixtures/receiving-contracts-20261213/check.cjs",
+          "bytes": 7252,
+          "sha256": "a8f4d4703abd297acf30439363f97ee76fbee4ff679ac7a4263ac0c425c21f5d"
+        },
+        {
+          "path": "fixtures/receiving-contracts-20261213/contracts.json",
+          "bytes": 152853,
+          "sha256": "d48336a2552eb8663c911cdd7d94ee23d3df6ee1532d5fc0ade25bb69c0c9874"
+        },
+        {
+          "path": "fixtures/receiving-contracts-20261213/evidence.json",
+          "bytes": 21972,
+          "sha256": "1f3289304933306cced7bffc26a4f42be6276a99875a94389a6c54e1d6b61265"
+        },
+        {
+          "path": "fixtures/receiving-contracts-20261213/replay.py",
+          "bytes": 8435,
+          "sha256": "5a4df8f1458e9217c51832dbc9be76ed5d226edcb827109af5b473e7b3ce7f43"
+        }
+      ],
+      "records": [
+        {
+          "id": "release13-types-node-26.6.6-26.6.11",
+          "recordSha256": "0a4e2ecc906faf83573cedc0663d71d602379a70d7f2915bd69b4dcb5fbb3b77",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.6.6|26.6.11"
+          }
+        },
+        {
+          "id": "release13-types-node-26.6.5-26.6.6",
+          "recordSha256": "ee6bcdb0493b04dcc7aa52a02279c651dec1152e61d9d9a7afd6246d42253b46",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.6.5|26.6.6"
+          }
+        },
+        {
+          "id": "release13-types-node-26.6.3-26.6.5",
+          "recordSha256": "a77afdca1e94a437be7dc5083c5a9d28cc2092555a335b6add4f641f460c7d27",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.6.3|26.6.5"
+          }
+        },
+        {
+          "id": "release13-types-node-26.1.2-26.2.0",
+          "recordSha256": "6d896a56a6fd67fb5d3033695bd03a08c5b05ffe79d8961683b81999dff274a4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.1.2|26.2.0"
+          }
+        },
+        {
+          "id": "release13-types-node-25.5.0-25.6.0",
+          "recordSha256": "cf08802414706e7a7f76811866434e559c6d7be3c684f54f1278184a5301aec5",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.5.0|25.6.0"
+          }
+        },
+        {
+          "id": "release13-types-node-26.6.11-26.6.12",
+          "recordSha256": "27eb5af4b1a6c422b25bba788ccfa11da0b6017a6295dd079b542375976c657b",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.6.11|26.6.12"
+          }
+        },
+        {
+          "id": "release13-types-node-26.6.1-26.6.4",
+          "recordSha256": "3de1d7a6795569202bd2ca82029577a6564a3e3ab3751366ba4b6560ede1a6f0",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.6.1|26.6.4"
+          }
+        },
+        {
+          "id": "release13-types-node-26.2.0-26.6.3",
+          "recordSha256": "6de7f36bdd0d6e0decb5d4142d95368ecdeb38269625e70406b38029e2194c88",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.2.0|26.6.3"
+          }
+        },
+        {
+          "id": "release13-types-node-26.4.1-26.6.1",
+          "recordSha256": "755901eca951418b446b24e27c9701841016205f62a39346f43e20c4bbc2f34d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.4.1|26.6.1"
+          }
+        },
+        {
+          "id": "release13-types-node-25.3.3-26.5.0",
+          "recordSha256": "6eb0d4eed12d52744c5d08b661e934131cf5c13d90ff89b6013d90700f99e793",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.3.3|26.5.0"
+          }
+        },
+        {
+          "id": "release13-types-node-26.2.0-26.4.1",
+          "recordSha256": "d7141e67394088f5dac3fbd93da621ca986c8edd0f08b36d0559dfe5d79985dd",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.2.0|26.4.1"
+          }
+        },
+        {
+          "id": "release13-types-node-26.0.1-26.1.1",
+          "recordSha256": "4ed4f2ca8f1e82deef3921b6583c03874a14cdb721ee0ac69b428a70061892a6",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|26.0.1|26.1.1"
+          }
+        },
+        {
+          "id": "release13-types-node-25.6.0-25.9.13",
+          "recordSha256": "7b22be7a4f2e271151afa504b85892234ba983dec36651456b612b8defcdd43e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.6.0|25.9.13"
+          }
+        },
+        {
+          "id": "release13-types-node-25.9.3-25.9.5",
+          "recordSha256": "90ae59863e2717f5b1ef2b895d719800375e17486de64e3540ffe76e92b1e002",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.9.3|25.9.5"
+          }
+        },
+        {
+          "id": "release13-types-node-25.9.1-25.9.5",
+          "recordSha256": "547fa895f3f59d2af87520448456800102a608f8625a032c60b2d4a4a6b192b4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.9.1|25.9.5"
+          }
+        },
+        {
+          "id": "release13-types-node-25.9.2-25.9.4",
+          "recordSha256": "6c96d7c2843be148017f37d5ee69bad00a1d2886a07d93a83092f0bc30d39e60",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.9.2|25.9.4"
+          }
+        },
+        {
+          "id": "release13-types-node-25.7.0-25.9.1",
+          "recordSha256": "2a13cfd9148b596640131c88a20408aca48140bbd95813d476461ed42e85c69a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.7.0|25.9.1"
+          }
+        },
+        {
+          "id": "release13-types-node-25.6.0-25.7.0",
+          "recordSha256": "837d9c5c09b95b7bdc64228a606397c5202856688bc03644308f306d3ffd8e46",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|25.6.0|25.7.0"
+          }
+        },
+        {
+          "id": "release13-types-node-22.15.31-25.3.3",
+          "recordSha256": "c71f1523914c09c53ed1a75320984169190afad9988af694c8be8422676fb185",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|22.15.31|25.3.3"
+          }
+        },
+        {
+          "id": "release13-types-node-24.10.1-25.0.6",
+          "recordSha256": "2bfbe2236e6dabf18a6467e002dc1d463bc1052cf24bfe820a9127c7d19a596d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|24.10.1|25.0.6"
+          }
+        },
+        {
+          "id": "release13-types-node-24.19.0-24.19.1",
+          "recordSha256": "8c0676766bcce477c0e0a47523fe6a2de50b4c462a70631de9a62381b375dcb4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/node|24.19.0|24.19.1"
+          }
+        },
+        {
+          "id": "release13-types-react-19.3.0-19.3.3",
+          "recordSha256": "d6a7371860039b4693c809f26cec0df4b4104d60ebe9772977f60d5ea461a679",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.3.0|19.3.3"
+          }
+        },
+        {
+          "id": "release13-types-react-19.2.18-19.3.0",
+          "recordSha256": "9729cec1163cb337aed88b1ecdf3b18976e455a9fa4a385fdadb56f52915c8cc",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.2.18|19.3.0"
+          }
+        },
+        {
+          "id": "release13-types-react-19.2.17-19.3.0",
+          "recordSha256": "c0a2a92fcac3210818f55b1d4631cdcb1ee0704a7723e68c2fde50630c383008",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.2.17|19.3.0"
+          }
+        },
+        {
+          "id": "release13-types-react-19.2.15-19.2.18",
+          "recordSha256": "f5f61190335b9256ba817292e03525ee19631507cc17ae8389ec9685e6ed6eef",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.2.15|19.2.18"
+          }
+        },
+        {
+          "id": "release13-types-react-19.0.10-19.2.18",
+          "recordSha256": "1ba1e0fe7ea75dd110b154d2798d317097a28b8f1ed99dea84d12b4e09f03188",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.0.10|19.2.18"
+          }
+        },
+        {
+          "id": "release13-types-react-19.2.14-19.2.15",
+          "recordSha256": "7caf920d69774f4e32a36430ced892996c941b28d461dfb303de5a63afed420c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.2.14|19.2.15"
+          }
+        },
+        {
+          "id": "release13-types-react-19.2.7-19.2.8",
+          "recordSha256": "9a74d16923b47a16db329f42812b60fdc56dfbcb7fbd72766dc46c2bb9520069",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@types/react|19.2.7|19.2.8"
+          }
+        },
+        {
+          "id": "release13-typescript-6.0.3-7.0.2",
+          "recordSha256": "1cb07ef19831ba9d6eff121322b9d929abd9e7eb78ce966f6425c64b7ff70203",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|6.0.3|7.0.2"
+          }
+        },
+        {
+          "id": "release13-typescript-6.0.2-6.0.3",
+          "recordSha256": "65699548d18d1e777c84be6de342a1d25f28f88363aa6010f37976de6e1f4400",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|6.0.2|6.0.3"
+          }
+        },
+        {
+          "id": "release13-typescript-5.9.3-6.0.3",
+          "recordSha256": "f64e44dd2936376ffbede12a74cf22b8527483f63cb0b8fce68bec23017e0552",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|5.9.3|6.0.3"
+          }
+        },
+        {
+          "id": "release13-typescript-5.9.3-7.0.2",
+          "recordSha256": "23b6b5c93e0b1efcfcbb6d5bce289a6d41b0eabf142c0012f65de1b57dfccfcc",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|5.9.3|7.0.2"
+          }
+        },
+        {
+          "id": "release13-typescript-5.9.2-6.0.3",
+          "recordSha256": "69d4e458b7bb83b49b4e4f0f1b8bbe6aa7a158fa9870a9ab9a2e1d29ffdc07fa",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|5.9.2|6.0.3"
+          }
+        },
+        {
+          "id": "release13-typescript-5.8.3-6.0.3",
+          "recordSha256": "78fa9dabce5bd1955e8a22e7285f51f725de2cfd59afb88f96abc709246e49cf",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "typescript|5.8.3|6.0.3"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-3.3.14-3.4.0",
+          "recordSha256": "555686bb657d2f190f83ab5af5c372c178bcca7719d33af00f0f2ddaa55a17c4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|3.3.14|3.4.0"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-3.3.13-3.3.14",
+          "recordSha256": "70ec54f572aabc014588fb969cd00591520230f62a7fa696f5433efe105efbca",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|3.3.13|3.3.14"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-3.2.5-3.3.11",
+          "recordSha256": "e1f1f7e54d95f844463cdc4460a5c72b00ba0d735c6d0b94a94f554ca59821f1",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|3.2.5|3.3.11"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-2.2.10-3.2.5",
+          "recordSha256": "173cc896b4b33396ada17b025bc6775023c8d491fa48cb21118665a0e756d5ee",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|2.2.10|3.2.5"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-2.2.8-2.2.10",
+          "recordSha256": "ecbd7652ff642c4e02c6d65a598a21466fb45827ab03323b7d5c782fd5a93e18",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|2.2.8|2.2.10"
+          }
+        },
+        {
+          "id": "release13-vue-tsc-2.2.2-2.2.8",
+          "recordSha256": "6032b12bd25e532a13a7a38a5e6427d68d68e3658622d568039f9175339bee77",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vue-tsc|2.2.2|2.2.8"
+          }
+        },
+        {
+          "id": "release13-eslint-10.14.0-10.15.0",
+          "recordSha256": "e5a9f36107383276258a9411d610e92a5dfb56901507903fe9f58051d258739e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.14.0|10.15.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.15.0-10.16.0",
+          "recordSha256": "cb1a8c5057342e9f611292e562239ca7ba8858b96ab049d451700953db56e1ce",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.15.0|10.16.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.8.0-10.8.1",
+          "recordSha256": "8bd19975fc2e17c2af4a28aacc3d7eb4e658e315c627780e8069c386edc24bce",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.8.0|10.8.1"
+          }
+        },
+        {
+          "id": "release13-eslint-8.57.0-8.57.1",
+          "recordSha256": "3c23f2486d11f96d56b6a54efd57795acfc9e9fd7afff95bbcec362f448ce7d4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|8.57.0|8.57.1"
+          }
+        },
+        {
+          "id": "release13-eslint-8.56.0-8.57.0",
+          "recordSha256": "61f383825eb84288ded8bdc36e87c99e779dd95463d1931d4846d0d55dbb80dd",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|8.56.0|8.57.0"
+          }
+        },
+        {
+          "id": "release13-eslint-8.54.0-8.56.0",
+          "recordSha256": "b6f9ba89bb62f95a6489ae13af1433138969ca29f3916d0373faa22a9ef185f9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|8.54.0|8.56.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.14.0-10.16.0",
+          "recordSha256": "927fffc89d5c75c3101b73166b864ba88eb1c6b2f49642695138cb31498154dc",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.14.0|10.16.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.13.0-10.14.0",
+          "recordSha256": "8e4bfbe27bde5f65a95e357623020840e81749a3c31f3d71c894cb1f815d7bc2",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.13.0|10.14.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.10.0-10.12.0",
+          "recordSha256": "f1f10b5ed6a71f7cbe35635339440b5104cc30de785d4bd89b0d61c7ef1c87db",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.10.0|10.12.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.9.1-10.10.0",
+          "recordSha256": "22103d51d2ad88061d1d5124e7d0bace4503083c1aed1679dd038a717798d3a8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.9.1|10.10.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.8.1-10.10.0",
+          "recordSha256": "64ce70641903bd8a330febf36099dc50da1cf941c13575bf2e2ecb4550cd2d3d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.8.1|10.10.0"
+          }
+        },
+        {
+          "id": "release13-eslint-10.0.2-10.10.0",
+          "recordSha256": "0686393c5c80b269dd0ca45552e7e1a1235db47beeb922e0b9e6ad06beaa807f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "eslint|10.0.2|10.10.0"
+          }
+        },
+        {
+          "id": "release13-vite-8.4.1-8.4.2",
+          "recordSha256": "d0d094e1aae9fba985e676a8d84917ee4b6926b6c8639ee9e683709d22be3201",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.4.1|8.4.2"
+          }
+        },
+        {
+          "id": "release13-vite-8.4.0-8.4.1",
+          "recordSha256": "ffe870b653f2d13878bceeb46160d946485111979e2b4af74735028b8a00e349",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.4.0|8.4.1"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.7-8.4.0",
+          "recordSha256": "00723277d6b0260ddd60e446b14f8684cff8a046e4d03d9df99c52592cc1170e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.7|8.4.0"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.6-8.3.8",
+          "recordSha256": "45cb9acdc04bc767479641de37286a7bbdc5a8c4e969e8918d9b02955ea7fc7e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.6|8.3.8"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.5-8.3.6",
+          "recordSha256": "81f0804d77ffb825d9b2a897bc2e9ddcf4ce6e3fd52e6a7f4f783d03d1e14b6f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.5|8.3.6"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.4-8.3.5",
+          "recordSha256": "4572c76fbecade6ea602081c67e81031564b1cddea132745b393e6a2cabc324f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.4|8.3.5"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.2-8.3.4",
+          "recordSha256": "977e1cdcfd4db34f8296fdaf133dd829aaf40f4ce064ca0833ae0e13ab340a52",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.2|8.3.4"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.0-8.3.3",
+          "recordSha256": "cc437d0cf82030f8fab2f881d7c7df6d016c30c44c143886417a0771fa48ceda",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.0|8.3.3"
+          }
+        },
+        {
+          "id": "release13-vite-8.3.1-8.3.2",
+          "recordSha256": "00b0996fd91314f3c56213401d932c0e2f32651f8b75d33b3476e51d261ea192",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.3.1|8.3.2"
+          }
+        },
+        {
+          "id": "release13-vite-8.2.2-8.3.1",
+          "recordSha256": "6c12127b9e308c3799bc75178754624209f2a5c71c8c8b8d1cdc7af9bf914e36",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|8.2.2|8.3.1"
+          }
+        },
+        {
+          "id": "release13-vite-6.4.3-8.3.0",
+          "recordSha256": "4c30cf5975b397b41232e27a9220a914e5910b17ac4bb239bfc4a06ba511d054",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|6.4.3|8.3.0"
+          }
+        },
+        {
+          "id": "release13-vite-7.3.5-7.3.7",
+          "recordSha256": "316d9bffeaf057bc2c769adfa6cb12395c035e203ac44e025f2fd60ed2af637f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vite|7.3.5|7.3.7"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.1.4-8.1.5",
+          "recordSha256": "598c3588a7c06027e51c55da60f01f5bebcc608fb8803d2eb8e178ed6555a164",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.1.4|8.1.5"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.1.3-8.1.4",
+          "recordSha256": "fc3637c47200222de7364d9d19d5d7c6a461c2414aa46c1eadd9c81c19c7c4fb",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.1.3|8.1.4"
+          }
+        },
+        {
+          "id": "release13-babel-core-7.24.6-7.24.7",
+          "recordSha256": "4f5f4da71cb3bfc3e6af449dc0de091f014a063da7b2bfe6796280bb79355271",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|7.24.6|7.24.7"
+          }
+        },
+        {
+          "id": "release13-babel-core-7.24.5-7.24.6",
+          "recordSha256": "18a9ae9dec90b34d2436e489a96f69ecda61d103593b3148175bbb1b2777f857",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|7.24.5|7.24.6"
+          }
+        },
+        {
+          "id": "release13-babel-core-7.23.7-7.23.9",
+          "recordSha256": "ef0ce188231ee8bcefd519375b07fa01212552967713f1a875211f4990a2a1cf",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|7.23.7|7.23.9"
+          }
+        },
+        {
+          "id": "release13-babel-core-7.23.6-7.23.7",
+          "recordSha256": "5cf0d690b66e49d075a8a474f0cd770ffc864a13aa7c2833932a86c5f2811a31",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|7.23.6|7.23.7"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.1.2-8.1.7",
+          "recordSha256": "7592895b579f503d8a2409ec08f31335298523459e92025f122bf19a5d7b309d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.1.2|8.1.7"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.0.10-8.1.5",
+          "recordSha256": "0cc0e6cb17b88aac7a16859fb3765778df1e2dc91d0c2200f24e6cd6dfa06c68",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.0.10|8.1.5"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.1.0-8.1.3",
+          "recordSha256": "389ea0bfa3005361e8022adbd2ee70ffefc03b0f10dec139c93ad14e66304507",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.1.0|8.1.3"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.0.1-8.1.2",
+          "recordSha256": "9abd16af6f7dbab5db185297c6d240abc341c91c302482a5aa052a38ec1ef434",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.0.1|8.1.2"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.0.1-8.1.0",
+          "recordSha256": "786fc9a92b4a6df26ab0125bffc88cf04f9a1ba36b7dda347f2365d3adc46adc",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.0.1|8.1.0"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.0.7-8.0.10",
+          "recordSha256": "0e4f263c93276ec5341b1660a277bbf0de7e4cd7b85404f1a5ed5e4b79178ddc",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.0.7|8.0.10"
+          }
+        },
+        {
+          "id": "release13-babel-core-8.0.6-8.0.7",
+          "recordSha256": "92661f7147fd67d06810ce2171cea9295f13717b097cefef300f4ab1ac2575ef",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|8.0.6|8.0.7"
+          }
+        },
+        {
+          "id": "release13-babel-core-7.29.6-8.0.6",
+          "recordSha256": "daf490a6cc76483836aa66cad4c816bc13968af29af24ad88ca51f0d1d3a254a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@babel/core|7.29.6|8.0.6"
+          }
+        },
+        {
+          "id": "release13-vitest-5.1.1-5.1.2",
+          "recordSha256": "3b68addc3d48f1587d6e4fd90755a157cb36dafc1ddb2505f74c857faf51bbad",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|5.1.1|5.1.2"
+          }
+        },
+        {
+          "id": "release13-vitest-5.1.0-5.1.1",
+          "recordSha256": "23d36151c1ae1306d51755b9708792e7c87a0d3b3a3ed1bcacecc6ed36e7ea8c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|5.1.0|5.1.1"
+          }
+        },
+        {
+          "id": "release13-vitest-5.0.5-5.1.0",
+          "recordSha256": "703950aa070a3a2c07476c37e9eb8447b40516b2d6e0edb9086d77795f7dd5e0",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|5.0.5|5.1.0"
+          }
+        },
+        {
+          "id": "release13-vitest-5.0.3-5.1.0",
+          "recordSha256": "6725c6616de248c3d0036e119304783af2454f3600401777a354964d7b219d9c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|5.0.3|5.1.0"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.4-5.0.4",
+          "recordSha256": "844c332db098d8a6f9668a37faa26b510936c0840cf76e5e48853f8970c62a6f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.4|5.0.4"
+          }
+        },
+        {
+          "id": "release13-vitest-5.0.2-5.0.3",
+          "recordSha256": "f1e145594e4489ea8f8081f1320fd851c8f7b5588b9769f8dd9e875ab72f723a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|5.0.2|5.0.3"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.10-5.0.3",
+          "recordSha256": "31f463a1278db3615ad6ecb7a44912ef5bb087825204ed8e92d7029386c42bc9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.10|5.0.3"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.9-5.0.1",
+          "recordSha256": "cc870c068140fc53aaba4d16df7f59152db6ffdf3daa8f91a8a6ecd3ecc45559",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.9|5.0.1"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.2-5.0.0",
+          "recordSha256": "9aecb2f238a24aa1309363ffae56c4d6ccff9123e60819e9608b9e8558bc2ae9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.2|5.0.0"
+          }
+        },
+        {
+          "id": "release13-vitest-4.0.18-5.0.0",
+          "recordSha256": "b8e975bdd9248d5660d3581a3cdd92d2473eb5b1a3801351572c32b2406654b8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.0.18|5.0.0"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.11-4.1.12",
+          "recordSha256": "5ae80f9c0150662d0ef5f16c55ae2ac8c1fd17fd03c99307dd15bc17b9079388",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.11|4.1.12"
+          }
+        },
+        {
+          "id": "release13-vitest-4.1.8-4.1.11",
+          "recordSha256": "8800a125ef57232c39835343d533a7eef90da16915b1f55c870af8e41b707b40",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|4.1.8|4.1.11"
+          }
+        },
+        {
+          "id": "release13-vitest-3.2.6-4.1.11",
+          "recordSha256": "ddd7917339657edb32c53083c9a22ac8dfeee7463e4aa2a0970c6e9e7343f26a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "vitest|3.2.6|4.1.11"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-5.1.1-5.1.2",
+          "recordSha256": "62ee433afd2e258e43f3e047538e80d1c09e48bcf09edf102d2c92e704e554b9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|5.1.1|5.1.2"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-5.1.0-5.1.1",
+          "recordSha256": "5b310e422a270c4e6916020300269d94e08a7c9ca398634ebd06407f65865f7e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|5.1.0|5.1.1"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-5.0.3-5.1.0",
+          "recordSha256": "8fcfbad4c826466d182633de8b6d46478a2f786ecbfac5ba493673bb76d26956",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|5.0.3|5.1.0"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-4.1.10-5.0.3",
+          "recordSha256": "2addf5117d5fec8f49483a500fa10233c3fbce154396e8b7d0f01662658bde26",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|4.1.10|5.0.3"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-4.1.11-4.1.12",
+          "recordSha256": "c617d33b0c7d8a630e8b7738c25c0570c76c02e324f12a73715be9c81274331d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|4.1.11|4.1.12"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-3.2.4-4.1.11",
+          "recordSha256": "a92f0e78c62149dec7540912a66a288ce9d6b31993073c357c82cd758f8c112c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|3.2.4|4.1.11"
+          }
+        },
+        {
+          "id": "release13-vitest-coverage-v8-4.1.7-4.1.10",
+          "recordSha256": "ff9d2a28340747fcc92bedc44dfb9bebe5b6b5b18a898e4725c4a5198aa5189c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/coverage-v8|4.1.7|4.1.10"
+          }
+        },
+        {
+          "id": "release13-vitest-ui-4.1.7-4.1.10",
+          "recordSha256": "eb66f82ae79052593d6e461ad046c688e071c5af86d0a9b867ffd437ac5dbd64",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/ui|4.1.7|4.1.10"
+          }
+        },
+        {
+          "id": "release13-vitest-ui-4.1.0-4.1.5",
+          "recordSha256": "a6d747d14c8d7aacb1eba5454ea1ed56562fc520d135bd320806f71f88537cf0",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/ui|4.1.0|4.1.5"
+          }
+        },
+        {
+          "id": "release13-vitest-ui-4.0.14-4.0.16",
+          "recordSha256": "e8ea82c95b38ed1fdcfbb39351a6303e576f7aae90963c5b9ddf8e771488273e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/ui|4.0.14|4.0.16"
+          }
+        },
+        {
+          "id": "release13-vitest-ui-3.2.4-4.0.14",
+          "recordSha256": "c0ac19dd7459e0f696607be3bb9deb556fb9325fdeecef807a8124882691b6ef",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/ui|3.2.4|4.0.14"
+          }
+        },
+        {
+          "id": "release13-vitest-browser-playwright-4.1.11-4.1.12",
+          "recordSha256": "0dab502350dee0d1b2556a4cb38ffb9bc481ad24e50090bd8f5fd8d4656ae7be",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@vitest/browser-playwright|4.1.11|4.1.12"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.3.0-19.3.1",
+          "recordSha256": "d428246f018f075f69a5058fd30e6d79cdc7e702d2ec9f8ae09a5feca37a626f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.3.0|19.3.1"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.6-19.2.7",
+          "recordSha256": "0c7a3270a1e1a22800fbbc66a9ace61870c16aa0ca2ec486fe5d0a2ebc6f2eb9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.6|19.2.7"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.5-19.2.6",
+          "recordSha256": "5c822321c78341bd04fed1fb81f8ca015b2060d40ed0e4f578c6f6d9a877fe02",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.5|19.2.6"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.4-19.2.5",
+          "recordSha256": "6d859b0d4c88ffaa840fd5fec1c4438765b5ccb112c6863eaf71c950e590d1c4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.4|19.2.5"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.8-19.3.0",
+          "recordSha256": "06cd080b93b5de0b27e9551095b6aebe0a2867c8ceb9096596a4884aba7c78d5",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.8|19.3.0"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.7-19.2.8",
+          "recordSha256": "741f2f96ae7dfb30647a7ac439d4b2b9481816a2cbe1881a16c19bd5c237d226",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.7|19.2.8"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.6-19.2.8",
+          "recordSha256": "3e05923e373ed96f9eedcd1206fc9cf2ff09c0d0da5544d0b6329add0bfe5038",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.6|19.2.8"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.3-19.2.8",
+          "recordSha256": "f3e37519a57ffb4fd20eb5343bd05fed096baea6773ebb3c3bd11e97928298fb",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.3|19.2.8"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.2.0-19.2.3",
+          "recordSha256": "67526f604b273c77ca6510d5e69a1a5b054eb7274d54986d4f8a41e449f25460",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.2.0|19.2.3"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.1.1-19.2.0",
+          "recordSha256": "fdd68b52c4f454ed177b4dcc93333bc7edc9ad1eff58ec20b16c3b34d29a8483",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.1.1|19.2.0"
+          }
+        },
+        {
+          "id": "release13-react-dom-19.1.0-19.1.1",
+          "recordSha256": "5b39e8b6c3dbef7251012ce092e3b345f915cb77590cd92e5bec6d80569b4f54",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-dom|19.1.0|19.1.1"
+          }
+        },
+        {
+          "id": "release13-react-router-dom-6.21.3-6.22.0",
+          "recordSha256": "a19f43a58f6a2bc04be05cbdb115d1d20980ddbed476d475c3614b2ca1f0603d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-router-dom|6.21.3|6.22.0"
+          }
+        },
+        {
+          "id": "release13-react-router-dom-6.14.0-6.21.3",
+          "recordSha256": "4140b79906435c607c48cb6f111af234d82f7c56b1e5d2c113e7567e6bb222ce",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-router-dom|6.14.0|6.21.3"
+          }
+        },
+        {
+          "id": "release13-react-router-dom-6.15.0-6.19.0",
+          "recordSha256": "d068b5c845235303450000d3f6afc4daa9adf6934a0eaf5b3bd0f1e4ee814896",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-router-dom|6.15.0|6.19.0"
+          }
+        },
+        {
+          "id": "release13-react-router-dom-6.13.0-6.14.0",
+          "recordSha256": "d1c877ac82c989bfa820c4a56e236f418ae38ae05c0ab00c68ed991c937ffe65",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-router-dom|6.13.0|6.14.0"
+          }
+        },
+        {
+          "id": "release13-react-router-dom-6.11.2-6.13.0",
+          "recordSha256": "b9c2ee79dbd50db658e0d750e0025b469a0c1b9f7864bb276fcd4568c194850e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "react-router-dom|6.11.2|6.13.0"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.33-8.5.34",
+          "recordSha256": "a8c251410d06b5db311ae31d0b6734d17d5de63423493611b3419af7f8fc3b12",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.33|8.5.34"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.32-8.5.33",
+          "recordSha256": "e6a64525af9ac6193713819fe92142f58572416828e7cfd261ad8430eb6836a1",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.32|8.5.33"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.14-8.5.15",
+          "recordSha256": "523d43d5b9b8c90c60d31a6061651fdafbe0a9b08d4f99002d57496d347d7315",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.14|8.5.15"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.10-8.5.14",
+          "recordSha256": "12b6ccd3d44f3c8599d0778cffd433d71ab92ac730772f3759386560e88fe111",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.10|8.5.14"
+          }
+        },
+        {
+          "id": "release13-postcss-8.4.38-8.4.39",
+          "recordSha256": "cd544338678d26e496d97f053b4597e15b4d2a7989825cbc064e82b713f2a2b7",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.4.38|8.4.39"
+          }
+        },
+        {
+          "id": "release13-postcss-8.4.31-8.4.32",
+          "recordSha256": "5d264d2fb8a02d80a0e3ee6531e796e9bb7d4a11ef3a8ee072e6fe3fff02ffc4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.4.31|8.4.32"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.34-8.5.35",
+          "recordSha256": "c57e8c62fd9f89815d38b156d17c7d8a60748249d4fa5b25184fd6123424bcee",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.34|8.5.35"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.31-8.5.33",
+          "recordSha256": "cbf185dcb17c34823d3d471b2e513ed685050d76da1a04d160d618cf39c3fb9f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.31|8.5.33"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.28-8.5.33",
+          "recordSha256": "c233d464b26a881430313268ef11acc9d2515aa9a782844be7308a762caa0345",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.28|8.5.33"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.31-8.5.32",
+          "recordSha256": "74a80287591909a3981d2bc8a39a3573351e6ae2b5beb4bc3021a6a1b4ca7fa4",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.31|8.5.32"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.29-8.5.32",
+          "recordSha256": "47decbb85df887aa0a5c9664e3544d3785aaa82b44e25739814fc8cd504a91b6",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.29|8.5.32"
+          }
+        },
+        {
+          "id": "release13-postcss-8.5.30-8.5.31",
+          "recordSha256": "e9f7ee0a05dbaffd24944c743f44a6827d43f0afde7d2e5cf069250e3740797d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "postcss|8.5.30|8.5.31"
+          }
+        },
+        {
+          "id": "release13-sass-1.77.8-1.89.2",
+          "recordSha256": "346b61fd71c0ab3223aa795424359bef3cdeee471f8ace1e485330c8165b970a",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.77.8|1.89.2"
+          }
+        },
+        {
+          "id": "release13-sass-1.77.4-1.77.6",
+          "recordSha256": "62d8cc65dad971aa0a02d4ff1055c2f7079c2e39ffe110f79354819b24d45720",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.77.4|1.77.6"
+          }
+        },
+        {
+          "id": "release13-sass-1.76.0-1.77.4",
+          "recordSha256": "3f0427c2080f5cb00115a2a6a03e98f03d54e710907a326f79184c5c42ede24f",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.76.0|1.77.4"
+          }
+        },
+        {
+          "id": "release13-sass-1.69.5-1.69.7",
+          "recordSha256": "b5be3c2cea2603c73bbedfe8ba916d6e5c4be6584c21d97391e006707c10515d",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.69.5|1.69.7"
+          }
+        },
+        {
+          "id": "release13-sass-1.108.1-1.108.2",
+          "recordSha256": "af1110547d5f0f73eb845867e3bf41f3e45f5eab8355eb83feb0802a346a45c1",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.108.1|1.108.2"
+          }
+        },
+        {
+          "id": "release13-sass-1.107.1-1.108.2",
+          "recordSha256": "fb3379031f3a2eafcc005bdc5e762afbb039cc2a2a24e0b6e087f334ebf272b8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "sass|1.107.1|1.108.2"
+          }
+        },
+        {
+          "id": "release13-workbox-window-7.3.0-7.4.0",
+          "recordSha256": "f083639894a343bf0a2395bbf2e4dbf4f6fd8cccff706041d7f059ea496e1ea0",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "workbox-window|7.3.0|7.4.0"
+          }
+        },
+        {
+          "id": "release13-workbox-window-7.4.0-7.4.1",
+          "recordSha256": "2b75add605498654883198ad303517f0f3207810f296c222adaad01350bf1b3c",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "workbox-window|7.4.0|7.4.1"
+          }
+        },
+        {
+          "id": "release13-workbox-window-7.1.0-7.3.0",
+          "recordSha256": "39e7921c888a6a99713ae989d0b20f71917ef20b856773d13ce62e1ea60e3ea8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "workbox-window|7.1.0|7.3.0"
+          }
+        },
+        {
+          "id": "release13-workbox-window-7.0.0-7.1.0",
+          "recordSha256": "55cc775407dc5e190f95e49ec3f80f04cce88fb0152d1c3a9ef0e99feffc9761",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "workbox-window|7.0.0|7.1.0"
+          }
+        },
+        {
+          "id": "release13-storybook-10.6.3-10.6.8",
+          "recordSha256": "33c0b1fab93695f4e21040a503143429fc513423142661b5c7b4216095466de9",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.6.3|10.6.8"
+          }
+        },
+        {
+          "id": "release13-storybook-10.6.0-10.6.3",
+          "recordSha256": "3a910bdd257408ba84a7ed154ade8dca5d558c06849e8beca6200fa373327691",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.6.0|10.6.3"
+          }
+        },
+        {
+          "id": "release13-storybook-10.0.0-10.6.2",
+          "recordSha256": "24b0461ce278887ecc7886675823c1b6f81f10cdc2aa8bf78096bed2a46912a1",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.0.0|10.6.2"
+          }
+        },
+        {
+          "id": "release13-storybook-10.5.10-10.6.0",
+          "recordSha256": "4212a8349fdb7ec0d8c8c94826adfaa4cccee97b7cecd3fa79ceef9c199d7fce",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.5.10|10.6.0"
+          }
+        },
+        {
+          "id": "release13-storybook-10.4.6-10.5.10",
+          "recordSha256": "1133f948d31c0a483d4da895510b5ef9b98c4800306b2b3a13899d084216a005",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.4.6|10.5.10"
+          }
+        },
+        {
+          "id": "release13-storybook-10.4.1-10.4.6",
+          "recordSha256": "3bd30d0c12c89068522612fa8e6d8c4ce9ba25b5bbd451fb9472a9ce91882346",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.4.1|10.4.6"
+          }
+        },
+        {
+          "id": "release13-storybook-10.4.0-10.4.1",
+          "recordSha256": "11590fc43b9ac0628853e665467714f1a536af9d691b5f61b0e3a5cc34c24b7e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.4.0|10.4.1"
+          }
+        },
+        {
+          "id": "release13-storybook-10.3.5-10.4.0",
+          "recordSha256": "dabcbe682a5a7246fa123be55a61dc53eaa23376a2fca78f59f22b081bf70f14",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "storybook|10.3.5|10.4.0"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.6.3-10.6.8",
+          "recordSha256": "3aff8775f998570e3828a90d8e4698032cc22011ec018e778ff44bea1cbafd57",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.6.3|10.6.8"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.6.0-10.6.3",
+          "recordSha256": "b1c99d4f8f1755c4d455694009ff81da20ff3ab8a2540ce4bc26958a9bebea46",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.6.0|10.6.3"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.5.10-10.6.0",
+          "recordSha256": "d5837561dcf356d54e7720ba6ae9766f3ae9cafec644d37472794849a5681e87",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.5.10|10.6.0"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.4.6-10.5.10",
+          "recordSha256": "ae66f8d89cf38cfc5e8bab964375530965e807e26cfd574882c948e4e1121d3e",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.4.6|10.5.10"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.4.1-10.4.6",
+          "recordSha256": "efd2e067b5b4d6a1675cb9569ffd58aaf1103cab4f165df46a7d77a811d74bb8",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.4.1|10.4.6"
+          }
+        },
+        {
+          "id": "release13-storybook-nextjs-10.4.0-10.4.1",
+          "recordSha256": "14c03489117b921c4f7cb565d009b535b9e83a22665b561f1ea889fafb93e2c2",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/nextjs|10.4.0|10.4.1"
+          }
+        },
+        {
+          "id": "release13-storybook-react-vite-10.0.0-10.6.2",
+          "recordSha256": "0a289c9a42315f5642cb8233026e98f332a4bf3f9f57a791a05879b63a92ea13",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/react-vite|10.0.0|10.6.2"
+          }
+        },
+        {
+          "id": "release13-storybook-react-vite-8.4.5-9.0.8",
+          "recordSha256": "d0b7f9cc5727b11e2857e8d985173ef8a51f8e05616a84c6475e00f3d91786ec",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/react-vite|8.4.5|9.0.8"
+          }
+        },
+        {
+          "id": "release13-storybook-react-vite-8.1.1-8.4.5",
+          "recordSha256": "04b14a31e6373314c3fb47810794e6f432170daa86c74db6e5c17a425ae28adb",
+          "level": "source-pinned-metadata",
+          "basis": {
+            "path": "fixtures/receiving-contracts-20261213/check.cjs",
+            "contains": "@storybook/react-vite|8.1.1|8.4.5"
+          }
+        }
+      ]
     }
   ]
 }
