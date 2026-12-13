@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: levencode-labs/deploom-mcp
-          ref: 964053a80cb96a47b34cf64ec2ba745ac005dbf2
+          ref: c25cb23d8a8fa105f9a6c6be68c31b7788e013fe
           path: build/typed-consumer
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
