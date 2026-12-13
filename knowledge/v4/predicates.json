@@ -1020,6 +1020,2159 @@
           }
         ]
       }
+    },
+    {
+      "id": "receiver13-peer-npm-babel-preset-env-7.24.5-7.24.6",
+      "scopedRecordSha256": "cedbcee6512a3f463c15f1f6c946f7fc960ec80d0579bcbbc4a17969222f1f4d",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "7.24.5",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-babel-preset-env-7.24.6-7.24.7",
+      "scopedRecordSha256": "3becc2816d294e0ddc2f613389db368ae79be6f2435bd73c2ca336e157616254",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "7.24.6",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-babel-preset-env-8.0.1-8.1.5",
+      "scopedRecordSha256": "dc1868c1266717c499c56ca44d7887d8f9d384fb4c8d77f27cd5bb56fd4e8a3b",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.17.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "8.1.2",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-classic-babel-preset-react-7.12.13-7.18.6",
+      "scopedRecordSha256": "2c4004270bd70ceab228c0b9bf3ca72e4aaee21c091aa0a947b1397b72060599",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-classic"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "7.13.10",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-babel-preset-react-7.18.6-7.23.3",
+      "scopedRecordSha256": "0d5f6c74cf4a1a8df53354bf54ae52a252f0dbd0f0841d6b6e1ad110bb39ec0a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "7.22.9",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-babel-preset-react-7.23.3-7.24.1",
+      "scopedRecordSha256": "1e2d70191ca7e77461701097885184b600cf1193a7ddf903eec7557d2f7684e3",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@babel/core",
+            "state": "ANY",
+            "range": "7.23.7",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.3.5-10.4.0",
+      "scopedRecordSha256": "11b0fd26e550b6facdbb4e7239b9e764a820791393e6fff9884bb96fa926dd7e",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.14.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "storybook",
+            "state": "ANY",
+            "range": "10.3.5",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.4.6-10.5.10",
+      "scopedRecordSha256": "f5630d1a210434fc0482ebb03eaafb4031527dd14333398ab7a372dd2cc25e08",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.18.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "storybook",
+            "state": "ANY",
+            "range": "10.4.6",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-nextjs-10.5.10-10.6.0",
+      "scopedRecordSha256": "1cd26f624c8feb428f99ac9eb67a432d2fbbe71b8c83383c619d371d8950d8d6",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.18.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "storybook",
+            "state": "ANY",
+            "range": "10.5.10",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-storybook-react-vite-10.0.0-10.6.2",
+      "scopedRecordSha256": "3d904d7c46af7f16d7b911ae96069617fee87eaa586a0b47b8c10c17cb478960",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.27.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "storybook",
+            "state": "ANY",
+            "range": "10.0.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-react-vite-7.3.1-7.5.3",
+      "scopedRecordSha256": "812b7ab1370c951c8024a501d54fd0b44cd552a4c9a8b7b8d3d0f13d4db0ae84",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vite",
+            "state": "ANY",
+            "range": "4.4.8",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-react-vite-7.5.3-8.0.0",
+      "scopedRecordSha256": "c45027cc05bfd243f58fde1e6cd71980453f62f17e0a2ef210768081d5e72235",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vite",
+            "state": "ANY",
+            "range": "4.5.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-react-vite-8.0.0-8.1.1",
+      "scopedRecordSha256": "cc5d5fce6f14318d73eaad6ffbdb7c6ca1e00287087ab8e18d838d65323b6aef",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vite",
+            "state": "ANY",
+            "range": "4.5.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-testing-library-react-14.1.2-14.2.1",
+      "scopedRecordSha256": "a8cffe38ea2dab05fadf613f8857f6430e15a84ed77096a44f8d110b7f55df2b",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "3.6.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "18.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-testing-library-react-16.3.0-16.3.1",
+      "scopedRecordSha256": "dbbd0d434562c052bb69f8b6d9975440c68afd5e36e0d3f7a3c60badf2a7444a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.18.3"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-testing-library-react-16.3.2-16.3.3",
+      "scopedRecordSha256": "dc555c6f3c67b0f0904e732dd7096f881b602ece5ee0815729b7c5165d1c9756",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.18.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.8",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-types-react-dom-19.2.3-19.2.4",
+      "scopedRecordSha256": "081606cffc6157af49b9f2505844727a19689df587d9d9bcabceb103c0a52d47",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.3.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@types/react",
+            "state": "ANY",
+            "range": "19.2.15",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-typescript-eslint-eslint-plugin-5.27.0-5.28.0",
+      "scopedRecordSha256": "2fc73443d5790a8f5e5bbb74e3491aca4d0617463851cc2bd2183b7899ba36c6",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "3.2.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "eslint",
+            "state": "ANY",
+            "range": "8.16.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-typescript-eslint-parser-5.27.0-5.28.0",
+      "scopedRecordSha256": "8eddda4105562246b25ad628a89df7234173c40bbc1a4b9c593a71abbaf01134",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "3.2.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "eslint",
+            "state": "ANY",
+            "range": "8.16.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-vitejs-plugin-react-3.1.0-4.0.0",
+      "scopedRecordSha256": "15953f9f455d76660615722be243c27c1795f4388069bf67faf2f3d29689b567",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vite",
+            "state": "ANY",
+            "range": "4.1.4",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-vitejs-plugin-react-4.0.0-4.0.1",
+      "scopedRecordSha256": "972ade795ef19b7998f378a345b27e3f841bd8ffbe62056dd0bd0b3bff217ba6",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vite",
+            "state": "ANY",
+            "range": "4.3.9",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-vitest-coverage-v8-3.2.4-4.1.11",
+      "scopedRecordSha256": "ec421bf95dad2c579153d7e37567c3761382a38135a2515f3e2058c918cf97c0",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "4.17.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vitest",
+            "state": "ANY",
+            "range": "3.2.6",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-vitest-coverage-v8-4.1.0-4.1.5",
+      "scopedRecordSha256": "3ebdae002e25ee784e46b7943b1a5ac5a60825674faa85c624c2399af39586f6",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.18.3"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "vitest",
+            "state": "ANY",
+            "range": "4.1.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-postcss-loader-6.2.1-8.1.1",
+      "scopedRecordSha256": "71c0ff0214fa1091a5c25b80bcadf3f25655640eafa2de872152375b8545cdda",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "postcss",
+            "state": "ANY",
+            "range": "8.4.33",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-react-dom-19.2.4-19.2.5",
+      "scopedRecordSha256": "52d9ae7ee7d8b2355e3926384ba58fb11e276006e2247b9677f0b50f8a503f3a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.18.3"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.4",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-react-dom-19.2.5-19.2.6",
+      "scopedRecordSha256": "d911d8d1b2b693e861d1f6c1f1f37cf36b4038c140305d21567447d8e63d62f2",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "9.6.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.5",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-react-dom-19.2.5-19.2.6",
+      "scopedRecordSha256": "f4aa5f7a997eea4ed22b7a16a9bacab5e543fce583f18e239d75af1744b43f5c",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.14.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.5",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-react-dom-19.2.6-19.2.7",
+      "scopedRecordSha256": "82eb9067e066a9aa30c8d351c88339ae9e2e94cb02c8a1ead21df8a6cd15b99d",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "9.6.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.2.6",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-react-router-8.4.0-8.5.1",
+      "scopedRecordSha256": "349ed7bd02c33a38c2646eb1f11480f270a8d74b062223263f721d8b34343db7",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.19.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.3.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-react-router-8.5.1-8.5.3",
+      "scopedRecordSha256": "fe9670bbc5fba07aec46f716b1090641e9b6e78e7fe17232f24a9e34ca71017b",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.34.9"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "19.3.1",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-react-router-dom-6.11.1-6.11.2",
+      "scopedRecordSha256": "35335163e68f8f4336cbe169f7a674446f7aa7f6e006fd54f6f9d291407420f9",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "18.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-react-router-dom-6.11.2-6.13.0",
+      "scopedRecordSha256": "052e6d89e323bbaae85e4b79ba6dbaea35b9e56b93ad5fc5373e13335142fa8a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "18.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-react-router-dom-6.13.0-6.14.0",
+      "scopedRecordSha256": "f6bf917f968d076318efff241aac82cf614fbf9d9c60e552ef77edb8ae4a4bff",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "18.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-react-router-dom-6.8.2-6.11.1",
+      "scopedRecordSha256": "11fa6060277f45b360d7b691cabe073da5df0eeee43f888adddccc3b446ee186",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "react",
+            "state": "ANY",
+            "range": "18.2.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-sass-loader-12.6.0-14.1.1",
+      "scopedRecordSha256": "3e77f69412aad6a78f104a7142516d305014ccccb435c93895311c04b7179b07",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "sass",
+            "state": "ANY",
+            "range": "1.69.7",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-sass-loader-13.3.2-14.0.0",
+      "scopedRecordSha256": "9e3400c4bdd03bc2ac4f7c6a6a5bcf1aa1abead82d535eeab21049f0a8860528",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "sass",
+            "state": "ANY",
+            "range": "1.69.5",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-sass-loader-14.0.0-14.1.1",
+      "scopedRecordSha256": "91062dcd5be11c423029280943b9b3d3d8ed3f5f117538d68c4cb175fa6558ab",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "sass",
+            "state": "ANY",
+            "range": "1.69.7",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-npm-sass-loader-14.1.1-14.2.1",
+      "scopedRecordSha256": "a8980f16a955ccd4e624e53881c228cd67a4694fa539292b0f0be195840be4aa",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "sass",
+            "state": "ANY",
+            "range": "1.72.0",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-10.3.5-10.4.0",
+      "scopedRecordSha256": "947511558ffff1aaffb4457236f2831fdc149f8f709c377a56b69d5d7e28a68b",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.14.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@types/react",
+            "state": "ANY",
+            "range": "19.2.14",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-berry-storybook-10.5.10-10.6.0",
+      "scopedRecordSha256": "e1db9db0b3562a6e9529eb70935c74f7476ba0c6a2c701dc2d88709866dad6e8",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.18.0"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@types/react",
+            "state": "ANY",
+            "range": "19.2.18",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-pnpm-vite-plugin-pwa-1.3.0-2.0.0",
+      "scopedRecordSha256": "cda414e00ea6e8eba64a7d845d1732efa6c207d60a89245abdf20545e8e89093",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.28.6"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "workbox-window",
+            "state": "ANY",
+            "range": "7.4.1",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-peer-yarn-pnp-vitest-3.2.6-4.1.11",
+      "scopedRecordSha256": "d01cea385fbb09e5daa299c3a3e07b0a97afa3867339189ecbbe1712a1b002ff",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "4.17.1"
+          },
+          {
+            "id": "peer-source",
+            "kind": "PEER_VERSION",
+            "package": "@vitest/coverage-v8",
+            "state": "ANY",
+            "range": "3.2.4",
+            "conditionIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-npm-react-19.3.0-19.3.1",
+      "scopedRecordSha256": "5f1e91b49a4d915244f9c9f4b09922f1c462dedc2e2fac489801dae4cafc4141",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.21.3"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react-dom",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-npm-react-dom-19.3.0-19.3.1",
+      "scopedRecordSha256": "31c7b6e32927ed0205fcd62185aa5771f98613d71dd54b42eaef43172f56bee6",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.21.3"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-npm-postcss-8.5.33-8.5.34",
+      "scopedRecordSha256": "602766d997cf7e11540235adb95ed25f1a483c23642951c67849b9354674e54b",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.21.3"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-npm-types-node-26.6.6-26.6.11",
+      "scopedRecordSha256": "ec030be5a33abe18500c6c4d726af68f7b9b552feff9336f2aaa015a6c2d1b92",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "npm"
+            ],
+            "modes": [
+              "npm"
+            ],
+            "conditionIndex": 0,
+            "range": "11.21.3"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "workspace",
+            "kind": "WORKSPACE",
+            "mode": "WORKSPACE",
+            "conditionIndex": 3
+          },
+          {
+            "id": "companion-4",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "typescript",
+            "state": "HELD",
+            "range": "6.0.3",
+            "conditionIndex": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-vite-6.1.0-6.2.0",
+      "scopedRecordSha256": "fdb6ced218af69733629f5967e1ccaf4c6d2840e51bff2a7e894dea82d340f5f",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "vitest",
+            "state": "SELECTED",
+            "range": "3.0.5",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-vitest-3.0.5-3.0.7",
+      "scopedRecordSha256": "8521a22b4a45ac66a79ed680faac2eba9f4ed4ccbf1c394e81ef0b332ccd44aa",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "vite",
+            "state": "SELECTED",
+            "range": "6.1.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-workbox-window-7.4.0-7.4.1",
+      "scopedRecordSha256": "a551c5237e2f69d39ed8c39e4fe07f163f81d66b6c89dcee926502c17d9e25e3",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-eslint-10.14.0-10.15.0",
+      "scopedRecordSha256": "565096ccbce5f54a6eb728f5816c600a97e69651fcb095a80669c21a5a86caf9",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-types-node-26.6.6-26.6.11",
+      "scopedRecordSha256": "86c2cccfe3c2d24c9e3b289e1741311cb0f37d05d07a9ba521cc75b2e81dea24",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "typescript",
+            "state": "SELECTED",
+            "range": "5.9.3",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-typescript-5.9.3-6.0.3",
+      "scopedRecordSha256": "43520e1f02559a1b0fcc3c4caa8a06f795257d0efd21e680ddd4f2ca8d74e582",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "@types/node",
+            "state": "SELECTED",
+            "range": "26.6.6",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-react-19.3.0-19.3.1",
+      "scopedRecordSha256": "db094f7bf8c17d04ddcf51c2d791d26ada2b318f510cb85c4d55ddbf3ac1b3a0",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react-dom",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-react-dom-19.3.0-19.3.1",
+      "scopedRecordSha256": "347c6692f1ad949ed0ff07787e2cc1b67d88cfcc2e80248ea4f88507f36baf71",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-pnpm-postcss-8.5.33-8.5.34",
+      "scopedRecordSha256": "3a61d874247cc1b10092166dd982f85330aa830bdd6f51b2c589e9c9d127776a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "pnpm"
+            ],
+            "modes": [
+              "pnpm"
+            ],
+            "conditionIndex": 0,
+            "range": "10.26.1"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-classic-typescript-4.9.4-4.9.5",
+      "scopedRecordSha256": "94e87f61533cbf741aa088a15458a7dd6d2559b1c867685857d7f98d58492c03",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-classic"
+            ],
+            "conditionIndex": 0,
+            "range": "1.22.22"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "@types/node",
+            "state": "SELECTED",
+            "range": "16.18.11",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-classic-types-node-16.18.11-16.18.23",
+      "scopedRecordSha256": "780905c3f6c9e25f10335edae0487ae263c902af020b3aa46cd8a8c7f36565ea",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-classic"
+            ],
+            "conditionIndex": 0,
+            "range": "1.22.22"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "typescript",
+            "state": "SELECTED",
+            "range": "4.9.4",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-classic-prettier-2.8.1-2.8.7",
+      "scopedRecordSha256": "6d58031e54f98ec8d91a6bb8907613ed32d935c76c731b19e68f3527995faeca",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-classic"
+            ],
+            "conditionIndex": 0,
+            "range": "1.22.22"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-berry-react-19.3.0-19.3.1",
+      "scopedRecordSha256": "8dea28944d53778c13045f03cffe183839d7ae3db9344769407351fc122c95c1",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.12.0"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react-dom",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-berry-react-dom-19.3.0-19.3.1",
+      "scopedRecordSha256": "af7f07e4b2005ca316d1c5191209c9894060352bddb195704fde2f906d61b116",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.12.0"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-berry-storybook-10.6.0-10.6.3",
+      "scopedRecordSha256": "072c5bb5b54d4fd00ea03a5a01bb3a0572b2c76e245de269f03cb9914659ef2a",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.12.0"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 3,
+            "coverage": "PARTIAL"
+          },
+          {
+            "id": "companion-4",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react-dom",
+            "state": "SELECTED",
+            "range": "19.3.0",
+            "conditionIndex": 4,
+            "coverage": "PARTIAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-berry-postcss-8.5.33-8.5.34",
+      "scopedRecordSha256": "a9a363390203546935a1ac235646f087b8d8beda7376658d05c267ce7564e7fd",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-node-modules"
+            ],
+            "conditionIndex": 0,
+            "range": "4.12.0"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "receiver13-lock-yarn-pnp-react-router-dom-6.21.3-6.22.0",
+      "scopedRecordSha256": "193c1b4e2c66cc09cdc6e43f28c6782c8514cd521186bbe986f373c720f24262",
+      "applicability": {
+        "schema": 1,
+        "predicates": [
+          {
+            "id": "profile",
+            "kind": "PACKAGE_MANAGER",
+            "names": [
+              "yarn"
+            ],
+            "modes": [
+              "yarn-berry-pnp"
+            ],
+            "conditionIndex": 0,
+            "range": "4.12.0"
+          },
+          {
+            "id": "tested-node",
+            "kind": "NODE_VERSION",
+            "range": "24.24.0",
+            "conditionIndex": 1
+          },
+          {
+            "id": "tested-host",
+            "kind": "PLATFORM",
+            "os": [
+              "linux"
+            ],
+            "architectures": [
+              "x64"
+            ],
+            "conditionIndex": 2
+          },
+          {
+            "id": "companion-3",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react",
+            "state": "HELD",
+            "range": "18.2.0",
+            "conditionIndex": 3
+          },
+          {
+            "id": "companion-4",
+            "kind": "TOOLCHAIN_VERSION",
+            "package": "react-dom",
+            "state": "HELD",
+            "range": "18.2.0",
+            "conditionIndex": 4
+          }
+        ]
+      }
     }
   ]
 }
