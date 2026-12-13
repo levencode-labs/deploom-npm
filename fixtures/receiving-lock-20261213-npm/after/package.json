@@ -1,0 +1,16 @@
+{
+  "name": "receiver-npm",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "postcss": "8.5.34",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3"
+  },
+  "workspaces": [
+    "packages/codec"
+  ]
+}

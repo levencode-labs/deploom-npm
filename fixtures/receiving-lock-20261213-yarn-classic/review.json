@@ -1,0 +1,14 @@
+{
+  "typescript": {
+    "level": "typecheck",
+    "contains": "node-buffer-typecheck-and-TS2322"
+  },
+  "@types/node": {
+    "level": "typecheck",
+    "contains": "node-buffer-typecheck-and-TS2322"
+  },
+  "prettier": {
+    "level": "fixture-behavior",
+    "contains": "prettier-typescript-format-and-invalid-input"
+  }
+}

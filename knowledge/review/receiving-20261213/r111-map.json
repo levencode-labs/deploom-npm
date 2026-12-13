@@ -1,0 +1,73 @@
+{
+  "advisoryOnly": true,
+  "editions": {
+    "v2": {
+      "indexSha256": "87584fad9b86fa6f3d5e02f8755903bafff21d74c12e6fc7433f436626f16720",
+      "records": 1551,
+      "revision": 111,
+      "shards": 240,
+      "signature": "VERIFIED",
+      "signatureDomain": "DepLoom public migration records v2",
+      "sourceSha256": "b04f397161ef1a1832a97ed715fd498d8d44d92ad4aca6da95d6fc0819f504a3"
+    },
+    "v3": {
+      "indexSha256": "250927b67eef154bb57b099146a545ad93fa0956a78db1914c3cd6c5827398e0",
+      "records": 1551,
+      "revision": 111,
+      "shards": 240,
+      "signature": "VERIFIED",
+      "signatureDomain": "DepLoom public migration records v3",
+      "sourceSha256": "0094955b3867ab7c84d93500936d93574726f428fe9339af430799e042cd83b0"
+    }
+  },
+  "freshness": "NOT_DEFINED_BY_KNOWLEDGE_INDEX",
+  "kind": "publication-export",
+  "liveAvailability": "NOT_CHECKED",
+  "matchesPreparedCorpus": true,
+  "metrics": {
+    "distinctRecommendations": 1551,
+    "evidenceLevels": {
+      "fixture-behavior": {
+        "distinctRecommendations": 245,
+        "records": 245
+      },
+      "module-load": {
+        "distinctRecommendations": 124,
+        "records": 124
+      },
+      "source-inspection": {
+        "distinctRecommendations": 70,
+        "records": 70
+      },
+      "source-pinned-metadata": {
+        "distinctRecommendations": 1083,
+        "records": 1083
+      },
+      "typecheck": {
+        "distinctRecommendations": 29,
+        "records": 29
+      }
+    },
+    "exactTransitions": 1535,
+    "mergedRecords": 0,
+    "packageManagers": {
+      "npm": {
+        "distinctRecommendations": 1542,
+        "records": 1542
+      },
+      "pnpm": {
+        "distinctRecommendations": 9,
+        "records": 9
+      },
+      "yarn": {
+        "distinctRecommendations": 6,
+        "records": 6
+      }
+    },
+    "packages": 697,
+    "records": 1551
+  },
+  "projectStatus": "UNKNOWN",
+  "selectedEdition": "v3",
+  "status": "VERIFIED_SIGNED_SNAPSHOT"
+}

@@ -1,0 +1,18 @@
+{
+  "react": {
+    "level": "fixture-behavior",
+    "contains": "react-dom-peer-and-ssr"
+  },
+  "react-dom": {
+    "level": "fixture-behavior",
+    "contains": "react-dom-peer-and-ssr"
+  },
+  "postcss": {
+    "level": "fixture-behavior",
+    "contains": "postcss-transform-and-invalid-block"
+  },
+  "@types/node": {
+    "level": "typecheck",
+    "contains": "node-buffer-typecheck-and-TS2322"
+  }
+}

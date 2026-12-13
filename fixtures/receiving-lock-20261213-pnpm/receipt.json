@@ -1,0 +1,141 @@
+{
+  "profile": "pnpm",
+  "manager": "pnpm@10.26.1",
+  "node": [
+    "24.24.0",
+    "linux",
+    "x64"
+  ],
+  "install": [
+    "pnpm",
+    "install",
+    "--ignore-scripts",
+    "--strict-peer-dependencies",
+    "--config.auto-install-peers=false",
+    "--frozen-lockfile",
+    "--registry=https://registry.npmjs.org/"
+  ],
+  "inputs": {
+    "after/package.json": "0541aa092f8b3d643ab8253b1b398be2e3701f5604e65d7c50f660d77d7cf5c6",
+    "after/pnpm-lock.yaml": "3a25829b3178ae3809c9c36be10f888c1fb142561676a12aaa4fea9e68b95a15",
+    "before/package.json": "6e9946238bd48530d14f1929d3bc464c6973821c371b83541ac9e0e45a1cc7ad",
+    "before/pnpm-lock.yaml": "3c2b9f8439bec33dde4c4abc96b46b5dd93cfbcc0b62f213b9eac82c6bdca9fa",
+    "check.cjs": "ae669dce0bfc537036a7f745c5fb59b01f1205c0e3226591f8bb6766f3db0a1f",
+    "review.json": "03d4351caec49529415f4ccb6f127d035693098f6c53d83f0026d271eb18a36c",
+    "selection.json": "b75a8eeed21d4be3a5cb7b9483c1248a28269e689c7ad09026749ee678a105ed"
+  },
+  "lockMutation": false,
+  "unmetPeerReports": {},
+  "observations": [
+    {
+      "arm": "before",
+      "versions": {
+        "vite": "6.1.0",
+        "vitest": "3.0.5",
+        "workbox-window": "7.4.0",
+        "eslint": "10.14.0",
+        "@types/node": "26.6.6",
+        "typescript": "5.9.3",
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "postcss": "8.5.33"
+      },
+      "peers": {
+        "vite": {
+          "@types/node": "^18.0.0 || ^20.0.0 || >=22.0.0",
+          "jiti": ">=1.21.0",
+          "less": "*",
+          "lightningcss": "^1.21.0",
+          "sass": "*",
+          "sass-embedded": "*",
+          "stylus": "*",
+          "sugarss": "*",
+          "terser": "^5.16.0",
+          "tsx": "^4.8.1",
+          "yaml": "^2.4.2"
+        },
+        "vitest": {
+          "@edge-runtime/vm": "*",
+          "@types/debug": "^4.1.12",
+          "@types/node": "^18.0.0 || ^20.0.0 || >=22.0.0",
+          "happy-dom": "*",
+          "jsdom": "*",
+          "@vitest/browser": "3.0.5",
+          "@vitest/ui": "3.0.5"
+        },
+        "eslint": {
+          "jiti": "*"
+        },
+        "@types/node": {},
+        "react-dom": {
+          "react": "^19.3.0"
+        }
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "node-buffer-typecheck-and-TS2322",
+        "eslint-flat-no-undef",
+        "vite-build-in-memory-es-module",
+        "vitest-path-assertion",
+        "workbox-message-channel-mock"
+      ],
+      "rejectedVersionControls": 18
+    },
+    {
+      "arm": "after",
+      "versions": {
+        "vite": "6.2.0",
+        "vitest": "3.0.7",
+        "workbox-window": "7.4.1",
+        "eslint": "10.15.0",
+        "@types/node": "26.6.11",
+        "typescript": "6.0.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "postcss": "8.5.34"
+      },
+      "peers": {
+        "vite": {
+          "@types/node": "^18.0.0 || ^20.0.0 || >=22.0.0",
+          "jiti": ">=1.21.0",
+          "less": "*",
+          "lightningcss": "^1.21.0",
+          "sass": "*",
+          "sass-embedded": "*",
+          "stylus": "*",
+          "sugarss": "*",
+          "terser": "^5.16.0",
+          "tsx": "^4.8.1",
+          "yaml": "^2.4.2"
+        },
+        "vitest": {
+          "@edge-runtime/vm": "*",
+          "@types/debug": "^4.1.12",
+          "@types/node": "^18.0.0 || ^20.0.0 || >=22.0.0",
+          "happy-dom": "*",
+          "jsdom": "*",
+          "@vitest/browser": "3.0.7",
+          "@vitest/ui": "3.0.7"
+        },
+        "eslint": {
+          "jiti": "*"
+        },
+        "@types/node": {},
+        "react-dom": {
+          "react": "^19.3.1"
+        }
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "node-buffer-typecheck-and-TS2322",
+        "eslint-flat-no-undef",
+        "vite-build-in-memory-es-module",
+        "vitest-path-assertion",
+        "workbox-message-channel-mock"
+      ],
+      "rejectedVersionControls": 18
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "profile": "yarn-berry",
+  "manager": "yarn@4.12.0",
+  "node": [
+    "24.24.0",
+    "linux",
+    "x64"
+  ],
+  "install": [
+    "yarn",
+    "install",
+    "--immutable"
+  ],
+  "inputs": {
+    "after/.yarnrc.yml": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1",
+    "after/package.json": "d4bbd17d1ed41e38ad569892b49fb82e879bf478afe94cf3aebe37f4450eea52",
+    "after/yarn.lock": "d5ad9ac66b3bbcb58a1ddb0daba2fe495bfc5de559ba7992e6a746af7948957d",
+    "before/.yarnrc.yml": "de7a2bcd6edb7624d9db88b604fcd6fed0922084e7b38c0453c57929396073d1",
+    "before/package.json": "f3dfe084e1fbd5be276cf88f3f02a6d992a6479bfca07d7305161761c4ce4a43",
+    "before/yarn.lock": "d455c9ceb279632ea399c0b01e1b9a6e641001416038b98332834efff742d5ea",
+    "check.cjs": "d094c725620fc73c6cca6456e49756278ed74ba69b024e448b00c253f93745a0",
+    "review.json": "7369c9d582233e90bd031c8f8c9e8fff6869b861645d4852cb5d1e54f2048051",
+    "selection.json": "9aa7a7ae076b713e61ba82b766211541be4cbf5894136acd30b913f1ce69ef57"
+  },
+  "lockMutation": false,
+  "unmetPeerReports": {
+    "before": [
+      "storybook@npm:10.6.0 [bd196] doesn't provide react to @storybook/icons@npm:2.2.0 [a32f4] and 1 other dependency"
+    ],
+    "after": [
+      "storybook@npm:10.6.3 [bd196] doesn't provide react to @storybook/icons@npm:2.2.0 [923b2] and 1 other dependency"
+    ]
+  },
+  "observations": [
+    {
+      "arm": "before",
+      "versions": {
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "storybook": "10.6.0",
+        "postcss": "8.5.33"
+      },
+      "peers": {
+        "react-dom": {
+          "react": "^19.3.0"
+        },
+        "storybook": {
+          "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+          "prettier": "^2 || ^3",
+          "vite-plus": "^0.1.15 || ^0.2.0"
+        }
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "storybook-test-mock-interaction"
+      ],
+      "rejectedVersionControls": 8
+    },
+    {
+      "arm": "after",
+      "versions": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "storybook": "10.6.3",
+        "postcss": "8.5.34"
+      },
+      "peers": {
+        "react-dom": {
+          "react": "^19.3.1"
+        },
+        "storybook": {
+          "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+          "prettier": "^2 || ^3",
+          "vite-plus": "^0.1.15 || ^0.2.0"
+        }
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "storybook-test-mock-interaction"
+      ],
+      "rejectedVersionControls": 8
+    }
+  ]
+}

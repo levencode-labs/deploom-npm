@@ -1,0 +1,783 @@
+{
+  "baseline": {
+    "exact": 1535,
+    "explicitProfilePredicates": {
+      "yarn-classic": 2
+    },
+    "largestRemainingTrainingGaps": {
+      "build-pwa": [
+        [
+          "@babel/core",
+          43
+        ],
+        [
+          "@babel/preset-env",
+          33
+        ],
+        [
+          "vite",
+          28
+        ],
+        [
+          "@babel/cli",
+          24
+        ],
+        [
+          "webpack",
+          22
+        ]
+      ],
+      "css": [
+        [
+          "postcss",
+          39
+        ],
+        [
+          "sass",
+          28
+        ],
+        [
+          "unocss",
+          8
+        ],
+        [
+          "stylelint",
+          7
+        ],
+        [
+          "sass-embedded",
+          7
+        ]
+      ],
+      "lint": [
+        [
+          "eslint",
+          51
+        ],
+        [
+          "prettier",
+          37
+        ],
+        [
+          "lint-staged",
+          30
+        ],
+        [
+          "oxlint",
+          17
+        ],
+        [
+          "oxfmt",
+          16
+        ]
+      ],
+      "node-workspaces": [
+        [
+          "@types/node",
+          66
+        ],
+        [
+          "turbo",
+          5
+        ],
+        [
+          "pnpm",
+          4
+        ],
+        [
+          "@changesets/cli",
+          4
+        ],
+        [
+          "@changesets/changelog-github",
+          3
+        ]
+      ],
+      "react-routing": [
+        [
+          "@types/react",
+          26
+        ],
+        [
+          "react",
+          17
+        ],
+        [
+          "react-dom",
+          16
+        ],
+        [
+          "@types/react-dom",
+          15
+        ],
+        [
+          "@vitejs/plugin-react",
+          10
+        ]
+      ],
+      "storybook": [
+        [
+          "storybook",
+          16
+        ],
+        [
+          "@storybook/nextjs",
+          8
+        ],
+        [
+          "@storybook/react",
+          6
+        ],
+        [
+          "@storybook/react-vite",
+          6
+        ],
+        [
+          "@storybook/addon-essentials",
+          5
+        ]
+      ],
+      "testing": [
+        [
+          "vitest",
+          35
+        ],
+        [
+          "jsdom",
+          15
+        ],
+        [
+          "jest",
+          12
+        ],
+        [
+          "@vitest/coverage-v8",
+          11
+        ],
+        [
+          "@playwright/test",
+          10
+        ]
+      ],
+      "typescript": [
+        [
+          "typescript",
+          34
+        ],
+        [
+          "vue-tsc",
+          9
+        ],
+        [
+          "@babel/preset-typescript",
+          7
+        ],
+        [
+          "tsx",
+          5
+        ],
+        [
+          "@rollup/plugin-typescript",
+          3
+        ]
+      ]
+    },
+    "records": 1551,
+    "trainingByArea": {
+      "build-pwa": {
+        "manager": 1,
+        "package": 117,
+        "transition": 244
+      },
+      "css": {
+        "exactManagerFamily": 2,
+        "package": 67,
+        "transition": 109
+      },
+      "lint": {
+        "package": 96,
+        "transition": 221
+      },
+      "node-workspaces": {
+        "package": 18,
+        "transition": 75
+      },
+      "react-routing": {
+        "package": 6,
+        "transition": 105
+      },
+      "storybook": {
+        "package": 43,
+        "transition": 33
+      },
+      "testing": {
+        "manager": 4,
+        "package": 36,
+        "transition": 149
+      },
+      "typescript": {
+        "exactManagerFamily": 1,
+        "manager": 6,
+        "package": 14,
+        "transition": 47
+      }
+    },
+    "transitionTypes": {
+      "major": 1491,
+      "minor": 43,
+      "patch": 1
+    },
+    "typed": 27
+  },
+  "candidateFiles": {
+    "coverage-inputs.json": "b5c15f82d043109ef9b9abbea8f1331df036e781e7fbceed3ca3f406b974a2c5",
+    "v2/records.json": "6d294440629bd8bec2241a65c25ccc9ffbd19d37c9daeed66a2a03ea46e7bdf6",
+    "v3/evidence-scopes.json": "c591b563344b2bbb042b7db77f906f097b5ed83b85172dc329db4608077c55ed",
+    "v4/predicates.json": "ebb90684ab28527d9f9ff7c92aaae2a8c937178dc90772ea46641edc855d8867"
+  },
+  "installed": {
+    "before": {
+      "decisions": {},
+      "errors": {},
+      "joint": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 40,
+        "trusted": 40,
+        "useful": 0
+      },
+      "major": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 20,
+        "trusted": 20,
+        "useful": 0
+      },
+      "minor": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 40,
+        "trusted": 40,
+        "useful": 0
+      },
+      "missedCaseAxes": {
+        "package": 117,
+        "transition": 168
+      },
+      "npm": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      },
+      "overall": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 75,
+        "trusted": 75,
+        "useful": 0
+      },
+      "patch": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      },
+      "pnpm": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      },
+      "sameMajor": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 55,
+        "trusted": 55,
+        "useful": 0
+      },
+      "single": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 35,
+        "trusted": 35,
+        "useful": 0
+      },
+      "thresholdPassed": false,
+      "yarn-berry": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      },
+      "yarn-classic": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      },
+      "yarn-pnp": {
+        "allComponents": 0,
+        "requiredEdit": 0,
+        "total": 15,
+        "trusted": 15,
+        "useful": 0
+      }
+    },
+    "final-candidate": {
+      "decisions": {
+        "compatible-declaration-observed-lock": 178,
+        "required-declaration-edit": 73
+      },
+      "errors": {},
+      "joint": {
+        "allComponents": 25,
+        "requiredEdit": 21,
+        "total": 40,
+        "trusted": 40,
+        "useful": 38
+      },
+      "major": {
+        "allComponents": 14,
+        "requiredEdit": 18,
+        "total": 20,
+        "trusted": 20,
+        "useful": 18
+      },
+      "minor": {
+        "allComponents": 30,
+        "requiredEdit": 19,
+        "total": 40,
+        "trusted": 40,
+        "useful": 39
+      },
+      "missedCaseAxes": {
+        "package": 3,
+        "transition": 6
+      },
+      "npm": {
+        "allComponents": 11,
+        "requiredEdit": 8,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      },
+      "overall": {
+        "allComponents": 56,
+        "requiredEdit": 43,
+        "total": 75,
+        "trusted": 75,
+        "useful": 69
+      },
+      "patch": {
+        "allComponents": 12,
+        "requiredEdit": 6,
+        "total": 15,
+        "trusted": 15,
+        "useful": 12
+      },
+      "pnpm": {
+        "allComponents": 10,
+        "requiredEdit": 11,
+        "total": 15,
+        "trusted": 15,
+        "useful": 15
+      },
+      "sameMajor": {
+        "allComponents": 42,
+        "requiredEdit": 25,
+        "total": 55,
+        "trusted": 55,
+        "useful": 51
+      },
+      "single": {
+        "allComponents": 31,
+        "requiredEdit": 22,
+        "total": 35,
+        "trusted": 35,
+        "useful": 31
+      },
+      "thresholdPassed": true,
+      "yarn-berry": {
+        "allComponents": 14,
+        "requiredEdit": 10,
+        "total": 15,
+        "trusted": 15,
+        "useful": 15
+      },
+      "yarn-classic": {
+        "allComponents": 11,
+        "requiredEdit": 7,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      },
+      "yarn-pnp": {
+        "allComponents": 10,
+        "requiredEdit": 7,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      }
+    },
+    "final-r111": {
+      "decisions": {
+        "compatible-declaration-observed-lock": 179,
+        "required-declaration-edit": 74
+      },
+      "errors": {},
+      "joint": {
+        "allComponents": 27,
+        "requiredEdit": 21,
+        "total": 40,
+        "trusted": 40,
+        "useful": 38
+      },
+      "major": {
+        "allComponents": 15,
+        "requiredEdit": 18,
+        "total": 20,
+        "trusted": 20,
+        "useful": 18
+      },
+      "minor": {
+        "allComponents": 31,
+        "requiredEdit": 19,
+        "total": 40,
+        "trusted": 40,
+        "useful": 39
+      },
+      "missedCaseAxes": {
+        "package": 3,
+        "transition": 6
+      },
+      "npm": {
+        "allComponents": 13,
+        "requiredEdit": 8,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      },
+      "overall": {
+        "allComponents": 58,
+        "requiredEdit": 43,
+        "total": 75,
+        "trusted": 75,
+        "useful": 69
+      },
+      "patch": {
+        "allComponents": 12,
+        "requiredEdit": 6,
+        "total": 15,
+        "trusted": 15,
+        "useful": 12
+      },
+      "pnpm": {
+        "allComponents": 10,
+        "requiredEdit": 11,
+        "total": 15,
+        "trusted": 15,
+        "useful": 15
+      },
+      "sameMajor": {
+        "allComponents": 43,
+        "requiredEdit": 25,
+        "total": 55,
+        "trusted": 55,
+        "useful": 51
+      },
+      "single": {
+        "allComponents": 31,
+        "requiredEdit": 22,
+        "total": 35,
+        "trusted": 35,
+        "useful": 31
+      },
+      "thresholdPassed": true,
+      "yarn-berry": {
+        "allComponents": 14,
+        "requiredEdit": 10,
+        "total": 15,
+        "trusted": 15,
+        "useful": 15
+      },
+      "yarn-classic": {
+        "allComponents": 11,
+        "requiredEdit": 7,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      },
+      "yarn-pnp": {
+        "allComponents": 10,
+        "requiredEdit": 7,
+        "total": 15,
+        "trusted": 15,
+        "useful": 13
+      }
+    }
+  },
+  "promotionSha256": "5b0102bf11d2553c631dd56b4780582cffb94c2c55458b3f4600a4a413c44d24",
+  "proof": "Exact manager family is retrieval only. Check mode, versions and applicability separately.",
+  "proposed": {
+    "exact": 1590,
+    "explicitProfilePredicates": {
+      "npm": 11,
+      "pnpm": 18,
+      "yarn-berry-node-modules": 18,
+      "yarn-berry-pnp": 12,
+      "yarn-classic": 6
+    },
+    "largestRemainingTrainingGaps": {
+      "build-pwa": [
+        [
+          "@babel/core",
+          43
+        ],
+        [
+          "@babel/preset-env",
+          28
+        ],
+        [
+          "vite",
+          27
+        ],
+        [
+          "@babel/cli",
+          24
+        ],
+        [
+          "webpack",
+          22
+        ]
+      ],
+      "css": [
+        [
+          "postcss",
+          36
+        ],
+        [
+          "sass",
+          28
+        ],
+        [
+          "unocss",
+          8
+        ],
+        [
+          "stylelint",
+          7
+        ],
+        [
+          "sass-embedded",
+          7
+        ]
+      ],
+      "lint": [
+        [
+          "eslint",
+          46
+        ],
+        [
+          "prettier",
+          36
+        ],
+        [
+          "lint-staged",
+          30
+        ],
+        [
+          "oxlint",
+          17
+        ],
+        [
+          "oxfmt",
+          16
+        ]
+      ],
+      "node-workspaces": [
+        [
+          "@types/node",
+          62
+        ],
+        [
+          "turbo",
+          5
+        ],
+        [
+          "pnpm",
+          4
+        ],
+        [
+          "@changesets/cli",
+          4
+        ],
+        [
+          "@changesets/changelog-github",
+          3
+        ]
+      ],
+      "react-routing": [
+        [
+          "@types/react",
+          26
+        ],
+        [
+          "react",
+          14
+        ],
+        [
+          "@types/react-dom",
+          14
+        ],
+        [
+          "react-dom",
+          9
+        ],
+        [
+          "@vitejs/plugin-react",
+          8
+        ]
+      ],
+      "storybook": [
+        [
+          "storybook",
+          13
+        ],
+        [
+          "@storybook/react",
+          6
+        ],
+        [
+          "@storybook/nextjs",
+          5
+        ],
+        [
+          "@storybook/addon-essentials",
+          5
+        ],
+        [
+          "@storybook/addon-interactions",
+          4
+        ]
+      ],
+      "testing": [
+        [
+          "vitest",
+          33
+        ],
+        [
+          "jsdom",
+          15
+        ],
+        [
+          "jest",
+          12
+        ],
+        [
+          "@playwright/test",
+          10
+        ],
+        [
+          "@vitest/coverage-v8",
+          9
+        ]
+      ],
+      "typescript": [
+        [
+          "typescript",
+          31
+        ],
+        [
+          "vue-tsc",
+          9
+        ],
+        [
+          "@babel/preset-typescript",
+          7
+        ],
+        [
+          "tsx",
+          5
+        ],
+        [
+          "@rollup/plugin-typescript",
+          3
+        ]
+      ]
+    },
+    "records": 1614,
+    "trainingByArea": {
+      "build-pwa": {
+        "exactManagerFamily": 11,
+        "manager": 1,
+        "package": 112,
+        "transition": 238
+      },
+      "css": {
+        "exactManagerFamily": 10,
+        "package": 67,
+        "transition": 101
+      },
+      "lint": {
+        "exactManagerFamily": 8,
+        "package": 96,
+        "transition": 213
+      },
+      "node-workspaces": {
+        "exactManagerFamily": 4,
+        "manager": 1,
+        "package": 18,
+        "transition": 70
+      },
+      "react-routing": {
+        "exactManagerFamily": 20,
+        "manager": 3,
+        "package": 6,
+        "transition": 82
+      },
+      "storybook": {
+        "exactManagerFamily": 10,
+        "package": 35,
+        "transition": 31
+      },
+      "testing": {
+        "exactManagerFamily": 7,
+        "manager": 4,
+        "package": 36,
+        "transition": 142
+      },
+      "typescript": {
+        "exactManagerFamily": 4,
+        "manager": 6,
+        "package": 14,
+        "transition": 44
+      }
+    },
+    "transitionTypes": {
+      "major": 1500,
+      "minor": 67,
+      "patch": 23
+    },
+    "typed": 90
+  },
+  "readerCommit": "aad655dd0c114e062d15a654ad23060c45d5a548",
+  "readerSha256": "98044aff8bbe251400631b7c88bb78460fd3255fcb60cad432756b769945c982",
+  "recordsAdded": {
+    "build-pwa": 9,
+    "css": 8,
+    "lint": 4,
+    "node-workspaces": 3,
+    "react-routing": 20,
+    "storybook": 10,
+    "testing": 7,
+    "typescript": 2
+  },
+  "scope": "PUBLIC_REVIEW_ONLY",
+  "source": "10fd81e808095be3f24029022143d8637c744b08"
+}
