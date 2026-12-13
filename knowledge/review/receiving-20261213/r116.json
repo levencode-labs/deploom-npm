@@ -1,0 +1,847 @@
+{
+  "coverageAxis": {
+    "applicability": 18,
+    "package": 115,
+    "transition": 152
+  },
+  "edition": {
+    "indexSha256": "84be88c69498110011aa70f15ce6070803546a85d1a4bce077e2bfe37668655d",
+    "indexSignatureSha256": "412f639b9355739a8507eff6c8ba50c1bfaab3a69dc19012a020659b53088ce9",
+    "publicKeySha256": "a237dd39b8190ead0567797d2871e5daa907e69b13eb8e59e38aeb3f98fe1c4b",
+    "recordCount": 1776,
+    "revision": 116,
+    "schema": 4,
+    "sourceSha256": "d27f3ad49de1b1542510b82234117fda4cbbaa6fb5e60abfb5b48c69afeab0f4",
+    "trust": "installed-publisher-key",
+    "window": {
+      "expiresAt": 1797794939,
+      "freshness": "FRESH",
+      "issuedAt": 1797190139
+    }
+  },
+  "exactCards": {
+    "APPLICABLE": 9,
+    "UNKNOWN": 9
+  },
+  "inputs": {
+    "holdout": "c9e4137c5dadca2693100a13aac384f6d35c96e8a71f99cd1ead89d793690088",
+    "oracle": "952bebbc0679ca4883b36d87ab40369c121f94fe988486860eb4521b1022a8c2",
+    "rubric": "df07361e1727259bf599fdfca32fe3f239c9a8af35f542d3a4296e9bf46fd4d7",
+    "runner": "ef59836b6662ba7224a84ba667bef4633ab422f84a52df42cbe7221aecebb7f8"
+  },
+  "profiles": {
+    "all": {
+      "ns": {
+        "max": 1903523127,
+        "median": 354792879,
+        "p95": 1786065252,
+        "total": 31854117084
+      },
+      "textBytes": {
+        "max": 15599,
+        "median": 4938,
+        "p95": 15487,
+        "total": 526212
+      }
+    },
+    "npm": {
+      "ns": {
+        "max": 491505036,
+        "median": 354792879,
+        "p95": 491505036,
+        "total": 3688554469
+      },
+      "textBytes": {
+        "max": 13995,
+        "median": 6057,
+        "p95": 13995,
+        "total": 105514
+      }
+    },
+    "pnpm": {
+      "ns": {
+        "max": 946425094,
+        "median": 50165026,
+        "p95": 946425094,
+        "total": 2994327544
+      },
+      "textBytes": {
+        "max": 15599,
+        "median": 8563,
+        "p95": 15599,
+        "total": 130106
+      }
+    },
+    "yarn-berry": {
+      "ns": {
+        "max": 1903523127,
+        "median": 400499291,
+        "p95": 1903523127,
+        "total": 10723943491
+      },
+      "textBytes": {
+        "max": 15487,
+        "median": 4938,
+        "p95": 15487,
+        "total": 97010
+      }
+    },
+    "yarn-classic": {
+      "ns": {
+        "max": 435457827,
+        "median": 100894225,
+        "p95": 435457827,
+        "total": 3410926325
+      },
+      "textBytes": {
+        "max": 14099,
+        "median": 4167,
+        "p95": 14099,
+        "total": 79352
+      }
+    },
+    "yarn-pnp": {
+      "ns": {
+        "max": 1887973649,
+        "median": 553532864,
+        "p95": 1887973649,
+        "total": 11036365255
+      },
+      "textBytes": {
+        "max": 15437,
+        "median": 7994,
+        "p95": 15437,
+        "total": 114230
+      }
+    }
+  },
+  "reader": {
+    "coreFilesVerified": 164,
+    "coreRevision": "d9f6e149994c9587fe4c375d9e801008bf93e69d",
+    "installedRecordFilesVerified": 330,
+    "mcpCommit": "c25cb23d8a8fa105f9a6c6be68c31b7788e013fe",
+    "mcpVersion": "0.2.38",
+    "runtimeOrigin": "installed-published-wheel",
+    "sourceImportsAllowed": false,
+    "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+    "wheelSha256": "6b573b1d67560ed47f593acd5d17b0f382058f64302c427ec06a5469571d0383",
+    "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.38/deploom_mcp-0.2.38-py3-none-any.whl"
+  },
+  "runtime": {
+    "deploomMcp": "0.2.38",
+    "distRecordSha256": "1a7c34355bf2a49b8039ccd1f7768044c080f677128c069249d07fc50a1e4ed2",
+    "python": "3.13.5"
+  },
+  "samples": [
+    {
+      "decisions": "11111",
+      "id": "hold-6ab4e949bc64",
+      "ns": 491505036,
+      "profile": "npm",
+      "sha256": "b52e0bde59d9ded39654cceb5a116fbe1614260c4414f3ecf87ad08e0f10a9ba",
+      "textBytes": 11773
+    },
+    {
+      "decisions": "1",
+      "id": "hold-a32df2ecde37",
+      "ns": 55803267,
+      "profile": "npm",
+      "sha256": "9215595f8aed054e27a0a2994d64b13f5f129bde9cdef216970904025029d229",
+      "textBytes": 2586
+    },
+    {
+      "decisions": "111",
+      "id": "hold-de58c01dee4c",
+      "ns": 30155454,
+      "profile": "npm",
+      "sha256": "3a16b605ec39a5d4816aa6c4afe4eb1fd6a4916c923c4654f221c551cc4d5b5f",
+      "textBytes": 4795
+    },
+    {
+      "decisions": "1",
+      "id": "hold-265bfc97c79f",
+      "ns": 22778565,
+      "profile": "npm",
+      "sha256": "da70c1f50423c93efdf3584f5302b81a1157f365efa7c37a58d1784891899670",
+      "textBytes": 2529
+    },
+    {
+      "decisions": "1",
+      "id": "hold-51c6308694da",
+      "ns": 373349438,
+      "profile": "npm",
+      "sha256": "ba876ad6f5f2e5fa70b5583b1a172f79d0e82715c7ad68db25f1afddfc10b33d",
+      "textBytes": 2570
+    },
+    {
+      "decisions": "11111111",
+      "id": "hold-57aee179b83b",
+      "ns": 474651327,
+      "profile": "npm",
+      "sha256": "a36953a6eb60802d6e306540f65c2f1cf9b361e6041bb31c455b5232dc4e720c",
+      "textBytes": 13995
+    },
+    {
+      "decisions": "1111",
+      "id": "hold-96bfb4d8ed65",
+      "ns": 87425793,
+      "profile": "npm",
+      "sha256": "da2c075f78d72b28bf763727022a0345b3dc7cee7056c80044fca18e3b6b1c66",
+      "textBytes": 6057
+    },
+    {
+      "decisions": "0",
+      "id": "hold-e4f6f8961278",
+      "ns": 40038317,
+      "profile": "npm",
+      "sha256": "c106ccee9ae896c479603ad516c129ccc9fcedabb734bcc35bbccea20908b471",
+      "textBytes": 2585
+    },
+    {
+      "decisions": "111111",
+      "id": "hold-a35e6f4ee55d",
+      "ns": 425263554,
+      "profile": "npm",
+      "sha256": "c4098a25855c8b0899819da28d471cde63b7d3e921419f321e85142815063241",
+      "textBytes": 12830
+    },
+    {
+      "decisions": "1",
+      "id": "hold-0b3c8fb62a41",
+      "ns": 46864439,
+      "profile": "npm",
+      "sha256": "a2407a3091581b93a87c9919253edc1d1dc0d47dad0ea24ef532262c9f95e5c7",
+      "textBytes": 2602
+    },
+    {
+      "decisions": "1",
+      "id": "hold-ea752358a546",
+      "ns": 27022898,
+      "profile": "npm",
+      "sha256": "713a455153d11679903ce5d17657c4548d51fe46b34783f7d76ebfd422b52164",
+      "textBytes": 2627
+    },
+    {
+      "decisions": "111111",
+      "id": "hold-5c847e7e4147",
+      "ns": 436264067,
+      "profile": "npm",
+      "sha256": "a8c706eb0cc7e12369166132207a3b1a3fd68eb0db496dbe7d218de16a606c69",
+      "textBytes": 12037
+    },
+    {
+      "decisions": "11111",
+      "id": "hold-a767299bd86b",
+      "ns": 354792879,
+      "profile": "npm",
+      "sha256": "1b995a1fb5674ce1ba9ba24bd6912db9599a570c242be75da1306056c157953c",
+      "textBytes": 10766
+    },
+    {
+      "decisions": "0",
+      "id": "hold-2e7030fd28d2",
+      "ns": 411824968,
+      "profile": "npm",
+      "sha256": "71428d7d686116fb895be77a07664e50bc1748b374c84bcd939f12178d42d77c",
+      "textBytes": 7181
+    },
+    {
+      "decisions": "1111",
+      "id": "hold-567d65123b5e",
+      "ns": 410814467,
+      "profile": "npm",
+      "sha256": "007cf1a4f57bc2acba6bfd9e7b5e234fe4a1fba8dd636bf411218c811eca8354",
+      "textBytes": 10581
+    },
+    {
+      "decisions": "11111",
+      "id": "hold-36f8bfa8be77",
+      "ns": 39923257,
+      "profile": "pnpm",
+      "sha256": "881943a22c7343406bd7959fe19c8da5ad6af85af3b028953285e5e36408303d",
+      "textBytes": 15084
+    },
+    {
+      "decisions": "1",
+      "id": "hold-bd7cb317c72f",
+      "ns": 18119554,
+      "profile": "pnpm",
+      "sha256": "1ad7fabac3ea2792a479126b1f42ae7adb1869b5fa658b91619b5cb34b850749",
+      "textBytes": 2748
+    },
+    {
+      "decisions": "11111110111",
+      "id": "hold-61623dd12e8c",
+      "ns": 81486391,
+      "profile": "pnpm",
+      "sha256": "7465a9a287ac2baa5fcbaf846b1c71e6aa66875056632ad95040a9d63dc7fdcc",
+      "textBytes": 15599
+    },
+    {
+      "decisions": "1",
+      "id": "hold-4921e2bae702",
+      "ns": 39756502,
+      "profile": "pnpm",
+      "sha256": "cd8cfaceb886519fbb116c6c1d2e7ecead6f5fbed4d3da09c5386cf60e060291",
+      "textBytes": 10434
+    },
+    {
+      "decisions": "1",
+      "id": "hold-c3de81eca747",
+      "ns": 25626735,
+      "profile": "pnpm",
+      "sha256": "e02d82ad534fcccbf9937a8b14630617a521c426c6d5d784cc6d95845a00fa64",
+      "textBytes": 2649
+    },
+    {
+      "decisions": "1111111011",
+      "id": "hold-008f00598ba4",
+      "ns": 50165026,
+      "profile": "pnpm",
+      "sha256": "daaa99735b1de7fe6793a1775a5b56a6864e542e629cd80459da05d3c31a23eb",
+      "textBytes": 14118
+    },
+    {
+      "decisions": "10",
+      "id": "hold-a213d4e9abd9",
+      "ns": 23138505,
+      "profile": "pnpm",
+      "sha256": "1533fe1c58a2b51aea8554d9518db5feb51b83532ab0ab4fa462abe68a260bd6",
+      "textBytes": 3854
+    },
+    {
+      "decisions": "1",
+      "id": "hold-e2aa5c9dd2a5",
+      "ns": 563373217,
+      "profile": "pnpm",
+      "sha256": "d1baa387f5d84c774d8fc971a4aa1daa39b9aea238702216ef802cd90ccb7cf2",
+      "textBytes": 2565
+    },
+    {
+      "decisions": "111111",
+      "id": "hold-7777ceccefe7",
+      "ns": 946425094,
+      "profile": "pnpm",
+      "sha256": "12a894b75a846cc9ec4816018864effd601a109c63205e5989daa65ec4b9fd1c",
+      "textBytes": 8563
+    },
+    {
+      "decisions": "1",
+      "id": "hold-bcc06e4fb5f7",
+      "ns": 39709818,
+      "profile": "pnpm",
+      "sha256": "d34fdbd156a4a879881dc741ba4d58a385eb15f9e0bf7cde434cb33d12fa1f78",
+      "textBytes": 2708
+    },
+    {
+      "decisions": "1",
+      "id": "hold-fa1a3dff180f",
+      "ns": 911582669,
+      "profile": "pnpm",
+      "sha256": "387348ee5fe42a8244206ada69b3dbc3cbbec933a13ae00194e897bc75115418",
+      "textBytes": 2609
+    },
+    {
+      "decisions": "101111111110",
+      "id": "hold-2f6995d5bbd3",
+      "ns": 68254878,
+      "profile": "pnpm",
+      "sha256": "0614601780cf039d20bb2da5ebe1d0442a2dd1f25204b9a648527c0c768794e7",
+      "textBytes": 15428
+    },
+    {
+      "decisions": "1111111111111111",
+      "id": "hold-73df779089c3",
+      "ns": 88868162,
+      "profile": "pnpm",
+      "sha256": "fc3998bd6548c4c44be5eb55cfd667ca25ba95530423c1fb9a7fe8c708284e8b",
+      "textBytes": 15525
+    },
+    {
+      "decisions": "1",
+      "id": "hold-f026cb2fe8fa",
+      "ns": 22525102,
+      "profile": "pnpm",
+      "sha256": "725f333b155c03458ea44d9f5f10f34e5c658c9c45e34f917f3e1aab631fea17",
+      "textBytes": 2721
+    },
+    {
+      "decisions": "110111110111",
+      "id": "hold-5ea9573b5ff9",
+      "ns": 75372634,
+      "profile": "pnpm",
+      "sha256": "a22b794c8b302c322c41ccabc50f66a0ece2cf531b95ba77888df87db6cb9535",
+      "textBytes": 15501
+    },
+    {
+      "decisions": "11",
+      "id": "hold-f7f8f53f9ee3",
+      "ns": 57683423,
+      "profile": "yarn-classic",
+      "sha256": "7a57896560e67f12ff0bd1759ed395db43ab10f850fb76b18ad50664ca1267e1",
+      "textBytes": 4167
+    },
+    {
+      "decisions": "1",
+      "id": "hold-111efad170a1",
+      "ns": 57126830,
+      "profile": "yarn-classic",
+      "sha256": "6b993f0344745da4998d6327950d9ff86fdf505738d65cca978998c16266afbe",
+      "textBytes": 2761
+    },
+    {
+      "decisions": "001",
+      "id": "hold-56d4dca30af3",
+      "ns": 415985160,
+      "profile": "yarn-classic",
+      "sha256": "39170ee0e11e1080949be82d64d44e263f4b2bde86b6ad046cd10366787f2f28",
+      "textBytes": 4641
+    },
+    {
+      "decisions": "1",
+      "id": "hold-c6c1522bedf1",
+      "ns": 50564571,
+      "profile": "yarn-classic",
+      "sha256": "264509544b94ec7eaecd5e1c568f0593bc1965e9c0c03af5662e2d4e7b606550",
+      "textBytes": 2555
+    },
+    {
+      "decisions": "1",
+      "id": "hold-75ade0a56606",
+      "ns": 403301754,
+      "profile": "yarn-classic",
+      "sha256": "f74cb29bd21574cf49b433d6db4131b18e3482329a1f6cacc302f7613ce986d0",
+      "textBytes": 6900
+    },
+    {
+      "decisions": "00",
+      "id": "hold-153d57240c05",
+      "ns": 435457827,
+      "profile": "yarn-classic",
+      "sha256": "31a42fa8cc59ba848548b06534fde5990b7a3af8c772d7482638a77eb4f8bad5",
+      "textBytes": 3467
+    },
+    {
+      "decisions": "111111111111",
+      "id": "hold-77760aa7ca60",
+      "ns": 409757085,
+      "profile": "yarn-classic",
+      "sha256": "61184215a1a24280d2f26ea5fbb20fbe3fc11b03a91bfc53c1a42b01988508a4",
+      "textBytes": 14099
+    },
+    {
+      "decisions": "1",
+      "id": "hold-59513d0035a2",
+      "ns": 83956644,
+      "profile": "yarn-classic",
+      "sha256": "a5abda9aa04e01b48fcf7306e3c2d735a5a37f48a8ed8f3c45ed7eb03bcd010c",
+      "textBytes": 2760
+    },
+    {
+      "decisions": "001",
+      "id": "hold-eaefea73b2c6",
+      "ns": 405048968,
+      "profile": "yarn-classic",
+      "sha256": "2002c5ed316a23d5bc173fae23fd1eaf2a372dfe299ab2f92fcbbf294f3adf65",
+      "textBytes": 4629
+    },
+    {
+      "decisions": "1",
+      "id": "hold-3de6d7d060b1",
+      "ns": 82811967,
+      "profile": "yarn-classic",
+      "sha256": "7fed5115c3230bdf7b33d2d363856a6c3e8a9dfafdf679c176441c1549fcc5f1",
+      "textBytes": 2725
+    },
+    {
+      "decisions": "1",
+      "id": "hold-a10773043d41",
+      "ns": 416585213,
+      "profile": "yarn-classic",
+      "sha256": "34e0928f31afdb383621b8b13e94235f3cb285414372db4b3411a064371b4d6a",
+      "textBytes": 8136
+    },
+    {
+      "decisions": "11111111",
+      "id": "hold-09187773e51c",
+      "ns": 100894225,
+      "profile": "yarn-classic",
+      "sha256": "b34edebf3107943176869d0bfe0b8a1bde48f96d592ec45ed8b0471bf79f21b9",
+      "textBytes": 10820
+    },
+    {
+      "decisions": "11",
+      "id": "hold-5aa3fd2d7e33",
+      "ns": 48332718,
+      "profile": "yarn-classic",
+      "sha256": "c6671091d6801d6b689d846941d9b9c46befd32af7ef13e1c83f3d3e5f99d70a",
+      "textBytes": 3747
+    },
+    {
+      "decisions": "0",
+      "id": "hold-95a8aa59fefe",
+      "ns": 358851197,
+      "profile": "yarn-classic",
+      "sha256": "705727f82402f2fae2aadee0715837953582e8bf1eabbd2c470b8c8ca53089ca",
+      "textBytes": 2464
+    },
+    {
+      "decisions": "111",
+      "id": "hold-f9219c74685b",
+      "ns": 84568743,
+      "profile": "yarn-classic",
+      "sha256": "4fe28f707960d4612d52bc9bc1e8cb2d0c376935f7d6c594a2edf846c1ccec02",
+      "textBytes": 5481
+    },
+    {
+      "decisions": "111",
+      "id": "hold-de46184616b3",
+      "ns": 1507277289,
+      "profile": "yarn-berry",
+      "sha256": "59b38c668e69f89a226f088907ce38c7047221114d47601aadbd727c28031f0b",
+      "textBytes": 4938
+    },
+    {
+      "decisions": "1",
+      "id": "hold-64a07288b984",
+      "ns": 48820292,
+      "profile": "yarn-berry",
+      "sha256": "c444609c00e7e01a6110dc1e437bc664243ae3d6e26031a1e5390a4749a9bd0f",
+      "textBytes": 2861
+    },
+    {
+      "decisions": "11111111101111",
+      "id": "hold-bec42e0fc83c",
+      "ns": 1903523127,
+      "profile": "yarn-berry",
+      "sha256": "60fc6d23ee842f9d01dbd5e0972a31eba69b9cabd035fa49b9970bd4633bb8fe",
+      "textBytes": 15487
+    },
+    {
+      "decisions": "1",
+      "id": "hold-d561bc23aa24",
+      "ns": 1153002640,
+      "profile": "yarn-berry",
+      "sha256": "a35d51aad105b3a4d791ec9763d250278680ceed3f57de48623749c32a10557d",
+      "textBytes": 6589
+    },
+    {
+      "decisions": "1",
+      "id": "hold-ee7a4dcb43b4",
+      "ns": 872220381,
+      "profile": "yarn-berry",
+      "sha256": "24096015a655d3bd94a3e33451769fcf9d688674916098de2b5f132df9cc04d9",
+      "textBytes": 6984
+    },
+    {
+      "decisions": "11111111111",
+      "id": "hold-f52440e233d9",
+      "ns": 1847753475,
+      "profile": "yarn-berry",
+      "sha256": "2213e699c72bee1cbaf4d1c8b1658db1529b7ba9bc0272b03042bf868b0d885a",
+      "textBytes": 14038
+    },
+    {
+      "decisions": "111",
+      "id": "hold-68be870ee9c8",
+      "ns": 59906895,
+      "profile": "yarn-berry",
+      "sha256": "84f1c5136f3018e37b9fc84418b7abb0902003b5dc5052e01e7a6ebdaf99a433",
+      "textBytes": 5652
+    },
+    {
+      "decisions": "1",
+      "id": "hold-b08d18e6aac7",
+      "ns": 33573924,
+      "profile": "yarn-berry",
+      "sha256": "934231cd426ddd5287b403103607a0a19af4c872122192b289911c640ae0aa94",
+      "textBytes": 2869
+    },
+    {
+      "decisions": "11111111",
+      "id": "hold-96b143de1619",
+      "ns": 400499291,
+      "profile": "yarn-berry",
+      "sha256": "f78fe375acfc8df07b8fc2b6d8218032a0339dcc179d629cb0de50beefd2149e",
+      "textBytes": 12221
+    },
+    {
+      "decisions": "1",
+      "id": "hold-ef2c902c6063",
+      "ns": 46074414,
+      "profile": "yarn-berry",
+      "sha256": "b84cd061ee70a98e5fe65208886c2e6114cc29e64fd619ffb2de1960c08bbd23",
+      "textBytes": 2802
+    },
+    {
+      "decisions": "1",
+      "id": "hold-ca69f899f76a",
+      "ns": 54310987,
+      "profile": "yarn-berry",
+      "sha256": "45b5b61540dd48b2e6aa33dd6ac133268144bb59ff0b368b5aa5171ba335074b",
+      "textBytes": 2821
+    },
+    {
+      "decisions": "11",
+      "id": "hold-e4b2626734a6",
+      "ns": 579602883,
+      "profile": "yarn-berry",
+      "sha256": "fd37c8c8c7366ee4ec20bdde0c1d79a9a424f0db28ecb84f151f836babc9c46e",
+      "textBytes": 3740
+    },
+    {
+      "decisions": "11111",
+      "id": "hold-6f7475550af2",
+      "ns": 392658631,
+      "profile": "yarn-berry",
+      "sha256": "6025077c09cc48a527ef41f1461d091f5e9ba0fb2242e10622aaf533b32cb6a0",
+      "textBytes": 8328
+    },
+    {
+      "decisions": "1",
+      "id": "hold-bcbac23114ea",
+      "ns": 38654010,
+      "profile": "yarn-berry",
+      "sha256": "906c8e19a68dfa5caff5cbae4a5cb430ee949adf7d0f1f33146406acf6781316",
+      "textBytes": 2801
+    },
+    {
+      "decisions": "111",
+      "id": "hold-e0caff54a986",
+      "ns": 1786065252,
+      "profile": "yarn-berry",
+      "sha256": "2db2dc40f317ce15b58347b847b553f8d3e20e4733c09cc1cc097e416581b2f7",
+      "textBytes": 4879
+    },
+    {
+      "decisions": "11111",
+      "id": "hold-cdc098f2d997",
+      "ns": 90823177,
+      "profile": "yarn-pnp",
+      "sha256": "37b48a0f6eac9bfceb89f4f8d9a5930da5468f5ab3699ee1261b0c5a6dd4ed52",
+      "textBytes": 7994
+    },
+    {
+      "decisions": "1",
+      "id": "hold-f7f7182427cc",
+      "ns": 1887973649,
+      "profile": "yarn-pnp",
+      "sha256": "936291cbd6ceab75a733f4e2dd834a376ce317d16abfb16eb27eded820ed3321",
+      "textBytes": 2628
+    },
+    {
+      "decisions": "000",
+      "id": "hold-ffd8fa2fb874",
+      "ns": 553532864,
+      "profile": "yarn-pnp",
+      "sha256": "a95ff410be275ad4b4f506f5fee1c4911ff25f2e0b86adc0b1803232816c9fb0",
+      "textBytes": 13456
+    },
+    {
+      "decisions": "1",
+      "id": "hold-a955861b302d",
+      "ns": 691430228,
+      "profile": "yarn-pnp",
+      "sha256": "6ce85128bfb2f14786ac419dbb62837c9a5e555da1f3d247a29d57e86a00c057",
+      "textBytes": 2613
+    },
+    {
+      "decisions": "1",
+      "id": "hold-f39724873c39",
+      "ns": 764575829,
+      "profile": "yarn-pnp",
+      "sha256": "44fab88e6ad564dc551c5ed34c35ec0c440731a23bdf8a92877f6e1fa90792c0",
+      "textBytes": 2638
+    },
+    {
+      "decisions": "0010",
+      "id": "hold-59ea3c39f445",
+      "ns": 460576817,
+      "profile": "yarn-pnp",
+      "sha256": "481f41ed12924f3ba141ea084b37594ec584e27c8b25415997f59be5e04f4127",
+      "textBytes": 10440
+    },
+    {
+      "decisions": "01111111110001",
+      "id": "hold-5ebb6e3bfd1a",
+      "ns": 456133183,
+      "profile": "yarn-pnp",
+      "sha256": "b2c38b35c1fb865a7b1971a06cc3a644fd9a206b88d605a2ce1a9a394781baab",
+      "textBytes": 15437
+    },
+    {
+      "decisions": "1",
+      "id": "hold-55810851fffd",
+      "ns": 303714803,
+      "profile": "yarn-pnp",
+      "sha256": "deaf73f6871c8ce9f3491b2d77ede3cf6352b36a810d52607fdf6c2e15cb520a",
+      "textBytes": 2618
+    },
+    {
+      "decisions": "111",
+      "id": "hold-590f7804c6e3",
+      "ns": 1604967872,
+      "profile": "yarn-pnp",
+      "sha256": "4e97b3872e35346b3dd7d8d9343739eba3844dd7d57a381ca0e591095e2cc2c8",
+      "textBytes": 4958
+    },
+    {
+      "decisions": "0",
+      "id": "hold-dbaa67561663",
+      "ns": 346427012,
+      "profile": "yarn-pnp",
+      "sha256": "e42e7b56d57a21bc901ffa0013423bb52a92ec8081fe5ccdcf3ccbabbabcc263",
+      "textBytes": 9672
+    },
+    {
+      "decisions": "1",
+      "id": "hold-2081d63cf4f5",
+      "ns": 1417413639,
+      "profile": "yarn-pnp",
+      "sha256": "da250987c4bfed4aabc1a46913b53274106a0f8fa29025f493de49823796b558",
+      "textBytes": 2638
+    },
+    {
+      "decisions": "11111111",
+      "id": "hold-952ceaedf6d0",
+      "ns": 835825410,
+      "profile": "yarn-pnp",
+      "sha256": "0822d0218b4582650c2a061fecaa3d25c18b6bab02919681b61cf16e4d435520",
+      "textBytes": 13278
+    },
+    {
+      "decisions": "000110",
+      "id": "hold-00e970bcc34a",
+      "ns": 515286888,
+      "profile": "yarn-pnp",
+      "sha256": "1ef66089c989eec56e5a5c2bd06f3e2c106d8f0892679a01390bd56a22a0bc19",
+      "textBytes": 12589
+    },
+    {
+      "decisions": "1",
+      "id": "hold-f777020fc37b",
+      "ns": 37436942,
+      "profile": "yarn-pnp",
+      "sha256": "cf717ee533d0f779cada5ae02cc6f6cec1833e579e51e071c5c9bc2b542eba43",
+      "textBytes": 2815
+    },
+    {
+      "decisions": "11111111",
+      "id": "hold-3711c6e1bc2c",
+      "ns": 1070246942,
+      "profile": "yarn-pnp",
+      "sha256": "7e6c34f0ee7c4132af06346edc5994633eee40ced82b6da2b3c29884d9830364",
+      "textBytes": 10456
+    }
+  ],
+  "scope": "PUBLIC_STATIC_LOCK_DIAGNOSTICS",
+  "stdio": {
+    "cases": 75,
+    "cohort": "c9e4137c5dadca2693100a13aac384f6d35c96e8a71f99cd1ead89d793690088",
+    "equal": 75,
+    "handlerResponsesSha256": "424f05470011cab1fc63fbaabdd9771f13bc03793412e1fde75ae8393b296837",
+    "indexSha256": "84be88c69498110011aa70f15ce6070803546a85d1a4bce077e2bfe37668655d",
+    "installedRecordSha256": "1a7c34355bf2a49b8039ccd1f7768044c080f677128c069249d07fc50a1e4ed2",
+    "queries": 285,
+    "recordMatches": true,
+    "tool": "get_shared_migration_knowledge_batch",
+    "transport": "stdio"
+  },
+  "summary": {
+    "decisions": {
+      "compatible-declaration-observed-lock": 179,
+      "required-declaration-edit": 74
+    },
+    "errors": {},
+    "joint": {
+      "allComponents": 27,
+      "requiredEdit": 21,
+      "total": 40,
+      "trusted": 40,
+      "useful": 38
+    },
+    "major": {
+      "allComponents": 15,
+      "requiredEdit": 18,
+      "total": 20,
+      "trusted": 20,
+      "useful": 18
+    },
+    "minor": {
+      "allComponents": 31,
+      "requiredEdit": 19,
+      "total": 40,
+      "trusted": 40,
+      "useful": 39
+    },
+    "missedCaseAxes": {
+      "applicability": 1,
+      "package": 3,
+      "transition": 5
+    },
+    "npm": {
+      "allComponents": 13,
+      "requiredEdit": 8,
+      "total": 15,
+      "trusted": 15,
+      "useful": 13
+    },
+    "overall": {
+      "allComponents": 58,
+      "requiredEdit": 43,
+      "total": 75,
+      "trusted": 75,
+      "useful": 69
+    },
+    "patch": {
+      "allComponents": 12,
+      "requiredEdit": 6,
+      "total": 15,
+      "trusted": 15,
+      "useful": 12
+    },
+    "pnpm": {
+      "allComponents": 10,
+      "requiredEdit": 11,
+      "total": 15,
+      "trusted": 15,
+      "useful": 15
+    },
+    "sameMajor": {
+      "allComponents": 43,
+      "requiredEdit": 25,
+      "total": 55,
+      "trusted": 55,
+      "useful": 51
+    },
+    "single": {
+      "allComponents": 31,
+      "requiredEdit": 22,
+      "total": 35,
+      "trusted": 35,
+      "useful": 31
+    },
+    "thresholdPassed": true,
+    "yarn-berry": {
+      "allComponents": 14,
+      "requiredEdit": 10,
+      "total": 15,
+      "trusted": 15,
+      "useful": 15
+    },
+    "yarn-classic": {
+      "allComponents": 11,
+      "requiredEdit": 7,
+      "total": 15,
+      "trusted": 15,
+      "useful": 13
+    },
+    "yarn-pnp": {
+      "allComponents": 10,
+      "requiredEdit": 7,
+      "total": 15,
+      "trusted": 15,
+      "useful": 13
+    }
+  }
+}
