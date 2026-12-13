@@ -19,6 +19,17 @@ CONTROLS = (
 )
 
 
+# Stable Node versions covered by the source range and excluded by the target.
+SOURCE_ONLY_NODE = {
+    ('^12.22.0 || ^14.17.0 || >=16.0.0', '^18.18.0 || ^20.9.0 || >=21.1.0'):
+        '^12.22.0 || ^14.17.0 || >=16.0.0 <18.18.0 || >=19.0.0 <20.9.0 || >=21.0.0 <21.1.0',
+    ('^18.18.0 || ^20.9.0 || >=21.1.0', '^20.19.0 || ^22.13.0 || >=24'):
+        '^18.18.0 || >=20.9.0 <20.19.0 || >=21.1.0 <22.13.0 || >=23.0.0 <24.0.0',
+    ('>=6.9.0', '^22.18.0 || >=24.11.0'):
+        '>=6.9.0 <22.18.0 || >=23.0.0 <24.11.0',
+}
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -35,6 +46,7 @@ def encode(value):
 def migration(row, source, digest, claim):
     package, before, target, manager = (row[k] for k in ('package', 'from', 'to', 'profile'))
     old_node, new_node = (row[arm]['release']['node'] for arm in ('base', 'target'))
+    conflict = SOURCE_ONLY_NODE[(old_node, new_node)]
     summary = (f"{package}@{target} declares engines.node {new_node}. {package}@{before} declares {old_node}. "
                f"Node {row['oldOnlyNode']} satisfies the source requirement and fails the target requirement. "
                "The release manifests and receiver lock agree. Installation and behavior remain unverified.")
@@ -44,7 +56,8 @@ def migration(row, source, digest, claim):
                   toMajor=int(target.split('.')[0]), packageManagers=[manager],
                   verifiedTransitions=[{'from': before, 'to': target}],
                   title=f'Check Node before upgrading {package} to {target}', summary=summary,
-                  conditions=[f'The owning package uses {manager}.', f'The observed Node version satisfies {new_node}.'],
+                  conditions=[f'The owning package uses {manager}.',
+                              f'The observed Node version satisfies the source requirement and is excluded by {new_node}.'],
                   actions=[f'Run node --version using the install and build runtime. Align Node to {new_node} '
                            f'before upgrading {package} to {target}, or keep {package}@{before} while aligning Node.'],
                   verification=[f"{row['project']} receiver lock: https://github.com/{row['project']}/commit/{row['target']['commit']}",
@@ -65,7 +78,7 @@ def migration(row, source, digest, claim):
                                       'then run the recipient Babel build on the aligned Node runtime.')
     applicability = dict(schema=1, predicates=[
         dict(id='owning-manager', kind='PACKAGE_MANAGER', names=[manager], modes=[manager], conditionIndex=0),
-        dict(id='target-node', kind='NODE_VERSION', range=new_node, conditionIndex=1),
+        dict(id='node-engine-conflict', kind='NODE_VERSION', range=conflict, conditionIndex=1),
     ])
     return record, applicability
 
