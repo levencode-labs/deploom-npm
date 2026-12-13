@@ -40,7 +40,7 @@ The [same synthetic matrix](controls/matrix-v4.json) changed false positives fro
 
 ## Recreate the data candidate
 
-Use this PR's clean root and full Git history. Set CACHE_PY to the Python 3.12 interpreter with ci/typed-cache-requirements.txt and the repository cache consumer, and RELEASE_PY to an isolated Python 3.13 installation of bin/posix-requirements.txt with hashes and the original release URL. Use Linux x64 and Node 24.24.0. The last verification step needs registry metadata access. Its output uses a fresh disposable key, so compare source digests across runs. The original [test receipt](proposal/preview.json) includes all three edition hashes, 720 verified shards, negative signature checks, the installed release readback and the explicit rejection of the test signature by the production key.
+Use this PR's clean root and full Git history. Set RELEASE_PY to the absolute interpreter path in an isolated Python 3.13.5 installation of bin/posix-requirements.txt with hashes and the original release URL. Both v4 preparation and signing verification use the installed release, which includes the scoped v3 contract. For the admission commands set CACHE_PY to the Python 3.12.16 interpreter with ci/typed-cache-requirements.txt and CACHE_READER to the separate checkout of [the pinned CI consumer](https://github.com/levencode-labs/deploom-mcp/tree/2306152056667c4a60f2b66aa8d1dfda1ff7b365). Use Linux x64 and Node 24.24.0. The last verification step needs registry metadata access. Its output uses a fresh disposable key, so compare source digests across runs. The original [test receipt](proposal/preview.json) includes all three edition hashes, 720 verified shards, negative signature checks, the installed release readback and the explicit rejection of the test signature by the production key.
 
 ```sh
 R=knowledge/review/receiving-20261213
@@ -48,7 +48,7 @@ S=10fd81e808095be3f24029022143d8637c744b08
 T=$(mktemp -d)
 node --test test/receiver-20261213.test.cjs
 (cd "$R" && sha256sum -c acceptance.sha256 && python check_receipts.py before treatment-r111 trained-r111 trained-candidate final-r111 final-candidate --training training.jsonl)
-"$CACHE_PY" "$R/prepare_candidate.py" --source "$S" --output "$T/inputs"
+env -u PYTHONPATH "$RELEASE_PY" "$R/prepare_candidate.py" --source "$S" --output "$T/inputs"
 python "$R/rollup.py" "$T/inputs" > "$T/report.json"
 cmp "$T/report.json" "$R/proposal/manifest.json"
 git apply --check "$R/proposal/promotion.patch"
@@ -58,6 +58,7 @@ env -u PYTHONPATH "$RELEASE_PY" "$R/verify_preview.py" --input "$T/inputs" --sit
 [The promotion patch](proposal/promotion.patch) stages the four native inputs and the matching coverage assertions. It leaves the active publisher unchanged. A release requires the exact evidence commit to be on main. If the history is squashed or the corpus changes, regenerate the inputs and requalify. On a clean admission branch after that gate, apply the patch, regenerate both maps, verify the complete suite and require normal publisher and installed client readback. Never install the test key in a production trust store.
 
 ```sh
+export PYTHONPATH="$CACHE_READER/src:$PWD/cache"
 git merge-base --is-ancestor "$S" origin/main &&
 git apply "$R/proposal/promotion.patch" &&
 "$CACHE_PY" cache/coverage_map.py &&
@@ -72,9 +73,10 @@ git apply "$R/proposal/promotion.patch" &&
 [local_mirror.py](local_mirror.py) accepts local repositories in a stable order and a complete signed v4 mirror. Keep all inputs, outputs, caches and logs in the source environment. Use fresh private output paths. The freeze step rejects fewer than 50 independent commits. A replay verifies the expected index and original bytes. It preserves the host scope policy, leaves private queries unscored and splits large batches without inferring a joint result. Only the signed public-mirror edition is checked. Registry parity, Git references, renderer and compiler identity and resolutions remain UNKNOWN pending local checks. These controls do not certify any real private installation.
 
 ```sh
-python "$R/test_local_mirror.py"
-python "$R/local_mirror.py" freeze --repos "$@" --output "$PRIVATE/cohort.json"
-python "$R/local_mirror.py" replay --repos "$@" --input "$PRIVATE/cohort.json" \
+unset PYTHONPATH
+"$RELEASE_PY" "$R/test_local_mirror.py"
+"$RELEASE_PY" "$R/local_mirror.py" freeze --repos "$@" --output "$PRIVATE/cohort.json"
+"$RELEASE_PY" "$R/local_mirror.py" replay --repos "$@" --input "$PRIVATE/cohort.json" \
   --sha256 "$FROZEN_SHA256" --site "$MIRROR" --index-sha256 "$EXPECTED_INDEX" \
   --output "$PRIVATE/review.json"
 ```
