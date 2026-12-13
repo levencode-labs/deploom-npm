@@ -1,0 +1,219 @@
+{
+  "scope": "SUPPLEMENTARY_STATIC_EDGE_CHECK",
+  "snapshot": "84be88c69498110011aa70f15ce6070803546a85d1a4bce077e2bfe37668655d",
+  "counts": {
+    "OPTIONAL_PEER_ABSENT": 3,
+    "HELD_PROVIDER_FITS": 4,
+    "OLD_PROVIDER_EXCLUDED": 1,
+    "HOST_UNVERIFIED": 1
+  },
+  "observations": [
+    {
+      "action": "Check vitest@5.1.1 against optional peer @vitest/coverage-v8 5.1.1. If enabled, align the provider to that range. Leave an unused optional peer absent.",
+      "check": "If the v8 provider is enabled, run a covered test with coverage.provider set to v8 and verify its file in the coverage report.",
+      "expanded": false,
+      "id": "hold-6ab4e949bc64",
+      "name": "vitest",
+      "record": "release13-vitest-5.1.0-5.1.1",
+      "project": "axios/axios",
+      "url": "https://github.com/axios/axios/commit/6ab4e949bc645eaeb758fde4d2231a6a61d86c17",
+      "profile": "npm",
+      "from": "5.1.0",
+      "to": "5.1.1",
+      "dependency": "@vitest/coverage-v8",
+      "base": {
+        "constraint": "5.1.0",
+        "provider": null
+      },
+      "head": {
+        "constraint": "5.1.1",
+        "provider": null
+      },
+      "finding": "OPTIONAL_PEER_ABSENT"
+    },
+    {
+      "action": "Check the child of @types/node@26.6.11 against undici-types ~8.9.0. A child satisfying the original range still fits this edge. Check other consumers before retaining it.",
+      "check": "Trace TypeScript resolution of undici-types from @types/node. Type-check a Node fetch signature with the owning tsconfig.",
+      "expanded": false,
+      "id": "hold-57aee179b83b",
+      "name": "@types/node",
+      "record": "release13-types-node-26.6.6-26.6.11",
+      "project": "lint-staged/lint-staged",
+      "url": "https://github.com/lint-staged/lint-staged/commit/57aee179b83bec752079f21570da7b8f203473a5",
+      "profile": "npm",
+      "from": "26.6.6",
+      "to": "26.6.11",
+      "dependency": "undici-types",
+      "base": {
+        "constraint": "~8.9.0",
+        "provider": "8.9.0"
+      },
+      "head": {
+        "constraint": "~8.9.0",
+        "provider": "8.9.0"
+      },
+      "finding": "HELD_PROVIDER_FITS"
+    },
+    {
+      "action": "Check vitest@5.1.2 against optional peer @vitest/coverage-v8 5.1.2. If enabled, align the provider to that range. Leave an unused optional peer absent.",
+      "check": "If the v8 provider is enabled, run a covered test with coverage.provider set to v8 and verify its file in the coverage report.",
+      "expanded": true,
+      "id": "hold-57aee179b83b",
+      "name": "vitest",
+      "record": "release13-vitest-5.1.1-5.1.2",
+      "project": "lint-staged/lint-staged",
+      "url": "https://github.com/lint-staged/lint-staged/commit/57aee179b83bec752079f21570da7b8f203473a5",
+      "profile": "npm",
+      "from": "5.1.1",
+      "to": "5.1.2",
+      "dependency": "@vitest/coverage-v8",
+      "base": {
+        "constraint": "5.1.1",
+        "provider": null
+      },
+      "head": {
+        "constraint": "5.1.2",
+        "provider": null
+      },
+      "finding": "OPTIONAL_PEER_ABSENT"
+    },
+    {
+      "action": "Check the child of eslint@10.15.0 against espree ^11.2.0. A child satisfying the original range still fits this edge. Check other consumers before retaining it.",
+      "check": "Inspect the effective config with eslint --print-config on a linted file, then lint a syntax fixture using that config.",
+      "expanded": false,
+      "id": "hold-a35e6f4ee55d",
+      "name": "eslint",
+      "record": "release13-eslint-10.14.0-10.15.0",
+      "project": "axios/axios",
+      "url": "https://github.com/axios/axios/commit/a35e6f4ee55dcdec8c7b6f15218d636754c06c66",
+      "profile": "npm",
+      "from": "10.14.0",
+      "to": "10.15.0",
+      "dependency": "espree",
+      "base": {
+        "constraint": "^11.2.0",
+        "provider": "11.2.0"
+      },
+      "head": {
+        "constraint": "^11.2.0",
+        "provider": "11.2.0"
+      },
+      "finding": "HELD_PROVIDER_FITS"
+    },
+    {
+      "action": "Check the child of @types/node@26.6.11 against undici-types ~8.9.0. A child satisfying the original range still fits this edge. Check other consumers before retaining it.",
+      "check": "Trace TypeScript resolution of undici-types from @types/node. Type-check a Node fetch signature with the owning tsconfig.",
+      "expanded": false,
+      "id": "hold-5c847e7e4147",
+      "name": "@types/node",
+      "record": "release13-types-node-26.6.6-26.6.11",
+      "project": "helmetjs/helmet",
+      "url": "https://github.com/helmetjs/helmet/commit/5c847e7e414759bca22705510790c55690b0b3b4",
+      "profile": "npm",
+      "from": "26.6.6",
+      "to": "26.6.11",
+      "dependency": "undici-types",
+      "base": {
+        "constraint": "~8.9.0",
+        "provider": "8.9.0"
+      },
+      "head": {
+        "constraint": "~8.9.0",
+        "provider": "8.9.0"
+      },
+      "finding": "HELD_PROVIDER_FITS"
+    },
+    {
+      "action": "Check the child of eslint@10.16.0 against espree ^11.2.0. A child satisfying the original range still fits this edge. Check other consumers before retaining it.",
+      "check": "Inspect the effective config with eslint --print-config on a linted file, then lint a syntax fixture using that config.",
+      "expanded": true,
+      "id": "hold-5c847e7e4147",
+      "name": "eslint",
+      "record": "release13-eslint-10.15.0-10.16.0",
+      "project": "helmetjs/helmet",
+      "url": "https://github.com/helmetjs/helmet/commit/5c847e7e414759bca22705510790c55690b0b3b4",
+      "profile": "npm",
+      "from": "10.15.0",
+      "to": "10.16.0",
+      "dependency": "espree",
+      "base": {
+        "constraint": "^11.2.0",
+        "provider": "11.2.0"
+      },
+      "head": {
+        "constraint": "^11.2.0",
+        "provider": "11.2.0"
+      },
+      "finding": "HELD_PROVIDER_FITS"
+    },
+    {
+      "action": "Check vitest@5.1.1 against optional peer @vitest/coverage-v8 5.1.1. If enabled, align the provider to that range. Leave an unused optional peer absent.",
+      "check": "If the v8 provider is enabled, run a covered test with coverage.provider set to v8 and verify its file in the coverage report.",
+      "expanded": false,
+      "id": "hold-567d65123b5e",
+      "name": "vitest",
+      "record": "release13-vitest-5.1.0-5.1.1",
+      "project": "lint-staged/lint-staged",
+      "url": "https://github.com/lint-staged/lint-staged/commit/567d65123b5e0fa9c3c928a0f09c12e2de498597",
+      "profile": "npm",
+      "from": "5.1.0",
+      "to": "5.1.1",
+      "dependency": "@vitest/coverage-v8",
+      "base": {
+        "constraint": "5.1.0",
+        "provider": null
+      },
+      "head": {
+        "constraint": "5.1.1",
+        "provider": null
+      },
+      "finding": "OPTIONAL_PEER_ABSENT"
+    },
+    {
+      "action": "Check the child of eslint@8.57.0 against @eslint/js 8.57.0. If the current child falls outside this range, review overrides and resolve a matching child in the owning lock.",
+      "check": "Inspect the effective config with eslint --print-config on a linted file, then lint a syntax fixture using that config.",
+      "expanded": true,
+      "id": "hold-77760aa7ca60",
+      "name": "eslint",
+      "record": "release13-eslint-8.56.0-8.57.0",
+      "project": "jquense/react-big-calendar",
+      "url": "https://github.com/jquense/react-big-calendar/commit/77760aa7ca60c83eaaf587fb2711e29586f5f635",
+      "profile": "yarn-classic",
+      "from": "8.56.0",
+      "to": "8.57.0",
+      "dependency": "@eslint/js",
+      "base": {
+        "constraint": "8.56.0",
+        "provider": "8.56.0"
+      },
+      "head": {
+        "constraint": "8.57.0",
+        "provider": "8.57.0"
+      },
+      "finding": "OLD_PROVIDER_EXCLUDED"
+    },
+    {
+      "action": "Compare the install, build and deployment runtimes against typescript@6.0.3's engines.node >=14.17. This edge alone does not require changing a compliant Node version.",
+      "check": "Run node --version in each job and invoke the workspace tsc --version and tsc --noEmit against its actual configuration.",
+      "expanded": false,
+      "id": "hold-d561bc23aa24",
+      "name": "typescript",
+      "record": "release13-typescript-5.9.3-6.0.3",
+      "project": "szimek/signature_pad",
+      "url": "https://github.com/szimek/signature_pad/commit/d561bc23aa2423142b5b5fce5c497f68ee5cf3ed",
+      "profile": "yarn-berry",
+      "from": "5.9.3",
+      "to": "6.0.3",
+      "dependency": "node",
+      "base": {
+        "constraint": ">=14.17",
+        "host": "UNKNOWN"
+      },
+      "head": {
+        "constraint": ">=14.17",
+        "host": "UNKNOWN"
+      },
+      "finding": "HOST_UNVERIFIED"
+    }
+  ]
+}
