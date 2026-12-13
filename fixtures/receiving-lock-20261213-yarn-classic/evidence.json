@@ -1,0 +1,26 @@
+{
+  "fixtureSha256": "5888ac29cdaa0367e96d7ffc1ebbcf3e4f56befc446435adbe34b74cc141520b",
+  "claims": [
+    {
+      "package": "typescript",
+      "from": "4.9.4",
+      "to": "4.9.5",
+      "check": "typecheck",
+      "outcome": "passed"
+    },
+    {
+      "package": "@types/node",
+      "from": "16.18.11",
+      "to": "16.18.23",
+      "check": "typecheck",
+      "outcome": "passed"
+    },
+    {
+      "package": "prettier",
+      "from": "2.8.1",
+      "to": "2.8.7",
+      "check": "test",
+      "outcome": "passed"
+    }
+  ]
+}

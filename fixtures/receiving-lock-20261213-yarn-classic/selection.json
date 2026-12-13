@@ -1,0 +1,30 @@
+{
+  "profile": "yarn-classic",
+  "manager": "yarn@1.22.22",
+  "changes": {
+    "typescript": [
+      "4.9.4",
+      "4.9.5"
+    ],
+    "@types/node": [
+      "16.18.11",
+      "16.18.23"
+    ],
+    "prettier": [
+      "2.8.1",
+      "2.8.7"
+    ]
+  },
+  "retained": {},
+  "upstream": [
+    {
+      "case": "train-b7cf386d6a4db7d1",
+      "packages": [
+        "typescript",
+        "@types/node",
+        "prettier"
+      ],
+      "url": "https://github.com/storybookjs/test-runner/commit/b7cf386d6a4db7d1a775ccbc28a1da1f68261838"
+    }
+  ]
+}

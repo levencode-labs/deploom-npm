@@ -1,0 +1,90 @@
+{
+  "profile": "pnpm",
+  "manager": "pnpm@10.26.1",
+  "changes": {
+    "vite": [
+      "6.1.0",
+      "6.2.0"
+    ],
+    "vitest": [
+      "3.0.5",
+      "3.0.7"
+    ],
+    "workbox-window": [
+      "7.4.0",
+      "7.4.1"
+    ],
+    "eslint": [
+      "10.14.0",
+      "10.15.0"
+    ],
+    "@types/node": [
+      "26.6.6",
+      "26.6.11"
+    ],
+    "typescript": [
+      "5.9.3",
+      "6.0.3"
+    ],
+    "react": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "react-dom": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "postcss": [
+      "8.5.33",
+      "8.5.34"
+    ]
+  },
+  "retained": {},
+  "upstream": [
+    {
+      "case": "train-ba95412b8c19a504",
+      "packages": [
+        "vite",
+        "vitest"
+      ],
+      "url": "https://github.com/antfu-collective/vitesse-lite/commit/ba95412b8c19a5049aff66cba8f43a96e555d03b"
+    },
+    {
+      "case": "train-67f5000eac97ffb5",
+      "packages": [
+        "workbox-window"
+      ],
+      "url": "https://github.com/vite-pwa/vite-plugin-pwa/commit/67f5000eac97ffb5480d4c1b7b3cbc7b5e0d43d9"
+    },
+    {
+      "case": "train-e61c4f5ffe9114dc",
+      "packages": [
+        "eslint",
+        "@types/node"
+      ],
+      "url": "https://github.com/postcss/postcss/commit/e61c4f5ffe9114dc3a7858f35bf7d167370a7bc2"
+    },
+    {
+      "case": "train-be4b522c147eced1",
+      "packages": [
+        "typescript"
+      ],
+      "url": "https://github.com/antfu-collective/vitesse-lite/commit/be4b522c147eced1314bb239a956491ade37569f"
+    },
+    {
+      "case": "train-65a1dd560458ad76",
+      "packages": [
+        "react",
+        "react-dom"
+      ],
+      "url": "https://github.com/vitejs/vite-plugin-react/commit/65a1dd560458ad76a6d351deadca2e388ab9fe10"
+    },
+    {
+      "case": "train-781d55843e9a51d3",
+      "packages": [
+        "postcss"
+      ],
+      "url": "https://github.com/vitejs/vite/commit/781d55843e9a51d324a844b66c6e485d14a9a22c"
+    }
+  ]
+}

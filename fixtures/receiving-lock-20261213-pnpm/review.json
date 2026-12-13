@@ -1,0 +1,38 @@
+{
+  "vite": {
+    "level": "fixture-behavior",
+    "contains": "vite-build-in-memory-es-module"
+  },
+  "vitest": {
+    "level": "fixture-behavior",
+    "contains": "vitest-path-assertion"
+  },
+  "workbox-window": {
+    "level": "fixture-behavior",
+    "contains": "workbox-message-channel-mock"
+  },
+  "eslint": {
+    "level": "fixture-behavior",
+    "contains": "eslint-flat-no-undef"
+  },
+  "@types/node": {
+    "level": "typecheck",
+    "contains": "node-buffer-typecheck-and-TS2322"
+  },
+  "typescript": {
+    "level": "typecheck",
+    "contains": "node-buffer-typecheck-and-TS2322"
+  },
+  "react": {
+    "level": "fixture-behavior",
+    "contains": "react-dom-peer-and-ssr"
+  },
+  "react-dom": {
+    "level": "fixture-behavior",
+    "contains": "react-dom-peer-and-ssr"
+  },
+  "postcss": {
+    "level": "fixture-behavior",
+    "contains": "postcss-transform-and-invalid-block"
+  }
+}

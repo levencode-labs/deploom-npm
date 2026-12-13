@@ -1,0 +1,41 @@
+{
+  "profile": "yarn-berry",
+  "manager": "yarn@4.12.0",
+  "changes": {
+    "react": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "react-dom": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "storybook": [
+      "10.6.0",
+      "10.6.3"
+    ],
+    "postcss": [
+      "8.5.33",
+      "8.5.34"
+    ]
+  },
+  "retained": {},
+  "upstream": [
+    {
+      "case": "train-954451975240ea09",
+      "packages": [
+        "react",
+        "react-dom",
+        "storybook"
+      ],
+      "url": "https://github.com/mantinedev/mantine/commit/954451975240ea097247a8ff4a0e5749da5f1bc8"
+    },
+    {
+      "case": "train-ecd7fc5529548a6f",
+      "packages": [
+        "postcss"
+      ],
+      "url": "https://github.com/prettier/prettier/commit/ecd7fc5529548a6f9df4f82dce9c023d8b696fd0"
+    }
+  ]
+}

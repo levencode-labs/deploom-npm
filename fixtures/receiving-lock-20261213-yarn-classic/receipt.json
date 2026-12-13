@@ -1,0 +1,59 @@
+{
+  "profile": "yarn-classic",
+  "manager": "yarn@1.22.22",
+  "node": [
+    "24.24.0",
+    "linux",
+    "x64"
+  ],
+  "install": [
+    "yarn",
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts",
+    "--non-interactive",
+    "--registry",
+    "https://registry.npmjs.org/"
+  ],
+  "inputs": {
+    "after/package.json": "45aebbfd3b9bf1d3de7f4ce308ca12eca6c2ef35483cbb98af3cbe1fd32174f6",
+    "after/yarn.lock": "fc3e2c24dc4e3dbab6ce5596f6d6e96099277376cdcd6435eac1dba17d9c5340",
+    "before/package.json": "dbdf96fc33ab5791fabb0b06199d70d6907cab18adcc9c69063b070d808b7f6b",
+    "before/yarn.lock": "a3b032c2f648caebd3e5f943723b9390ea7f366f9f6f1e20dc523bb8e8539747",
+    "check.cjs": "5888ac29cdaa0367e96d7ffc1ebbcf3e4f56befc446435adbe34b74cc141520b",
+    "review.json": "3fe600ef44e586346ed56b5a9dbf78ade0a7c30975eddf4bfd65804ef313608b",
+    "selection.json": "45e3c9561a6bf59a4e887841a0abefdc0aee85d7816062a7b2f3e7ad09e9fdf5"
+  },
+  "lockMutation": false,
+  "unmetPeerReports": {},
+  "observations": [
+    {
+      "arm": "before",
+      "versions": {
+        "typescript": "4.9.4",
+        "@types/node": "16.18.11",
+        "prettier": "2.8.1"
+      },
+      "peers": {},
+      "checks": [
+        "node-buffer-typecheck-and-TS2322",
+        "prettier-typescript-format-and-invalid-input"
+      ],
+      "rejectedVersionControls": 6
+    },
+    {
+      "arm": "after",
+      "versions": {
+        "typescript": "4.9.5",
+        "@types/node": "16.18.23",
+        "prettier": "2.8.7"
+      },
+      "peers": {},
+      "checks": [
+        "node-buffer-typecheck-and-TS2322",
+        "prettier-typescript-format-and-invalid-input"
+      ],
+      "rejectedVersionControls": 6
+    }
+  ]
+}

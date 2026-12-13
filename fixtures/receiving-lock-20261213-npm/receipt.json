@@ -1,0 +1,81 @@
+{
+  "profile": "npm",
+  "manager": "npm@11.21.3",
+  "node": [
+    "24.24.0",
+    "linux",
+    "x64"
+  ],
+  "install": [
+    "npm",
+    "ci",
+    "--strict-peer-deps",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--registry=https://registry.npmjs.org/"
+  ],
+  "inputs": {
+    "after/package-lock.json": "f57973996f4f314e8b6fb78b7f9dbf85ba7fae959ec499a47262b5381b02e99d",
+    "after/package.json": "4b54e3dba4742dced7af7b1e8fcb1bfc3a75dd0192d49b09cc601bddede14e39",
+    "after/packages/codec/index.cjs": "dc7059c157a2ad64393b660d999e27c3c9aa555e40423ac87256500a50ec5fbb",
+    "after/packages/codec/package.json": "c6fd96166931cd63a67b0ce20c5c3a8f5f5790c47e2e46cd18066ad9d6cdce88",
+    "before/package-lock.json": "f34a5f50338fc1ba75dc163329007ac5655e22616b73055ae7f3e3a7d02948bf",
+    "before/package.json": "e64c070c6fd972d90f3fb04a75e6361f1ebe794731ec11a583cfb010f9bfc236",
+    "before/packages/codec/index.cjs": "dc7059c157a2ad64393b660d999e27c3c9aa555e40423ac87256500a50ec5fbb",
+    "before/packages/codec/package.json": "58ebab8056c7c130ba65d19733109729bd8827d977a0fe1280ddd1172e2c2044",
+    "check.cjs": "22a10dffabe78c92b1ba40c5ac1a674d9412fea29f7d8e244826cdbb46ce0ca2",
+    "review.json": "8b3a909dd8fc30197c4e801e824747ce75903a001bff24dddf10e95fb9580485",
+    "selection.json": "929378137b25bb4e6419417f43bba04d2964e294025b04244da35e9365d726b0"
+  },
+  "lockMutation": false,
+  "unmetPeerReports": {},
+  "observations": [
+    {
+      "arm": "before",
+      "versions": {
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "postcss": "8.5.33",
+        "@types/node": "26.6.6",
+        "typescript": "6.0.3"
+      },
+      "peers": {
+        "react-dom": {
+          "react": "^19.3.0"
+        },
+        "@types/node": {}
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "node-buffer-typecheck-and-TS2322",
+        "workspace-codec-link-and-types-provider"
+      ],
+      "rejectedVersionControls": 10
+    },
+    {
+      "arm": "after",
+      "versions": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "postcss": "8.5.34",
+        "@types/node": "26.6.11",
+        "typescript": "6.0.3"
+      },
+      "peers": {
+        "react-dom": {
+          "react": "^19.3.1"
+        },
+        "@types/node": {}
+      },
+      "checks": [
+        "react-dom-peer-and-ssr",
+        "postcss-transform-and-invalid-block",
+        "node-buffer-typecheck-and-TS2322",
+        "workspace-codec-link-and-types-provider"
+      ],
+      "rejectedVersionControls": 10
+    }
+  ]
+}

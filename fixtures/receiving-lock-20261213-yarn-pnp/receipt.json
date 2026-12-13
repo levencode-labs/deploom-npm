@@ -1,0 +1,74 @@
+{
+  "profile": "yarn-pnp",
+  "manager": "yarn@4.12.0",
+  "node": [
+    "24.24.0",
+    "linux",
+    "x64"
+  ],
+  "install": [
+    "yarn",
+    "install",
+    "--immutable"
+  ],
+  "inputs": {
+    "after/.yarnrc.yml": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210",
+    "after/package.json": "373d81b587bee202a466264589b27cc4f94f32189fa2443a0373ba93076aaa76",
+    "after/yarn.lock": "77ae54a95a09a32888a502479b5360a51291b353594d25603412dfb858361d79",
+    "before/.yarnrc.yml": "e24117c439ea7e7016da2612988cb63e03bffc88b007f6110a00df8136c72210",
+    "before/package.json": "79cecdbf8aefa95512102a4905510ca08a069218ac4737edc32a057c8309a2c6",
+    "before/yarn.lock": "1010364fe8b39a148a01749e0724ffb37ac567b4213fe0c51d3875166d3b747d",
+    "check.cjs": "c2de35a3fb36faaf470ae9af8a44fcbccf776e6a62dbf346fd7d17c96a974f48",
+    "review.json": "0ca844446839b6243dbd1ee6fc99955655ff5db835c82a5e3dcdc0aef1f3f7ef",
+    "selection.json": "131cc215a1f9a5b42848dca873952932b449fd979caa8ccc670b818879f365f2"
+  },
+  "lockMutation": false,
+  "unmetPeerReports": {
+    "before": [],
+    "after": []
+  },
+  "observations": [
+    {
+      "arm": "before",
+      "versions": {
+        "react-router-dom": "6.21.3",
+        "react": "18.2.0",
+        "react-dom": "18.2.0"
+      },
+      "peers": {
+        "react-router-dom": {
+          "react": ">=16.8",
+          "react-dom": ">=16.8"
+        },
+        "react-dom": {
+          "react": "^18.2.0"
+        }
+      },
+      "checks": [
+        "router-memory-navigation-and-pnp-boundary"
+      ],
+      "rejectedVersionControls": 6
+    },
+    {
+      "arm": "after",
+      "versions": {
+        "react-router-dom": "6.22.0",
+        "react": "18.2.0",
+        "react-dom": "18.2.0"
+      },
+      "peers": {
+        "react-router-dom": {
+          "react": ">=16.8",
+          "react-dom": ">=16.8"
+        },
+        "react-dom": {
+          "react": "^18.2.0"
+        }
+      },
+      "checks": [
+        "router-memory-navigation-and-pnp-boundary"
+      ],
+      "rejectedVersionControls": 6
+    }
+  ]
+}

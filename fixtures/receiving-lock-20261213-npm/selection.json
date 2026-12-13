@@ -1,0 +1,49 @@
+{
+  "profile": "npm",
+  "manager": "npm@11.21.3",
+  "changes": {
+    "react": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "react-dom": [
+      "19.3.0",
+      "19.3.1"
+    ],
+    "postcss": [
+      "8.5.33",
+      "8.5.34"
+    ],
+    "@types/node": [
+      "26.6.6",
+      "26.6.11"
+    ]
+  },
+  "retained": {
+    "typescript": "6.0.3"
+  },
+  "upstream": [
+    {
+      "case": "train-1bf456a3723118e9",
+      "packages": [
+        "react",
+        "react-dom"
+      ],
+      "url": "https://github.com/webpack/webpack-dev-server/commit/1bf456a3723118e97e27002f2499f1e48b359a9f"
+    },
+    {
+      "case": "train-8add5a1f25a53680",
+      "packages": [
+        "postcss"
+      ],
+      "url": "https://github.com/stylelint/stylelint/commit/8add5a1f25a536806fef5a5cad6b180880e78a67"
+    },
+    {
+      "case": "train-f88f1ff00841f57a",
+      "packages": [
+        "@types/node"
+      ],
+      "url": "https://github.com/webpack/webpack-dev-server/commit/f88f1ff00841f57a595b35fd00868c34bedff0cc"
+    }
+  ]
+}
