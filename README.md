@@ -36,6 +36,8 @@ Before applying a single-manifest plan, ask which workspaces declare the package
 
 Investigate unknown security ratings before installing. An OSV malware advisory (`MAL-…`) can have no severity score. Stop installation and lifecycle scripts until the affected version is removed or replaced and the resolved tree has been checked again. Older clients may only show `MISSING_SEVERITY`.
 
+For Yellow or Green, audit the final lockfile including transitive dependencies. The `postPlanGoal=feasible` projection covers direct dependencies. State whether freshness was measured using installed versions or the minimums in `package.json`.
+
 When the scope is right, ask the agent to apply the agreed blueprint in your branch, verify the installation and peer dependencies, and run the project's usual checks. Review the manifest and lockfile diff, the installed version and the check results. Optionally ask for a vulnerability audit with unknown coverage called out.
 
 [Version history](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
