@@ -32,6 +32,10 @@ that already provides DepLoom to avoid selecting a local copy.
 
 > Use the deploom-upgrade skill. Plan an upgrade of vite to the latest compatible patch in its current minor line. Show the exact versions, files and checks. Keep the project unchanged while planning.
 
+Before applying a single-manifest plan, ask which workspaces declare the package, including peer ranges, and how each provider resolves in the lockfile. A ready draft can cover just one manifest. If the plan omits counts, check the manifests directly.
+
+Investigate unknown security ratings before installing. An OSV malware advisory (`MAL-…`) can have no severity score. Stop installation and lifecycle scripts until the affected version is removed or replaced and the resolved tree has been checked again. Older clients may only show `MISSING_SEVERITY`.
+
 When the scope is right, ask the agent to apply the agreed blueprint in your branch, verify the installation and peer dependencies, and run the project's usual checks. Review the manifest and lockfile diff, the installed version and the check results. Optionally ask for a vulnerability audit with unknown coverage called out.
 
 [Version history](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
