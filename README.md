@@ -14,8 +14,8 @@ DepLoom helps a coding agent upgrade npm dependencies. The MCP server produces a
 
 ## Quick start
 
-The examples target CLI 0.2.36, MCP 0.2.39 and Skill 2.0.35.
-MCP bundles Core 0.1.24 at commit `48161ef87d02e06020d89595ec38397b4335a3a0`.
+The examples target CLI 0.2.37, MCP 0.2.40 and Skill 2.0.38.
+MCP bundles Core 0.1.25 at commit `06b2dfa2662ddf1f2846adebfb7313c59623abdf`.
 Check `npm view @levencode/deploom dist-tags` for the current stable version
 and the [release list](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
 for available archives. Run the unversioned setup command outside a checkout
@@ -56,10 +56,10 @@ npm.cmd exec --yes --package=@levencode/deploom -- deploom setup codex
 
 ## Offline setup
 
-Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.36) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
+Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.37) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.36.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.37.tgz -- deploom setup codex
 ```
 
 Restart the client after setup to load the server and discover the Skill.
@@ -74,19 +74,19 @@ For an online installation, run the following in a terminal. First setup downloa
 npm exec --yes --package=@levencode/deploom -- deploom setup codex
 ```
 
-For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.36). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
+For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.37). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
 
 ```sh
-npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.36.tgz -- deploom setup codex
+npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.37.tgz -- deploom setup codex
 ```
 
-In 0.2.36, bundled Python commands such as `deploom-workspace` find the interpreter relative to their installed location on Linux and macOS. They continue to work after setup moves the runtime out of its temporary directory, including when the path contains spaces.
+In 0.2.37, bundled Python commands such as `deploom-workspace` find the interpreter relative to their installed location on Linux and macOS. They continue to work after setup moves the runtime out of its temporary directory, including when the path contains spaces.
 
 Use `claude` or `opencode` in place of `codex` to register another client. Keep running Node.js on its native architecture. Intel macOS, Alpine/musl and Windows ARM64 are outside this release's supported matrix.
 
 ## Check an installed client
 
-With CLI 0.2.36 on your PATH, inspect the selected profile and optionally look up one exact transition. If you run the CLI through npm, prefix each command with `npm exec --yes --package=@levencode/deploom --`. Fetching the CLI itself can require network access.
+With CLI 0.2.37 on your PATH, inspect the selected profile and optionally look up one exact transition. If you run the CLI through npm, prefix each command with `npm exec --yes --package=@levencode/deploom --`. Fetching the CLI itself can require network access.
 
 ```sh
 deploom diagnose --client codex --json
@@ -95,7 +95,7 @@ deploom diagnose --client codex --json --package react-dom --from-version 18.2.0
 
 Use `--client claude` or `--client opencode` for another profile. Select a client explicitly when active versions differ. Compare the CLI version with the active MCP, bundled Core and distributed Skill, especially after rollback. Whether the client loaded the Skill remains `NOT_OBSERVED`. The MCP tool `get_installed_state` checks the connected server directly. Diagnostics read local data without refreshing it or executing project code.
 
-The exact query requires a compatible runtime such as MCP 0.2.39. Supply the package and both versions together. The manager defaults to `npm` and also accepts `pnpm` or `yarn`. Read `knowledgeQuery.diagnosis.code` in the JSON report.
+The exact query requires a compatible runtime such as MCP 0.2.40. Supply the package and both versions together. The manager defaults to `npm` and also accepts `pnpm` or `yarn`. Read `knowledgeQuery.diagnosis.code` in the JSON report.
 
 | Code | Meaning |
 |---|---|
@@ -121,8 +121,8 @@ The planner can also use the public npm metadata it already fetched for planning
 On Windows, run these commands from the directory containing the official release archive, then restart Codex. The second command downloads the shared snapshot and requires internet access.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.36.tgz -- deploom setup codex
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.36.tgz -- deploom cache refresh
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.37.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.37.tgz -- deploom cache refresh
 ```
 
 Hosts can still set `DEPLOOM_MCP_PUBLIC_NAMES` to comma-separated exact npm names whose public identity they have independently verified. For mixed projects, declare private scopes such as `@internal` in `DEPLOOM_MCP_PRIVATE_SCOPES`. Since CLI 0.2.32, private scopes take precedence over public names. Hosts still running 0.2.31 have known private-routing gaps, including native audit. Enforce host egress policy before using that version on a private inventory.
@@ -154,7 +154,7 @@ private key remains in the protected publisher environment, never in agents.
 
 The [v2 protocol](docs/KNOWLEDGE_CACHE_V2.md) describes the signed index and shards. [Scoped v3](docs/KNOWLEDGE_CACHE_V3.md) records what was verified. A matching signature alone does not make expired data usable.
 
-MCP 0.2.39 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/ebe81631b3f077786aabcd976e970bbe36b423a9/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
+MCP 0.2.40 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/f6fc64afb8caf31f6dd45de27cf5658234ffda7b/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
 
 To opt in, set `DEPLOOM_MCP_KNOWLEDGE_V4=1` for one explicit refresh with network access. For example, with the CLI on your PATH in a POSIX shell, run the following commands.
 
@@ -163,7 +163,7 @@ DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh
 deploom diagnose --client codex --json
 ```
 
-In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.36. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.36 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
+In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.37. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.37 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
 
 The generated coverage map ([English](docs/COVERAGE.md), [Русский](docs/COVERAGE.ru.md),
 [JSON](docs/coverage-map.json)) separates records, distinct recommendations, exact transitions,
