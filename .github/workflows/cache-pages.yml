@@ -81,36 +81,23 @@ jobs:
         env:
           PYTHONPATH: build/contracts/src
         run: python cache/records_intake.py "$(git rev-parse HEAD)" build/site/v1/cache.json
-      - name: Validate pinned fixtures and publish legacy v2 plus reviewed scoped v3
-        env:
-          PYTHONPATH: build/consumer-v2/src:cache
-        run: |
-          python cache/shards_v3.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json build/site --revision "$(git rev-list --first-parent --count HEAD)" --trusted-commit "$(git rev-parse HEAD)"
-      - name: Never accept a prebuilt typed edition from docs
-        run: test ! -e build/site/v4
       - id: typed-python
         if: hashFiles('ci/typed-reader-release.json') != ''
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.13'
-      - name: Build v4 only with the approved installed published reader
-        if: hashFiles('ci/typed-reader-release.json') != ''
+      - name: Build the reviewed knowledge editions
         env:
           TYPED_PYTHON: ${{ steps.typed-python.outputs.python-path }}
-        run: |
-          set -euo pipefail
-          unset PYTHONPATH
-          cmp ci/typed-reader-release.json ci/mcp-release.json
-          "$TYPED_PYTHON" -m venv "$RUNNER_TEMP/typed-release"
-          py="$RUNNER_TEMP/typed-release/bin/python"
-          "$py" -m pip install --only-binary=:all: --require-hashes -r bin/posix-requirements.txt
-          "$py" -c 'from ci.installed_release_guard import check_installed; check_installed("ci/mcp-release.json"); from deploom_mcp import shared_records_v4'
-          "$py" cache/shards_v4.py knowledge/v2/records.json knowledge/v3/evidence-scopes.json knowledge/v4/predicates.json build/site --revision "$(git rev-list --first-parent --count HEAD)" --trusted-commit "$(git rev-parse HEAD)"
-          node cache/knowledge-freshness.cjs prepare build/site/v4/index.json build/site/v4/freshness.json "$(date -u +%s)"
-      - name: Prepare independent publication lifetimes for v2 and v3
+        run: bash cache/build-editions.sh
+      - name: Prepare independent publication lifetimes for the built editions
         run: |
           issued_at="$(date -u +%s)"
-          for edition in v2 v3; do
+          editions=(v2 v3)
+          if test -f ci/typed-reader-release.json; then
+            editions+=(v4)
+          fi
+          for edition in "${editions[@]}"; do
             node cache/knowledge-freshness.cjs prepare "build/site/$edition/index.json" "build/site/$edition/freshness.json" "$issued_at"
           done
       - id: digest

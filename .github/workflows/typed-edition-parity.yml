@@ -35,6 +35,8 @@ jobs:
         with:
           node-version: '24.22.3'
           package-manager-cache: false
+      - name: Verify the Pages knowledge build joins both editions
+        run: bash cache/test_build_editions.sh
       - name: Reject mixed editions and unverified public readbacks
         run: python -B -m unittest discover -s ci -p test_typed_monitor.py -v
       - name: Install hash-locked cache verifier and version parser
