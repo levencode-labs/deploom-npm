@@ -2,31 +2,17 @@
 import argparse
 from pathlib import Path
 
-from deploom_mcp.knowledge_contract_v2 import MAX_CORPUS_BYTES, validate_corpus
 from deploom_mcp.knowledge_contract_v3 import validate_record
-from evidence_scopes import annotate_corpus, canonical, record_digest, _parse
+from evidence_scopes import annotate_corpus, canonical, record_digest, validate_public_corpus, _parse
 from shards_v2 import write_shards
 
 
 def validate_typed_corpus(raw):
-    if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_CORPUS_BYTES:
-        raise ValueError("Typed corpus size")
-    data = _parse(raw)
-    if (not isinstance(data, dict) or set(data) != {"schema", "records"}
-            or type(data["schema"]) is not int or data["schema"] != 3 or not isinstance(data["records"], list)):
-        raise ValueError("Typed corpus envelope")
-    original = []
-    for row in data["records"]:
-        validate_record(row)
-        old = {k: v for k, v in row.items() if k != "applicability"}
-        original.append({**old, "schema": 2})
-    # Retain the existing duplicate/content/count checks even if predicates differ.
-    validate_corpus(canonical({"schema": 2, "records": original}))
-    return data
+    return validate_public_corpus(raw, schema=3, validator=validate_record)
 
 
 def typed_from_reviewed(scoped, ledger_raw):
-    data = validate_corpus(scoped)
+    data = validate_public_corpus(scoped)
     ledger = _parse(ledger_raw)
     if (not isinstance(ledger, dict) or set(ledger) != {"schema", "bindings"}
             or type(ledger["schema"]) is not int or ledger["schema"] != 1

@@ -113,7 +113,7 @@ v2 и v3 представляют один корпус и не складыва
 
 - Identity: `recommendation-identity.v1`.
 - Trusted ancestor: `3e5a7f8be80900bd918699d4e3770d0b2501485a`.
-- Input set SHA-256: `44647e7585b0f0dd50c1c1afbed379aaaca440762d6be339e4e34e1c7e88b266`.
+- Input set SHA-256: `a72d91eba1436d203ea27bb6fc335f02c0f06cdba6be62103609abbf20a98402`.
 - v2 corpus SHA-256: `5af22e17bd7b78f2c498c9332e5a5e18b8925a6987e17931f73d7294d96e1c4e`.
 - v3 corpus SHA-256: `2b66c77e139400b6958265ffe9e4285f745518bfc0d82a2db55b4fa874447b57`.
 - Reviewed sources: 117; retained input entries: 1496.

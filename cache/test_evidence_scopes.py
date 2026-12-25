@@ -8,7 +8,7 @@ import unittest
 from contextlib import chdir
 from pathlib import Path
 
-from evidence_scopes import annotate_corpus, canonical, input_manifest, record_digest
+from evidence_scopes import annotate_corpus, canonical, input_manifest, record_digest, validate_public_corpus
 
 
 class EvidenceScopeTests(unittest.TestCase):
@@ -123,6 +123,17 @@ class EvidenceScopeTests(unittest.TestCase):
             self.annotate(trusted="f" * 40)
         with chdir(self.repo), self.assertRaises(ValueError):
             annotate_corpus(self.raw, b'{"schema":1,"schema":1,"sources":[]}', trusted_commit=self.commit)
+
+    def test_public_validation_matches_record_count_and_uniqueness_contract(self):
+        duplicate_id = dict(self.row, summary="another reviewed claim")
+        duplicate_content = dict(self.row, id="another-record-id")
+        for row, error in ((duplicate_id, "duplicate knowledge ID"), (duplicate_content, "duplicate knowledge content")):
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                validate_public_corpus(canonical({"schema": 2, "records": [self.row, row]}))
+        with self.assertRaisesRegex(ValueError, "public corpus record count"):
+            validate_public_corpus(canonical({"schema": 2, "records": [None] * 50_001}))
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            validate_public_corpus(b'{"schema":2,"records":[],"records":[]}')
 
     def test_worktree_files_do_not_replace_pinned_input_bytes(self):
         first = self.annotate()

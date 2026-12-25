@@ -1,12 +1,13 @@
 """Coverage counts must remain reproducible, source-bound and conservatively scoped."""
 import copy
-from contextlib import closing
+from contextlib import chdir, closing
 import hashlib
 import json
 import os
 import socket
 import shutil
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -116,6 +117,42 @@ class ReceivingCollectorPortabilityTests(unittest.TestCase):
             self.assertNotIn(b'\r', manifest)
             self.assertEqual([{'path': 'Z/log.txt', 'bytes': 8}, {'path': 'a/s.txt', 'bytes': 4}],
                              json.loads(manifest)['files'])
+
+
+class CoverageInputBudgetTests(unittest.TestCase):
+    def test_reads_and_hashes_public_inputs_above_the_generic_limit(self):
+        row = RAW[0]
+        entries = json.loads((ROOT / "knowledge/v3/evidence-scopes.json").read_bytes())["sources"]
+        entry = next(item for item in entries if item["source"] == row["evidence"]["source"])
+        decision = next(item for item in entry["records"] if item["id"] == row["id"])
+        git_dir = subprocess.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True).strip()
+        trusted = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        sources = {
+            "knowledge/v2/records.json": canonical({"schema": 2, "records": [row]}) + b" " * 8_000_000,
+            "knowledge/v3/evidence-scopes.json": canonical({"schema": 1, "sources": [dict(entry, records=[decision])]})
+            + b" " * 8_000_000,
+            "knowledge/coverage-inputs.json": canonical({"schema": 1, "trustedCommit": trusted,
+                                                          "qualificationBundles": []}),
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            for name in ("cache/coverage_map.py", "cache/coverage_identity.py", "cache/evidence_scopes.py",
+                         "ci/stage_b_receipts.py", "ci/precodex_knowledge_receipts.py", "ci/receiving_wave_receipts.py",
+                         ".github/actions/setup-cache-consumer/action.yml", "ci/cache-requirements.txt"):
+                path = repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, path)
+            for name, raw in sources.items():
+                path = repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            (repo / ".git").write_text(f"gitdir: {git_dir}\n", encoding="utf-8")
+            with chdir(repo):
+                result = coverage_map.build(repo)
+            digests = {item["path"]: item["sha256"] for item in result["provenance"]["inputs"]}
+            self.assertEqual({name: hashlib.sha256(raw).hexdigest() for name, raw in sources.items()},
+                             {name: digests[name] for name in sources})
+            self.assertEqual(1, result["states"]["prepared"]["metrics"]["records"])
 
 
 class CoverageGenerationTests(unittest.TestCase):

@@ -8,7 +8,7 @@ from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 
-from shards_v2 import write_shards, trusted_fixture, _TrustedFixtureVerifier
+from shards_v2 import encode, write_shards, trusted_fixture, _TrustedFixtureVerifier
 
 
 class NativeKnowledgeShardTests(unittest.TestCase):
@@ -51,6 +51,27 @@ class NativeKnowledgeShardTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(row["package"].encode()).hexdigest()[:2], bucket)
                     rows.append(row)
         self.assertCountEqual(rows, self.doc["records"])
+
+    def test_split_counts_envelope_bytes_and_keeps_canonical_payloads(self):
+        first = self.doc["records"][0]
+        second = dict(first, id="another-card-id", summary="Another reviewed claim")
+        self.doc["records"] = [second, first]
+        ordered = sorted(self.doc["records"], key=encode)
+        combined = encode({"schema": 2, "records": ordered})
+        together = write_shards(self.raw(), self.root / "together", revision=42, max_shard_bytes=len(combined))
+        [desc] = next(iter(together["buckets"].values()))
+        self.assertEqual(combined, (self.root / "together" / desc["path"]).read_bytes())
+        split = write_shards(self.raw(), self.root / "split", revision=42, max_shard_bytes=len(combined) - 1)
+        parts = next(iter(split["buckets"].values()))
+        self.assertEqual([encode({"schema": 2, "records": [row]}) for row in ordered],
+                         [(self.root / "split" / part["path"]).read_bytes() for part in parts])
+        bad = self.root / "bad"
+        with patch("shards_v2.MAX_SHARDS", 1), self.assertRaisesRegex(ValueError, "shard count"):
+            write_shards(self.raw(), bad, revision=42, max_shard_bytes=len(combined) - 1)
+        self.assertFalse(bad.exists())
+        with patch("shards_v2.MAX_TOTAL", len(combined) - 1), self.assertRaisesRegex(ValueError, "download budget"):
+            write_shards(self.raw(), bad, revision=42)
+        self.assertFalse(bad.exists())
 
     def test_supports_arbitrary_public_scoped_npm_package_without_microrecipes(self):
         record = copy.deepcopy(self.doc["records"][0])
