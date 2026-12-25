@@ -7,10 +7,13 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from posix_registry import wait_for_registry
+
 parser = argparse.ArgumentParser(description=__doc__)
 source = parser.add_mutually_exclusive_group(required=True)
 source.add_argument("--registry")
 source.add_argument("archive", nargs="?", type=Path)
+parser.add_argument("--integrity")
 args = parser.parse_args()
 spec = args.registry or str(args.archive.resolve(strict=True))
 expected = None
@@ -18,6 +21,7 @@ if args.registry:
     package, separator, release = args.registry.rpartition("@")
     if package != "@levencode/deploom" or not separator or not release:
         parser.error("--registry requires an exact @levencode/deploom release")
+    wait_for_registry(release, args.integrity)
     expected = release
     if "-" not in release:
         spec = package

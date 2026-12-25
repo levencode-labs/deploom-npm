@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['bin/**', 'ci/*posix*', 'ci/smoke_clients.py', 'package.json', '.github/workflows/posix-package.yml']
   pull_request:
-    paths: ['bin/**', 'ci/*posix*', 'ci/smoke_clients.py', 'package.json', '.github/workflows/posix-package.yml']
+    paths: ['bin/**', 'ci/*posix*', 'ci/smoke_clients.py', 'package.json', '.github/workflows/posix-package.yml', '.github/workflows/publish-npm.yml']
   workflow_call:
 permissions:
   contents: read
@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
+      - name: Check registry propagation and archive refusal cases
+        run: python3 -B ci/test_posix_registry.py
       - name: Check portable archive reproducibility
         run: python3 -B ci/test_posix_archive.py
       - name: Build a self-contained archive from pinned public inputs
@@ -53,6 +55,16 @@ jobs:
           grep -Fx 'Offline setup requires the prepared DepLoom platform archive' "$test_profile/offline.log"
           DEPLOOM_MCP_LOCAL_CACHE_ONLY=0 HOME="$test_profile" PATH="$test_profile/bin" node bin/deploom.cjs setup claude
           HOME="$test_profile" "$XDG_DATA_HOME"/DepLoom/public/versions/*/bin/python3.13 -I -B ci/smoke_clients.py "$test_profile" --client claude --verify-react
+      - name: Rehearse the registry install against the published stable release
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+            https://github.com/levencode-labs/deploom-npm/releases/latest/download/upstream.json -o "$RUNNER_TEMP/upstream.json"
+          version=$(jq -er .version "$RUNNER_TEMP/upstream.json")
+          integrity=$(jq -er .integrity "$RUNNER_TEMP/upstream.json")
+          PATH="$RUNNER_TEMP/deploom-clients/node_modules/.bin:$PATH" python3 ci/test-posix.py --registry "@levencode/deploom@$version" --integrity "$integrity"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: posix-${{ matrix.runner }}

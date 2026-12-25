@@ -55,6 +55,8 @@ jobs:
     needs: [build, source-security, package-security]
     runs-on: ubuntu-latest
     environment: npm
+    outputs:
+      integrity: ${{ steps.publish.outputs.integrity }}
     permissions:
       contents: read
       id-token: write
@@ -69,6 +71,7 @@ jobs:
           node-version: '24'
           registry-url: https://registry.npmjs.org
       - name: Publish the tested tarball with npm trusted publishing
+        id: publish
         working-directory: verified
         run: |
           set -euo pipefail
@@ -77,6 +80,7 @@ jobs:
           integrity=$(jq -er .integrity upstream.json)
           test "$GITHUB_REF_NAME" = "npm-v$version"
           test "$integrity" = "sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+          echo "integrity=$integrity" >> "$GITHUB_OUTPUT"
           channel=latest
           if [[ "$version" == *-* ]]; then channel=next; fi
           if existing=$(npm view "@levencode/deploom@$version" dist.integrity --registry=https://registry.npmjs.org/ 2>/dev/null) && [[ -n "$existing" ]]; then
@@ -166,7 +170,7 @@ jobs:
     with:
       expected-version: ${{ needs.registry-install.outputs.version }}
   registry-native:
-    needs: registry-install
+    needs: publish
     strategy:
       fail-fast: false
       matrix:
@@ -184,12 +188,14 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install clients and exercise the public npm package from a clean profile
+        env:
+          SCANNED_INTEGRITY: ${{ needs.publish.outputs.integrity }}
         run: |
           npm install --prefix "$RUNNER_TEMP/deploom-clients" @openai/codex@0.165.0 @anthropic-ai/claude-code@2.1.241
           python3 ci/posix-opencode.py "$RUNNER_TEMP/deploom-clients/node_modules/.bin"
-          PATH="$RUNNER_TEMP/deploom-clients/node_modules/.bin:$PATH" python3 ci/test-posix.py --registry "@levencode/deploom@${GITHUB_REF_NAME#npm-v}"
+          PATH="$RUNNER_TEMP/deploom-clients/node_modules/.bin:$PATH" python3 ci/test-posix.py --registry "@levencode/deploom@${GITHUB_REF_NAME#npm-v}" --integrity "$SCANNED_INTEGRITY"
   downstream:
-    needs: [registry-native, registry-rollback]
+    needs: [registry-install, registry-native, registry-rollback]
     runs-on: ubuntu-latest
     permissions:
       contents: write
