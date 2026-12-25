@@ -53,8 +53,11 @@ jobs:
           path: build/solver/output/*
           if-no-files-found: error
           retention-days: 7
-  candidate:
+  archive:
     needs: solver
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      sha512: ${{ steps.pack.outputs.sha512 }}
     runs-on: windows-2025
     timeout-minutes: 35
     steps:
@@ -120,6 +123,7 @@ jobs:
       - name: Check native archive comparison controls
         run: python -B -m unittest discover -s ci -p test_describe_release.py
       - name: Build and inspect the tarball
+        id: pack
         run: |
           $wheel = (Get-ChildItem build/wheels/*.whl).FullName
           $hash = (Get-FileHash $wheel).Hash.ToLowerInvariant()
@@ -134,6 +138,8 @@ jobs:
           Pop-Location
           $tarball = (Get-ChildItem build/*.tgz).FullName
           python -B ci/check_archive.py build/package $tarball
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "sha512=$((Get-FileHash -LiteralPath $tarball -Algorithm SHA512).Hash)" >> $env:GITHUB_OUTPUT
       - name: Qualify launcher ownership across abrupt and normal Windows exits
         run: node ci/verify-launcher-windows.cjs build/package/runtime build/windows-launcher-ownership.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -158,13 +164,57 @@ jobs:
           node -e "const fs=require('node:fs'); for (const [file,key] of [['package.json','version'],['runtime-manifest.json','cliVersion']]) { const p='build/previous/'+file; const doc=JSON.parse(fs.readFileSync(p)); doc[key]='0.0.0-activation.fixture'; fs.writeFileSync(p,JSON.stringify(doc)); }"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node ci/verify-activation.cjs build/previous build/package build/activation
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        id: upload
+        with:
+          name: windows-archive-${{ github.run_attempt }}
+          path: build/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Keep the existing required check and retry only the live probe on a fresh runner.
+  candidate:
+    needs: archive
+    if: ${{ !cancelled() }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Require a successful Windows archive job
+        env:
+          RESULT: ${{ needs.archive.result }}
+          ARTIFACT_ID: ${{ needs.archive.outputs.artifact }}
+        run: |
+          if ($env:RESULT -ne 'success' -or $env:ARTIFACT_ID -notmatch '^[1-9][0-9]*$') { throw 'Missing tested Windows archive' }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          package-manager-cache: false
+          node-version: '22'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          artifact-ids: ${{ needs.archive.outputs.artifact }}
+          merge-multiple: true
+          path: build/archive
+      - name: Verify and install the tested archive offline
+        env:
+          EXPECTED_SHA512: ${{ needs.archive.outputs.sha512 }}
+        run: |
+          $files = @(Get-ChildItem -LiteralPath build/archive -Force)
+          if ($files.Count -ne 1 -or $files[0].Extension -ne '.tgz') { throw 'Expected exactly one Windows tarball' }
+          $tarball = $files[0].FullName
+          if ((Get-FileHash -LiteralPath $tarball -Algorithm SHA512).Hash -ne $env:EXPECTED_SHA512) { throw 'Windows archive changed' }
+          npm.cmd install --prefix build/probe --cache build/empty-cache --offline --no-update-notifier --no-fund --no-audit --no-package-lock $tarball
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node build/probe/node_modules/@levencode/deploom/bin/verify-runtime.cjs
       - name: Verify anonymous public cache from two installed profiles
         run: |
-          & ./build/smoke/install/node_modules/@levencode/deploom/runtime/python.exe -I -B ci/probe_public_cache.py build/live-cache
+          & ./build/probe/node_modules/@levencode/deploom/runtime/python.exe -I -B ci/probe_public_cache.py build/live-cache
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: windows-public-cache-diagnostics
+          name: windows-public-cache-diagnostics-${{ github.run_attempt }}
           path: build/live-cache-receipt.json
           if-no-files-found: warn
           retention-days: 90
@@ -172,5 +222,5 @@ jobs:
         if: inputs.release
         with:
           name: windows-candidate
-          path: build/*.tgz
+          path: build/archive/*.tgz
           if-no-files-found: error
