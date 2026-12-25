@@ -172,10 +172,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Keep the existing required check and retry only the live probe on a fresh runner.
-  candidate:
+  public-cache:
     needs: archive
-    if: ${{ !cancelled() }}
     runs-on: windows-2025
     timeout-minutes: 15
     steps:
@@ -224,3 +222,17 @@ jobs:
           name: windows-candidate
           path: build/archive/*.tgz
           if-no-files-found: error
+
+  # Keep the existing check name. Skipping a prerequisite must never look like success.
+  candidate:
+    needs: [archive, public-cache]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require both Windows checks to pass
+        if: always()
+        env:
+          ARCHIVE: ${{ needs.archive.result }}
+          PROBE: ${{ needs.public-cache.result }}
+        run: test "$ARCHIVE" = success && test "$PROBE" = success
