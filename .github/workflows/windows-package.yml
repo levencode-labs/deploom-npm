@@ -168,22 +168,9 @@ jobs:
           path: build/live-cache-receipt.json
           if-no-files-found: warn
           retention-days: 90
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
-        if: inputs.release
-        with:
-          pattern: posix-*
-          merge-multiple: true
-          path: build/native
-      - name: Record upstream identity for downstream
-        if: inputs.release
-        run: |
-          $tarball = (Get-ChildItem build/*.tgz).FullName
-          python ci/describe_release.py $tarball ci/mcp-release.json build/upstream.json build/native
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: inputs.release
         with:
-          name: verified-npm
-          path: |
-            build/*.tgz
-            build/upstream.json
+          name: windows-candidate
+          path: build/*.tgz
           if-no-files-found: error
