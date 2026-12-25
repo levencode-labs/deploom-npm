@@ -64,7 +64,7 @@ jobs:
             https://github.com/levencode-labs/deploom-npm/releases/latest/download/upstream.json -o "$RUNNER_TEMP/upstream.json"
           version=$(jq -er .version "$RUNNER_TEMP/upstream.json")
           integrity=$(jq -er .integrity "$RUNNER_TEMP/upstream.json")
-          PATH="$RUNNER_TEMP/deploom-clients/node_modules/.bin:$PATH" python3 ci/test-posix.py --registry "@levencode/deploom@$version" --integrity "$integrity"
+          PATH="$RUNNER_TEMP/deploom-clients/node_modules/.bin:$PATH" python3 ci/test-posix.py --exact --registry "@levencode/deploom@$version" --integrity "$integrity"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: posix-${{ matrix.runner }}

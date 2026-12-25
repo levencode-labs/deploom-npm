@@ -50,10 +50,30 @@ class RegistryPropagation(unittest.TestCase):
             return packed(command, names=(f"levencode-deploom-{STABLE}.tgz",), **kwargs)
 
         run.side_effect = npm
-        wait_for_registry(STABLE, INTEGRITY)
+        self.assertEqual(wait_for_registry(STABLE, INTEGRITY), PACKAGE)
 
-        self.assert_npm_calls(run, *([VIEW_LATEST] * 3), ("pack", f"{PACKAGE}@{STABLE}"))
+        self.assert_npm_calls(run, *([VIEW_LATEST] * 3), ("pack", PACKAGE))
         self.assertEqual(sleep.call_args_list, [call(30), call(30)])
+
+    def test_pack_still_resolves_old_latest_after_view_has_updated(self, run, sleep):
+        versions = iter(["0.2.37", STABLE])
+
+        def npm(command, **kwargs):
+            if command[1] == "view":
+                return subprocess.CompletedProcess(command, 0, stdout=f'"{STABLE}"')
+            return packed(command, names=(f"levencode-deploom-{next(versions)}.tgz",), **kwargs)
+
+        run.side_effect = npm
+        self.assertEqual(wait_for_registry(STABLE, INTEGRITY), PACKAGE)
+        self.assert_npm_calls(run, VIEW_LATEST, ("pack", PACKAGE), VIEW_LATEST, ("pack", PACKAGE))
+        sleep.assert_called_once_with(30)
+
+    def test_completed_release_rehearsal_does_not_depend_on_latest(self, run, sleep):
+        run.side_effect = lambda *a, **kw: packed(*a, names=(f"levencode-deploom-{STABLE}.tgz",), **kw)
+        spec = wait_for_registry(STABLE, INTEGRITY, exact=True)
+        self.assertEqual(spec, f"{PACKAGE}@{STABLE}")
+        self.assert_npm_calls(run, ("pack", spec))
+        sleep.assert_not_called()
 
     def test_newer_stable_latest_is_immediate_failure(self, run, sleep):
         run.return_value = subprocess.CompletedProcess([], 0, stdout='"0.2.39"\n')
