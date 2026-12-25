@@ -7,10 +7,14 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from posix_registry import wait_for_registry
+
 parser = argparse.ArgumentParser(description=__doc__)
 source = parser.add_mutually_exclusive_group(required=True)
 source.add_argument("--registry")
 source.add_argument("archive", nargs="?", type=Path)
+parser.add_argument("--integrity")
+parser.add_argument("--exact", action="store_true", help="Rehearse a completed release independently of npm latest")
 args = parser.parse_args()
 spec = args.registry or str(args.archive.resolve(strict=True))
 expected = None
@@ -18,9 +22,8 @@ if args.registry:
     package, separator, release = args.registry.rpartition("@")
     if package != "@levencode/deploom" or not separator or not release:
         parser.error("--registry requires an exact @levencode/deploom release")
+    spec = wait_for_registry(release, args.integrity, exact=args.exact)
     expected = release
-    if "-" not in release:
-        spec = package
 with tempfile.TemporaryDirectory() as temp:
     profile = Path(temp).resolve()
     env = {**os.environ, "HOME": str(profile), "CODEX_HOME": str(profile / ".codex"),
