@@ -10,9 +10,10 @@ import re
 import subprocess
 from pathlib import PurePosixPath
 
-from deploom_mcp.knowledge_contract_v2 import EVIDENCE_LEVELS, SOURCE, validate_corpus
+from deploom_mcp.knowledge_contract_v2 import EVIDENCE_LEVELS, MAX_RECORDS, SOURCE, validate_record
 
-MAX_LEDGER_BYTES = 8_000_000
+MAX_PUBLIC_CORPUS_BYTES = 48_000_000
+MAX_LEDGER_BYTES = 16_000_000
 MAX_INPUT_BYTES = 2_000_000
 MAX_SOURCE_BYTES = 64_000_000
 COMMIT = re.compile(r"[a-f0-9]{40}\Z")
@@ -36,13 +37,33 @@ def _fields(value, names):
     _expect(isinstance(value, dict) and set(value) == set(names), "unexpected or missing fields")
 
 
-def _parse(raw):
-    _expect(isinstance(raw, bytes) and 0 < len(raw) <= MAX_LEDGER_BYTES, "ledger byte bound")
+def _parse(raw, *, limit=MAX_LEDGER_BYTES):
+    _expect(isinstance(raw, bytes) and 0 < len(raw) <= limit, "JSON byte bound")
     def unique(pairs):
         result = dict(pairs)
         _expect(len(result) == len(pairs), "duplicate JSON key")
         return result
     return json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+
+
+def validate_public_corpus(raw, *, schema=2, validator=validate_record):
+    """Check local publisher input using the pinned reader's per-record contract."""
+    data = _parse(raw, limit=MAX_PUBLIC_CORPUS_BYTES)
+    _fields(data, {"schema", "records"})
+    _expect(type(data["schema"]) is int and data["schema"] == schema, "public corpus schema")
+    records = data["records"]
+    _expect(isinstance(records, list) and 1 <= len(records) <= MAX_RECORDS, "public corpus record count")
+    ids, content = set(), set()
+    for row in records:
+        validator(row)
+        _expect(row["id"] not in ids, "duplicate knowledge ID")
+        ids.add(row["id"])
+        # Typed bindings must not make otherwise duplicate cards distinct.
+        original = {key: value for key, value in row.items() if key not in {"id", "applicability"}}
+        identity = hashlib.sha256(canonical(original)).digest()
+        _expect(identity not in content, "duplicate knowledge content")
+        content.add(identity)
+    return data
 
 
 def _git(*args, input=None):
@@ -99,7 +120,7 @@ def input_manifest(commit, roots):
 
 def annotate_corpus(raw, ledger_raw, *, trusted_commit):
     _expect(isinstance(trusted_commit, str) and COMMIT.fullmatch(trusted_commit), "trusted main commit")
-    data = validate_corpus(raw)
+    data = validate_public_corpus(raw)
     _expect(all("evidenceScope" not in row for row in data["records"]), "legacy corpus must remain unannotated")
     records = {row["id"]: row for row in data["records"]}
     ledger = _parse(ledger_raw)
@@ -150,5 +171,5 @@ def annotate_corpus(raw, ledger_raw, *, trusted_commit):
             })
     _expect(set(annotated) == set(records), "records missing an explicit evidence review")
     result = canonical({"schema": 2, "records": [annotated[row["id"]] for row in data["records"]]})
-    validate_corpus(result)
+    validate_public_corpus(result)
     return result

@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from coverage_identity import IDENTITY_VERSION, recommendation_id
-from evidence_scopes import annotate_corpus, canonical
+from evidence_scopes import MAX_LEDGER_BYTES, MAX_PUBLIC_CORPUS_BYTES, annotate_corpus, canonical
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
@@ -442,8 +442,8 @@ def build(root=ROOT, *, published=None, local=None):
     require(isinstance(config["qualificationBundles"], list) and len(config["qualificationBundles"]) <= 64
             and all(isinstance(item, str) for item in config["qualificationBundles"]), "Invalid qualification bundle list")
     subprocess.run(["git", "merge-base", "--is-ancestor", trusted, "HEAD"], cwd=root, check=True, timeout=30)
-    corpus = bounded(root / "knowledge/v2/records.json")
-    ledger = bounded(root / "knowledge/v3/evidence-scopes.json")
+    corpus = bounded(root / "knowledge/v2/records.json", MAX_PUBLIC_CORPUS_BYTES)
+    ledger = bounded(root / "knowledge/v3/evidence-scopes.json", MAX_LEDGER_BYTES)
     # The existing source verifier uses the repository cwd, not paths from data.
     require(Path.cwd().resolve() == root.resolve(), "Run coverage generation from the repository root")
     scoped = annotate_corpus(corpus, ledger, trusted_commit=trusted)
@@ -464,11 +464,13 @@ def build(root=ROOT, *, published=None, local=None):
                 "projectStatus": "UNKNOWN", "advisoryOnly": True}
     prepared["receivingProjectWave"] = receiving_delta(rows, evidence)
     sources = json.loads(ledger)["sources"]
-    inputs = [{"path": name, "sha256": digest(bounded(root / name))} for name in (
-        "knowledge/v2/records.json", "knowledge/v3/evidence-scopes.json", "knowledge/coverage-inputs.json",
+    inputs = [{"path": name, "sha256": digest(raw)} for name, raw in (
+        ("knowledge/v2/records.json", corpus), ("knowledge/v3/evidence-scopes.json", ledger),
+        ("knowledge/coverage-inputs.json", config_raw))]
+    inputs.extend({"path": name, "sha256": digest(bounded(root / name))} for name in (
         "cache/coverage_map.py", "cache/coverage_identity.py", "cache/evidence_scopes.py", "ci/stage_b_receipts.py",
         "ci/precodex_knowledge_receipts.py", "ci/receiving_wave_receipts.py",
-        ".github/actions/setup-cache-consumer/action.yml", "ci/cache-requirements.txt")]
+        ".github/actions/setup-cache-consumer/action.yml", "ci/cache-requirements.txt"))
     expanded_verifier = root / "ci/stage_b_expanded_receipts.py"
     if expanded_verifier.is_file():
         inputs.append({"path": "ci/stage_b_expanded_receipts.py", "sha256": digest(bounded(expanded_verifier))})

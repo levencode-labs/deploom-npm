@@ -14,11 +14,14 @@ from urllib.request import HTTPRedirectHandler, build_opener
 from collections import defaultdict
 from pathlib import Path
 
-from deploom_mcp.knowledge_contract_v2 import MAX_CORPUS_BYTES, SOURCE, validate_corpus
+from deploom_mcp.knowledge_contract_v2 import SOURCE
+
+from evidence_scopes import validate_public_corpus
 
 MAX_SHARD = 256_000
 MAX_MANIFEST = 2_000_000
 MAX_TOTAL = 32_000_000
+MAX_SHARDS = 2048
 
 
 def encode(obj):
@@ -124,49 +127,50 @@ def write_shards(raw, destination, *, revision, trusted_commit=None, max_shard_b
         from shards_v4 import validate_typed_corpus
         data = validate_typed_corpus(raw)
     else:
-        data = validate_corpus(raw)
+        data = validate_public_corpus(raw)
     record_schema = 3 if edition_schema == 4 else 2
     for row in data["records"]:
         if ("evidenceScope" in row) != (edition_schema >= 3):
             raise ValueError("Scoped evidence belongs only in a complete scoped edition")
-    if trusted_commit is not None:
-        verifier = _TrustedFixtureVerifier(trusted_commit)
-        for row in data["records"]:
-            verifier.verify(row)
     grouped = defaultdict(list)
     for record in data["records"]:
         bucket = hashlib.sha256(record["package"].encode("ascii")).hexdigest()[:2]
-        grouped[bucket].append(record)
+        grouped[bucket].append(encode(record)[:-1])
     manifest = {"schema": edition_schema, "revision": revision, "sourceSha256": hashlib.sha256(raw).hexdigest(),
                 "recordCount": len(data["records"]), "buckets": {}}
-    blobs = {}
+    blobs, total = {}, 0
+    empty = encode({"schema": record_schema, "records": []})
+    prefix, suffix = empty.split(b"[]")
     for bucket in sorted(grouped):
-        records = sorted(grouped[bucket], key=lambda r: encode(r))
-        pieces, current = [], []
-        for record in records:
-            item = current + [record]
-            if len(encode({"schema": record_schema, "records": item})) > max_shard_bytes:
-                if not current:
-                    raise ValueError("One record exceeds the per-shard limit")
+        pieces, current, size = [], [], len(empty)
+        for record in sorted(grouped[bucket]):
+            single_size = len(empty) + len(record)
+            if single_size > max_shard_bytes:
+                raise ValueError("One record exceeds the per-shard limit")
+            if current and size + 1 + len(record) > max_shard_bytes:
                 pieces.append(current)
-                current = [record]
-                if len(encode({"schema": record_schema, "records": current})) > max_shard_bytes:
-                    raise ValueError("One record exceeds the per-shard limit")
-            else:
-                current = item
-        if current:
-            pieces.append(current)
+                current, size = [], len(empty)
+            size += len(record) + bool(current)
+            current.append(record)
+        pieces.append(current)
         descriptors = []
         for rows in pieces:
-            blob = encode({"schema": record_schema, "records": rows})
+            blob = prefix + b"[" + b",".join(rows) + b"]" + suffix
+            total += len(blob)
+            if total > MAX_TOTAL or len(blobs) >= MAX_SHARDS:
+                raise ValueError("Edition exceeds signed reader shard count or download budget")
             sha = hashlib.sha256(blob).hexdigest()
             rel = f"shards/{bucket}/{sha}.json"
             blobs[rel] = blob
             descriptors.append({"path": rel, "sha256": sha, "bytes": len(blob), "records": len(rows)})
         manifest["buckets"][bucket] = descriptors
     raw_manifest = encode(manifest)
-    if len(raw_manifest) > MAX_MANIFEST or sum(len(x) for x in blobs.values()) > MAX_TOTAL:
-        raise ValueError("Edition exceeds bounded index or download budget")
+    if len(raw_manifest) > MAX_MANIFEST:
+        raise ValueError("Edition exceeds signed reader index budget")
+    if trusted_commit is not None:
+        verifier = _TrustedFixtureVerifier(trusted_commit)
+        for row in data["records"]:
+            verifier.verify(row)
     destination = Path(destination)
     for rel, blob in blobs.items():
         file = destination / rel
