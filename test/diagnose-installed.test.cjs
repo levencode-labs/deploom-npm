@@ -68,6 +68,32 @@ function successfulProbe(expectedPython, expectedVersion, extra = {}) {
     };`;
 }
 
+test('the interpreter slot and last successful refresh stay distinct from selection and a failed attempt', () => {
+  const { humanReadable } = require('../bin/diagnose.cjs');
+  const input = {
+    status: 'READY', cli: {version: '0.2.39'}, selection: {version: '0.2.38', source: 'SELECTED_ACTIVE_PROFILE'},
+    runtime: {installedSlot: '0.2.38', platformProfile: 'win-amd64', mcpVersion: '0.2.41'},
+    activeProfiles: {}, nextActions: [],
+    sources: {knowledgeV4: {status: 'READY', revision: 117, freshness: 'FRESH',
+      lastRefresh: {status: 'UNKNOWN', attemptedAt: 200, lastSuccessAt: 100, reason: 'KNOWLEDGE_REFRESH_FAILED',
+        observations: {failure: {category: 'TRANSPORT_FAILURE', mechanism: 'HTTP_ERROR', httpStatus: 503}}}}},
+  };
+  const output = humanReadable(input);
+  assert.match(output, /CLI 0\.2\.39; selected runtime 0\.2\.38/);
+  assert.match(output, /Interpreter slot 0\.2\.38 on win-amd64/);
+  assert.match(output, /knowledgeV4: READY revision 117; FRESH; last refresh UNKNOWN/);
+  assert.match(output, /lastSuccessAt: .*100 Unix seconds/);
+  assert.match(output, /attemptedAt: .*200 Unix seconds/);
+  assert.match(output, /KNOWLEDGE_REFRESH_FAILED/);
+  assert.match(output, /HTTP 503/);
+  input.sources.knowledgeV4.lastRefresh = {status: 'READY', attemptedAt: 300, lastSuccessAt: 300,
+    lastFailureAt: 200, lastFailureReason: 'KNOWLEDGE_REFRESH_FAILED', lastFailureHttpStatus: 503};
+  assert.match(humanReadable(input), /Last failure: KNOWLEDGE_REFRESH_FAILED \/ HTTP 503 at .*200 Unix seconds/);
+  delete input.runtime.installedSlot;
+  delete input.runtime.platformProfile;
+  assert.match(humanReadable(input), /Interpreter slot NOT_OBSERVED on NOT_OBSERVED/);
+});
+
 test('pinned readers report the verified rollout gap separately from v4 activation or remote state', t => {
   const f = fixture(t);
   const python = f.runtime();

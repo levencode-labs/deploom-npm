@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "authority": "OFFLINE_FIXTURE_ONLY",
+  "cases": [
+    {
+      "id": "react-dom-render",
+      "package": "react-dom",
+      "fromVersion": "18.3.1",
+      "toVersion": "19.0.0",
+      "source": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide#removed-reactdomrender",
+      "condition": "Direct client mount via the render binding of react-dom, not an arbitrary method of the same name.",
+      "line": 5,
+      "before": "import DOM from 'react-dom';\nexport const binding = DOM.render;\nexport const unrelated = other => other.render();\nexport function show(element, container) {\n  DOM.render(element, container);\n}\n",
+      "guide": "import {createRoot} from 'react-dom/client';\nexport const binding = createRoot;\nexport const unrelated = other => other.render();\nexport function show(element, container) {\n  const root = createRoot(container);\n  root.render(element);\n  return root;\n}\n",
+      "repair": "import {createRoot} from 'react-dom/client';\nexport const binding = createRoot;\nexport const unrelated = other => other.render();\nexport function show(element, container) {\n  const root = createRoot(container);\n  root.render(element);\n  return root;\n}\n",
+      "expected": {
+        "before": 0,
+        "after": 1,
+        "guide": 0,
+        "repair": 0
+      }
+    },
+    {
+      "id": "typescript-dom-buffer",
+      "package": "typescript",
+      "fromVersion": "5.8.3",
+      "toVersion": "5.9.2",
+      "source": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html",
+      "condition": "DOM BufferSource rejects the wide view and a caller needs SharedArrayBuffer. Copying is allowed by this example.",
+      "line": 4,
+      "before": "export {};\ndeclare function accept(input: BufferSource): void;\nfunction send(view: Uint8Array) {\n  accept(view);\n}\nsend(new Uint8Array(new SharedArrayBuffer(12), 4, 3));\n",
+      "guide": "export {};\ndeclare function accept(input: BufferSource): void;\nfunction send(view: Uint8Array<ArrayBuffer>) {\n  accept(view);\n}\nsend(new Uint8Array(new SharedArrayBuffer(12), 4, 3));\n",
+      "repair": "export {};\ndeclare function accept(input: BufferSource): void;\nfunction send(view: Uint8Array) {\n  accept(new Uint8Array(view));\n}\nsend(new Uint8Array(new SharedArrayBuffer(12), 4, 3));\n",
+      "expected": {
+        "before": 0,
+        "after": 2,
+        "guide": 2,
+        "repair": 0
+      }
+    }
+  ]
+}

@@ -183,6 +183,7 @@ function humanReadable(report) {
   const lines = [`DepLoom installed state: ${report.status}`,
     `CLI ${report.cli.version}; selected runtime ${report.selection.version || 'unknown'} (${report.selection.source})`,
     `MCP ${r.mcpVersion || 'unknown'}; Core ${r.coreVersion || 'unknown'}; ${r.loadingSource || r.status}`];
+  lines.push(`Interpreter slot ${r.installedSlot || 'NOT_OBSERVED'} on ${r.platformProfile || 'NOT_OBSERVED'}`);
   lines.push(`Install origin: ${r.installOrigin?.kind || 'UNKNOWN'} (installer metadata; publication not checked)`);
   if (r.coreRevision) lines.push(`Core pin: ${r.coreRevision} (${r.coreIntegrity})`);
   if (r.skill) lines.push(`Skill: ${r.skill.contractVersion || 'unknown'} / ${r.skill.status}; client activation NOT_OBSERVED`);
@@ -206,6 +207,17 @@ function humanReadable(report) {
       lines.push(`  Coverage: ${c.packages ?? 'unknown'} packages; declared managers ${(c.declaredManagers || []).join(', ') || 'NOT_DECLARED'}`);
       lines.push(`  Evidence levels: ${JSON.stringify(c.evidenceLevels || {})}`);
       lines.push(`  Native platform coverage ${c.nativePlatformCoverage || 'NOT_INFERRED'}; browser coverage ${c.browserCoverage || 'NOT_INFERRED'}; recipient verification ${c.recipientVerification || 'REQUIRED'}`);
+    }
+    for (const key of ['attemptedAt', 'lastSuccessAt']) {
+      if (Number.isSafeInteger(row.lastRefresh?.[key])) lines.push(`  ${key}: ${timestamp(row.lastRefresh[key])}`);
+    }
+    const reason = row.lastRefresh?.reason;
+    if (typeof reason === 'string' && /^[A-Z][A-Z_]{0,63}$/.test(reason)) lines.push(`  Last refresh reason: ${reason}`);
+    const {lastFailureAt, lastFailureReason, lastFailureHttpStatus} = row.lastRefresh || {};
+    if ((!reason || reason === 'REFRESH_DISABLED_BY_POLICY') && Number.isSafeInteger(lastFailureAt) &&
+        typeof lastFailureReason === 'string' && /^[A-Z][A-Z_]{0,63}$/.test(lastFailureReason)) {
+      const http = Number.isInteger(lastFailureHttpStatus) ? ` / HTTP ${lastFailureHttpStatus}` : '';
+      lines.push(`  Last failure: ${lastFailureReason}${http} at ${timestamp(lastFailureAt)}`);
     }
     const failure = row.lastRefresh?.observations?.failure;
     if (failure) lines.push(`  Last attempt: ${failure.category} / ${failure.mechanism}${failure.httpStatus === undefined ? '' : ` / HTTP ${failure.httpStatus}`}`);
