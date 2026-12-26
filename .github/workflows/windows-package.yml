@@ -70,8 +70,8 @@ jobs:
         run: |
           $pull = Join-Path $env:RUNNER_TEMP 'deploom-servercore-pull'
           New-Item -ItemType Directory $pull | Out-Null
-          $pullArgs = '-NoProfile -NonInteractive -File ci/pull-windows-servercore.ps1 -OutputPath "{0}"' -f (Join-Path $pull 'image-id')
-          $process = Start-Process pwsh -WindowStyle Hidden -ArgumentList $pullArgs -RedirectStandardOutput (Join-Path $pull 'stdout.log') -RedirectStandardError (Join-Path $pull 'stderr.log') -PassThru
+          $pullArgs = '-NoProfile -NonInteractive -File ci/pull-windows-servercore.ps1 -ResultDirectory "{0}"' -f $pull
+          $process = Start-Process pwsh -WindowStyle Hidden -ArgumentList $pullArgs -PassThru
           "pid=$($process.Id)" >> $env:GITHUB_OUTPUT
       - name: Require the published MCP wheel for release qualifications
         id: wheel-source
@@ -179,7 +179,7 @@ jobs:
           try {
             Get-Process -Id ([int]::Parse($env:PULL_PID)) -ErrorAction SilentlyContinue | Wait-Process -Timeout 900 -ErrorAction Stop
           } finally {
-            Get-Content -LiteralPath (Join-Path $pull 'stdout.log'), (Join-Path $pull 'stderr.log')
+            Get-Content -LiteralPath (Join-Path $pull 'pull.log') -ErrorAction Continue
           }
           $result = Join-Path $pull 'image-id'
           if (-not (Test-Path -LiteralPath $result -PathType Leaf)) { throw 'Windows Server Core pull failed to record an image ID' }

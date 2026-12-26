@@ -1,6 +1,10 @@
-param([string] $OutputPath)
+param([string] $ResultDirectory)
 
 $ErrorActionPreference = 'Stop'
+if ($ResultDirectory) {
+    # Redirecting Start-Process in the workflow keeps its step's output pipe open.
+    Start-Transcript -LiteralPath (Join-Path $ResultDirectory 'pull.log') -NoClobber | Out-Null
+}
 $base = 'mcr.microsoft.com/windows/servercore:ltsc2025'
 # A fresh hosted runner can accept a job before its Windows Docker pipe exists.
 $service = Get-Service -Name docker -ErrorAction SilentlyContinue
@@ -18,8 +22,8 @@ if ($LASTEXITCODE) { throw "Windows Server Core pull failed with exit code $LAST
 Write-Host "Windows Server Core pull took $($pullTime.ElapsedMilliseconds) ms"
 $id = docker image inspect $base --format '{{.Id}}'
 if ($LASTEXITCODE -or $id -isnot [string] -or $id -cnotmatch '^sha256:[0-9a-f]{64}$') { throw 'Could not resolve the pulled Windows Server Core image ID' }
-if ($OutputPath) {
-    Set-Content -LiteralPath $OutputPath -Value $id
+if ($ResultDirectory) {
+    Set-Content -LiteralPath (Join-Path $ResultDirectory 'image-id') -Value $id
 } else {
     $id
 }
