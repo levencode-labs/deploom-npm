@@ -7,7 +7,8 @@
   "deploom-core/iterative_migration.py": {
     "reason": "CompletedProcess stores captured output from a previous invocation.",
     "rule": "dangerous-subprocess-use-tainted-env-args",
-    "sha256": "404bb94cfd1f65a7175b646728079e24c58edb41bcd893dfcdcfa51472d54fea"
+    "line": 4496,
+    "sha256": "11c7f931b237b0000bb0d7dcb7030c7624f226db7a41259bb8da2869645eb7bf"
   },
   "deploom-core/migration_validation.py": {
     "reason": "Runs the explicit verification command with a generated report filename.",

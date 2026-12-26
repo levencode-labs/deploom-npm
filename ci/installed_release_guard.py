@@ -75,6 +75,12 @@ PUBLISHED_RELEASES = {
         "coreRevision": "06b2dfa2662ddf1f2846adebfb7313c59623abdf",
         "sha256": "fbf93b05008b858fe59da0f4d6ecd483449fe2da60dc3cbba3098c2ba67735a9",
     },
+    "0.2.43": {
+        "version": "0.2.43",
+        "commit": "d10d5c008c337b9d3fedfa752612cb8084a57532",
+        "coreRevision": "0a276fa5453b5fc760e2cae8a0678c8ac7f6eb24",
+        "sha256": "60b3eb3c68b8072fa8feaf29e8e5f857f6382bf52e34c4f39bda8441ab6a5b7b",
+    },
 }
 
 

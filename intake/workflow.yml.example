@@ -1,0 +1,67 @@
+# Design only. This file is outside .github/workflows and is not scheduled.
+name: Inspect public npm requirements
+'on':
+  workflow_dispatch:
+  schedule:
+    - cron: '37 9 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: public-requirements-inspection
+  cancel-in-progress: false
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: env -i PATH="$PATH" python -IB intake/fetch_candidates.py raw
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: unsigned-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: raw/
+          if-no-files-found: error
+          retention-days: 1
+  validate:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned validator before handling untrusted inputs
+        run: |
+          python -m venv "$RUNNER_TEMP/check"
+          grep '^semantic-version==' ci/typed-cache-requirements.txt > "$RUNNER_TEMP/parser.txt"
+          "$RUNNER_TEMP/check/bin/python" -Im pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/parser.txt"
+          "$RUNNER_TEMP/check/bin/python" -IB -m unittest discover -s intake -v
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: unsigned-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: raw
+      - name: Recompute and compare offline
+        run: |
+          set -eu
+          ulimit -v 1048576
+          ulimit -t 180
+          for n in 1 2; do
+            env -i "$RUNNER_TEMP/check/bin/python" -IB intake/candidate_queue.py raw > "result-$n.json"
+          done
+          cmp result-1.json result-2.json
+          git diff --exit-code HEAD -- knowledge docs cache
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: review-only-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result-1.json
+          if-no-files-found: error
+          retention-days: 14
