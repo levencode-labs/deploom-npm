@@ -20,7 +20,7 @@ class InstalledReleaseGuardTests(unittest.TestCase):
     def test_retained_fixture_uses_distinct_pins_for_signed_lifetime_readers(self):
         self.assertEqual(_fixture_for("0.2.34"), (
             STAGE_A["commit"], "f40f4654cc93956b4c991ddf3d580e195103f725ed7bf363f250a994738732a5"))
-        for version in ("0.2.35", "0.2.36", "0.2.37", "0.2.38", "0.2.39", "0.2.40", "0.2.41"):
+        for version in ("0.2.35", "0.2.36", "0.2.37", "0.2.38", "0.2.39", "0.2.40", "0.2.41", "0.2.42"):
             self.assertEqual(_fixture_for(version), (
                 "2baea63d9a2440067b5462660d9b5f6cda0d5456",
                 "6a301daf8cac8f36754e9676427a02c732c506fd74bb1841cc11c3eaf3e47f09"))
@@ -30,7 +30,7 @@ class InstalledReleaseGuardTests(unittest.TestCase):
     def test_declared_version_cannot_select_tests_before_published_installation_check(self):
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary) / "release.json"
-            for version in ("0.2.34", "0.2.35", "0.2.36", "0.2.37", "0.2.38", "0.2.39", "0.2.40", "0.2.41"):
+            for version in ("0.2.34", "0.2.35", "0.2.36", "0.2.37", "0.2.38", "0.2.39", "0.2.40", "0.2.41", "0.2.42"):
                 source.write_text(json.dumps(dict(lock(), version=version, sha256="0" * 64)))
                 with self.assertRaisesRegex(ValueError, "PUBLISHED_RELEASE_LOCK_NOT_READY"):
                     verified_inputs(source)
@@ -102,11 +102,11 @@ class InstalledReleaseGuardTests(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 validate_lock({**published, key: value})
 
-    def test_published_041_matches_the_installed_and_typed_reader_pins(self):
+    def test_published_042_matches_the_installed_and_typed_reader_pins(self):
         root = Path(__file__).parent
         release = json.loads((root / "mcp-release.json").read_bytes())
         self.assertEqual(release, json.loads((root / "typed-reader-release.json").read_bytes()))
-        self.assertEqual(release["version"], "0.2.41")
+        self.assertEqual(release["version"], "0.2.42")
         requirements = (root.parent / "bin" / "posix-requirements.txt").read_text().splitlines()
         self.assertEqual([row for row in requirements if row.startswith("deploom-mcp @ ")],
                          [f"deploom-mcp @ {release['url']} --hash=sha256:{release['sha256']}"])
@@ -115,18 +115,21 @@ class InstalledReleaseGuardTests(unittest.TestCase):
                            ("tag", "v0.2.36"), ("coreRevision", "0" * 40),
                            ("commit", "964053a80cb96a47b34cf64ec2ba745ac005dbf2"),
                            ("sha256", "139577318ac07050be3d9ce4b64caf222ba52bb966f3224f9aea373e092fc590"),
-                           ("tag", "v0.2.37"), ("url", release["url"].replace("0.2.41", "0.2.37")),
+                           ("tag", "v0.2.37"), ("url", release["url"].replace("0.2.42", "0.2.37")),
                            ("commit", "c25cb23d8a8fa105f9a6c6be68c31b7788e013fe"),
                            ("sha256", "6b573b1d67560ed47f593acd5d17b0f382058f64302c427ec06a5469571d0383"),
                            ("coreRevision", "d9f6e149994c9587fe4c375d9e801008bf93e69d"),
-                           ("tag", "v0.2.38"), ("url", release["url"].replace("0.2.41", "0.2.38")),
+                           ("tag", "v0.2.38"), ("url", release["url"].replace("0.2.42", "0.2.38")),
                            ("commit", "ebe81631b3f077786aabcd976e970bbe36b423a9"),
                            ("sha256", "d09e05533e73e84d0c10214c4aebba536c4b5b1e2df06ec0f096a8da085355fa"),
                            ("coreRevision", "48161ef87d02e06020d89595ec38397b4335a3a0"),
-                           ("tag", "v0.2.39"), ("url", release["url"].replace("0.2.41", "0.2.39")),
+                           ("tag", "v0.2.39"), ("url", release["url"].replace("0.2.42", "0.2.39")),
                            ("commit", "f6fc64afb8caf31f6dd45de27cf5658234ffda7b"),
                            ("sha256", "b8f8633e2660b7648ed021a740d349f9cc86f6d5e155e17b280740d65550d7db"),
-                           ("tag", "v0.2.40"), ("url", release["url"].replace("0.2.41", "0.2.40"))):
+                           ("tag", "v0.2.40"), ("url", release["url"].replace("0.2.42", "0.2.40")),
+                           ("commit", "f84f01c4442570c4cab802280f1ac2899d813357"),
+                           ("sha256", "075be99115949b906b0850152cd5c30dd511c5faae502d8406c6b476019b7cb9"),
+                           ("tag", "v0.2.41"), ("url", release["url"].replace("0.2.42", "0.2.41"))):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 validate_lock({**release, key: wrong})
 

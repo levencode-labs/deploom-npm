@@ -79,13 +79,13 @@ jobs:
           RELEASE_INPUT: ${{ inputs.release || github.event.pull_request.number == 151 }}
         run: |
           $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
-          $published = $env:RELEASE_INPUT -eq 'true' -or $version -in @('0.2.32', '0.2.33', '0.2.34', '0.2.35', '0.2.36', '0.2.37', '0.2.38')
+          $published = $env:RELEASE_INPUT -eq 'true' -or $version -in @('0.2.32', '0.2.33', '0.2.34', '0.2.35', '0.2.36', '0.2.37', '0.2.38', '0.2.39')
           "published=$published" >> $env:GITHUB_OUTPUT
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         if: steps.wheel-source.outputs.published == 'false'
         with:
           repository: levencode-labs/deploom-mcp
-          ref: f84f01c4442570c4cab802280f1ac2899d813357
+          ref: 8f60c7bc2588b70dd5841ecfdf6c3a0a2e9fbf3d
           submodules: true
           path: build/upstream
           persist-credentials: false
