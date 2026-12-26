@@ -65,6 +65,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Start pulling Windows Server Core
+        id: servercore
+        run: |
+          $pull = Join-Path $env:RUNNER_TEMP 'deploom-servercore-pull'
+          New-Item -ItemType Directory $pull | Out-Null
+          $pullArgs = '-NoProfile -NonInteractive -File ci/pull-windows-servercore.ps1 -ResultDirectory "{0}"' -f $pull
+          $process = Start-Process pwsh -WindowStyle Hidden -ArgumentList $pullArgs -PassThru
+          "pid=$($process.Id)" >> $env:GITHUB_OUTPUT
       - name: Require the published MCP wheel for release qualifications
         id: wheel-source
         env:
@@ -149,8 +157,6 @@ jobs:
           path: build/windows-launcher-ownership.json
           if-no-files-found: warn
           retention-days: 90
-      - name: Install offline in a clean Windows Server Core container
-        run: ./ci/test-clean-windows.ps1 -Tarball (Get-ChildItem build/*.tgz).FullName
       - name: Install supported clients for the smoke test
         run: ./ci/install-test-clients.ps1
       - name: Install offline and run each configured MCP server
@@ -164,6 +170,29 @@ jobs:
           node -e "const fs=require('node:fs'); for (const [file,key] of [['package.json','version'],['runtime-manifest.json','cliVersion']]) { const p='build/previous/'+file; const doc=JSON.parse(fs.readFileSync(p)); doc[key]='0.0.0-activation.fixture'; fs.writeFileSync(p,JSON.stringify(doc)); }"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           node ci/verify-activation.cjs build/previous build/package build/activation
+      - name: Install offline in a clean Windows Server Core container
+        env:
+          PULL_PID: ${{ steps.servercore.outputs.pid }}
+          EXPECTED_SHA512: ${{ steps.pack.outputs.sha512 }}
+        run: |
+          $pull = Join-Path $env:RUNNER_TEMP 'deploom-servercore-pull'
+          try {
+            Get-Process -Id ([int]::Parse($env:PULL_PID)) -ErrorAction SilentlyContinue | Wait-Process -Timeout 900 -ErrorAction Stop
+          } finally {
+            Get-Content -LiteralPath (Join-Path $pull 'pull.log') -ErrorAction Continue
+          }
+          $result = Join-Path $pull 'image-id'
+          if (-not (Test-Path -LiteralPath $result -PathType Leaf)) { throw 'Windows Server Core pull failed to record an image ID' }
+          $imageId = (Get-Content -LiteralPath $result -Raw).Trim()
+          $tarball = @(Get-ChildItem build/*.tgz)
+          if ($tarball.Count -ne 1 -or (Get-FileHash -LiteralPath $tarball[0].FullName -Algorithm SHA512).Hash -ne $env:EXPECTED_SHA512) { throw 'Windows archive changed' }
+          ./ci/test-clean-windows.ps1 -Tarball $tarball[0].FullName -ImageId $imageId
+      - name: Verify the archive before upload
+        env:
+          EXPECTED_SHA512: ${{ steps.pack.outputs.sha512 }}
+        run: |
+          $tarball = @(Get-ChildItem build/*.tgz)
+          if ($tarball.Count -ne 1 -or (Get-FileHash -LiteralPath $tarball[0].FullName -Algorithm SHA512).Hash -ne $env:EXPECTED_SHA512) { throw 'Windows archive changed' }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         id: upload
         with:
