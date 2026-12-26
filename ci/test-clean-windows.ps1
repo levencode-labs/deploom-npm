@@ -1,4 +1,9 @@
-param([string] $Tarball, [switch] $InContainer)
+param(
+    [string] $Tarball,
+    [switch] $InContainer,
+    [ValidatePattern('^sha256:[0-9a-f]{64}$')]
+    [string] $ImageId
+)
 $ErrorActionPreference = 'Stop'
 if ($InContainer) {
     $system = Join-Path $env:windir 'System32'
@@ -28,21 +33,7 @@ New-Item -ItemType Directory $stage | Out-Null
 $node = (Get-Command node.exe).Source
 Copy-Item -LiteralPath $node, $Tarball, $PSCommandPath -Destination $stage
 Copy-Item -LiteralPath (Join-Path (Split-Path $node) 'node_modules/npm') -Destination (Join-Path $stage 'npm') -Recurse
-$base = 'mcr.microsoft.com/windows/servercore:ltsc2025'
-# A fresh hosted runner can accept a job before its Windows Docker pipe exists.
-$service = Get-Service -Name docker -ErrorAction SilentlyContinue
-if ($service -and $service.Status -eq 'Stopped') { Start-Service -InputObject $service }
-$deadline = [datetime]::UtcNow.AddMinutes(2)
-do {
-    $engine = docker info --format '{{.OSType}}' 2>$null
-    if ($LASTEXITCODE -eq 0 -and $engine -eq 'windows') { break }
-    if ([datetime]::UtcNow -ge $deadline) { throw 'The Windows Docker engine did not become ready within two minutes' }
-    Start-Sleep -Seconds 4
-} while ($true)
-docker pull $base
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$id = docker image inspect $base --format '{{.Id}}'
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Write-Output "Windows base image $id"
-docker run --rm --isolation process --network none --mount "type=bind,source=$stage,target=C:\inputs,readonly" $id powershell -NoProfile -ExecutionPolicy RemoteSigned -File C:\inputs\test-clean-windows.ps1 -InContainer
+if (-not $ImageId) { $ImageId = & "$PSScriptRoot/pull-windows-servercore.ps1" }
+Write-Output "Windows base image $ImageId"
+docker run --rm --pull never --isolation process --network none --mount "type=bind,source=$stage,target=C:\inputs,readonly" $ImageId powershell -NoProfile -ExecutionPolicy RemoteSigned -File C:\inputs\test-clean-windows.ps1 -InContainer
 exit $LASTEXITCODE
