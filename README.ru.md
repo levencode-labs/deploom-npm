@@ -25,35 +25,37 @@ npm.cmd exec --yes --package=@levencode/deploom -- deploom setup codex
 
 ## Установка без сети
 
-В примерах используется CLI 0.2.43 с MCP 0.2.46 и Skill 2.0.43. Сначала убедитесь, что [архив нужной платформы](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.43) опубликован. Для другой версии скачайте её архив и измените имя файла в команде.
+В примерах используется CLI 0.2.44 с MCP 0.2.47 и Skill 2.0.44. Сначала убедитесь, что [архив нужной платформы](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.44) опубликован. Для другой версии скачайте её архив и измените имя файла в команде.
 
 В Windows запустите PowerShell из каталога с архивом.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.43.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.44.tgz -- deploom setup codex
 ```
 
 На Mac с Apple Silicon выполните следующую команду. Для Linux выберите соответствующий архив `deploom-linux-x64` или `deploom-linux-arm64`.
 
 ```sh
-npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.43.tgz -- deploom setup codex
+npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.44.tgz -- deploom setup codex
 ```
 
-В MCP 0.2.46 входит Core 0.1.27 на коммите `acae4bf3382777e6b04407efe50aa0fe9a37f60e`. В CLI 0.2.43 на Linux и macOS команды Python, включая `deploom-workspace`, находят встроенный интерпретатор относительно своего расположения. Поэтому они продолжают работать, когда установщик переносит среду из временного каталога в постоянный, в том числе по пути с пробелами.
+В MCP 0.2.47 входит Core 0.1.27 на коммите `acae4bf3382777e6b04407efe50aa0fe9a37f60e`. В CLI 0.2.44 на Linux и macOS команды Python, включая `deploom-workspace`, находят встроенный интерпретатор относительно своего расположения. Поэтому они продолжают работать, когда установщик переносит среду из временного каталога в постоянный, в том числе по пути с пробелами.
 
 ## Как разобраться, почему обновление остановилось
 
-Для поддерживаемого перехода React с 18 на 19 запросите [разбор зависимостей](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.46/docs/WORKSPACE_GOAL_REQUEST.md). Он сравнит совместное обновление с переносом миграции. Для правок потребуется отдельное решение.
-Если npm затронул посторонние пакеты, [повторите разрешение без сети](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.46/docs/LOCK_DRIFT.md) с исходным манифестом. Даже если изменение повторилось, его нужно проверить.
-Для доверенного npm-проекта [просмотрите план пробной установки](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.46/docs/WORKSPACE_GOAL_REQUEST.md#review-a-lint-configuration-migration). С параметром `--lint eslint` проверьте, где отключились правила, снизился уровень ошибки или изменились настройки. Исчезновение предупреждения само по себе не доказывает исправление.
+Для поддерживаемого перехода React с 18 на 19 запросите [разбор зависимостей](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.47/docs/WORKSPACE_GOAL_REQUEST.md). Он сравнит совместное обновление с переносом миграции. Для правок потребуется отдельное решение.
+Если npm затронул посторонние пакеты, [повторите разрешение без сети](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.47/docs/LOCK_DRIFT.md) с исходным манифестом. Даже если изменение повторилось, его нужно проверить.
+Для доверенного npm-проекта [просмотрите план пробной установки](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.47/docs/WORKSPACE_GOAL_REQUEST.md#review-a-lint-configuration-migration). С параметром `--lint eslint` проверьте, где отключились правила, снизился уровень ошибки или изменились настройки. Исчезновение предупреждения само по себе не доказывает исправление.
 
-[Сравните установленные копии пакета](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.46/docs/WORKSPACE_GOAL_REQUEST.md#check-one-transitive-advisory-on-this-platform) по одной уязвимости из доверенного локального снимка OSV. Если npm изменил служебные поля lock-файла, проверьте их через `verify-trial --review-lock-drift` до согласования пробной установки.
+[Сравните установленные копии пакета](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.47/docs/WORKSPACE_GOAL_REQUEST.md#check-one-transitive-advisory-on-this-platform) по одной уязвимости из доверенного локального снимка OSV. Если npm изменил служебные поля lock-файла, проверьте их через `verify-trial --review-lock-drift` до согласования пробной установки.
 
-Перед принятием обновления [сравните отчёты ESLint, Stylelint или Vitest](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.46/docs/CHECK_COVERAGE.md). Так можно заметить пропавшие файлы или тесты, даже когда обе команды завершились успешно.
+В установленных npm-монорепозиториях с одинаковым набором рабочих пакетов можно сравнить все уязвимые копии и проследить пути к ним. Проверка сама не устанавливает обновления.
+
+Перед принятием обновления [сравните отчёты ESLint, Stylelint или Vitest](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.47/docs/CHECK_COVERAGE.md). Так можно заметить пропавшие файлы или тесты, даже когда обе команды завершились успешно.
 
 ## Диагностика установленного клиента
 
-Если CLI 0.2.43 доступен в PATH, используйте эти команды. В остальных случаях добавьте перед каждой командой `npm exec --yes --package=@levencode/deploom --`. Получение самого CLI через npm может потребовать сети.
+Если CLI 0.2.44 доступен в PATH, используйте эти команды. В остальных случаях добавьте перед каждой командой `npm exec --yes --package=@levencode/deploom --`. Получение самого CLI через npm может потребовать сети.
 
 ```sh
 deploom diagnose --client codex --json
@@ -62,7 +64,7 @@ deploom diagnose --client codex --json --package react-dom --from-version 18.2.0
 
 Для других профилей укажите `--client claude` или `--client opencode`. Если активные версии различаются, выберите клиент явно. После отката сравните версию CLI с активным MCP, встроенным Core и поставляемым Skill. Загрузил ли клиент Skill в контекст, диагностика не определяет (`NOT_OBSERVED`). Метод MCP `get_installed_state` проверяет подключённый сервер напрямую. Диагностика читает локальные данные без обновления и запуска кода проекта.
 
-Для запроса конкретного перехода нужен совместимый сервер, например MCP 0.2.46. Передайте вместе имя пакета и обе точные версии. По умолчанию используется `npm`, также поддерживаются `pnpm` и `yarn`. Откройте поле `knowledgeQuery.diagnosis.code` в JSON.
+Для запроса конкретного перехода нужен совместимый сервер, например MCP 0.2.47. Передайте вместе имя пакета и обе точные версии. По умолчанию используется `npm`, также поддерживаются `pnpm` и `yarn`. Откройте поле `knowledgeQuery.diagnosis.code` в JSON.
 
 | Код | Значение |
 |---|---|
@@ -79,7 +81,7 @@ deploom diagnose --client codex --json --package react-dom --from-version 18.2.0
 
 Для явной загрузки общедоступных данных выполните `deploom cache refresh` в среде с разрешённой сетью. Для локального режима задайте `DEPLOOM_MCP_LOCAL_CACHE_ONLY=1` в окружении процесса MCP и перезапустите клиент. Начиная с CLI 0.2.32 этот режим позволяет использовать действующие подписанные локальные знания и блокирует обновление. Отдельно заданный запрет `DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE=1` сохраняется и ограничивает чтение знаний при отсутствии режима доверенного зеркала.
 
-MCP 0.2.46 поддерживает [подписанную редакцию v4](https://github.com/levencode-labs/deploom-mcp/blob/cf8e57f3fab3f5136c69303fae7c2c4b61996016/docs/typed-knowledge.md). Она позволяет проверить условия применения рекомендации по данным локального проекта. До первой загрузки в отчёте `deploom diagnose --json` для `sources.knowledgeV4` ожидается статус `NOT_CONFIGURED`.
+MCP 0.2.47 поддерживает [подписанную редакцию v4](https://github.com/levencode-labs/deploom-mcp/blob/70f63dbc3170c22ef5137815fcc7c0d762efb6cd/docs/typed-knowledge.md). Она позволяет проверить условия применения рекомендации по данным локального проекта. До первой загрузки в отчёте `deploom diagnose --json` для `sources.knowledgeV4` ожидается статус `NOT_CONFIGURED`.
 
 Чтобы подключить v4, задайте `DEPLOOM_MCP_KNOWLEDGE_V4=1` на время одного явного обновления с доступом к сети. Если CLI доступен в PATH, выполните в PowerShell следующие команды.
 
@@ -88,7 +90,7 @@ cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"
 deploom.cmd diagnose --client codex --json
 ```
 
-В Linux и macOS используйте `DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh`, затем `deploom diagnose --client codex --json`. Укажите клиент, настроенный через CLI 0.2.43. Обновление использует запущенную версию CLI, а диагностика читает активный профиль клиента. После отката проверьте, что выбранный профиль использует MCP 0.2.36 или новее. В разделе `sources.knowledgeV4` проверьте статус `READY`. Если локальная база v4 уже существует, следующие явные обновления учитывают её и без флага. Диагностика читает данные локально. Оценка условия `UNKNOWN` означает, что для плана нужны дополнительные сведения о проекте.
+В Linux и macOS используйте `DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh`, затем `deploom diagnose --client codex --json`. Укажите клиент, настроенный через CLI 0.2.44. Обновление использует запущенную версию CLI, а диагностика читает активный профиль клиента. После отката проверьте, что выбранный профиль использует MCP 0.2.36 или новее. В разделе `sources.knowledgeV4` проверьте статус `READY`. Если локальная база v4 уже существует, следующие явные обновления учитывают её и без флага. Диагностика читает данные локально. Оценка условия `UNKNOWN` означает, что для плана нужны дополнительные сведения о проекте.
 
 В смешанном проекте перечислите приватные области, например `@internal`, в `DEPLOOM_MCP_PRIVATE_SCOPES`. Они имеют приоритет над списком публичных имён. Для CLI 0.2.31 известны пробелы в маршрутизации приватных пакетов при аудите. Ограничьте сетевой доступ на уровне хоста перед работой с приватным проектом. Параметры MCP не регулируют весь трафик менеджера пакетов и произвольных скриптов проекта.
 
