@@ -160,7 +160,7 @@ private key remains in the protected publisher environment, never in agents.
 
 The [v2 protocol](docs/KNOWLEDGE_CACHE_V2.md) describes the signed index and shards. [Scoped v3](docs/KNOWLEDGE_CACHE_V3.md) records what was verified. A matching signature alone does not make expired data usable.
 
-MCP 0.2.44 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/d10d5c008c337b9d3fedfa752612cb8084a57532/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
+MCP 0.2.44 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/8cbf2b54b9fce4bc9a5b0edc0c6c443783410d35/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
 
 To opt in, set `DEPLOOM_MCP_KNOWLEDGE_V4=1` for one explicit refresh with network access. For example, with the CLI on your PATH in a POSIX shell, run the following commands.
 
@@ -169,7 +169,7 @@ DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh
 deploom diagnose --client codex --json
 ```
 
-In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.41. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.41 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
+In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.41. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.36 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
 
 The generated coverage map ([English](docs/COVERAGE.md), [Русский](docs/COVERAGE.ru.md),
 [JSON](docs/coverage-map.json)) separates records, distinct recommendations, exact transitions,
