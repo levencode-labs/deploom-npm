@@ -1,0 +1,72 @@
+name: Build and verify the macOS npm archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')
+    uses: ./.github/workflows/posix-package.yml
+    with:
+      macos: true
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: posix-macos-15
+          path: archives
+      - name: Verify the native archive against the published MCP wheel
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version package.json)
+          test "$GITHUB_REF_NAME" = "npm-v$version"
+          archive="archives/deploom-darwin-arm64-$version.tgz"
+          test -f "$archive"
+          test "$(find archives -maxdepth 1 -type f | wc -l)" -eq 1
+          wheel="$RUNNER_TEMP/mcp-release.whl"
+          url=$(PYTHONPATH=ci python3 -B -c 'import json; from pathlib import Path; from installed_release_guard import validate_lock; print(validate_lock(json.loads(Path("ci/mcp-release.json").read_bytes()))["url"])')
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' \
+            --retry 2 --max-time 120 --output "$wheel" "$url"
+          PYTHONPATH=ci python3 -B - "$archive" "$wheel" "$version" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from describe_release import verify_macos_archive
+
+          archive, wheel, version = sys.argv[1:]
+          lock = json.loads(Path("ci/mcp-release.json").read_bytes())
+          verify_macos_archive(Path(archive), Path(wheel), lock, version)
+          PY
+          cd archives
+          sha256sum -- *.tgz > SHA256SUMS
+      - name: Scan the natively tested macOS archive
+        run: |
+          set -euo pipefail
+          scan="$RUNNER_TEMP/scan"
+          report="$RUNNER_TEMP/report"
+          python3 ci/prepare_security_scan.py archives "$scan" --platform-set macos
+          mkdir -p "$report"
+          docker run --rm --volume "$scan:/scan:ro" --volume "$report:/out" --env TRIVY_DISABLE_TELEMETRY=true \
+            aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb fs --scanners vuln,secret --offline-scan --severity HIGH,CRITICAL --list-all-pkgs --format json --output /out/scan-report.json --timeout 20m /scan
+          python3 ci/prepare_security_scan.py archives "$scan" --platform-set macos --report "$report/scan-report.json"
+          cd archives
+          sha256sum --check SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: archives/*.tgz
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: verified-macos
+          path: |
+            archives/*.tgz
+            archives/SHA256SUMS
+          if-no-files-found: error

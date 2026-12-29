@@ -33,17 +33,17 @@ jobs:
           pattern: posix-*
           merge-multiple: true
           path: archives
-      - name: Bind all four tested archives to the release before scanning
+      - name: Bind all three tested archives to the release before scanning
         run: |
           python3 ci/describe_release.py verified/*.tgz ci/mcp-release.json verified/upstream.json archives
           cp verified/*.tgz archives/
-          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan"
-      - name: Scan the four packed runtimes for known vulnerabilities and secrets
+          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan" --platform-set release
+      - name: Scan the three packed runtimes for known vulnerabilities and secrets
         run: |
           mkdir -p "$RUNNER_TEMP/report"
           docker run --rm --volume "$RUNNER_TEMP/scan:/scan:ro" --volume "$RUNNER_TEMP/report:/out" --env TRIVY_DISABLE_TELEMETRY=true \
             aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb fs --scanners vuln,secret --offline-scan --severity HIGH,CRITICAL --list-all-pkgs --format json --output /out/scan-report.json --timeout 20m /scan
-          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan" --report "$RUNNER_TEMP/report/scan-report.json"
+          python3 ci/prepare_security_scan.py archives "$RUNNER_TEMP/scan" --platform-set release --report "$RUNNER_TEMP/report/scan-report.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: verified-npm
@@ -174,7 +174,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -219,7 +219,9 @@ jobs:
           verified, native = Path("verified"), Path("native")
           manifest = json.loads((verified / "upstream.json").read_bytes())
           rows = manifest["platformArchives"]
-          for folder, entries, extra, count in [(verified, [manifest], {"upstream.json"}, 1), (native, rows, set(), 3)]:
+          if manifest["schema"] != 2 or {row["platform"] for row in rows} != {"linux-x64", "linux-arm64"}:
+              raise ValueError("Invalid native release manifest")
+          for folder, entries, extra, count in [(verified, [manifest], {"upstream.json"}, 1), (native, rows, set(), 2)]:
               expected = {item["tarball"] for item in entries}
               if len(entries) != count or len(expected) != count or {p.name for p in folder.iterdir()} != expected | extra:
                   raise ValueError(f"Unexpected release files in {folder}")
@@ -242,7 +244,7 @@ jobs:
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             release_flags=(--latest)
             if [[ "${GITHUB_REF_NAME#npm-v}" == *-* ]]; then release_flags=(--prerelease --latest=false); fi
-            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft "${release_flags[@]}" --title "$GITHUB_REF_NAME" --notes "Verified Windows, Linux and macOS npm archives and upstream contract."
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft "${release_flags[@]}" --title "$GITHUB_REF_NAME" --notes "Verified Windows and Linux npm archives and upstream contract."
           fi
           if [[ "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]; then
             gh release upload "$GITHUB_REF_NAME" verified/* --repo "$GITHUB_REPOSITORY" --clobber

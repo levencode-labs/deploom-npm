@@ -7,6 +7,10 @@ import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
 
+from published_release_checks import RELEASE_PLATFORMS, RELEASE_SCHEMA
+
+PLATFORM_SETS = {"legacy": RELEASE_PLATFORMS[1], "release": RELEASE_PLATFORMS[RELEASE_SCHEMA], "macos": ("darwin-arm64",)}
+
 
 def unpack(archive, destination):
     destination.mkdir()
@@ -60,11 +64,11 @@ def inventory(directory):
     return {"requirements.txt": sorted(python), "package-lock.json": sorted({(x["name"],x["version"]) for x in npm.values()})}
 
 
-def check_report(root, path):
+def check_report(root, path, required_targets):
     results = json.loads(path.read_bytes())["Results"]
     expected = json.loads((root / "scan-inventory.json").read_bytes())
-    if len(expected) != 4:
-        raise ValueError("Expected inventories for four platforms")
+    if len(expected) != len(required_targets):
+        raise ValueError(f"Expected inventories for {len(required_targets)} platforms")
     for directory, locks in expected.items():
         for file, entries in locks.items():
             filename = directory + "/scan-inventory/" + file
@@ -92,7 +96,7 @@ def check_report(root, path):
         raise SystemExit("High or critical package/security findings require review")
 
 
-def prepare(archives, output):
+def prepare(archives, output, required_targets):
     output.mkdir()
     targets = set()
     inventories = {}
@@ -117,7 +121,7 @@ def prepare(archives, output):
             raise ValueError("Duplicate platform archive: " + archive.name)
         inventories[dest.name] = inventory(dest)
         targets.add(target)
-    if targets != {"win32-x64", "linux-x64", "linux-arm64", "darwin-arm64"}:
+    if targets != set(required_targets):
         raise ValueError("Incomplete scan, found platforms: " + ", ".join(sorted(targets)))
     (output / "scan-inventory.json").write_text(json.dumps(inventories), encoding="utf-8")
 
@@ -127,8 +131,10 @@ if __name__ == "__main__":
     parser.add_argument("archives", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--report", type=Path, help="Validate Trivy scan coverage and findings")
+    parser.add_argument("--platform-set", choices=PLATFORM_SETS, default="legacy")
     args = parser.parse_args()
+    targets = PLATFORM_SETS[args.platform_set]
     if args.report:
-        check_report(args.output, args.report)
+        check_report(args.output, args.report, targets)
     else:
-        prepare(args.archives, args.output)
+        prepare(args.archives, args.output, targets)

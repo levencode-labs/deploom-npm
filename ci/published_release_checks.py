@@ -4,6 +4,11 @@ import hashlib
 
 REPO = "levencode-labs/deploom-npm"
 SIGNER = REPO + "/.github/workflows/publish-npm.yml"
+RELEASE_SCHEMA = 2
+RELEASE_PLATFORMS = {
+    1: ("win32-x64", "linux-x64", "linux-arm64", "darwin-arm64"),
+    RELEASE_SCHEMA: ("win32-x64", "linux-x64", "linux-arm64"),
+}
 
 
 def verify_bundle(gh, file, algorithm, bundle, trust, tag, *, commit=None):
@@ -16,15 +21,21 @@ def verify_bundle(gh, file, algorithm, bundle, trust, tag, *, commit=None):
 
 
 def archive_entries(data, version, assets):
-    if (data["repository"], data["name"], data["version"], data["schema"]) != (REPO, "@levencode/deploom", version, 1):
+    schema = data["schema"]
+    if (type(schema) is not int or schema not in RELEASE_PLATFORMS
+            or (data["repository"], data["name"], data["version"]) != (REPO, "@levencode/deploom", version)):
         raise ValueError("Upstream identity differs from release")
     primary = f"levencode-deploom-{version}.tgz"
     if data["tarball"] != primary:
         raise ValueError("Unexpected registry archive name")
     archives = [(primary, data)]
-    for entry in data.get("platformArchives", []):
+    native = data.get("platformArchives", [])
+    targets = set(RELEASE_PLATFORMS[schema][1:])
+    if schema == RELEASE_SCHEMA and (data.get("platform") != "win32-x64" or {entry["platform"] for entry in native} != targets):
+        raise ValueError("Incomplete native archive list")
+    for entry in native:
         target = entry["platform"]
-        if target not in {"linux-x64", "linux-arm64", "darwin-arm64"} or entry["tarball"] != f"deploom-{target}-{version}.tgz":
+        if target not in targets or entry["tarball"] != f"deploom-{target}-{version}.tgz":
             raise ValueError("Unexpected offline archive")
         archives.append((entry["tarball"], entry))
     if len(set(name for name, _ in archives)) != len(archives) or {name for name in assets if name.endswith(".tgz")} != {name for name, _ in archives}:
