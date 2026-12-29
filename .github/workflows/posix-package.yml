@@ -1,4 +1,4 @@
-name: Test native Linux and macOS npm archives
+name: Test native Linux npm archives
 on:
   push:
     branches: [main]
@@ -6,6 +6,10 @@ on:
   pull_request:
     paths: ['bin/**', 'ci/*posix*', 'ci/smoke_clients.py', 'package.json', '.github/workflows/posix-package.yml', '.github/workflows/publish-npm.yml']
   workflow_call:
+    inputs:
+      macos:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -13,13 +17,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        runner: ${{ fromJSON(inputs.macos && '["macos-15"]' || '["ubuntu-24.04","ubuntu-24.04-arm"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+      - name: Match the macOS build to its release tag
+        if: inputs.macos
+        run: |
+          test "$(uname -m)" = arm64
+          test "$GITHUB_REF_NAME" = "npm-v$(jq -er .version package.json)"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           package-manager-cache: false

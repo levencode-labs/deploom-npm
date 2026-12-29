@@ -7,8 +7,10 @@ import os
 from pathlib import Path
 import re
 import tarfile
+import zipfile
 
 from installed_release_guard import validate_lock, verify_direct_url
+from published_release_checks import RELEASE_PLATFORMS, RELEASE_SCHEMA
 
 
 def check_bootstrap(archive, upstream):
@@ -44,6 +46,44 @@ def mcp_payload(archive, site, *, pip_lock=None):
     return files
 
 
+def native_mcp_payload(file, upstream, name, version, target):
+    system, cpu = target.split("-")
+    with tarfile.open(file) as tar:
+        check_bootstrap(tar, upstream)
+        package = json.load(tar.extractfile("package/package.json"))
+        receipt = json.load(tar.extractfile("package/posix-offline.json"))
+        runtime = "package/portable-runtime.tar.gz"
+        if (package["name"] != name or package["version"] != version
+                or package["os"] != [system] or package["cpu"] != [cpu]
+                or receipt["target"] != target or receipt["version"] != version
+                or hashlib.file_digest(tar.extractfile(runtime), "sha256").hexdigest() != receipt["sha256"]):
+            raise ValueError(f"Native package identity or runtime hash mismatch: {file.name}")
+        with tarfile.open(fileobj=tar.extractfile(runtime), mode="r|gz") as portable:
+            return mcp_payload(portable, "lib/python3.13/site-packages", pip_lock=upstream)
+
+
+def verify_macos_archive(file, wheel, lock, version):
+    upstream = validate_lock(lock)
+    with wheel.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != upstream["sha256"]:
+            raise ValueError("Different MCP release wheel")
+
+    expected = {}
+    with zipfile.ZipFile(wheel) as published:
+        for member in published.infolist():
+            if member.is_dir() or not member.filename.startswith("deploom_mcp/"):
+                continue
+            key = member.filename.removeprefix("deploom_mcp/")
+            if key in expected:
+                raise ValueError("Duplicate wheel member")
+            with published.open(member) as stream:
+                expected[key] = hashlib.file_digest(stream, "sha256").hexdigest()
+
+    bundled = native_mcp_payload(file, upstream, "@levencode/deploom", version, "darwin-arm64")
+    if bundled != expected:
+        raise ValueError("Native MCP payload differs from the published wheel")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -58,13 +98,14 @@ def main():
         pkg = json.load(archive.extractfile("package/package.json"))
         runtime = json.load(archive.extractfile("package/runtime-manifest.json"))
     if (pkg["name"] != "@levencode/deploom" or pkg["version"] != runtime["cliVersion"]
+            or pkg.get("os") != ["win32", "linux"]
             or runtime["mcpWheelSha256"] != upstream["sha256"] or runtime["mcpVersion"] != upstream["version"]
             or runtime["coreRevision"] != upstream["coreRevision"]
             or os.environ["GITHUB_REF_NAME"] != "npm-v" + pkg["version"]):
         raise ValueError("Package identity does not match reviewed release inputs and tag")
     with args.archive.open("rb") as stream:
         integrity = hashlib.file_digest(stream, "sha512").digest()
-    result = dict(schema=1, name=pkg["name"], version=pkg["version"], tarball=args.archive.name,
+    result = dict(schema=RELEASE_SCHEMA, name=pkg["name"], version=pkg["version"], tarball=args.archive.name,
                   integrity="sha512-" + base64.b64encode(integrity).decode(), bytes=args.archive.stat().st_size,
                   repository="levencode-labs/deploom-npm", commit=os.environ["GITHUB_SHA"],
                   platform="win32-x64", python=runtime["python"], coreRevision=runtime["coreRevision"],
@@ -72,21 +113,11 @@ def main():
                   solverSha256=runtime["solverSha256"],
                   dataSchemas={"osv": 1, "history": 1, "knowledge": 2}, blueprintSchema=runtime["blueprintSchemaVersion"])
     platform_archives = []
-    for target in ("linux-x64", "linux-arm64", "darwin-arm64"):
+    for target in RELEASE_PLATFORMS[RELEASE_SCHEMA][1:]:
         filename = f"deploom-{target}-{pkg['version']}.tgz"
         file = args.native / filename
-        with tarfile.open(file) as tar:
-            check_bootstrap(tar, upstream)
-            package = json.load(tar.extractfile("package/package.json"))
-            receipt = json.load(tar.extractfile("package/posix-offline.json"))
-            if (package["name"] != pkg["name"] or package["version"] != pkg["version"]
-                    or package["os"] != [target.split("-")[0]] or package["cpu"] != [target.split("-")[1]]
-                    or receipt["target"] != target or receipt["version"] != pkg["version"]
-                    or hashlib.file_digest(tar.extractfile("package/portable-runtime.tar.gz"), "sha256").hexdigest() != receipt["sha256"]):
-                raise ValueError(f"Native package identity or runtime hash mismatch: {filename}")
-            with tarfile.open(fileobj=tar.extractfile("package/portable-runtime.tar.gz"), mode="r|gz") as portable:
-                if mcp_payload(portable, "lib/python3.13/site-packages", pip_lock=upstream) != expected:
-                    raise ValueError(f"Native MCP payload differs from the Windows package: {filename}")
+        if native_mcp_payload(file, upstream, pkg["name"], pkg["version"], target) != expected:
+            raise ValueError(f"Native MCP payload differs from the Windows package: {filename}")
         with file.open("rb") as stream:
             digest = base64.b64encode(hashlib.file_digest(stream, "sha512").digest()).decode()
         platform_archives.append(dict(platform=target, tarball=filename, bytes=file.stat().st_size, integrity="sha512-" + digest))
