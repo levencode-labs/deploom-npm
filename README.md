@@ -14,7 +14,7 @@ DepLoom helps a coding agent upgrade npm dependencies. The MCP server produces a
 
 ## Quick start
 
-The examples target CLI 0.2.46, MCP 0.2.49 and Skill 2.0.46.
+The examples target CLI 0.2.47, MCP 0.2.50 and Skill 2.0.47.
 MCP bundles Core 0.1.27 at commit `acae4bf3382777e6b04407efe50aa0fe9a37f60e`.
 Check `npm view @levencode/deploom dist-tags` for the current stable version
 and the [release list](https://github.com/levencode-labs/deploom-npm/releases?q=npm-v)
@@ -56,10 +56,10 @@ npm.cmd exec --yes --package=@levencode/deploom -- deploom setup codex
 
 ## Offline setup
 
-Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.46) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
+Copy the `.tgz` from the [Windows release](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.47) to the target machine. Open PowerShell in the directory containing the archive. The same command works with an empty npm cache.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.46.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.47.tgz -- deploom setup codex
 ```
 
 Restart the client after setup to load the server and discover the Skill.
@@ -74,23 +74,23 @@ For an online installation, run the following in a terminal. First setup downloa
 npm exec --yes --package=@levencode/deploom -- deploom setup codex
 ```
 
-For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.46). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
+For an offline installation, download the archive matching the destination machine from the [release assets](https://github.com/levencode-labs/deploom-npm/releases/tag/npm-v0.2.47). The available archive prefixes are `deploom-linux-x64`, `deploom-linux-arm64`, and `deploom-darwin-arm64`. For example, on Apple Silicon run the following in the directory containing the file.
 
 ```sh
-npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.46.tgz -- deploom setup codex
+npm exec --offline --yes --package=./deploom-darwin-arm64-0.2.47.tgz -- deploom setup codex
 ```
 
-In 0.2.46, bundled Python commands such as `deploom-workspace` find the interpreter relative to their installed location on Linux and macOS. They continue to work after setup moves the runtime out of its temporary directory, including when the path contains spaces.
+In 0.2.47, bundled Python commands such as `deploom-workspace` find the interpreter relative to their installed location on Linux and macOS. They continue to work after setup moves the runtime out of its temporary directory, including when the path contains spaces.
 
 Use `claude` or `opencode` in place of `codex` to register another client. Keep running Node.js on its native architecture. Intel macOS, Alpine/musl and Windows ARM64 are outside this release's supported matrix.
 
 ## Investigate a blocked update
 
-For a supported React 18 to 19 migration, request a [peer review](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.49/docs/WORKSPACE_GOAL_REQUEST.md) to compare a coordinated upgrade with deferring the change. Review alone never authorizes edits.
-If npm changes unrelated packages, [repeat resolution offline](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.49/docs/LOCK_DRIFT.md) with the original manifest. A matching change still needs review.
-For a trusted npm project, [review an isolated trial](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.49/docs/WORKSPACE_GOAL_REQUEST.md#review-a-lint-configuration-migration) before installation. With `--lint eslint`, check disabled rules, severity reductions and changed options for each file. A missing warning alone does not establish a fix.
+For a supported React 18 to 19 migration, request a [peer review](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.50/docs/WORKSPACE_GOAL_REQUEST.md) to compare a coordinated upgrade with deferring the change. Review alone never authorizes edits.
+If npm changes unrelated packages, [repeat resolution offline](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.50/docs/LOCK_DRIFT.md) with the original manifest. A matching change still needs review.
+For a trusted npm project, [review an isolated trial](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.50/docs/WORKSPACE_GOAL_REQUEST.md#review-a-lint-configuration-migration) before installation. With `--lint eslint`, check disabled rules, severity reductions and changed options for each file. A missing warning alone does not establish a fix.
 
-Use [compare-advisory](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.49/docs/WORKSPACE_GOAL_REQUEST.md#check-one-transitive-advisory-on-this-platform) to check the installed copies of one npm package against one advisory in a trusted local OSV edition. Review incidental lock metadata with `verify-trial --review-lock-drift` before approving any trial.
+Use [compare-advisory](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.50/docs/WORKSPACE_GOAL_REQUEST.md#check-one-transitive-advisory-on-this-platform) to check the installed copies of one npm package against one advisory in a trusted local OSV edition. Review incidental lock metadata with `verify-trial --review-lock-drift` before approving any trial.
 
 For installed npm workspaces with the same members, compare all affected copies and inspect their parent paths. This check does not install workspace updates.
 
@@ -98,11 +98,13 @@ When npm rejects a migration, review alternative targets and their impact on loc
 
 Use artifact-gaps to locate missing npm lock evidence. Review proposed lock changes and their consumers before a disposable installation. For large codebases continue migration-help with the returned local token.
 
-Before accepting a tool update, [compare ESLint, Stylelint or Vitest reports](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.49/docs/CHECK_COVERAGE.md) to catch missing files or tests even when both runs succeed.
+For a rejected offline npm trial, inspect conflictChain and any peerConflict. Use replan --discover-related to test a bounded alternative. Check missing metadata before concluding that versions conflict.
+
+Before accepting a tool update, [compare ESLint, Stylelint or Vitest reports](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.50/docs/CHECK_COVERAGE.md) to catch missing files or tests even when both runs succeed.
 
 ## Check an installed client
 
-With CLI 0.2.46 on your PATH, inspect the selected profile and optionally look up one exact transition. If you run the CLI through npm, prefix each command with `npm exec --yes --package=@levencode/deploom --`. Fetching the CLI itself can require network access.
+With CLI 0.2.47 on your PATH, inspect the selected profile and optionally look up one exact transition. If you run the CLI through npm, prefix each command with `npm exec --yes --package=@levencode/deploom --`. Fetching the CLI itself can require network access.
 
 ```sh
 deploom diagnose --client codex --json
@@ -111,7 +113,7 @@ deploom diagnose --client codex --json --package react-dom --from-version 18.2.0
 
 Use `--client claude` or `--client opencode` for another profile. Select a client explicitly when active versions differ. Compare the CLI version with the active MCP, bundled Core and distributed Skill, especially after rollback. Whether the client loaded the Skill remains `NOT_OBSERVED`. The MCP tool `get_installed_state` checks the connected server directly. Diagnostics read local data without refreshing it or executing project code.
 
-The exact query requires a compatible runtime such as MCP 0.2.49. Supply the package and both versions together. The manager defaults to `npm` and also accepts `pnpm` or `yarn`. Read `knowledgeQuery.diagnosis.code` in the JSON report.
+The exact query requires a compatible runtime such as MCP 0.2.50. Supply the package and both versions together. The manager defaults to `npm` and also accepts `pnpm` or `yarn`. Read `knowledgeQuery.diagnosis.code` in the JSON report.
 
 | Code | Meaning |
 |---|---|
@@ -137,8 +139,8 @@ The planner can also use the public npm metadata it already fetched for planning
 On Windows, run these commands from the directory containing the official release archive, then restart Codex. The second command downloads the shared snapshot and requires internet access.
 
 ```powershell
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.46.tgz -- deploom setup codex
-npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.46.tgz -- deploom cache refresh
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.47.tgz -- deploom setup codex
+npm.cmd exec --offline --yes --package=./levencode-deploom-0.2.47.tgz -- deploom cache refresh
 ```
 
 Hosts can still set `DEPLOOM_MCP_PUBLIC_NAMES` to comma-separated exact npm names whose public identity they have independently verified. For mixed projects, declare private scopes such as `@internal` in `DEPLOOM_MCP_PRIVATE_SCOPES`. Since CLI 0.2.32, private scopes take precedence over public names. Hosts still running 0.2.31 have known private-routing gaps, including native audit. Enforce host egress policy before using that version on a private inventory.
@@ -170,7 +172,7 @@ private key remains in the protected publisher environment, never in agents.
 
 The [v2 protocol](docs/KNOWLEDGE_CACHE_V2.md) describes the signed index and shards. [Scoped v3](docs/KNOWLEDGE_CACHE_V3.md) records what was verified. A matching signature alone does not make expired data usable.
 
-MCP 0.2.49 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/75abb8527e1de41410767909af4e3153693d287c/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
+MCP 0.2.50 supports the optional [signed v4 edition](https://github.com/levencode-labs/deploom-mcp/blob/b3812f1c16e5d58e307db2cd9cb3ac6c4c762826/docs/typed-knowledge.md). It checks recipe conditions against local project evidence. Before the first download, `sources.knowledgeV4` in `deploom diagnose --json` normally reports `NOT_CONFIGURED`.
 
 To opt in, set `DEPLOOM_MCP_KNOWLEDGE_V4=1` for one explicit refresh with network access. For example, with the CLI on your PATH in a POSIX shell, run the following commands.
 
@@ -179,7 +181,7 @@ DEPLOOM_MCP_KNOWLEDGE_V4=1 deploom cache refresh
 deploom diagnose --client codex --json
 ```
 
-In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.46. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.36 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
+In PowerShell, run `cmd.exe /d /c "set DEPLOOM_MCP_KNOWLEDGE_V4=1&& deploom.cmd cache refresh"` and then `deploom.cmd diagnose --client codex --json`. Select the client you set up with CLI 0.2.47. Refresh uses the running CLI, while diagnosis reads the active client profile. After a rollback, check that the selected profile runs MCP 0.2.36 or later. Look for `READY` under `sources.knowledgeV4`. Subsequent explicit refreshes include an existing v4 database even without the flag. Diagnosis reads local data only. An `UNKNOWN` condition means the plan still needs project evidence.
 
 The generated coverage map ([English](docs/COVERAGE.md), [Русский](docs/COVERAGE.ru.md),
 [JSON](docs/coverage-map.json)) separates records, distinct recommendations, exact transitions,
