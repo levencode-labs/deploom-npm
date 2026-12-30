@@ -2,6 +2,7 @@
 from copy import deepcopy
 from hashlib import sha256
 import unittest
+import json
 
 from verify_typed_edition import published_revision
 
@@ -44,3 +45,39 @@ class PublishedRevisionTests(unittest.TestCase):
                 obj[key] = value
                 with self.assertRaises(ValueError):
                     published_revision(receipt, self.identity, 109, self.v2, self.v3)
+
+
+class RefreshDiagnosticsTests(unittest.TestCase):
+    def run_reader(self, result, failure=None):
+        import contextlib
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from verify_typed_edition import refresh_published
+
+        raw = {'secret': 'private/path?token=redacted'}
+        safe = {'authority': 'OPERATIONAL_HISTORY_ONLY', 'events': []}
+        if failure is not None:
+            safe['failure'] = failure
+        diagnostics = SimpleNamespace(capture=lambda: contextlib.nullcontext(raw),
+                                      projection=Mock(return_value=safe))
+        read = Mock(return_value=result)
+        if result is True:
+            self.assertIsNone(refresh_published('root', read, diagnostics))
+        else:
+            with self.assertRaisesRegex(ValueError, 'Published v4 refresh failed') as raised:
+                refresh_published('root', read, diagnostics)
+            self.assertNotIn('private/path', str(raised.exception))
+            report = json.loads(str(raised.exception).split('failed ', 1)[1])
+            self.assertEqual(report['stage'], 'published-v4-refresh')
+            self.assertEqual(report['observations'], safe)
+            diagnostics.projection.assert_called_once_with(raw)
+        read.assert_called_once_with('root')
+
+    def test_only_projected_failure_is_reported_without_repeating_the_gate(self):
+        for failure in (None, {'category': 'TRANSPORT_FAILURE', 'mechanism': 'HTTP_ERROR', 'httpStatus': 503},
+                        {'category': 'VERIFIER_REJECTED', 'mechanism': 'KNOWLEDGE_FRESHNESS_EXPIRED'}):
+            with self.subTest(failure=failure):
+                self.run_reader(False, failure)
+
+    def test_success_adds_no_data_to_the_compared_receipt(self):
+        self.run_reader(True)
