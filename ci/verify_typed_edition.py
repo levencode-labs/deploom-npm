@@ -70,6 +70,15 @@ def check_bindings(root, rows, reader):
     return {'exact': positive, 'unsupportedManagers': negative, 'receiving': len(receiving)}
 
 
+def refresh_published(root, refresh, diagnostics):
+    """Emit bounded diagnostics in Actions logs, outside the byte-equality receipt."""
+    with diagnostics.capture() as report:
+        accepted = refresh(root)
+    if accepted is not True:
+        detail = {'stage': 'published-v4-refresh', 'observations': diagnostics.projection(report)}
+        raise ValueError('Published v4 refresh failed ' + json.dumps(detail, sort_keys=True))
+
+
 def verify(root, expected, revision, site=None):
     from deploom_mcp import shared_records_v2 as v2, shared_records_v4 as v4
     from deploom_mcp import cache_status, knowledge_freshness
@@ -84,7 +93,8 @@ def verify(root, expected, revision, site=None):
             return data
         require(v4.refresh_from_mirror(root, read), 'Signed v4 candidate rejected')
     else:
-        require(v4.refresh(root), 'Published v4 refresh failed')
+        from deploom_mcp import source_diagnostics
+        refresh_published(root, v4.refresh, source_diagnostics)
     status = cache_status.knowledge_status(root, typed=True)
     require((status['status'], status['freshness'], status['completeness'], status['revision']) ==
             ('READY', 'FRESH', 'COMPLETE', revision), 'Wrong v4 lifetime, completeness or revision')
