@@ -93,3 +93,23 @@ The comparison measures release stability. It provides no estimate of the
 new conditions' benefit. A separate exact-pair check with installed 0.2.54
 returned three npm cards with UNKNOWN applicability and no exact match on
 pnpm or Yarn. The research branches confer no new signing or delivery authority.
+
+## Additional checks
+
+A [repeat measurement](paired-repeat.json) with the same handler wrapper
+reproduced the exact response digests and decisions. Its p95 was 1,058.75 ms
+on 0.2.53 and 996.01 ms on 0.2.54. The timing difference changed direction.
+
+[Independent public sites](public-sites.json) lists the first four pinned
+public TypeScript results per search for positional useQuery, interceptor
+header replacement and page accessibility snapshot. We retained all twelve
+files, including examples in documentation. They were selected by syntax
+after the research reader was written. Review the listed line numbers
+against the source. The tool found 11 React Query sites across four files,
+one Axios site and two Playwright sites, for seven files with review prompts.
+The other five abstained. Those include type assertions, class properties,
+examples inside strings and a nested page object. The small reader misses
+real uses outside the supported binding shapes. These observations measure
+neither prevalence nor the probability of breakage. The version and manager
+context in this check is hypothetical. The CI job checks each file digest
+before parsing the text and does not execute the projects.

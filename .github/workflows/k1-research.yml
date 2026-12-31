@@ -50,6 +50,11 @@ jobs:
             react-dropzone/react-dropzone/22d0f34e48407ce9512060740c524e5419eea262/e2e/docs-smoke.e2e.ts; do
             curl -fsSL --retry 2 --max-time 45 "https://raw.githubusercontent.com/$source" -o "$RUNNER_TEMP/${source##*/}"
           done
+          jq -r '.[] | [.file,.source] | @tsv' research/k1/public-sites.json |
+          while read -r file url; do
+            [[ "$file" =~ ^(rq|ax|pw)[1-4]\.ts$ && "$url" == https://raw.githubusercontent.com/* ]]
+            curl -fsS --retry 2 --max-time 45 "$url" -o "$RUNNER_TEMP/$file"
+          done
           node research/k1/independent.cjs "$RUNNER_TEMP/fixture" "$RUNNER_TEMP"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

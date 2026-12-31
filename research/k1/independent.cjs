@@ -31,3 +31,19 @@ for(const [name,source,digest,needle,replacement] of samples) {
   assert.equal(modified.sites.length,1);
   console.log(source,'original: no bound site, seeded control:',modified.sites[0].signal);
 }
+
+// Separate search-selected sample. Exact syntax locations only, without
+// changing the files or awarding credit against the frozen receiver rubric.
+for (const sample of require('./public-sites.json')) {
+  const name=sample.package;
+  const bytes=fs.readFileSync(path.join(process.argv[3],sample.file));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sample.sha256);
+  const result=inspect(ts,{package:name,from:manifest('base').dependencies[name],
+    to:manifest('target').dependencies[name],manager:'npm',managerVersion:'11.16.0',aliases:false},bytes.toString());
+  if (sample.lines.length) {
+    assert.equal(result.status,'REVIEW');
+    assert.equal(result.failureProven,false);
+    assert.deepEqual(result.sites.map(s=>s.line),sample.lines);
+  } else assert.equal(result.reason,'NO_BOUND_SITE');
+  console.log(sample.file, result.status, sample.lines);
+}
