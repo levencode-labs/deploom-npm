@@ -80,7 +80,7 @@ case "$case_name" in
   set -e
   cat "$out/held.log"
   [[ "$status" -eq 1 || "$status" -eq 2 ]]
-  grep -Eq 'TS5101.*baseUrl' "$out/held.log"
+  node "$src/diagnostic.cjs" held "$out/held.log"
   node -e "const fs=require('node:fs'),p='packages/app/tsconfig.json',x=JSON.parse(fs.readFileSync(p));delete x.compilerOptions.baseUrl;fs.writeFileSync(p,JSON.stringify(x,null,2))"
   pnpm exec tsc -b --force | tee "$out/repaired.log"
   node -e "require('node:assert/strict').equal(require('./packages/app/dist/index.js').actual,42)"
@@ -91,7 +91,7 @@ case "$case_name" in
   set -e
   cat "$out/negative.log"
   [[ "$status" -eq 1 || "$status" -eq 2 ]]
-  grep -Eq 'TS2307.*~/contract' "$out/negative.log"
+  node "$src/diagnostic.cjs" negative "$out/negative.log"
   echo STAGE_B_TS_RUNTIME_PASS | tee -a "$out/repaired.log"
   node "$src/prepare.cjs" "$work/rollback"
   cd "$work/rollback/ts/before"
@@ -116,8 +116,7 @@ case "$case_name" in
   cp fixtures/vite8-vue-peer/held/package.json "$work/held/"
   cd "$work/held"
   expect_failure held 'ERESOLVE' npm install --package-lock-only --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
-  grep -Eq '@vitejs/plugin-vue@4\.5\.0' "$out/held.log"
-  grep -Eq 'vite@8\.3\.8' "$out/held.log"
+  node "$src/diagnostic.cjs" vue-peer "$out/held.log"
   cd "$repo"
   node "$src/vue-browser.cjs" | tee "$out/browser.log"
   npm ci --prefix fixtures/vite8-vue-peer/before --ignore-scripts --no-audit --no-fund --engine-strict --strict-peer-deps
