@@ -13,7 +13,7 @@ function inspect(ts, transition, text) {
   const unknown = reason => ({status:'UNKNOWN',reason});
   if (!cards.has(name) || from !== manifest('base').dependencies[name] ||
       to !== manifest('target').dependencies[name]) return unknown('UNTESTED_PAIR');
-  if (!Object.hasOwn(managers,manager) || managers[manager][0] !== managerVersion || aliases !== false)
+  if (typeof manager !== 'string' || !Object.hasOwn(managers,manager) || managers[manager][0] !== managerVersion || aliases !== false)
     return unknown('UNVERIFIED_PROFILE');
   if (typeof text !== 'string' || Buffer.byteLength(text)>131072) return unknown('INPUT_SCOPE');
   if (ts.version !== '5.9.2') return unknown('PARSER_VERSION');
@@ -66,7 +66,7 @@ function inspect(ts, transition, text) {
       if(!(imported(owner,'default')||instance(owner,'axios')) || !cb ||
          !(ts.isArrowFunction(cb)||ts.isFunctionExpression(cb))) return;
       const param=cb.parameters[0]?.name;
-      if(!param || !ts.isIdentifier(param) || !symbol(param) || reassigned.has(symbol(param))) return;
+      if(!param || cb.parameters[0].dotDotDotToken || !ts.isIdentifier(param) || !symbol(param) || reassigned.has(symbol(param))) return;
       walk(cb.body,n=>{
         if(ts.isBinaryExpression(n) && n.operatorToken.kind===ts.SyntaxKind.EqualsToken &&
            prop(n.left,'headers') && ts.isIdentifier(n.left.expression) &&
@@ -78,7 +78,7 @@ function inspect(ts, transition, text) {
       const cb=args.at(-1);
       if(!cb || !(ts.isArrowFunction(cb)||ts.isFunctionExpression(cb)))return;
       const binding=cb.parameters[0]?.name;
-      if(!binding || !ts.isObjectBindingPattern(binding))return;
+      if(!binding || cb.parameters[0].dotDotDotToken || !ts.isObjectBindingPattern(binding))return;
       const page=binding.elements.find(e=>!e.dotDotDotToken && !e.initializer &&
         ts.isIdentifier(e.name) && (e.propertyName||e.name).text==='page')?.name;
       if(!page || !symbol(page) || reassigned.has(symbol(page)))return;

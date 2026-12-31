@@ -47,8 +47,8 @@ the indicated supporting runtime. No inference about untested versions follows.
   every arm. That validates a narrow name check only. An accessibility audit
   and a full accessibility tree have different requirements.
 
-Nine positive syntax samples and 99 refusal controls cover aliases,
-shadowing, unsupported versions and managers, size, malformed inputs and
+Nine positive syntax samples and 114 refusal controls cover aliases,
+shadowing, rest parameters, unsupported versions and managers, size, malformed inputs and
 safe forms. Three separately pinned public files from Docmost, vue-element-admin
 and react-dropzone are checked by SHA-256. All three original inputs abstained.
 One in-memory seeded change per file produced the intended review prompt.

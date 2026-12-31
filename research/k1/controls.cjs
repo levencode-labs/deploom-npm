@@ -24,6 +24,11 @@ const cases={
     "it('x',async({page:p})=>{function f(p){p.accessibility.snapshot()}})",
     1],
 };
+const restCases={
+  axios:"api.interceptors.request.use((...args)=>{args.headers={}})",
+  '@playwright/test':"it('x',async(...{page:p})=>p.accessibility.snapshot())",
+};
+let refusals=0;
 for(const [name,[header,risk,safe,shadow,count]] of Object.entries(cases)){
   for(const [manager,[managerVersion]] of Object.entries(managers)){
     const context={package:name,from:manifest('base').dependencies[name],to:manifest('target').dependencies[name],
@@ -33,11 +38,17 @@ for(const [name,[header,risk,safe,shadow,count]] of Object.entries(cases)){
     assert.equal(result.sites.length,count);
     assert.equal(result.failureProven,false);
     assert.ok(!JSON.stringify(result).includes('secret'));
-    for(const text of [header+safe,header+shadow,risk,'// '+risk,header+'(', 'x'.repeat(131073)])
+    const negatives=[header+safe,header+shadow,risk,'// '+risk,header+'(', 'x'.repeat(131073)];
+    if(restCases[name]) negatives.push(header+restCases[name]);
+    for(const text of negatives){
       assert.equal(inspect(ts,context,text).status,'UNKNOWN');
-    for(const change of [{aliases:true},{managerVersion:'unknown'},{manager:'berry'},
-        {from:manifest('prior').dependencies[name]},{to:manifest('nearby').dependencies[name]}])
+      refusals++;
+    }
+    for(const change of [{manager:[manager]},{aliases:true},{managerVersion:'unknown'},{manager:'berry'},
+        {from:manifest('prior').dependencies[name]},{to:manifest('nearby').dependencies[name]}]){
       assert.equal(inspect(ts,{...context,...change},header+risk).status,'UNKNOWN');
+      refusals++;
+    }
   }
 }
-console.log('Nine positive samples and 99 refusal controls passed');
+console.log('Nine positive samples and',refusals,'refusal controls passed');
