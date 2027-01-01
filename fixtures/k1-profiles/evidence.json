@@ -1,0 +1,26 @@
+{
+  "fixtureSha256": "eb7c981820f786246d8defa90d72ae6aba60cbae3f4ba83302d85efdca84f2de",
+  "claims": [
+    {
+      "package": "@tanstack/react-query",
+      "from": "4.36.1",
+      "to": "5.75.5",
+      "check": "test",
+      "outcome": "passed"
+    },
+    {
+      "package": "axios",
+      "from": "0.23.0",
+      "to": "1.21.0",
+      "check": "typecheck",
+      "outcome": "passed"
+    },
+    {
+      "package": "@playwright/test",
+      "from": "1.56.1",
+      "to": "1.57.0",
+      "check": "test",
+      "outcome": "passed"
+    }
+  ]
+}

@@ -14,7 +14,8 @@ outside the size or syntax limits. A clean sample cannot prove project safety.
 
 Use Node 24.18.0, npm 11.16.0, pnpm 10.11.0 and Yarn Classic 1.22.22.
 The [workflow](../../.github/workflows/k1-research.yml) runs each manager
-independently on Ubuntu. All 12 lockfiles are checked in. Replay into a new
+independently on Ubuntu. All 12 lockfiles and the executable probes are retained in
+[fixtures/k1-profiles](../../fixtures/k1-profiles). Replay into a new
 directory with `node research/k1/matrix.cjs /tmp/k1 npm replay`, substituting
 the manager as needed. Discovery refuses to replace an existing pin. The
 workflow shows how to supply the pinned headless Chromium binary and run the
