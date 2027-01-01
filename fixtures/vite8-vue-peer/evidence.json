@@ -1,10 +1,17 @@
 {
-  "fixtureSha256": "a6f6b626820317c789e17a34735151bcc2dd760d2c78a25b6ae9ac415b8d5f9d",
+  "fixtureSha256": "01e8e7f446cd3d71c6ade9c2f08ef84d46c94be8bea02383bc885efa5b4c563a",
   "claims": [
     {
       "package": "vite",
       "from": "5.0.10",
       "to": "8.3.8",
+      "check": "build",
+      "outcome": "passed"
+    },
+    {
+      "package": "@vitejs/plugin-vue",
+      "from": "4.5.0",
+      "to": "6.0.7",
       "check": "build",
       "outcome": "passed"
     }

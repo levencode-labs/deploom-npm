@@ -1,7 +1,7 @@
 name: Conditional migration research
 on:
   pull_request:
-    paths: ['research/k1/**', '.github/workflows/k1-research.yml']
+    paths: ['research/k1/**', 'fixtures/k1-profiles/**', '.github/workflows/k1-research.yml']
 permissions:
   contents: read
 jobs:

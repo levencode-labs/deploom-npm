@@ -45,8 +45,18 @@ const held = spawnSync(executable, args, {
 });
 if (held.error) throw held.error;
 assert.equal(held.status, 1, held.stdout + held.stderr);
-assert.match(held.stderr, /ERESOLVE/);
-assert.match(held.stderr, /from @vitejs\/plugin-vue@4\.5\.0/);
+function checkConflict(stderr) {
+  const errors = stderr.split(/\r?\n/).filter(line => /^npm (?:error|ERR!) /.test(line))
+    .map(line => line.replace(/^npm (?:error|ERR!) /, ''));
+  assert.ok(errors.includes('code ERESOLVE'));
+  assert.ok(errors.includes('Found: vite@8.3.8'));
+  const index = errors.indexOf('Could not resolve dependency:');
+  assert.ok(index >= 0);
+  assert.equal(errors[index + 1], 'peer vite@"^4.0.0 || ^5.0.0" from @vitejs/plugin-vue@4.5.0');
+}
+checkConflict(held.stderr);
+const unrelated = held.stderr.replace('from @vitejs/plugin-vue@4.5.0', 'from other-plugin@4.5.0');
+assert.throws(() => checkConflict(unrelated), assert.AssertionError);
 
 for (const [stage, vite, plugin] of [
   ['before', '5.0.10', '4.5.0'],
@@ -55,7 +65,11 @@ for (const [stage, vite, plugin] of [
   const cwd = join(__dirname, stage);
   for (const [pkg, version] of Object.entries({ vite, '@vitejs/plugin-vue': plugin, vue: '3.3.8' })) {
     const manifest = join(cwd, 'node_modules', pkg, 'package.json');
-    assert.equal(JSON.parse(readFileSync(manifest, 'utf8')).version, version, pkg);
+    const actual = JSON.parse(readFileSync(manifest, 'utf8'));
+    const lock = JSON.parse(readFileSync(join(cwd, 'package-lock.json'), 'utf8'));
+    assert.equal(actual.name, pkg);
+    assert.equal(actual.version, version, pkg);
+    assert.equal(lock.packages['node_modules/' + pkg].version, version, pkg);
   }
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', smoke], {
     cwd, encoding: 'utf8', timeout: 30000,
