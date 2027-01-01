@@ -1,0 +1,64 @@
+name: Conditional migration research
+on:
+  pull_request:
+    paths: ['research/k1/**', '.github/workflows/k1-research.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [npm, pnpm, yarn]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Replay four frozen installations
+        env:
+          MANAGER: ${{ matrix.manager }}
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund npm@11.16.0 yarn@1.22.22 pnpm@10.11.0
+          node research/k1/matrix.cjs "$RUNNER_TEMP/fixture" "$MANAGER" replay
+      - name: Exercise SSR, type checks, adapter and Chromium
+        env:
+          NODE_ENV: development
+          MANAGER: ${{ matrix.manager }}
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/browsers
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/fixture"
+          mkdir "$RUNNER_TEMP/results"
+          node "$root/$MANAGER/target/node_modules/@playwright/test/cli.js" install chromium --only-shell
+          browser="$PLAYWRIGHT_BROWSERS_PATH/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell"
+          for arm in prior base target nearby; do
+            node research/k1/probe.cjs "$root" "$MANAGER" "$arm" "$browser" | tee "$RUNNER_TEMP/results/$arm.json"
+          done
+      - name: Check syntax conditions and independent controls
+        if: matrix.manager == 'npm'
+        run: |
+          node research/k1/controls.cjs "$RUNNER_TEMP/fixture"
+          for source in \
+            docmost/docmost/494806348576d76b117d13f21e60fd3751cb9896/apps/client/src/features/favorite/queries/favorite-query.ts \
+            PanJiaChen/vue-element-admin/0caa975ee224074c77540107b1fe076081cdf306/src/utils/request.js \
+            react-dropzone/react-dropzone/22d0f34e48407ce9512060740c524e5419eea262/e2e/docs-smoke.e2e.ts; do
+            curl -fsSL --retry 2 --max-time 45 "https://raw.githubusercontent.com/$source" -o "$RUNNER_TEMP/${source##*/}"
+          done
+          jq -r '.[] | [.file,.source] | @tsv' research/k1/public-sites.json |
+          while read -r file url; do
+            [[ "$file" =~ ^(rq|ax|pw)[1-4]\.ts$ && "$url" == https://raw.githubusercontent.com/* ]]
+            curl -fsS --retry 2 --max-time 45 "$url" -o "$RUNNER_TEMP/$file"
+          done
+          node research/k1/independent.cjs "$RUNNER_TEMP/fixture" "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: k1-${{ matrix.manager }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: warn
